@@ -55,7 +55,8 @@
     "export_trackers_from_registry.py": "1.0",
     "verify_registry_vs_disk.py": "1.0",
     "export_skills_bundle.py": "1.0",
-    "export_episode_assets_backup.py": "1.0"
+    "export_episode_assets_backup.py": "1.0",
+    "validate_topic_queue.py": "1.0"
   },
   "stickman_lab": {
     "version": "1.0",
