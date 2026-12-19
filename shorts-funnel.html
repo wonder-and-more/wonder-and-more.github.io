@@ -424,7 +424,7 @@
         <div class="colab-banner-text">
           <strong>&#128230; Before Shorts-Funnel Colab &mdash; 2-ZIP Asset Intake &rarr; Stickman Render</strong>
           1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
-          2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; nested funnel <code>assets/</code> &amp; sprites &rarr; <code>base/stickman_lab/characters/&lt;role&gt;/</code>).
+          2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; nested funnel <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
           3) Render any animated stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then launch Shorts-Funnel Colab below.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
@@ -615,7 +615,7 @@ async function loadVersionsFromJson() {
           if (aiEntry.url) aib.href = aiEntry.url;
           aib.textContent = `\u{1F4E6} Asset ZIP Intake${aiEntry.version ? ' v' + aiEntry.version : ''}`;
         }
-        const sm = colabs.stickman_animation || {};
+        const sm = colabs.blender_animation || {};
         const smb = document.getElementById('stickmanColabBtn');
         if (smb) {
           if (sm.url) smb.href = sm.url;
@@ -689,7 +689,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableSf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/stickman_lab/characters/ or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/stickman_lab/characters/<role>/<action>[_<expression>].png). Output starter stickman_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
+  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/blender_lab/characters/ or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Output starter blender_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;

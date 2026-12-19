@@ -564,7 +564,7 @@
           <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
           <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
           <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-          <a class="ql-btn" id="lnk_colab_stickman" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Animation Colab</a>
+          <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
         </div>
         <div class="ql-group" aria-label="Ship and maintain Colabs">
           <div class="ql-group-label">Ship &amp; Maintain</div>
@@ -750,11 +750,11 @@
     </div>
 
     <details class="hub-accordion" id="acc-stickman">
-      <summary><span class="sum-title">Stickman Sprite-Sheet Prompt Studio (Method 2 &bull; Google Flow &rarr; <code>base/stickman_lab/</code>)</span></summary>
+      <summary><span class="sum-title">Stickman Sprite-Sheet Prompt Studio (Method 2 &bull; Google Flow &rarr; <code>base/blender_lab/</code>)</span></summary>
     <section class="guide-card" id="stickman-studio">
       <h3>Interactive Google Flow Sprite-Sheet Prompt Builder</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/stickman_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Stickman Animation Colab</a> or local CLI.
+        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/blender_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Stickman Animation Colab</a> or local CLI.
       </p>
       <div class="sm-grid">
         <div class="sm-field">
@@ -864,7 +864,7 @@
 
       <div class="sm-checks">
         <label><input type="checkbox" id="sm_agent_footer" checked> Include <code>AGENT ORGANIZE ONLY</code> rename footer</label>
-        <label><input type="checkbox" id="sm_show_preview_json"> Show <code>stickman_scenes/&lt;SH##&gt;.json</code> starter</label>
+        <label><input type="checkbox" id="sm_show_preview_json"> Show <code>blender_scenes/&lt;SH##&gt;.json</code> starter</label>
       </div>
 
       <div class="sm-refs" id="sm_refs_box"></div>
@@ -872,8 +872,8 @@
       <pre class="prompt-code" id="sm_prompt_out"></pre>
       <div class="sm-btn-row">
         <button type="button" class="btn-copy" onclick="copySmSnippet('prompt', this)">&#128203; Copy Flow Agent Sprite Prompt</button>
-        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_render', this)">Copy render_role_scene.py CLI</button>
-        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_sprite', this)">Copy sprite_animator.py CLI</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_render', this)">Copy blender_runner.py CLI</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_sprite', this)">Copy sprite_slicer.py CLI</button>
         <button type="button" class="btn-copy secondary" onclick="copySmSnippet('episode_json', this)">Copy episode.json Snippet</button>
         <button type="button" class="btn-copy secondary" onclick="copySmSnippet('scene_json', this)">Copy Scene JSON</button>
       </div>
@@ -881,11 +881,11 @@
       <pre class="prompt-code sm-hidden" id="sm_scene_json_out" style="margin-top:10px;"></pre>
 
       <div class="sm-rules">
-        <strong>Locked Method 2 Rules (<code>base/config.json</code> &rarr; <code>"stickman_lab"</code>):</strong>
+        <strong>Locked Method 2 Rules (<code>base/config.json</code> &rarr; <code>"blender_lab"</code>):</strong>
         <code>output_fps: 24</code> &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend black ink!) &bull; <code>valid_anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
         <code>ground_y_ratio: 0.64</code> (Shorts, clears captions at <code>margin_v: 470</code>) / <code>0.78</code> (16:9) &bull;
         <code>shorts_safe_x_range: [0.22, 0.74]</code> &bull; <code>show_hud: false</code>.<br>
-        <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/stickman_lab/characters/&lt;role&gt;/</code> &mdash; <code>render_role_scene.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
+        <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/blender_lab/characters/&lt;role&gt;/</code> &mdash; <code>blender_runner.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
         <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.<br>
         <strong>2-ZIP auto-intake:</strong> Upload your Google Flow Images ZIP + Stickman Sprites ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Strips Flow hash suffixes (<code>.png_965e02a8.png</code>), blocks ID mismatches, checks <code>beats_plan.json</code>, and routes multi-role sprite zips via subfolder (<code>engineer/walk.png</code>) or prefix (<code>engineer__walk.png</code>).
       </div>
@@ -1003,7 +1003,7 @@ SCOPE: Audit every active file under My Drive/Wonder And More/ except old episod
 - Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
 - Inventory to check:
   Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt, base/production_registry.json (schema v1.3 + analytics_schema v1.1), base/topic_queue.json.
-  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_stickman.ipynb.
+  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_blender.ipynb.
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
   Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
@@ -1014,7 +1014,7 @@ SCOPE: Audit every active file under My Drive/Wonder And More/ except old episod
   Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
   References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
   Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
-  Extra active assets: base/stickman_lab/ (tracked in versions.json &amp; config.json), top-level research/ (Studio CSV exports &amp; analyses).
+  Extra active assets: base/blender_lab/ (tracked in versions.json &amp; config.json), top-level research/ (Studio CSV exports &amp; analyses).
   Tests: every file in tests/, including tests/test_youtube_publish_package.py and tests/test_hub_versions_source.py.
   Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
 
@@ -1107,7 +1107,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
 - Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
 - Inventory to check:
   Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt, base/production_registry.json (schema v1.3 + analytics_schema v1.1), base/topic_queue.json.
-  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_stickman.ipynb.
+  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_blender.ipynb.
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
   Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
@@ -1118,7 +1118,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
   Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
   References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
   Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
-  Extra active assets: base/stickman_lab/ (tracked in versions.json &amp; config.json), top-level research/ (Studio CSV exports &amp; analyses).
+  Extra active assets: base/blender_lab/ (tracked in versions.json &amp; config.json), top-level research/ (Studio CSV exports &amp; analyses).
   Tests: every file in tests/, including tests/test_youtube_publish_package.py and tests/test_hub_versions_source.py.
   Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
 
@@ -1433,19 +1433,19 @@ Output format:
           el.textContent = `\u{1F4E6} Asset ZIP Intake Colab${colabs.asset_intake.version ? ' v' + colabs.asset_intake.version : ''}`;
         }
       }
-      if (colabs.stickman_animation) {
-        const el = document.getElementById('lnk_colab_stickman');
+      if (colabs.blender_animation) {
+        const el = document.getElementById('lnk_colab_blender');
         if (el) {
-          if (colabs.stickman_animation.url) el.href = colabs.stickman_animation.url;
-          el.textContent = `\u25b6 Stickman Animation Colab${colabs.stickman_animation.version ? ' v' + colabs.stickman_animation.version : ''}`;
+          if (colabs.blender_animation.url) el.href = colabs.blender_animation.url;
+          el.textContent = `\u25b6 Stickman Animation Colab${colabs.blender_animation.version ? ' v' + colabs.blender_animation.version : ''}`;
         }
         const sl = document.getElementById('lnk_stickman_studio_colab');
-        if (sl && colabs.stickman_animation.url) sl.href = colabs.stickman_animation.url;
+        if (sl && colabs.blender_animation.url) sl.href = colabs.blender_animation.url;
       }
       const vSm = document.getElementById('ver_stickman');
-      if (vSm && v.stickman_lab) {
-        const cv = colabs.stickman_animation && colabs.stickman_animation.version ? `Colab v${colabs.stickman_animation.version}` : 'Colab';
-        vSm.textContent = `Lab v${v.stickman_lab.version} • ${cv}`;
+      if (vSm && v.blender_lab) {
+        const cv = colabs.blender_animation && colabs.blender_animation.version ? `Colab v${colabs.blender_animation.version}` : 'Colab';
+        vSm.textContent = `Lab v${v.blender_lab.version} • ${cv}`;
       }
       if (colabs.longform_16x9) {
         const el = document.getElementById('lnk_colab_lf');
@@ -1796,7 +1796,7 @@ Output format:
 
       const filename = expr ? `${act}_${expr}.png` : `${act}.png`;
       const flowUploadName = `${rid}__${filename}`;
-      const saveRel = `base/stickman_lab/characters/${rid}/${filename}`;
+      const saveRel = `base/blender_lab/characters/${rid}/${filename}`;
       const exprClause = expr ? ` Facial expression in key frames: ${SM_EXPRESSIONS[expr]}.` : '';
       const propClause = prop ? ` Story prop (keep consistent in every frame): ${prop}.` : '';
       const bgClause = bg === 'green' ? 'Solid flat pure chroma green background (#00FF00).' : 'Solid flat pure warm cream background (#FDF3E7).';
@@ -1818,8 +1818,8 @@ Output format:
       const exprFlag = expr ? ` --expression ${expr}` : '';
       const alphaFlag = outputMode === 'webm' ? ' --alpha' : '';
 
-      const cliRender = `python base/stickman_lab/render_role_scene.py --role ${rid} --action ${act}${exprFlag} --format ${fmt} --duration ${duration.toFixed(1)}${alphaFlag} --contact-sheet`;
-      const cliSprite = `python base/stickman_lab/sprite_animator.py ${saveRel} --slice-mode components --preserve-y${animBgFlags} --anim-fps ${animFps} --duration ${duration.toFixed(1)} --motion ${motion}${alphaFlag} --contact-sheet`;
+      const cliRender = `python base/blender_lab/blender_runner.py --role ${rid} --action ${act}${exprFlag} --format ${fmt} --duration ${duration.toFixed(1)}${alphaFlag} --contact-sheet`;
+      const cliSprite = `python base/blender_lab/sprite_slicer.py ${saveRel} --slice-mode components --preserve-y${animBgFlags} --anim-fps ${animFps} --duration ${duration.toFixed(1)} --motion ${motion}${alphaFlag} --contact-sheet`;
       const episodeJson = JSON.stringify({
         id: shotId,
         type: 'video',

@@ -32,8 +32,8 @@
       url: 'https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414',
       version: '',
     },
-    stickman_animation: {
-      label: 'Stickman Animation',
+    blender_animation: {
+      label: 'Blender 2.5D Animation',
       group: 'create',
       url: 'https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414',
       version: '',
