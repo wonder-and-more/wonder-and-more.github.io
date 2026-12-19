@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Topic Queue Board</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=3">
+  <style>
+    :root {
+      --navy: #122857;
+      --navy-dark: #0b1938;
+      --navy-light: #1e3d7b;
+      --gold: #FFBC3D;
+      --gold-soft: #fff4d9;
+      --cream: #FDF3E7;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657a;
+      --border: #e2dcd0;
+      --green: #16803c;
+      --green-bg: #e7f7ed;
+      --amber-bg: #fff8e6;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream);
+      padding: 22px 16px 20px;
+      box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+    }
+    .header-inner { max-width: 920px; margin: 0 auto; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-badge {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; color: rgba(253, 243, 231, 0.82); font-weight: 500; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-hdr {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; background: transparent; color: var(--cream);
+      border: 1.5px solid rgba(253, 243, 231, 0.35); border-radius: 10px;
+      font-size: 13px; font-weight: 700; padding: 8px 12px; white-space: nowrap;
+    }
+    .btn-hdr:hover, .btn-hdr:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    .btn-hdr.gold-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    main {
+      max-width: 920px; width: 100%; margin: 20px auto; padding: 0 16px 32px;
+      flex: 1; display: flex; flex-direction: column; gap: 16px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    @media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); display: block; margin-bottom: 4px;
+    }
+    .stat-value { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .stat-hint { font-size: 12px; color: var(--muted); margin-top: 3px; display: block; }
+    .health-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--navy); color: var(--cream); border-radius: 14px;
+      padding: 12px 16px; border-left: 5px solid var(--gold); box-shadow: var(--shadow);
+      font-size: 13px;
+    }
+    .health-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.12); color: #fff;
+    }
+    .health-badge.ok { background: var(--green); color: #fff; }
+    .health-badge.warn { background: #d97706; color: #fff; }
+    .health-badge.err { background: var(--red); color: #fff; }
+    .filter-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flt-btn {
+      background: var(--bg); color: var(--navy); border: 1.5px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .flt-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .flt-controls { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; justify-content: flex-end; min-width: min(100%, 260px); }
+    .flt-controls select, .flt-controls input {
+      padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 16px; background: #fff; color: var(--text); font-family: inherit;
+    }
+    .flt-controls input { flex: 1; min-width: 150px; max-width: 240px; }
+    .queue-list { display: flex; flex-direction: column; gap: 12px; }
+    .tq-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .tq-card.fmt-main { border-left: 5px solid var(--navy); }
+    .tq-card.fmt-qf { border-left: 5px solid var(--gold); }
+    .tq-card.fmt-lf { border-left: 5px solid #2563eb; }
+    .tq-head { padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .tq-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: space-between; }
+    .tq-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-slot { background: #ede9e0; color: var(--navy); }
+    .b-main { background: var(--navy); color: var(--gold); }
+    .b-qf { background: var(--gold-soft); color: var(--navy-dark); border: 1px solid #f0c96a; }
+    .b-lf { background: #e8effc; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .b-status-locked { background: var(--green-bg); color: var(--green); border: 1px solid #a7e3bc; }
+    .b-status-scaffolded { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .b-status-parked { background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .b-status-draft { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+    .b-status-published { background: #f3f4f6; color: #6b7280; }
+    .b-india { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
+    .b-engine { background: #f1f5f9; color: #334155; font-weight: 700; }
+    .tq-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .tq-hook { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .tq-hook strong { color: var(--text); }
+    .tq-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-open {
+      background: var(--gold); color: var(--navy-dark); text-decoration: none;
+      font-weight: 800; font-size: 12.5px; padding: 7px 13px; border-radius: 9px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-open:hover { background: #ffc85c; }
+    .btn-copy-sm {
+      background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1;
+      font-weight: 700; font-size: 12px; padding: 6px 11px; border-radius: 9px; cursor: pointer;
+    }
+    .btn-copy-sm:hover { border-color: var(--navy); background: #f8fafc; }
+    details.tq-details { border-top: 1px solid var(--border); background: #fcfaf7; }
+    details.tq-details > summary {
+      list-style: none; cursor: pointer; padding: 9px 16px;
+      font-size: 12.5px; font-weight: 800; color: var(--navy);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.tq-details > summary::-webkit-details-marker { display: none; }
+    .tq-detail-body { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .pc-grid { grid-template-columns: 1fr; } }
+    .pc-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .pc-box h4 { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
+    .pc-box ul { margin: 0; padding-left: 18px; }
+    .pc-box li { margin-bottom: 4px; }
+    .pc-box.pros { border-left: 3px solid var(--green); }
+    .pc-box.cons { border-left: 3px solid #d97706; }
+    .kv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .kv-item { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .kv-item span { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .note-box {
+      background: var(--amber-bg); border: 1px solid #f2dfb1; border-radius: 9px; padding: 8px 11px;
+      font-size: 12.5px; color: #5c3d04;
+    }
+    .src-links a { color: var(--navy); font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--navy-light); }
+    .src-links a:hover { border-bottom-style: solid; }
+    .empty-state, .err-state {
+      background: var(--card); border: 1.5px dashed var(--border); border-radius: var(--radius);
+      padding: 24px; text-align: center; color: var(--muted); font-weight: 600;
+    }
+    .err-state { border-color: #fca5a5; background: var(--red-bg); color: var(--red); }
+    .info-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow); font-size: 13.5px;
+    }
+    .info-card h2 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+    .info-card ol { margin: 0; padding-left: 20px; }
+    .info-card li { margin-bottom: 5px; }
+    .info-card code { background: #f1f4f9; color: var(--navy); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    footer { text-align: center; padding: 8px 16px 28px; font-size: 12px; color: var(--muted); }
+    #toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--navy-dark); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      transition: transform 0.25s ease; z-index: 999; pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Topic Queue</span>
+          <h1>Weekend Topic Queue Board</h1>
+          <p class="tagline">Live from <code>topic_queue.json</code> &mdash; review pros/cons, verify archival proof, and open straight into a producer page with zero copy-paste.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn-hdr" href="./schedule.html">Schedule</a>
+          <a class="btn-hdr gold-btn" href="./index.html">&larr; Hub Home</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="stats-grid" aria-label="Queue summary">
+      <div class="stat-card">
+        <span class="stat-label">Active Buffer</span>
+        <span class="stat-value" id="stBuffer">&mdash;</span>
+        <span class="stat-hint" id="stUpdated">Loading topic_queue.json&hellip;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Format Mix</span>
+        <span class="stat-value" id="stMix">&mdash;</span>
+        <span class="stat-hint">Main Story / Tight QF / 16:9 LF</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">India-Rooted Shorts</span>
+        <span class="stat-value" id="stIndia">&mdash;</span>
+        <span class="stat-hint">Global-framed hypothesis</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Next Free IDs</span>
+        <span class="stat-value" id="stNextIds" style="font-size:15px;">&mdash;</span>
+        <span class="stat-hint">Checked vs registry</span>
+      </div>
+    </section>
+
+    <div class="health-strip" id="healthStrip" aria-live="polite">
+      <strong>Slate Health:</strong>
+      <span class="health-badge">Checking rules&hellip;</span>
+    </div>
+
+    <div id="parkedNote" class="note-box" hidden></div>
+
+    <section class="filter-card" aria-label="Filter topics">
+      <div class="pill-group" id="fmtPills">
+        <button type="button" class="flt-btn active" data-fmt="all">All</button>
+        <button type="button" class="flt-btn" data-fmt="main">Main Story</button>
+        <button type="button" class="flt-btn" data-fmt="qf">Quick Facts</button>
+        <button type="button" class="flt-btn" data-fmt="lf">Long-Form 16:9</button>
+      </div>
+      <div class="flt-controls">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="active">Active (Locked/Scaffolded/Parked)</option>
+          <option value="all">All Statuses</option>
+          <option value="LOCKED">LOCKED</option>
+          <option value="SCAFFOLDED">SCAFFOLDED</option>
+          <option value="PARKED">PARKED</option>
+          <option value="DRAFT">DRAFT</option>
+          <option value="PUBLISHED">PUBLISHED</option>
+        </select>
+        <input type="search" id="searchInput" placeholder="Search title, ID, cluster…" aria-label="Search topics">
+      </div>
+    </section>
+
+    <section class="queue-list" id="queueList" aria-live="polite">
+      <div class="empty-state">Loading locked topics from <code>./topic_queue.json</code>&hellip;</div>
+    </section>
+
+    <section class="info-card">
+      <h2>Weekend Maintenance Routine (~30 mins)</h2>
+      <ol>
+        <li>Check <strong>Active Buffer</strong> above: if 6+ locked topics remain, skip brainstorming and polish slots; otherwise top up toward <code>10</code>.</li>
+        <li>Drop fresh Studio analytics into <code>base/production_registry.json</code> (never put raw analytics or full scripts inside public <code>topic_queue.json</code>).</li>
+        <li>Update <code>base/topic_queue.json</code> on Drive, then run <code>python base/scripts/validate_topic_queue.py --export-md</code> (updates <code>topic_queue_90d.md</code> automatically).</li>
+        <li>Run <strong>Deploy Hub</strong> Colab to publish <code>topic_queue.json</code> beside this page.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="pageFooter">Wonder &amp; More &bull; Weekend Topic Queue Board</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VERSIONS_PATHS = ['./versions.json'];
+    const TOPIC_QUEUE_PATH = './topic_queue.json';
+    const ACTIVE_STATUSES = new Set(['LOCKED', 'SCAFFOLDED', 'PARKED', 'IN_PROGRESS']);
+    const STREAK_STATUSES = new Set(['LOCKED', 'SCAFFOLDED', 'IN_PROGRESS']);
+
+    const PRODUCER_PAGES = {
+      qf: './quick-facts.html',
+      main: './main-series.html',
+      lf: './longform.html',
+      funnel: './shorts-funnel.html',
+    };
+    const FMT_LABELS = {
+      main: 'Story Short',
+      qf: 'Tight QF',
+      lf: '16:9 LF',
+      funnel: 'Funnel',
+    };
+
+    let queueData = null;
+    let activeFmt = 'all';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        Object.entries(attrs).forEach(([k, v]) => {
+          if (v === undefined || v === null) return;
+          if (k === 'class') node.className = v;
+          else if (k === 'text') node.textContent = v;
+          else node.setAttribute(k, String(v));
+        });
+      }
+      if (Array.isArray(children)) {
+        children.forEach((c) => {
+          if (c) node.appendChild(c);
+        });
+      }
+      return node;
+    }
+
+    async function loadVersionsFromJson() {
+      for (const p of VERSIONS_PATHS) {
+        try {
+          const res = await fetch(p, { cache: 'no-store' });
+          if (res.ok) {
+            const v = await res.json();
+            const ver = (v.github_pages_hub || {})['topics.html'] || '';
+            const badge = document.getElementById('hdrBadge');
+            if (badge && ver) badge.textContent = `Wonder & More • Topic Queue v${ver}`;
+            const ft = document.getElementById('pageFooter');
+            if (ft && ver) ft.textContent = `Wonder & More • Weekend Topic Queue Board (v${ver})`;
+            if (ver) document.title = `Wonder & More — Topic Queue Board (v${ver})`;
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function copyBrief(t) {
+      const proof = (t.archival_proof || []).map((p) => `- ${p.label}: ${p.url}`).join('\n');
+      const sources = (t.primary_sources || []).map((s) => `- [${s.level || '?'}] ${s.citation}: ${s.url}`).join('\n');
+      const lines = [
+        `${t.episode_id} (${t.format}) — ${t.title}`,
+        `Folder: ${t.folder}`,
+        `Slot: ${t.target_week || ''} ${t.slot_day || ''} | Status: ${t.status}`,
+        `Pillar: ${t.pillar} | Lane: ${t.editorial_lane} | Engine: ${t.story_engine} | Cluster: ${t.topic_cluster}`,
+        `India-rooted: ${t.india_rooted ? 'Yes' : 'No'} | Ending: ${t.ending_mode}`,
+        `0-2s visual: ${t.hook_0_2s_visual}`,
+        `Hook seed: ${t.hook_line_seed || ''}`,
+        `Thumb: ${t.thumb_concept}`,
+        `Pinned comment: ${t.pinned_comment_seed}`,
+        t.epistemic_note ? `Epistemic note: ${t.epistemic_note}` : '',
+        proof ? `Archival proof:\n${proof}` : '',
+        sources ? `Primary sources:\n${sources}` : '',
+      ].filter(Boolean);
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Copied ${t.episode_id} brief`),
+        () => showToast('Copy blocked — select manually')
+      );
+    }
+
+    function renderStatsAndHealth(data) {
+      const topics = data.topics || [];
+      const active = topics.filter((t) => ACTIVE_STATUSES.has(t.status));
+      const mainCnt = active.filter((t) => t.format === 'main').length;
+      const qfCnt = active.filter((t) => t.format === 'qf').length;
+      const lfCnt = active.filter((t) => t.format === 'lf').length;
+      const shorts = active.filter((t) => t.format === 'main' || t.format === 'qf');
+      const indiaCnt = shorts.filter((t) => t.india_rooted).length;
+
+      document.getElementById('stBuffer').textContent = `${active.length} / ${data.buffer_target || 10}`;
+      document.getElementById('stUpdated').textContent = `Updated ${data.updated_at || '—'}`;
+      document.getElementById('stMix').textContent = `${mainCnt} / ${qfCnt} / ${lfCnt}`;
+      const pct = shorts.length ? Math.round((indiaCnt / shorts.length) * 100) : 0;
+      document.getElementById('stIndia').textContent = `${indiaCnt} / ${shorts.length} (${pct}%)`;
+      const n = data.next_ids || {};
+      document.getElementById('stNextIds').textContent = `${n.qf || '—'} · ${n.main || '—'} · ${n.lf || '—'}`;
+
+      const parkedNote = document.getElementById('parkedNote');
+      if (data.parked_series_note) {
+        parkedNote.textContent = `Paused series note: ${data.parked_series_note}`;
+        parkedNote.hidden = false;
+      }
+
+      // Compute slate health across scheduled active items
+      const ordered = [...topics]
+        .filter((t) => STREAK_STATUSES.has(t.status))
+        .sort((a, b) => (a.order || 999) - (b.order || 999));
+      let engineDupes = 0;
+      let moneyStreaks = 0;
+      for (let i = 1; i < ordered.length; i++) {
+        if (ordered[i].story_engine === ordered[i - 1].story_engine) engineDupes++;
+        if (ordered[i].topic_cluster === 'money_forgery' && ordered[i - 1].topic_cluster === 'money_forgery') moneyStreaks++;
+      }
+      const missingProof = active.filter((t) => !(t.archival_proof && t.archival_proof.length)).length;
+
+      const strip = document.getElementById('healthStrip');
+      strip.innerHTML = '';
+      strip.appendChild(el('strong', { text: 'Slate Health:' }));
+      strip.appendChild(el('span', {
+        class: `health-badge ${engineDupes === 0 ? 'ok' : 'err'}`,
+        text: engineDupes === 0 ? '✓ Engine rotation clean' : `✕ ${engineDupes} back-to-back engine(s)`,
+      }));
+      strip.appendChild(el('span', {
+        class: `health-badge ${moneyStreaks === 0 ? 'ok' : 'err'}`,
+        text: moneyStreaks === 0 ? '✓ Money cluster spaced' : `✕ ${moneyStreaks} back-to-back money`,
+      }));
+      strip.appendChild(el('span', {
+        class: `health-badge ${missingProof === 0 ? 'ok' : 'warn'}`,
+        text: missingProof === 0 ? '✓ Archival proof attached' : `⚠ ${missingProof} missing proof`,
+      }));
+    }
+
+    function statusClass(st) {
+      const s = (st || '').toLowerCase();
+      if (s === 'locked') return 'b-status-locked';
+      if (s === 'scaffolded' || s === 'in_progress') return 'b-status-scaffolded';
+      if (s === 'parked') return 'b-status-parked';
+      if (s === 'published') return 'b-status-published';
+      return 'b-status-draft';
+    }
+
+    function renderTopics() {
+      const list = document.getElementById('queueList');
+      if (!queueData) return;
+      const stFilter = document.getElementById('statusFilter').value;
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const items = [...(queueData.topics || [])]
+        .sort((a, b) => (a.order || 999) - (b.order || 999))
+        .filter((t) => {
+          if (activeFmt !== 'all' && t.format !== activeFmt) return false;
+          if (stFilter === 'active' && !ACTIVE_STATUSES.has(t.status)) return false;
+          if (stFilter !== 'active' && stFilter !== 'all' && t.status !== stFilter) return false;
+          if (q) {
+            const hay = [
+              t.episode_id, t.title, t.core_topic, t.topic_cluster,
+              t.story_engine, t.editorial_lane, (t.blocked_keywords || []).join(' ')
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+      list.innerHTML = '';
+      if (!items.length) {
+        list.appendChild(el('div', { class: 'empty-state', text: 'No topics match the current filters.' }));
+        return;
+      }
+
+      items.forEach((t) => {
+        const card = el('article', { class: `tq-card fmt-${t.format}` });
+        const slotText = `${t.target_week || ''} ${t.slot_day || ''}`.trim() || `#${t.order}`;
+        const badges = el('div', { class: 'tq-badges' }, [
+          el('span', { class: 'badge b-slot', text: `#${t.order} · ${slotText}` }),
+          el('span', { class: `badge b-${t.format}`, text: FMT_LABELS[t.format] || t.format }),
+          el('span', { class: 'badge b-slot', text: t.episode_id || t.queue_id }),
+          el('span', { class: `badge ${statusClass(t.status)}`, text: t.status }),
+          t.india_rooted ? el('span', { class: 'badge b-india', text: 'India-rooted' }) : null,
+          el('span', { class: 'badge b-engine', text: t.story_engine }),
+          el('span', { class: 'badge b-engine', text: t.topic_cluster }),
+        ]);
+
+        const producerHref = `${PRODUCER_PAGES[t.format] || './index.html'}?topic=${encodeURIComponent(t.episode_id || t.queue_id)}`;
+        const openBtn = el('a', { class: 'btn-open', href: producerHref, text: 'Open in Producer →' });
+        const copyBtn = el('button', { type: 'button', class: 'btn-copy-sm', text: 'Copy Brief' });
+        copyBtn.addEventListener('click', () => copyBrief(t));
+
+        const head = el('div', { class: 'tq-head' }, [
+          el('div', { class: 'tq-meta-row' }, [badges]),
+          el('h3', { class: 'tq-title', text: t.title }),
+          el('p', { class: 'tq-hook' }, [
+            el('strong', { text: '0–2s visual: ' }),
+            document.createTextNode(t.hook_0_2s_visual || '—'),
+          ]),
+          el('div', { class: 'tq-actions' }, [openBtn, copyBtn]),
+        ]);
+        card.appendChild(head);
+
+        const details = el('details', { class: 'tq-details' });
+        details.appendChild(el('summary', null, [
+          el('span', { text: 'Pros, Cons, Packaging & Archival Proof' }),
+          el('span', { 'aria-hidden': 'true', text: '▼' }),
+        ]));
+
+        const body = el('div', { class: 'tq-detail-body' });
+        const pcGrid = el('div', { class: 'pc-grid' });
+        const prosBox = el('div', { class: 'pc-box pros' }, [el('h4', { text: 'Pros' })]);
+        const prosUl = el('ul');
+        (t.pros || []).forEach((p) => prosUl.appendChild(el('li', { text: p })));
+        prosBox.appendChild(prosUl);
+
+        const consBox = el('div', { class: 'pc-box cons' }, [el('h4', { text: 'Cons & Risks' })]);
+        const consUl = el('ul');
+        (t.cons_risks || []).forEach((c) => consUl.appendChild(el('li', { text: c })));
+        consBox.appendChild(consUl);
+        pcGrid.appendChild(prosBox);
+        pcGrid.appendChild(consBox);
+        body.appendChild(pcGrid);
+
+        const kv = el('div', { class: 'kv-list' }, [
+          el('div', { class: 'kv-item' }, [el('span', { text: 'Folder' }), document.createTextNode(t.folder || '—')]),
+          el('div', { class: 'kv-item' }, [el('span', { text: 'Hook Line Seed' }), document.createTextNode(t.hook_line_seed || '—')]),
+          el('div', { class: 'kv-item' }, [el('span', { text: 'Thumbnail Concept' }), document.createTextNode(t.thumb_concept || '—')]),
+          el('div', { class: 'kv-item' }, [el('span', { text: 'Pinned Comment Seed' }), document.createTextNode(t.pinned_comment_seed || '—')]),
+          el('div', { class: 'kv-item' }, [el('span', { text: 'Ending / Lane / Region' }), document.createTextNode(`${t.ending_mode} · ${t.editorial_lane} · ${t.geographic_region}`)]),
+          t.costume_prop_hint ? el('div', { class: 'kv-item' }, [el('span', { text: 'Wonder / Costume Hint' }), document.createTextNode(t.costume_prop_hint)]) : null,
+          t.search_intent_title ? el('div', { class: 'kv-item' }, [el('span', { text: '16:9 Search-Intent Title' }), document.createTextNode(t.search_intent_title)]) : null,
+        ]);
+        body.appendChild(kv);
+
+        if (t.epistemic_note) {
+          body.appendChild(el('div', { class: 'note-box', text: `Epistemic / Lock Note: ${t.epistemic_note}` }));
+        }
+
+        const linksGrid = el('div', { class: 'pc-grid src-links' });
+        const proofBox = el('div', { class: 'pc-box' }, [el('h4', { text: 'Archival Visual Proof' })]);
+        const proofUl = el('ul');
+        (t.archival_proof || []).forEach((p) => {
+          const li = el('li');
+          li.appendChild(el('a', { href: p.url, target: '_blank', rel: 'noopener', text: p.label }));
+          if (p.license) li.appendChild(document.createTextNode(` (${p.license})`));
+          proofUl.appendChild(li);
+        });
+        proofBox.appendChild(proofUl);
+
+        const srcBox = el('div', { class: 'pc-box' }, [el('h4', { text: 'Primary Sources' })]);
+        const srcUl = el('ul');
+        (t.primary_sources || []).forEach((s) => {
+          const li = el('li');
+          li.appendChild(el('a', { href: s.url, target: '_blank', rel: 'noopener', text: `[Level ${s.level || '?'}] ${s.citation}` }));
+          srcUl.appendChild(li);
+        });
+        srcBox.appendChild(srcUl);
+        linksGrid.appendChild(proofBox);
+        linksGrid.appendChild(srcBox);
+        body.appendChild(linksGrid);
+
+        details.appendChild(body);
+        card.appendChild(details);
+        list.appendChild(card);
+      });
+    }
+
+    async function loadTopicQueue() {
+      try {
+        const res = await fetch(TOPIC_QUEUE_PATH, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        queueData = await res.json();
+        renderStatsAndHealth(queueData);
+        renderTopics();
+      } catch (err) {
+        const list = document.getElementById('queueList');
+        list.innerHTML = '';
+        list.appendChild(el('div', {
+          class: 'err-state',
+          text: `Could not load ./topic_queue.json (${err.message}). Publish base/topic_queue.json via Deploy Hub Colab.`,
+        }));
+        document.getElementById('stUpdated').textContent = 'Unavailable';
+      }
+    }
+
+    document.querySelectorAll('#fmtPills .flt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#fmtPills .flt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFmt = btn.getAttribute('data-fmt') || 'all';
+        renderTopics();
+      });
+    });
+    document.getElementById('statusFilter').addEventListener('change', renderTopics);
+    document.getElementById('searchInput').addEventListener('input', renderTopics);
+
+    loadVersionsFromJson();
+    loadTopicQueue();
+  </script>
+  <script src="./hub_shell.js?v=3"></script>
+</body>
+</html>

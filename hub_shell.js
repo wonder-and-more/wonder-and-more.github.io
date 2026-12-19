@@ -10,6 +10,7 @@
   const PAGES = [
     { file: 'index.html', label: 'Hub', href: './index.html' },
     { file: 'schedule.html', label: 'Schedule', href: './schedule.html' },
+    { file: 'topics.html', label: 'Topics', href: './topics.html' },
     { file: 'main-series.html', label: 'Main Series', href: './main-series.html' },
     { file: 'quick-facts.html', label: 'Quick Facts', href: './quick-facts.html' },
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
@@ -657,6 +658,209 @@
     }
   }
 
+  const PAGE_FORMAT_MAP = {
+    'quick-facts.html': 'qf',
+    'main-series.html': 'main',
+    'longform.html': 'lf',
+  };
+
+  function setFieldAndEmit(id, value) {
+    if (value === undefined || value === null || value === '') return false;
+    const node = document.getElementById(id);
+    if (!node) return false;
+    if (node.tagName === 'SELECT') {
+      const hasMatch = Array.from(node.options).some((o) => o.value === String(value));
+      if (!hasMatch) return false;
+    }
+    node.value = String(value);
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+
+  function formatBriefText(t) {
+    const proof = (t.archival_proof || []).map((p) => `- ${p.label}: ${p.url}`).join('\n');
+    const sources = (t.primary_sources || []).map((s) => `- [${s.level || '?'}] ${s.citation}: ${s.url}`).join('\n');
+    return [
+      `${t.episode_id} (${t.format}) — ${t.title}`,
+      `Folder: ${t.folder || ''}`,
+      `Slot: ${t.target_week || ''} ${t.slot_day || ''} | Status: ${t.status}`,
+      `Pillar: ${t.pillar} | Lane: ${t.editorial_lane} | Engine: ${t.story_engine} | Cluster: ${t.topic_cluster}`,
+      `India-rooted: ${t.india_rooted ? 'Yes' : 'No'} | Ending: ${t.ending_mode}`,
+      `0-2s visual: ${t.hook_0_2s_visual || ''}`,
+      `Hook seed: ${t.hook_line_seed || ''}`,
+      `Thumb: ${t.thumb_concept || ''}`,
+      `Pinned comment: ${t.pinned_comment_seed || ''}`,
+      t.epistemic_note ? `Epistemic note: ${t.epistemic_note}` : '',
+      t.costume_prop_hint ? `Wonder / Costume hint: ${t.costume_prop_hint}` : '',
+      proof ? `Archival proof:\n${proof}` : '',
+      sources ? `Primary sources:\n${sources}` : '',
+    ].filter(Boolean).join('\n');
+  }
+
+  function renderBriefCard(container, t) {
+    container.innerHTML = '';
+    if (!t) {
+      container.hidden = true;
+      return;
+    }
+    const det = el('details', { class: 'wm-tq-brief', open: '' });
+    det.appendChild(el('summary', null, [
+      el('span', { text: `Locked Brief — ${t.episode_id} (${t.target_week || ''} ${t.slot_day || ''}) · ${t.status}` }),
+      el('span', { 'aria-hidden': 'true', text: '▼' }),
+    ]));
+    const body = el('div', { class: 'wm-tq-brief-body' });
+    const addLine = (label, val) => {
+      if (!val) return;
+      const div = el('div');
+      div.appendChild(el('strong', { text: `${label}: ` }));
+      div.appendChild(document.createTextNode(val));
+      body.appendChild(div);
+    };
+    addLine('Lane / Engine / Cluster', `${t.editorial_lane} · ${t.story_engine} · ${t.topic_cluster}${t.india_rooted ? ' · India-rooted' : ''}`);
+    addLine('0–2s Visual Proof', t.hook_0_2s_visual);
+    addLine('Hook Seed', t.hook_line_seed);
+    addLine('Thumb Concept', t.thumb_concept);
+    addLine('Pinned Comment', t.pinned_comment_seed);
+    addLine('Wonder / Costume Hint', t.costume_prop_hint);
+    addLine('Epistemic Note', t.epistemic_note);
+
+    if (t.archival_proof && t.archival_proof.length) {
+      const pDiv = el('div');
+      pDiv.appendChild(el('strong', { text: 'Archival Proof: ' }));
+      t.archival_proof.forEach((p, idx) => {
+        if (idx > 0) pDiv.appendChild(document.createTextNode(' · '));
+        pDiv.appendChild(el('a', { href: p.url, target: '_blank', rel: 'noopener', text: p.label }));
+      });
+      body.appendChild(pDiv);
+    }
+    if (t.primary_sources && t.primary_sources.length) {
+      const sDiv = el('div');
+      sDiv.appendChild(el('strong', { text: 'Primary Sources: ' }));
+      t.primary_sources.forEach((s, idx) => {
+        if (idx > 0) sDiv.appendChild(document.createTextNode(' · '));
+        sDiv.appendChild(el('a', { href: s.url, target: '_blank', rel: 'noopener', text: `[${s.level || '?'}] ${s.citation}` }));
+      });
+      body.appendChild(sDiv);
+    }
+
+    const actions = el('div', { class: 'wm-tq-brief-actions' });
+    const copyBtn = el('button', { type: 'button', class: 'wm-tq-mini-btn', text: 'Copy Stage 0 Brief' });
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(formatBriefText(t)).then(
+        () => { copyBtn.textContent = '✓ Copied Brief'; setTimeout(() => { copyBtn.textContent = 'Copy Stage 0 Brief'; }, 1600); },
+        () => { copyBtn.textContent = 'Copy blocked'; }
+      );
+    });
+    actions.appendChild(copyBtn);
+    body.appendChild(actions);
+
+    det.appendChild(body);
+    container.appendChild(det);
+    container.hidden = false;
+  }
+
+  function applyTopicToPage(fmt, t, msgEl, briefWrap) {
+    if (!t) return;
+    if (fmt === 'qf') {
+      setFieldAndEmit('global_qf_id', t.episode_id);
+      setFieldAndEmit('global_topic', t.title);
+      setFieldAndEmit('p2a_folder', t.folder);
+      if (Array.isArray(t.blocked_keywords) && t.blocked_keywords.length) {
+        setFieldAndEmit('p6_keywords', t.blocked_keywords.join(', '));
+      }
+    } else if (fmt === 'main') {
+      setFieldAndEmit('global_ep_id', t.episode_id);
+      setFieldAndEmit('global_topic', t.title);
+      setFieldAndEmit('g2_folder', t.folder);
+      setFieldAndEmit('s0c_winner', t.title);
+    } else if (fmt === 'lf') {
+      setFieldAndEmit('global_lf_id', t.episode_id);
+      setFieldAndEmit('global_topic', t.search_intent_title || t.title);
+      setFieldAndEmit('p2a_folder', t.folder);
+      setFieldAndEmit('global_pillar', t.pillar);
+    }
+    renderBriefCard(briefWrap, t);
+    if (msgEl) {
+      msgEl.className = 'wm-tq-msg ok';
+      msgEl.textContent = `Loaded ${t.episode_id} (${t.status}) — synced fields & brief card updated. Optional: skip Phase 1/Step 0 discovery.`;
+    }
+  }
+
+  async function enhanceTopicLoader(file) {
+    const fmt = PAGE_FORMAT_MAP[file];
+    if (!fmt) return;
+    const anchor = document.querySelector('.session-card');
+    if (!anchor || !anchor.parentNode || document.getElementById('wmTqLoader')) return;
+
+    const wrap = el('section', { class: 'wm-tq-loader', id: 'wmTqLoader', 'aria-label': 'Pre-locked topic loader' });
+    const head = el('div', { class: 'wm-tq-head' }, [
+      el('span', { class: 'wm-tq-title', text: '📋 Load Pre-Locked Topic (topic_queue.json)' }),
+      el('a', { class: 'wm-tq-board-link', href: './topics.html', text: 'Manage Queue →' }),
+    ]);
+    const sel = el('select', { class: 'wm-tq-select', id: 'wmTqSelect', 'aria-label': 'Select pre-locked topic' }, [
+      el('option', { value: '', text: 'Loading pre-locked topics…' }),
+    ]);
+    const btn = el('button', { type: 'button', class: 'wm-tq-load-btn', id: 'wmTqLoadBtn', text: 'Load Topic', disabled: '' });
+    const msg = el('div', { class: 'wm-tq-msg', id: 'wmTqMsg', text: 'Optional — manual entry below always works.' });
+    const briefWrap = el('div', { id: 'wmTqBriefWrap', hidden: '' });
+
+    wrap.appendChild(head);
+    wrap.appendChild(el('div', { class: 'wm-tq-row' }, [sel, btn]));
+    wrap.appendChild(msg);
+    wrap.appendChild(briefWrap);
+    anchor.parentNode.insertBefore(wrap, anchor);
+
+    try {
+      const res = await fetch('./topic_queue.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const hidden = new Set(['PUBLISHED', 'DROPPED']);
+      const items = (data.topics || [])
+        .filter((t) => t.format === fmt && !hidden.has(t.status))
+        .sort((a, b) => (a.order || 999) - (b.order || 999));
+
+      sel.innerHTML = '';
+      if (!items.length) {
+        sel.appendChild(el('option', { value: '', text: 'No queued topics for this format' }));
+        msg.textContent = 'Add topics to base/topic_queue.json or type manually below.';
+        return;
+      }
+      sel.appendChild(el('option', { value: '', text: `Pick a ${fmt.toUpperCase()} topic (${items.length} ready)…` }));
+      items.forEach((t) => {
+        const slot = `${t.target_week || ''} ${t.slot_day || ''}`.trim();
+        sel.appendChild(el('option', {
+          value: t.episode_id || t.queue_id,
+          text: `${t.episode_id} [${t.status}${slot ? ` · ${slot}` : ''}] — ${t.title}`,
+        }));
+      });
+      btn.disabled = false;
+
+      const byId = new Map(items.map((t) => [t.episode_id || t.queue_id, t]));
+      btn.addEventListener('click', () => {
+        const picked = byId.get(sel.value);
+        if (!picked) {
+          msg.className = 'wm-tq-msg';
+          msg.textContent = 'Select a topic from the dropdown first.';
+          return;
+        }
+        applyTopicToPage(fmt, picked, msg, briefWrap);
+      });
+
+      const params = new URLSearchParams(window.location.search || '');
+      const urlTopic = params.get('topic');
+      if (urlTopic && byId.has(urlTopic)) {
+        sel.value = urlTopic;
+        // Wait one tick so page's own DOMContentLoaded handlers finish binding
+        setTimeout(() => applyTopicToPage(fmt, byId.get(urlTopic), msg, briefWrap), 50);
+      }
+    } catch (e) {
+      sel.innerHTML = '';
+      sel.appendChild(el('option', { value: '', text: 'topic_queue.json unavailable' }));
+      msg.textContent = 'Manual entry below still works normally.';
+    }
+  }
+
   function init() {
     const file = currentPageFile();
     document.documentElement.classList.add('wm-shell-ready');
@@ -677,6 +881,9 @@
     }
     if (file === 'schedule.html') {
       enhanceSchedulePage();
+    }
+    if (PAGE_FORMAT_MAP[file]) {
+      enhanceTopicLoader(file);
     }
 
     refreshVersions(colabMenu).then((v) => {

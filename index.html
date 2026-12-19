@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Production Cheat Sheets Hub (Seamless Flow v1)</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=2">
+  <link rel="stylesheet" href="./hub_shell.css?v=3">
   <style>
     :root {
       --navy: #122857;
@@ -535,6 +535,21 @@
           <li>beats_plan.json &rarr; episode.json</li>
         </ul>
         <span class="cta">Open Quick Facts &rarr;</span>
+      </a>
+
+      <a class="card" href="./topics.html">
+        <div class="card-top">
+          <span class="pill pill-backup">Weekend Queue</span>
+          <span class="version" id="ver_topics">versions.json</span>
+        </div>
+        <h2>Topic Queue Board</h2>
+        <p>Live slate from <code>topic_queue.json</code>: pros/cons, archival proof, engine spacing, and 1-click <strong>Open in Producer</strong> auto-fill into Main Series, Quick Facts &amp; Long-Form.</p>
+        <ul class="meta-list">
+          <li>10-topic rolling buffer</li>
+          <li>Slate-health badges</li>
+          <li>Zero copy-paste handoff</li>
+        </ul>
+        <span class="cta">Open Topic Queue &rarr;</span>
       </a>
 
       <a class="card" href="./schedule.html">
@@ -1115,6 +1130,10 @@ Output format:
       if (vSched && hub['schedule.html']) {
         vSched.textContent = `v${hub['schedule.html']} • locked`;
       }
+      const vTopics = document.getElementById('ver_topics');
+      if (vTopics && hub['topics.html']) {
+        vTopics.textContent = `v${hub['topics.html']} • live JSON`;
+      }
       if (colabs.riko_tts) {
         const el = document.getElementById('lnk_colab_riko');
         if (el) {
@@ -1281,6 +1300,7 @@ Output format:
     async function runHubSelfAudit() {
       if (!loadedVersions) await loadVersionsFromJson();
       const expectedUrls = [
+        { label: 'Topic Queue Board', url: './topics.html' },
         { label: 'Publish Schedule', url: './schedule.html' },
         { label: 'Main Series (Gates 1-12)', url: './main-series.html' },
         { label: 'Quick Facts 9:16', url: './quick-facts.html' },
@@ -1372,6 +1392,6 @@ Output format:
       });
     });
   </script>
-  <script src="./hub_shell.js?v=2" defer></script>
+  <script src="./hub_shell.js?v=3" defer></script>
 </body>
 </html>

@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-19",
+  "cadence_note": "Mon/Fri Main Story Shorts (2:00-2:50) + Wed Tight Short (35-55s) + optional Sun 16:9 Long-Form. Max 1 public video/day.",
+  "buffer_target": 10,
+  "next_ids": {
+    "qf": "QF22",
+    "main": "S05_EP03",
+    "lf": "LF03"
+  },
+  "parked_series_note": "S03_EP02 (Newton / forgers) is intentionally paused to avoid piling onto the money_forgery cluster with QF17, QF18, and QF19.",
+  "topics": [
+    {
+      "queue_id": "TQ-001",
+      "episode_id": "S04_EP01",
+      "folder": "S04_EP01_Dholavira_Desert_Reservoirs",
+      "format": "main",
+      "slot_day": "Mon",
+      "target_week": "Wk 1",
+      "order": 1,
+      "status": "LOCKED",
+      "title": "How an Ancient Desert City Stored Rainwater Without a River",
+      "core_topic": "Dholavira (Khadir Bet, Rann of Kutch) — rock-cut cascading reservoirs, check dams, and silt traps engineered by Harappan builders",
+      "blocked_keywords": [
+        "dholavira",
+        "harappan reservoirs",
+        "khadir bet",
+        "indus valley water",
+        "ancient desert rainwater"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Hidden Engineering",
+      "story_engine": "object_mystery",
+      "mechanism_type": "hydraulic_storage",
+      "topic_cluster": "water_engineering",
+      "geographic_region": "IN",
+      "india_rooted": true,
+      "series_group": "S04",
+      "series_ep": 1,
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). Desert khaki tunic override; keep face/facial hair locked.",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — engineered cascading reservoirs, check dams, and silt channels turned rare monsoon runoff into year-round city water.",
+      "hook_0_2s_visual": "High-angle archival photo of Dholavira's giant stepped stone reservoir sitting dry inside a cracked white desert.",
+      "hook_line_seed": "This city held enough water for thousands in the middle of a salt desert — without a single river.",
+      "thumb_concept": "Stepped rock-cut reservoir wall + max 3 words ('Zero Rivers')",
+      "pinned_comment_seed": "Which ancient water system beats modern concrete dams for pure durability?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Avoid unverified exact duration claims like '700 years without rain'; frame around Harappan Dholavira (~2650-1450 BCE) capturing seasonal monsoon streams.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Dholavira archaeological site & reservoirs",
+          "url": "https://commons.wikimedia.org/wiki/Category:Dholavira_site",
+          "source": "Wikimedia Commons",
+          "license": "CC / Public Domain (verify per file)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "UNESCO World Heritage Centre — Dholavira: a Harappan City (List 1645, 2021)",
+          "url": "https://whc.unesco.org/en/list/1645/",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "Global-framed India engineering story (matches top winners S01_EP01 & S02_EP01)",
+        "Tangible rock-cut reservoir geometry reads instantly on mobile",
+        "Strong primary UNESCO & ASI archaeological documentation"
+      ],
+      "cons_risks": [
+        "Keep zero #india hashtags and global engineering framing to protect Tier-1 retention",
+        "Verify exact reservoir dimensions/dates from UNESCO/ASI dossier before scripting"
+      ],
+      "verdict_note": "Locked — Week 1 Monday Story Short opener (breaks money streak)."
+    },
+    {
+      "queue_id": "TQ-002",
+      "episode_id": "QF17",
+      "folder": "QF17_Franklin_Leaf_Money",
+      "format": "qf",
+      "slot_day": "Wed",
+      "target_week": "Wk 1",
+      "order": 2,
+      "status": "SCAFFOLDED",
+      "title": "Leaf Veins on Colonial Bills That Stopped Counterfeiters",
+      "core_topic": "Nature-printed leaf veins and mica/fiber money paper on colonial bills (Benjamin Franklin printing network)",
+      "blocked_keywords": [
+        "franklin leaf money",
+        "nature printing",
+        "colonial counterfeiting",
+        "mica fiber paper",
+        "leaf veins banknote"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Forgotten Ingenuity",
+      "story_engine": "historical_heist",
+      "mechanism_type": "anti_forgery_material",
+      "topic_cluster": "money_forgery",
+      "geographic_region": "US",
+      "india_rooted": false,
+      "series_group": null,
+      "series_ep": null,
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — nature-printed leaf veins + mica/fiber paper as engineered anti-forgery workaround.",
+      "hook_0_2s_visual": "Extreme close-up of fibrous leaf vein print on a colonial note.",
+      "hook_line_seed": "One irregular leaf vein was too intricate for counterfeiters to engrave by hand.",
+      "thumb_concept": "1 leaf-vein bill + 'Leaf vs Forger'",
+      "pinned_comment_seed": "Would leaf veins or a metal strip stop you from forging a note?",
+      "ending_mode": "seamless_loop",
+      "epistemic_note": "script.txt locked (115w, ~48s @ 145 wpm). Ready for Riko TTS → beats → Flow.",
+      "archival_proof": [
+        {
+          "label": "Library Company of Philadelphia — Franklin nature-print blocks & colonial currency",
+          "url": "https://librarycompany.org/",
+          "source": "Library Company of Philadelphia",
+          "license": "Archival / verify PD scan"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "PNAS (2023) — Multiscale analysis of Benjamin Franklin's innovations in American paper money",
+          "url": "https://www.pnas.org/",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "Script already cleaned & locked on Drive (115w)",
+        "Tactile 0-2s botanical macro hook",
+        "Backed by 2023 PNAS scientific study"
+      ],
+      "cons_risks": [
+        "Shares money_forgery cluster with QF18 & QF19 — keep spaced 2+ weeks apart"
+      ],
+      "verdict_note": "Existing approved QF on disk — next Wed slot."
+    },
+    {
+      "queue_id": "TQ-003",
+      "episode_id": "S04_EP02",
+      "folder": "S04_EP02_Fresnel_Lens_Lighthouses",
+      "format": "main",
+      "slot_day": "Fri",
+      "target_week": "Wk 1",
+      "order": 3,
+      "status": "LOCKED",
+      "title": "The Stepped Glass Rings That Saved Lighthouses From Going Dark",
+      "core_topic": "Augustin-Jean Fresnel's 1822 stepped concentric prism lens turning wasted scattered lamp light into a long-range parallel beam",
+      "blocked_keywords": [
+        "fresnel lens",
+        "lighthouse lens",
+        "augustin fresnel",
+        "stepped glass prism",
+        "catadioptric rings"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Forgotten Ingenuity",
+      "story_engine": "engineering_failure",
+      "mechanism_type": "optical_collimation",
+      "topic_cluster": "optics_maritime",
+      "geographic_region": "FR",
+      "india_rooted": false,
+      "series_group": "S04",
+      "series_ep": 2,
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 19th-century maritime coat override; keep brass/lens props clean.",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — slicing thick heavy lenses into concentric stepped rings solved weight, heat, and light-loss failures in coastal lighthouses.",
+      "hook_0_2s_visual": "Macro archival view of glowing brass-and-glass Fresnel rings paired with a beam collimation cross-section diagram.",
+      "hook_line_seed": "Most lighthouse flames wasted nearly all their glow into the sky — until a physicist sliced a lens into rings.",
+      "thumb_concept": "Glowing Fresnel ring lens + 'Saved at Sea'",
+      "pinned_comment_seed": "Which older invention still beats modern tech at pure optical elegance?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Keep refraction diagrams dead-simple (scattered rays vs flat parallel beam); avoid dense Snell's law equations. Candidate for LF03 16:9 graduation if top-quartile.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Fresnel lighthouse lens section diagram (Public Domain)",
+          "url": "https://commons.wikimedia.org/wiki/File:Fresnel_lighthouse_lens_diagram.png",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain"
+        },
+        {
+          "label": "Wikimedia Commons — Fresnel lenses diagrams category",
+          "url": "https://commons.wikimedia.org/wiki/Category:Fresnel_lenses_diagrams",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain / CC (verify per file)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Royal Museums Greenwich / U.S. Coast Guard historical records on Cordouan & first-order Fresnel lenses (1822-1823)",
+          "url": "https://www.rmg.co.uk/",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "High Tier-1 global appeal (Fri Wk 1 slot / weekend runway)",
+        "Crystal-clear public-domain optical cross-section diagram",
+        "Doubles as strong LF03 16:9 graduation candidate"
+      ],
+      "cons_risks": [
+        "Avoid slipping into dry physics textbook jargon; anchor on shipwrecks and human urgency"
+      ],
+      "verdict_note": "Locked — Week 1 Friday Story Short."
+    },
+    {
+      "queue_id": "TQ-004",
+      "episode_id": "S01_COMP",
+      "folder": "S01_COMP_Secret_Mapmakers",
+      "format": "lf",
+      "slot_day": "Sun",
+      "target_week": "Wk 1",
+      "order": 4,
+      "status": "LOCKED",
+      "title": "The Secret Mapmakers Who Measured the Himalayas Without Satellites",
+      "core_topic": "Quiet Sunday 16:9 compilation (~7-8 min) packaging proven S01_EP01-03 under search-intent title with archival cold open",
+      "blocked_keywords": [
+        "secret mapmakers",
+        "everest measurement",
+        "nain singh prayer beads",
+        "brahmaputra survey"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Systems That Changed the World",
+      "story_engine": "comparison",
+      "mechanism_type": "geodetic_surveying",
+      "topic_cluster": "cartography",
+      "geographic_region": "IN",
+      "india_rooted": true,
+      "series_group": "S01",
+      "series_ep": null,
+      "search_intent_title": "How Secret Surveyors Mapped the Himalayas Without Satellites (Full Story)",
+      "linked_related_video": "S01_EP02",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — repackages already-proven S01_EP01-03 (~74%+ stayed, 23 subs) to test weekend 16:9 CTR & APV without burning a fresh topic.",
+      "hook_0_2s_visual": "Archival Himalayan survey map cold open with prayer-bead pace counter overlay.",
+      "hook_line_seed": "Before satellites, measuring the world's tallest peak took trigonometry, disguised spies, and 100 prayer beads.",
+      "thumb_concept": "Clean 16:9 Everest ridge + survey theodolite, max 3 words ('No Satellites')",
+      "pinned_comment_seed": "Which of the three surveyors pulled off the hardest mission — Everest, Tibet, or the Brahmaputra?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Weekend 16:9 benchmark test. Target: 4-5%+ CTR and 40%+ APV. Do not burn fresh LF03+ topics until S01_COMP completes.",
+      "archival_proof": [
+        {
+          "label": "Existing S01_EP01-03 episodes & archival survey assets on Drive",
+          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Survey of India / Great Trigonometrical Survey historical records (existing S01_EP01-03 research)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey",
+          "level": "B"
+        }
+      ],
+      "pros": [
+        "Zero fresh topic burned — uses proven S01_EP01 (9 subs), S01_EP02 (13 subs), S01_EP03 (1 sub)",
+        "Directly tests LF 16:9 packaging targets (4-5% CTR, 40% APV)"
+      ],
+      "cons_risks": [
+        "Must re-pace transitions for 16:9 cold open instead of stitching raw 9:16 intros back-to-back"
+      ],
+      "verdict_note": "Locked — Week 1 quiet Sunday 16:9 test."
+    },
+    {
+      "queue_id": "TQ-005",
+      "episode_id": "S04_EP03",
+      "folder": "S04_EP03_Kamal_Monsoon_Navigation",
+      "format": "main",
+      "slot_day": "Mon",
+      "target_week": "Wk 2",
+      "order": 5,
+      "status": "LOCKED",
+      "title": "How Ancient Sailors Crossed the Open Ocean With a Wooden Card and String",
+      "core_topic": "The kamal latitude device and reversing Indian Ocean monsoon winds — pocket-sized celestial navigation turning seasonal winds into a two-way highway",
+      "blocked_keywords": [
+        "kamal navigation",
+        "monsoon trade winds",
+        "polaris wooden card",
+        "indian ocean latitude",
+        "dhow navigation"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Systems That Changed the World",
+      "story_engine": "object_mystery",
+      "mechanism_type": "celestial_latitude",
+      "topic_cluster": "navigation_trade",
+      "geographic_region": "IN",
+      "india_rooted": true,
+      "series_group": "S04",
+      "series_ep": 3,
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). Wooden kamal card & knotted string prop accuracy.",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — a tiny wooden rectangle + knotted string held at arm's length measured Polaris altitude for latitude across open ocean.",
+      "hook_0_2s_visual": "Close-up of a weathered wooden kamal tablet with knotted string held against horizon and North Star.",
+      "hook_line_seed": "Before brass sextants or GPS, sailors crossed an open ocean with a plank of wood and a knotted string.",
+      "thumb_concept": "Kamal card + knotted string over horizon ('Card + String')",
+      "pinned_comment_seed": "Could you trust a knotted string to steer back to the exact port across open sea?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Clearly specify the kamal solved LATITUDE (north-south), NOT longitude — setting up a crisp contrast with QF20 (Harrison chronometer) two days later.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Simple Wooden Kamal photograph",
+          "url": "https://commons.wikimedia.org/wiki/File:Simple_Wooden_Kamal_(Navigation).jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC / verify per file"
+        },
+        {
+          "label": "Wikimedia Commons — Kamal Polaris alignment diagram",
+          "url": "https://commons.wikimedia.org/wiki/File:Kamal_Polaris.png",
+          "source": "Wikimedia Commons",
+          "license": "CC / verify per file"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Wikimedia / Historical maritime navigation references on kamal (9th c. Arab-Indian Ocean navigation)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Kamal_(navigation)",
+          "level": "B"
+        }
+      ],
+      "pros": [
+        "Echoes top winner S01_EP02 (tangible pocket measurement gadget + human ingenuity)",
+        "Global-framed maritime history spanning Arab, East African & Indian Ocean sailors",
+        "Natural latitude-vs-longitude pairing with Wed QF20 without repeating mechanisms"
+      ],
+      "cons_risks": [
+        "Keep star explanation dead simple (horizon bottom, Polaris top = latitude)",
+        "Do not overclaim longitude capability"
+      ],
+      "verdict_note": "Locked — Week 2 Monday Story Short."
+    },
+    {
+      "queue_id": "TQ-006",
+      "episode_id": "QF20",
+      "folder": "QF20_Harrison_Chronometer",
+      "format": "qf",
+      "slot_day": "Wed",
+      "target_week": "Wk 2",
+      "order": 6,
+      "status": "SCAFFOLDED",
+      "title": "The Pocket Clock That Finally Found Longitude at Sea",
+      "core_topic": "John Harrison's H4 marine chronometer — solving east-west longitude at sea after the 1707 Scilly naval disaster & 1714 Longitude Act",
+      "blocked_keywords": [
+        "john harrison",
+        "h4 chronometer",
+        "longitude act 1714",
+        "scilly disaster 1707",
+        "marine chronometer"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Forgotten Ingenuity",
+      "story_engine": "engineering_failure",
+      "mechanism_type": "precision_timekeeping",
+      "topic_cluster": "navigation_time",
+      "geographic_region": "GB",
+      "india_rooted": false,
+      "series_group": null,
+      "series_ep": null,
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — portable precision clockwork solved east-west position drift at sea.",
+      "hook_0_2s_visual": "H4 chronometer face macro over ship deck + longitude meridian arc.",
+      "hook_line_seed": "One clock built for rolling ship decks finally cracked the deadliest blind spot in ocean navigation.",
+      "thumb_concept": "Watch face + 'Time = Longitude'",
+      "pinned_comment_seed": "Would you trust a pocket clock more than the stars to find your ship?",
+      "ending_mode": "seamless_loop",
+      "epistemic_note": "Do not claim Harrison won the full prize cleanly — payout was contested/partial via Parliament. script.txt locked (106w).",
+      "archival_proof": [
+        {
+          "label": "Royal Museums Greenwich — John Harrison H4 sea watch",
+          "url": "https://www.rmg.co.uk/",
+          "source": "Royal Museums Greenwich",
+          "license": "Archival reference (check image license)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Royal Museums Greenwich — Harrison clocks & Longitude Act trials (1761-1764)",
+          "url": "https://www.rmg.co.uk/",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "Script already locked on Drive (106w)",
+        "Breaks money_forgery streak cleanly between QF17 and QF18",
+        "High Tier-1 maritime curiosity"
+      ],
+      "cons_risks": [
+        "Check Longitude Act payout phrasing so script never implies clean prize award"
+      ],
+      "verdict_note": "Existing approved QF on disk — Week 2 Wednesday slot."
+    },
+    {
+      "queue_id": "TQ-007",
+      "episode_id": "S05_EP01",
+      "folder": "S05_EP01_Jacquard_Loom_Punch_Cards",
+      "format": "main",
+      "slot_day": "Fri",
+      "target_week": "Wk 2",
+      "order": 7,
+      "status": "LOCKED",
+      "title": "How Wooden Punch Cards Programmed Silk Before Computers Existed",
+      "core_topic": "Joseph Marie Jacquard's 1804 loom — linked chains of punched pasteboard cards controlling warp threads with binary hole/no-hole logic",
+      "blocked_keywords": [
+        "jacquard loom",
+        "punch card weaving",
+        "binary silk",
+        "lyon weavers",
+        "pasteboard cards"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Systems That Changed the World",
+      "story_engine": "comparison",
+      "mechanism_type": "mechanical_programming",
+      "topic_cluster": "computing_textiles",
+      "geographic_region": "FR",
+      "india_rooted": false,
+      "series_group": "S05",
+      "series_ep": 1,
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1804 Lyon workshop mood; no anachronistic computer props in historical shots.",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — physical holes in linked pasteboard cards automated complex woven patterns 140 years before electronic computers.",
+      "hook_0_2s_visual": "Archival cascading chain of punched Jacquard loom cards feeding over a wooden cylinder.",
+      "hook_line_seed": "Long before silicon chips, complex software was punched into cardboard to weave silk.",
+      "thumb_concept": "Punched loom card chain + 'First Code?'",
+      "pinned_comment_seed": "What everyday craft today hides a mechanism that could inspire the next breakthrough?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Anchor on the physical bottleneck (master weavers taking weeks per brocade pattern) + Lyon backlash; accurately link Babbage/Lovelace as inspired by the card concept.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Jacquard loom punched cards close-up",
+          "url": "https://commons.wikimedia.org/wiki/File:Jacquard.loom.cards.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC / Public Domain (verify per file)"
+        },
+        {
+          "label": "Science Museum Group — Jacquard Punched Cards (Object 2002-432)",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910",
+          "source": "Science Museum Group",
+          "license": "CC BY-NC-SA (check attribution)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Science Museum Group Collection — Jacquard punched cards & programmable loom records",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "Huge curiosity gap for Tier-1 & global English viewers",
+        "Iconic museum-verified punched-card imagery",
+        "Natural bridge from textile engineering to computing history"
+      ],
+      "cons_risks": [
+        "Known in tech circles — lead with physical weaving bottleneck + Lyon worker resistance to keep hook fresh"
+      ],
+      "verdict_note": "Locked — Week 2 Friday Story Short."
+    },
+    {
+      "queue_id": "TQ-008",
+      "episode_id": "S05_EP02",
+      "folder": "S05_EP02_John_Snow_Cholera_Map",
+      "format": "main",
+      "slot_day": "Mon",
+      "target_week": "Wk 3",
+      "order": 8,
+      "status": "LOCKED",
+      "title": "The Map That Stopped a Cholera Outbreak by Breaking the Bad Air Myth",
+      "core_topic": "John Snow's 1854 Soho dot-density outbreak map pinpointing the Broad Street water pump — overturning miasma theory",
+      "blocked_keywords": [
+        "john snow cholera",
+        "broad street pump",
+        "miasma theory",
+        "1854 soho map",
+        "henry whitehead"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Forgotten Ingenuity",
+      "story_engine": "myth_bust",
+      "mechanism_type": "spatial_data_mapping",
+      "topic_cluster": "public_health_mapping",
+      "geographic_region": "GB",
+      "india_rooted": false,
+      "series_group": "S05",
+      "series_ep": 2,
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). Victorian London street overlay; lead SH01 with real 1854 map.",
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — plotting deaths as bars on a street map turned invisible waterborne contagion into visible spatial proof.",
+      "hook_0_2s_visual": "Real 1854 John Snow Soho map zooming straight into the dense black bar cluster at Broad Street pump.",
+      "hook_line_seed": "Everyone blamed poisoned air — until one doctor stacked black bars on a map and pointed at a single water pump.",
+      "thumb_concept": "Zoomed 1854 map cluster + 'Look at the Bars'",
+      "pinned_comment_seed": "What accepted belief today might look obvious in hindsight on a simple map?",
+      "ending_mode": "outro_fade",
+      "epistemic_note": "Epistemic accuracy: removing the pump handle did NOT single-handedly stop the outbreak (cases were already declining); credit Henry Whitehead for tracing the leaking cesspool.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Original 1854 John Snow cholera map (high-res PD)",
+          "url": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain"
+        },
+        {
+          "label": "Wellcome Collection — Soho cholera outbreak archival records",
+          "url": "https://wellcomecollection.org/",
+          "source": "Wellcome Collection",
+          "license": "Public Domain / CC-BY"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "John Snow (1855) — On the Mode of Communication of Cholera (2nd ed., Soho map)",
+          "url": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "100% authentic public-domain 1854 map = unbeatable archival proof",
+        "Sharp myth_bust engine contrasting miasma vs data visualization",
+        "Strong detective narrative matching Story Short retention strengths"
+      ],
+      "cons_risks": [
+        "Must explicitly avoid the oversimplified 'pump handle ended the plague alone' myth",
+        "Keep distinct from S01 spy-surveying series"
+      ],
+      "verdict_note": "Locked — Week 3 Monday Story Short."
+    },
+    {
+      "queue_id": "TQ-009",
+      "episode_id": "QF18",
+      "folder": "QF18_Bernhard_Security_Thread",
+      "format": "qf",
+      "slot_day": "Wed",
+      "target_week": "Wk 3",
+      "order": 9,
+      "status": "SCAFFOLDED",
+      "title": "The Forged Pounds That Forced a Metal Thread Into Banknotes",
+      "core_topic": "Operation Bernhard WWII counterfeit British white notes and the Bank of England's 1945 metallic security thread expansion",
+      "blocked_keywords": [
+        "operation bernhard",
+        "banknote security thread",
+        "forged pounds",
+        "white five pound note",
+        "bank of england thread"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Forgotten Ingenuity",
+      "story_engine": "historical_heist",
+      "mechanism_type": "anti_forgery_metal_thread",
+      "topic_cluster": "money_forgery",
+      "geographic_region": "GB",
+      "india_rooted": false,
+      "series_group": null,
+      "series_ep": null,
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — WWII mass counterfeiting forced metallic security thread expansion into high-value white notes.",
+      "hook_0_2s_visual": "Macro shot of metallic security thread edge embedded inside a banknote.",
+      "hook_line_seed": "The fakes were so accurate they forced a central bank to wire metal straight inside paper money.",
+      "thumb_concept": "Security thread macro + 'Metal in Money'",
+      "pinned_comment_seed": "Was the real breakthrough the forged craft—or the metal thread that followed?",
+      "ending_mode": "seamless_loop",
+      "epistemic_note": "Distinguish 1940 emergency blue £1 thread debut from 1945 white £5 rollout. Never claim Bernhard forged already-threaded 1945 notes.",
+      "archival_proof": [
+        {
+          "label": "Bank of England Museum — Operation Bernhard archival exhibits",
+          "url": "https://www.bankofengland.co.uk/museum",
+          "source": "Bank of England Museum",
+          "license": "Archival reference (check image license)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "Bank of England Museum — Operation Bernhard & £5 metallic thread history",
+          "url": "https://www.bankofengland.co.uk/museum",
+          "level": "A"
+        }
+      ],
+      "pros": [
+        "Script already updated & locked on Drive",
+        "High-stakes WWII espionage + tangible everyday wallet feature",
+        "Spaced 2 weeks after QF17"
+      ],
+      "cons_risks": [
+        "Sensitive WWII context — keep focus strictly on banknote engineering & prisoners' forced craft"
+      ],
+      "verdict_note": "Existing approved QF on disk — Week 3 Wednesday slot (2 wks after QF17)."
+    },
+    {
+      "queue_id": "TQ-010",
+      "episode_id": "QF19",
+      "folder": "QF19_Florence_Ledger_Numerals",
+      "format": "qf",
+      "slot_day": "Wed",
+      "target_week": "Wk 4",
+      "order": 10,
+      "status": "PARKED",
+      "title": "Why Florence Bankers Had to Spell Out Every Number",
+      "core_topic": "1299 Arte del Cambio statute requiring Florentine money-changers to write ledger amounts 'in full by letters' instead of abacus figures",
+      "blocked_keywords": [
+        "arte del cambio 1299",
+        "florence arabic numerals",
+        "bankers spell numbers",
+        "abacus numerals ban",
+        "medieval ledger fraud"
+      ],
+      "pillar": "History & Hidden Stories",
+      "editorial_lane": "Systems That Changed the World",
+      "story_engine": "object_mystery",
+      "mechanism_type": "anti_fraud_recordkeeping",
+      "topic_cluster": "money_forgery",
+      "geographic_region": "IT",
+      "india_rooted": false,
+      "series_group": null,
+      "series_ep": null,
+      "stage0_pass": true,
+      "one_question_filter_note": "Yes — guild statute as an engineered anti-tampering control over how money was recorded.",
+      "hook_0_2s_visual": "Period banking ledger comparing a spelled-out amount vs compact alterable figures.",
+      "hook_line_seed": "With one pen stroke, a zero becomes a nine — so medieval bankers forced every number into words.",
+      "thumb_concept": "Open ledger + 'Spell the Money'",
+      "pinned_comment_seed": "Would forcing spelled-out amounts in ledgers still stop fraud today?",
+      "ending_mode": "seamless_loop",
+      "epistemic_note": "Do NOT claim 'Florence banned zero citywide.' Accurate claim: 1299 Arte del Cambio guild statute mandated full words rather than abacus numerals; fraud resistance is a widely discussed scholarly motive.",
+      "archival_proof": [
+        {
+          "label": "Wikimedia Commons — Medieval accounting / Luca Pacioli & ledger manuscripts",
+          "url": "https://commons.wikimedia.org/wiki/Category:Accounting_history",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain (verify per file)"
+        }
+      ],
+      "primary_sources": [
+        {
+          "citation": "1299 Arte del Cambio statute (cited in Nothaft / Struik math & accounting history literature)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Accounting_history",
+          "level": "B"
+        }
+      ],
+      "pros": [
+        "Honest 1299 statute angle already locked on Drive",
+        "Relatable everyday check-writing parallel (still done today!)"
+      ],
+      "cons_risks": [
+        "Parked for Week 4 Wed to keep QF18 & QF19 separated by Fri Wk 3 + Mon Wk 4 Story Shorts"
+      ],
+      "verdict_note": "Existing approved QF parked for Week 4 Wednesday slot."
+    }
+  ]
+}
