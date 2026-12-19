@@ -713,7 +713,7 @@
         <h2>Stickman Animation Studio</h2>
         <p>Generate on-demand <strong>Google Flow sprite-sheet prompts</strong> for any role, expression, or custom action &mdash; with <code>AGENT ORGANIZE ONLY</code> rename lock, CLI commands, and <code>episode.json</code> snippets.</p>
         <ul class="meta-list">
-          <li>8 roles + Custom Role</li>
+          <li>11 roles + Custom Role</li>
           <li>6 actions + Custom Action</li>
           <li>Cream / Green BG + WebM</li>
         </ul>
@@ -768,6 +768,9 @@
             <option value="medieval_peasant">Medieval Peasant</option>
             <option value="explorer">Explorer / Navigator</option>
             <option value="astronaut">Astronaut</option>
+            <option value="colonial_forger">Colonial Forger</option>
+            <option value="colonial_printer">Colonial Printer</option>
+            <option value="colonial_engraver">Colonial Engraver</option>
             <option value="custom">Custom Role (new character)</option>
           </select>
         </div>
@@ -1687,6 +1690,21 @@ Output format:
         ref: 'base/references/figure_2_stickmen_reference.png',
         costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
       },
+      colonial_forger: {
+        name: 'Colonial Forger',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, thin black stick legs, cartoon white hands, dark slate tricorn hat, dark slate cloak over Deep Navy (#122857) 18th-century coat with rolled Warm Cream (#FDF3E7) shirt cuffs, Antique Gold (#D4B36A) waistcoat trim, dark breeches, and dark buckled shoes',
+      },
+      colonial_printer: {
+        name: 'Colonial Printer',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat dark tied colonial hair, rolled-sleeve Warm Cream (#FDF3E7) linen shirt, Deep Navy (#122857) work apron over Antique Gold (#D4B36A) waistcoat trim, dark slate breeches, thin black stick legs, cartoon white hands, and dark buckled shoes',
+      },
+      colonial_engraver: {
+        name: 'Colonial Engraver',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, thin black stick legs, cartoon white hands, and dark buckled shoes',
+      },
     };
 
     const SM_EXPRESSIONS = {
@@ -1777,6 +1795,7 @@ Output format:
       const motion = actMeta ? actMeta.motion : 'in_place';
 
       const filename = expr ? `${act}_${expr}.png` : `${act}.png`;
+      const flowUploadName = `${rid}__${filename}`;
       const saveRel = `base/stickman_lab/characters/${rid}/${filename}`;
       const exprClause = expr ? ` Facial expression in key frames: ${SM_EXPRESSIONS[expr]}.` : '';
       const propClause = prop ? ` Story prop (keep consistent in every frame): ${prop}.` : '';
@@ -1791,7 +1810,7 @@ Output format:
 
       const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders.`;
       const footer = withFooter
-        ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${filename}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
+        ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${flowUploadName}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
         : '';
 
       const groundY = fmt === '16x9' ? 0.78 : 0.64;
@@ -1838,7 +1857,7 @@ Output format:
         shots: [shotEvent],
       }, null, 2);
 
-      return { refs, saveRel, prompt: visual + footer, cliRender, cliSprite, episodeJson, sceneJson, isCustomRole, isCustomAction };
+      return { refs, saveRel, flowUploadName, prompt: visual + footer, cliRender, cliSprite, episodeJson, sceneJson, isCustomRole, isCustomAction };
     }
 
     function renderStickmanStudio() {
@@ -1849,7 +1868,7 @@ Output format:
       document.getElementById('sm_custom_action_row').classList.toggle('sm-hidden', !data.isCustomAction);
       document.getElementById('sm_refs_box').innerHTML =
         `<strong>Attach in Google Flow:</strong> ${data.refs.map(r => `<code>${r}</code>`).join(' + ')}<br>` +
-        `<strong>Save asset to:</strong> <code>${data.saveRel}</code>` +
+        `<strong>Flow Agent name &rarr; final path:</strong> <code>${data.flowUploadName}</code> &rarr; <code>${data.saveRel}</code>` +
         (data.isCustomRole ? ' &nbsp;<span style="color:#7d2a2a;">(also copy <code>_template/role.json</code> &amp; register in <code>registry.json</code>)</span>' : '');
       box.textContent = data.prompt;
       const sjOut = document.getElementById('sm_scene_json_out');
