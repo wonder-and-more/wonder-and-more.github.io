@@ -498,6 +498,7 @@
         <div class="ql-group" aria-label="Docs and repo">
           <div class="ql-group-label">Hub &amp; Docs</div>
           <a class="ql-btn" id="lnk_live_hub" href="https://wonder-and-more.github.io/" target="_blank" rel="noopener">Open Live Hub</a>
+          <a class="ql-btn gold" id="lnk_dashboard_drive" href="https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec" target="_blank" rel="noopener">&#128202; Dashboard</a>
           <a class="ql-btn outline" id="lnk_pages_repo" href="https://github.com/wonder-and-more/wonder-and-more.github.io" target="_blank" rel="noopener">GitHub Repo</a>
           <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide</a>
           <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">Skills Folder</a>
@@ -624,6 +625,21 @@
           <li>Shorts-Funnel Colab (WM Fix Active)</li>
         </ul>
         <span class="cta">Open Shorts Funnel &rarr;</span>
+      </a>
+
+      <a class="card" id="lnk_dashboard_card" href="https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="pill pill-audit">Private &bull; Google Auth</span>
+          <span class="version">logs/dashboard.html</span>
+        </div>
+        <h2>Episode &amp; Gate 12 Dashboard</h2>
+        <p>Interactive private dashboard served from Drive via Apps Script: active workstreams, Studio analytics, Gate 12 overdue flags, and <code>events.jsonl</code>. Owner Google account only.</p>
+        <ul class="meta-list">
+          <li>Owner-only auth</li>
+          <li>Auto-built by log_cli.py</li>
+          <li>Live search, filter &amp; sort</li>
+        </ul>
+        <span class="cta">Open Dashboard &rarr;</span>
       </a>
     </div>
 
@@ -1333,6 +1349,7 @@ Output format:
         { label: 'Deploy Hub Colab', url: (loadedVersions?.colabs?.github_pages_publish?.url) || 'https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414' },
         { label: 'Publish Colab', url: (loadedVersions?.colabs?.youtube_publish?.url) || 'https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414' },
         { label: 'Open Live Hub', url: 'https://wonder-and-more.github.io/' },
+        { label: 'Dashboard (Private)', url: 'https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec' },
         { label: 'GitHub Repo', url: 'https://github.com/wonder-and-more/wonder-and-more.github.io' },
         { label: 'readme.md', url: 'https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414' },
         { label: 'ai_agent_handover.md', url: 'https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414' },
