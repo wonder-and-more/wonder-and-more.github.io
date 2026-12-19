@@ -116,7 +116,8 @@
     "main-series.html": "1.22",
     "quick-facts.html": "6.27",
     "longform.html": "1.32",
-    "shorts-funnel.html": "1.25"
+    "shorts-funnel.html": "1.25",
+    "discover.html": "1.0"
   },
   "paths": {
     "root": "My Drive/Wonder And More",

@@ -274,7 +274,7 @@
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Gates 1&ndash;12</a>
       <a class="nav-pill" href="#gate0">Specs &amp; Locks</a>
-      <a class="nav-pill" href="#seriesStart">0. New Series Discovery</a>
+      <a class="nav-pill" href="./discover.html#main-discovery">Discover ↗</a>
       <a class="nav-pill" href="#gates12">Gates 1&ndash;2: Handover &amp; Brief</a>
       <a class="nav-pill" href="#gates34">Gates 3&ndash;4: Script &amp; TTS</a>
       <a class="nav-pill" href="#gates57">Gates 5&ndash;7: Riko, Beats &amp; Flow</a>
@@ -390,94 +390,7 @@
     </div>
   </details>
 
-  <section class="phase-card" id="seriesStart">
-    <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">START NEW SERIES</span><h2>Discover, Audit &amp; Generate 13-Item Series Handover Brief</h2></div>
-      <span class="phase-meta">@wonder-more-topic-intelligence-audit + Notebook</span>
-    </div>
-    <div class="phase-body">
-      <div class="hook-check-line">
-        <strong>&#128269; Starting a Brand-New 3-Episode Series:</strong> Run <strong>0A (Discover 5 Series)</strong> or <strong>0B (Audit Your Own Series Idea)</strong> in <code>@wonder-more-topic-intelligence-audit</code> with your <strong>Wonder And More</strong> Notebook open, then run <strong>0C (Production Handover)</strong> to output the 13-item brief for Gate 1.
-      </div>
-
-      <div class="prompt-box highlight-new" id="box_s0a">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">STEP 0A</span> Discover &amp; Rank 5 New 3-Episode Series Concepts (DISCOVER TOPICS)</div>
-          <span class="prompt-where">@wonder-more-topic-intelligence-audit + Notebook Open</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group">
-              <div class="field-label-row"><label for="s0a_pillar">Focus / Approved Content Pillar</label></div>
-              <select id="s0a_pillar" data-field="s0a_pillar">
-                <option value="Balanced mix across History &amp; Hidden Stories and Curiosity, Facts &amp; Mysteries">Balanced Mix (History &amp; Hidden Stories + Curiosity, Facts &amp; Mysteries)</option>
-                <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
-                <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
-                <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)" disabled>Interesting Short Stories — HOLD (Pillar 3 disabled)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <div class="field-label-row"><label for="s0a_theme">Theme / Angle Direction (Optional)</label><button type="button" class="mini-btn" onclick="clearField('s0a_theme')">Clear</button></div>
-              <input type="text" id="s0a_theme" data-field="s0a_theme" placeholder="e.g., Forgotten Indian + global engineering marvels or hidden history mysteries">
-            </div>
-          </div>
-          <div class="field-group">
-            <div class="field-label-row"><label for="s0a_avoid">Extra Exclusions Beyond Notebook &amp; Registry (Optional)</label><button type="button" class="mini-btn" onclick="clearField('s0a_avoid')">Clear</button></div>
-            <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: Live check against Wonder And More Notebook &amp; base/production_registry.json">
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_s0a"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0a', this)">&#128203; Copy New Series Discovery Prompt (DISCOVER TOPICS)</button></div>
-        </div>
-      </div>
-
-      <div class="prompt-box" id="box_s0b">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">STEP 0B</span> Audit Your Own 3-Episode Series Idea (AUDIT SERIES)</div>
-          <span class="prompt-where">@wonder-more-topic-intelligence-audit + Notebook Open</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group">
-              <div class="field-label-row"><label for="s0b_idea">Your Series Idea / Theme</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('s0b_idea')">Paste</button><button type="button" class="mini-btn" onclick="clearField('s0b_idea')">Clear</button></div></div>
-              <input type="text" id="s0b_idea" data-field="s0b_idea" placeholder="e.g., Forgotten Ancient Water Systems That Outlasted Empires">
-            </div>
-            <div class="field-group">
-              <div class="field-label-row"><label for="s0b_pillar">Target Pillar</label></div>
-              <select id="s0b_pillar" data-field="s0b_pillar">
-                <option value="Auto-detect best approved pillar (History &amp; Hidden Stories / Curiosity, Facts &amp; Mysteries / Interesting Short Stories)">Auto-Detect Approved Pillar</option>
-                <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
-                <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
-                <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)" disabled>Interesting Short Stories — HOLD (Pillar 3 disabled)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_s0b"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0b', this)">&#128203; Copy Series Audit Prompt (AUDIT SERIES)</button></div>
-        </div>
-      </div>
-
-      <div class="prompt-box" id="box_s0c">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">STEP 0C</span> Generate 13-Item Gate 1 Production Handover Brief</div>
-          <span class="prompt-where">After Picking Winning Series in Topic Intelligence Audit</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="field-group">
-            <div class="field-label-row"><label for="s0c_winner">Approved Winning Series Title</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('s0c_winner')">Paste</button><button type="button" class="mini-btn" onclick="clearField('s0c_winner')">Clear</button></div></div>
-            <input type="text" id="s0c_winner" data-field="s0c_winner" placeholder="Paste the exact winning series title from Step 0A or 0B...">
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_s0c"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0c', this)">&#128203; Copy PRODUCTION HANDOVER Trigger</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="hook-check-line" id="seriesStartMoved" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span><strong>Steps 0A–0C moved:</strong> Pick a pre-locked Story Short from the loader above and jump straight to <strong>Gate 2</strong>. Need a brand-new off-queue series?</span><a href="./discover.html#main-discovery" style="color:var(--gold);font-weight:800;text-decoration:none;white-space:nowrap;">Open Discover &rarr;</a></div>
 
   <section class="phase-card" id="gates12">
     <div class="phase-header">
@@ -485,7 +398,10 @@
       <span class="phase-meta">One Gate at a Time &bull; Costume &amp; Prop Lock</span>
     </div>
     <div class="phase-body">
-      <div class="prompt-box" id="box_g1">
+      <details class="mini-ref" id="gate1Optional">
+        <summary><span>Gate 1 (Optional &mdash; Validate 13-Item Handover Brief from Discover)</span><span class="chevron">&#9660;</span></summary>
+        <div style="padding:10px;">
+          <div class="prompt-box" id="box_g1">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">GATE 1</span> Validate Gate 1 Handover Brief</div>
           <span class="prompt-where">Production Assistant Gem / Chat</span>
@@ -504,6 +420,8 @@
           <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g1', this)">&#128203; Copy Gate 1 Validation Prompt</button></div>
         </div>
       </div>
+        </div>
+      </details>
 
       <div class="prompt-box highlight-new" id="box_g2">
         <div class="prompt-header">
@@ -1286,7 +1204,7 @@ Mark ${ep.html} ("${topic.html}") as PUBLISHED in base/production_registry.json 
 }
 
 function renderAllPrompts() {
-  ['s0a', 's0b', 's0c', 'g1', 'g2', 'g3', 'g4', 'riko', 'g56', 'g89', 'g10', 'g10b', 'g12', 'fix'].forEach(id => {
+  ['g1', 'g2', 'g3', 'g4', 'riko', 'g56', 'g89', 'g10', 'g10b', 'g12', 'fix'].forEach(id => {
     const el = document.getElementById('preview_' + id);
     if (el) el.innerHTML = buildPrompt(id).html;
   });

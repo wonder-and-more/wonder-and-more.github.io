@@ -198,6 +198,38 @@
     .info-card ol { margin: 0; padding-left: 20px; }
     .info-card li { margin-bottom: 5px; }
     .info-card code { background: #f1f4f9; color: var(--navy); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    details.research-card {
+      background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    details.research-card > summary {
+      list-style: none; cursor: pointer; background: var(--amber-bg); padding: 13px 16px;
+      font-weight: 800; font-size: 15px; color: var(--navy);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    details.research-card > summary::-webkit-details-marker { display: none; }
+    .rc-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); }
+    .rc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .rc-field { display: flex; flex-direction: column; gap: 4px; }
+    .rc-field label { font-size: 11.5px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.03em; }
+    .rc-field input, .rc-field select, .rc-field textarea {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+      font-size: 16px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .rc-field textarea { min-height: 64px; resize: vertical; }
+    .rc-pre {
+      margin: 0; padding: 12px 14px; background: #f7f1e6; border: 1px solid #eadfcb;
+      border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+      max-height: 300px; overflow-y: auto; color: #1c2434;
+    }
+    .rc-copy-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .rc-btn-primary {
+      flex: 1 1 220px; background: var(--gold); color: var(--navy-dark); border: none;
+      border-radius: 10px; padding: 11px 16px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .rc-btn-primary:hover { background: #ffc85c; }
+    .rc-subhead { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
     footer { text-align: center; padding: 8px 16px 28px; font-size: 12px; color: var(--muted); }
     #toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
@@ -282,6 +314,65 @@
     <section class="queue-list" id="queueList" aria-live="polite">
       <div class="empty-state">Loading locked topics from <code>./topic_queue.json</code>&hellip;</div>
     </section>
+
+    <details class="research-card" id="researchPromptCard">
+      <summary>
+        <span>&#128269; Weekend Batch Research &amp; <code>topic_queue.json</code> Prompt Builder</span>
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Auto-uses live queue &#9660;</span>
+      </summary>
+      <div class="rc-body">
+        <p style="margin:0;font-size:13px;color:var(--muted);">
+          Paste into Gemini, Claude, or Antigravity during your weekend session. Auto-injects your live <code>next_ids</code>, active clusters, and <code>india_rooted</code> ratio from <code>topic_queue.json</code>, then outputs verified metadata ready to validate via <code>validate_topic_queue.py --export-md</code>.
+          For quick off-queue searches, use <a href="./discover.html" style="color:var(--navy);font-weight:700;">Discover &rarr;</a>
+        </p>
+
+        <div class="rc-grid">
+          <div class="rc-field">
+            <label for="rpPreset">Batch Preset</label>
+            <select id="rpPreset">
+              <option value="topup">Rolling Top-Up (3–5 new topics to refill buffer to 10)</option>
+              <option value="main5">Main Story Batch (5 new Story Shorts, 2:00–2:50)</option>
+              <option value="qf5">Quick Facts Batch (5 new Tight Shorts, 35–55s)</option>
+              <option value="slate10">Full 10-Topic Slate (5 Main + 4 QF + 1 LF)</option>
+              <option value="lf_grad">Weekend 16:9 Graduation Candidates (3 Long-Form docs)</option>
+            </select>
+          </div>
+          <div class="rc-field">
+            <label for="rpTheme">Focus / Theme (Optional)</label>
+            <input type="text" id="rpTheme" placeholder="e.g., Global engineering + 1-in-3 India-rooted">
+          </div>
+          <div class="rc-field">
+            <label for="rpAvoid">Extra Topics / Clusters to Avoid (Optional)</label>
+            <input type="text" id="rpAvoid" placeholder="e.g., Avoid money_forgery, space trivia">
+          </div>
+        </div>
+
+        <pre class="rc-pre" id="rpPreview"></pre>
+        <div class="rc-copy-row">
+          <button type="button" class="rc-btn-primary" id="rpCopyBtn">&#128203; Copy Weekend Batch Research Prompt</button>
+        </div>
+
+        <h3 class="rc-subhead">Audit / Swap a Single Topic Idea</h3>
+        <div class="rc-field">
+          <label for="spIdea">Candidate Topic Idea</label>
+          <textarea id="spIdea" placeholder="e.g., How Joseph Bazalgette built London's sewers to stop the Great Stink"></textarea>
+        </div>
+        <div class="rc-grid">
+          <div class="rc-field">
+            <label for="spFmt">Target Format</label>
+            <select id="spFmt">
+              <option value="main">Main Story Short (2:00–2:50)</option>
+              <option value="qf">Quick Facts Tight Short (35–55s)</option>
+              <option value="lf">Long-Form 16:9 (6–9 min)</option>
+            </select>
+          </div>
+        </div>
+        <pre class="rc-pre" id="spPreview"></pre>
+        <div class="rc-copy-row">
+          <button type="button" class="rc-btn-primary" id="spCopyBtn">&#128203; Copy Single-Topic Audit &amp; JSON Prompt</button>
+        </div>
+      </div>
+    </details>
 
     <section class="info-card">
       <h2>Weekend Maintenance Routine (~30 mins)</h2>
@@ -571,6 +662,90 @@
       });
     }
 
+    function buildBatchResearchPrompt() {
+      const preset = document.getElementById('rpPreset').value;
+      const theme = (document.getElementById('rpTheme').value || '').trim() || 'Balanced global historical ingenuity + hidden engineering (controlled 1-in-3 global-framed India test, zero #india hashtags)';
+      const avoid = (document.getElementById('rpAvoid').value || '').trim() || 'None beyond published registry and active queue below';
+
+      const presetText = {
+        topup: 'Research 3 to 5 brand-new topics to top up our rolling buffer back to 10 active slots (prioritize Main Story Shorts 2:00–2:50 unless Wednesday Tight Shorts are low).',
+        main5: 'Research 5 brand-new Main Story Shorts (format: "main", 2:00–2:50, 300–400w, ending_mode: "outro_fade").',
+        qf5: 'Research 5 brand-new Quick Facts Tight Shorts (format: "qf", 35–55s, 85–135w, ending_mode: "seamless_loop", Wonder OFF).',
+        slate10: 'Research a full 10-topic interleaved slate (5 Main Story Shorts + 4 Tight QF Shorts + 1 weekend 16:9 Long-Form doc).',
+        lf_grad: 'Research 3 standalone 16:9 Long-Form graduation documentary concepts (format: "lf", 6–9 min, search-intent title, archival cold open).',
+      }[preset] || 'Research 3–5 brand-new topics.';
+
+      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF03' };
+      const activeTopics = (queueData && queueData.topics || []).filter((t) => ACTIVE_STATUSES.has(t.status));
+      const activeSummary = activeTopics.length
+        ? activeTopics.map((t) => `- ${t.episode_id} (${t.format}, ${t.status}, ${t.story_engine}, ${t.topic_cluster}, india=${t.india_rooted ? 'yes' : 'no'}): ${t.title}`).join('\n')
+        : '- (Load topic_queue.json on Drive to inspect active items)';
+      const shorts = activeTopics.filter((t) => t.format === 'main' || t.format === 'qf');
+      const indiaCnt = shorts.filter((t) => t.india_rooted).length;
+
+      return `WEEKEND BATCH TOPIC RESEARCH & JSON LOCK — Wonder & More
+
+TASK:
+${presetText}
+
+LIVE QUEUE CONTEXT (from topic_queue.json):
+- Next free IDs: qf=${next.qf || 'check registry'}, main=${next.main || 'check registry'}, lf=${next.lf || 'check registry'}
+- Current active india_rooted Shorts: ${indiaCnt}/${shorts.length}
+- Theme / Focus: ${theme}
+- Extra Exclusions: ${avoid}
+
+CURRENT ACTIVE QUEUE (DO NOT DUPLICATE OR CLUSTER BACK-TO-BACK):
+${activeSummary}
+
+MANDATORY STAGE 0 RULES (base/docs/knowledge_base/channel_spine_90d.md):
+1. Anti-Repeat Check: Cross-check base/production_registry.json (both "records" and "active_workstreams") AND the active queue above. Zero keyword or core-mechanism overlap.
+2. 1-Question Filter: Must reveal a clever real-world design, hidden mechanism, or engineered workaround to a hard problem. Reject Pillar 3 fiction (HOLD), standalone space/geology/wildlife trivia, and saturated tropes (plane windows, frit dots, slime mold rail, Leidenfrost, microwave mesh).
+3. Verifiable Evidence Rule: Find AT LEAST 1–2 real public-domain/CC archival visual URLs (Wikimedia Commons, Library of Congress, Wellcome, RMG, museum collections) AND at least 1 Level A/B primary source URL. Never invent fake URLs.
+4. Slate Balance: Rotate story_engine (myth_bust | object_mystery | engineering_failure | historical_heist | comparison) with NO consecutive duplicates. Never put two "money_forgery" topics back-to-back. No hashtags or Ep./Part in titles.
+5. Debate First: For EACH candidate, list clear Pros (hook/stay/share/Tier-1 fit), Cons & Risks (epistemic caveats, saturation, visual difficulty), 0–2s visual proof (NO Wonder in SH01!), thumb concept, pinned comment seed, and epistemic note.
+
+OUTPUT FORMAT (TWO PARTS):
+Part 1 — Concise ranked pros/cons table + recommended publish order (Mon/Fri Main, Wed QF, optional Sun 16:9).
+Part 2 — Strict JSON objects matching base/topic_queue.json schema_version "1.0" (metadata only — NO full scripts, NO secrets, NO raw analytics) with fields:
+  queue_id, episode_id, folder, format, slot_day, target_week, order, status ("DRAFT" until I approve, or "LOCKED" once confirmed), title, core_topic, blocked_keywords[], pillar ("History & Hidden Stories" | "Curiosity, Facts & Mysteries"), editorial_lane ("Hidden Engineering" | "Forgotten Ingenuity" | "Systems That Changed the World"), story_engine, mechanism_type, topic_cluster, geographic_region, india_rooted (bool), series_group, series_ep, stage0_pass (bool), one_question_filter_note, hook_0_2s_visual, hook_line_seed, thumb_concept, pinned_comment_seed, ending_mode ("outro_fade" | "seamless_loop"), epistemic_note, archival_proof[{label,url,source,license}], primary_sources[{citation,url,level}], pros[], cons_risks[], verdict_note.
+
+After I approve, update base/topic_queue.json and run:
+python base/scripts/validate_topic_queue.py --export-md`;
+    }
+
+    function buildSingleAuditPrompt() {
+      const idea = (document.getElementById('spIdea').value || '').trim() || '[PASTE CANDIDATE TOPIC IDEA ABOVE]';
+      const fmt = document.getElementById('spFmt').value;
+      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF03' };
+      const fmtDesc = {
+        main: `Main Story Short (format: "main", 2:00–2:50, 300–400w, ending_mode: "outro_fade", next ID: ${next.main || 'check registry'})`,
+        qf: `Quick Facts Tight Short (format: "qf", 35–55s, 85–135w, ending_mode: "seamless_loop", Wonder OFF, next ID: ${next.qf || 'check registry'})`,
+        lf: `Long-Form 16:9 Doc (format: "lf", 6–9 min, search-intent title, ending_mode: "outro_fade", next ID: ${next.lf || 'check registry'})`,
+      }[fmt];
+
+      return `AUDIT & SCORE SINGLE TOPIC FOR topic_queue.json — Wonder & More
+
+Candidate Idea:
+${idea}
+
+Target Format: ${fmtDesc}
+
+CHECKS REQUIRED:
+1. Anti-Repeat Check against base/production_registry.json (records + active_workstreams) AND base/topic_queue.json.
+2. 1-Question Filter & Anti-Slop Gate (reject fiction, standalone trivia without human design stake, saturated tropes).
+3. Evidence Check: Verify real Level A/B primary source URL + 1–2 real public-domain/CC archival visual URLs (no hallucinated URLs).
+4. Honest Pros / Cons / Risks + Epistemic Caveats (what must NOT be overstated in the script).
+5. Verdict: APPROVE (ready to swap/add) / REVISE ANGLE / REJECT.
+6. If APPROVE, output 1 valid topic_queue.json v1.0 object (metadata only) ready to validate with python base/scripts/validate_topic_queue.py --export-md.`;
+    }
+
+    function renderResearchPrompts() {
+      const rp = document.getElementById('rpPreview');
+      const sp = document.getElementById('spPreview');
+      if (rp) rp.textContent = buildBatchResearchPrompt();
+      if (sp) sp.textContent = buildSingleAuditPrompt();
+    }
+
     async function loadTopicQueue() {
       try {
         const res = await fetch(TOPIC_QUEUE_PATH, { cache: 'no-store' });
@@ -578,6 +753,7 @@
         queueData = await res.json();
         renderStatsAndHealth(queueData);
         renderTopics();
+        renderResearchPrompts();
       } catch (err) {
         const list = document.getElementById('queueList');
         list.innerHTML = '';
@@ -586,6 +762,7 @@
           text: `Could not load ./topic_queue.json (${err.message}). Publish base/topic_queue.json via Deploy Hub Colab.`,
         }));
         document.getElementById('stUpdated').textContent = 'Unavailable';
+        renderResearchPrompts();
       }
     }
 
@@ -599,7 +776,27 @@
     });
     document.getElementById('statusFilter').addEventListener('change', renderTopics);
     document.getElementById('searchInput').addEventListener('input', renderTopics);
+    ['rpPreset', 'rpTheme', 'rpAvoid', 'spIdea', 'spFmt'].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) {
+        node.addEventListener('input', renderResearchPrompts);
+        node.addEventListener('change', renderResearchPrompts);
+      }
+    });
+    document.getElementById('rpCopyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(buildBatchResearchPrompt()).then(
+        () => showToast('Copied Weekend Batch Research Prompt'),
+        () => showToast('Copy blocked — select manually')
+      );
+    });
+    document.getElementById('spCopyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(buildSingleAuditPrompt()).then(
+        () => showToast('Copied Single-Topic Audit Prompt'),
+        () => showToast('Copy blocked — select manually')
+      );
+    });
 
+    renderResearchPrompts();
     loadVersionsFromJson();
     loadTopicQueue();
   </script>

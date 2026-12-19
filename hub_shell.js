@@ -15,6 +15,7 @@
     { file: 'quick-facts.html', label: 'Quick Facts', href: './quick-facts.html' },
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
     { file: 'shorts-funnel.html', label: 'Funnels', href: './shorts-funnel.html' },
+    { file: 'discover.html', label: 'Discover', href: './discover.html' },
   ];
 
   // Fallback Drive-only Colab URLs synced with base/versions.json (overridden live when ./versions.json loads).
@@ -773,7 +774,6 @@
       setFieldAndEmit('global_ep_id', t.episode_id);
       setFieldAndEmit('global_topic', t.title);
       setFieldAndEmit('g2_folder', t.folder);
-      setFieldAndEmit('s0c_winner', t.title);
     } else if (fmt === 'lf') {
       setFieldAndEmit('global_lf_id', t.episode_id);
       setFieldAndEmit('global_topic', t.search_intent_title || t.title);

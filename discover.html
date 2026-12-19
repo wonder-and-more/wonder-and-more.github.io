@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Off-Queue Topic Discovery &amp; Audit</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=3">
+  <style>
+    :root {
+      --navy: #122857;
+      --navy-dark: #0b1938;
+      --navy-light: #1e3d7b;
+      --gold: #FFBC3D;
+      --gold-soft: #fff4d9;
+      --cream: #FDF3E7;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657a;
+      --border: #e2dcd0;
+      --green: #16803c;
+      --green-bg: #e7f7ed;
+      --amber-bg: #fff8e6;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream);
+      padding: 22px 16px 20px;
+      box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+    }
+    .header-inner { max-width: 900px; margin: 0 auto; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-badge {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; color: rgba(253, 243, 231, 0.84); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-hdr {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; background: transparent; color: var(--cream);
+      border: 1.5px solid rgba(253, 243, 231, 0.35); border-radius: 10px;
+      font-size: 13px; font-weight: 700; padding: 8px 12px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-hdr:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-hdr.gold-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    main {
+      max-width: 900px; width: 100%; margin: 20px auto; padding: 0 16px 36px;
+      flex: 1; display: flex; flex-direction: column; gap: 16px;
+    }
+    .queue-banner {
+      background: var(--navy); color: var(--cream); border-radius: 14px;
+      padding: 13px 16px; border-left: 5px solid var(--gold); box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13.5px;
+    }
+    .queue-banner a {
+      background: var(--gold); color: var(--navy-dark); text-decoration: none;
+      font-weight: 800; font-size: 12.5px; padding: 7px 12px; border-radius: 9px; white-space: nowrap;
+    }
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+    }
+    .toc a {
+      text-decoration: none; color: var(--navy); font-size: 12.5px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .toc a:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .phase-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .phase-header {
+      background: #faf7f2; border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .phase-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .phase-num {
+      background: var(--navy); color: var(--gold); font-weight: 800; font-size: 11px;
+      padding: 3px 9px; border-radius: 7px; white-space: nowrap;
+    }
+    .phase-header h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--navy); }
+    .phase-meta {
+      font-size: 11.5px; font-weight: 700; color: var(--muted); background: #efeae1;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .phase-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .prompt-box {
+      border: 1px solid #e4d8c4; border-radius: 14px; background: #fffdf9; overflow: hidden;
+    }
+    .prompt-header {
+      background: linear-gradient(180deg, #173566 0%, var(--navy) 100%); color: #fff;
+      padding: 11px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .prompt-label { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prompt-tag {
+      background: var(--gold); color: var(--navy-dark); font-size: 10px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .prompt-where { font-size: 11.5px; color: rgba(253, 243, 231, 0.8); font-weight: 600; }
+    .inputs-panel {
+      padding: 12px 14px; background: #fbf7f0; border-bottom: 1px solid #eadfcb;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .inputs-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+      font-size: 16px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .field-group textarea { min-height: 68px; resize: vertical; }
+    .preview-wrap { padding: 12px 14px 14px; }
+    .prompt-preview {
+      margin: 0; padding: 12px 14px; background: #f7f1e6; border: 1px solid #eadfcb;
+      border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+      max-height: 280px; overflow-y: auto; color: #1c2434;
+    }
+    .copy-bar { margin-top: 9px; display: flex; gap: 8px; }
+    .btn-copy {
+      flex: 1; background: var(--gold); color: var(--navy-dark); border: none; padding: 11px 14px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-copy:hover { background: #ffc85c; }
+    .btn-copy.copied { background: var(--green); color: #fff; }
+    footer { text-align: center; padding: 8px 16px 28px; font-size: 12px; color: var(--muted); }
+    #toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--navy-dark); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      transition: transform 0.25s ease; z-index: 999; pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Off-Queue Discovery</span>
+          <h1>Topic Discovery &amp; Audit Lab</h1>
+          <p class="tagline">Standalone prompts for researching topics <strong>outside</strong> your pre-loaded <code>topic_queue.json</code> slate (Main Series, Quick Facts &amp; Long-Form).</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-hdr" id="resetBtn">Reset Inputs</button>
+          <a class="btn-hdr gold-btn" href="./topics.html">Pre-Loaded Queue &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <div class="queue-banner">
+      <span><strong>Using a pre-locked weekend topic?</strong> Skip this page &mdash; pick straight from your live queue and auto-fill any producer page.</span>
+      <a href="./topics.html">Open Topic Queue Board &rarr;</a>
+    </div>
+
+    <nav class="toc" aria-label="Format discovery sections">
+      <a href="#main-discovery">Main Series (Steps 0A–0C)</a>
+      <a href="#qf-discovery">Quick Facts (Prompts 1A–1B)</a>
+      <a href="#lf-discovery">Long-Form 16:9 (Prompts 1A–1B)</a>
+    </nav>
+
+    <!-- MAIN SERIES -->
+    <section class="phase-card" id="main-discovery">
+      <div class="phase-header">
+        <div class="phase-title-wrap">
+          <span class="phase-num">MAIN SERIES</span>
+          <h2>3-Episode Series Discovery, Audit &amp; Handover</h2>
+        </div>
+        <span class="phase-meta">2:00–2:50 Story Shorts &bull; @wonder-more-topic-intelligence-audit</span>
+      </div>
+      <div class="phase-body">
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">STEP 0A</span> Discover &amp; Rank 5 New 3-Episode Series Concepts</div>
+            <span class="prompt-where">Gemini + Wonder And More Notebook</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="inputs-row">
+              <div class="field-group">
+                <label for="s0a_pillar">Focus / Approved Content Pillar</label>
+                <select id="s0a_pillar" data-field="s0a_pillar">
+                  <option value="Balanced mix across History &amp; Hidden Stories and Curiosity, Facts &amp; Mysteries">Balanced Mix (History &amp; Hidden Stories + Curiosity, Facts &amp; Mysteries)</option>
+                  <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
+                  <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
+                  <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)" disabled>Interesting Short Stories — HOLD (Pillar 3 disabled)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="s0a_theme">Theme / Angle Direction (Optional)</label>
+                <input type="text" id="s0a_theme" data-field="s0a_theme" placeholder="e.g., Forgotten global engineering marvels">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="s0a_avoid">Extra Exclusions Beyond Notebook &amp; Registry (Optional)</label>
+              <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: Live check against Notebook, production_registry.json &amp; topic_queue.json">
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_s0a"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="s0a">&#128203; Copy Step 0A (DISCOVER TOPICS)</button></div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">STEP 0B</span> Audit Your Own 3-Episode Series Idea</div>
+            <span class="prompt-where">Gemini + Notebook</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="inputs-row">
+              <div class="field-group">
+                <label for="s0b_idea">Your Series Idea / Theme</label>
+                <input type="text" id="s0b_idea" data-field="s0b_idea" placeholder="e.g., Forgotten Ancient Water Systems That Outlasted Empires">
+              </div>
+              <div class="field-group">
+                <label for="s0b_pillar">Target Pillar</label>
+                <select id="s0b_pillar" data-field="s0b_pillar">
+                  <option value="Auto-detect best approved pillar (History &amp; Hidden Stories / Curiosity, Facts &amp; Mysteries)">Auto-Detect Approved Pillar</option>
+                  <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
+                  <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
+                  <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)" disabled>Interesting Short Stories — HOLD (Pillar 3 disabled)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_s0b"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="s0b">&#128203; Copy Step 0B (AUDIT SERIES)</button></div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">STEP 0C</span> Generate 13-Item Gate 1 Production Handover Brief</div>
+            <span class="prompt-where">Paste into Main Series Gate 1 (optional collapsed section)</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="field-group">
+              <label for="s0c_winner">Approved Winning Series Title</label>
+              <input type="text" id="s0c_winner" data-field="s0c_winner" placeholder="Paste winning series title from Step 0A or 0B…">
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_s0c"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="s0c">&#128203; Copy Step 0C (PRODUCTION HANDOVER)</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK FACTS -->
+    <section class="phase-card" id="qf-discovery">
+      <div class="phase-header">
+        <div class="phase-title-wrap">
+          <span class="phase-num">QUICK FACTS</span>
+          <h2>Hook-First Discovery &amp; Anti-Repeat Audit</h2>
+        </div>
+        <span class="phase-meta">35–55s Tight Shorts &bull; Gemini + Notebook</span>
+      </div>
+      <div class="phase-body">
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Hook-First Quick Facts</div>
+            <span class="prompt-where">Gemini + Notebook open</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="inputs-row">
+              <div class="field-group">
+                <label for="qf_p1a_theme">Theme / Focus (Optional)</label>
+                <input type="text" id="qf_p1a_theme" data-field="qf_p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts">
+              </div>
+              <div class="field-group">
+                <label for="qf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
+                <input type="text" id="qf_p1a_avoid" data-field="qf_p1a_avoid" placeholder="Default: None beyond Notebook &amp; registry">
+              </div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_qf_p1a"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="qf_p1a">&#128203; Copy Quick Facts Prompt 1A</button></div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Quick Fact Idea</div>
+            <span class="prompt-where">Gemini + Notebook open</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="field-group">
+              <label for="qf_p1b_idea">Your Fact / Topic Idea</label>
+              <textarea id="qf_p1b_idea" data-field="qf_p1b_idea" placeholder="Paste or type your fact idea here…"></textarea>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_qf_p1b"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="qf_p1b">&#128203; Copy Quick Facts Prompt 1B</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LONG-FORM -->
+    <section class="phase-card" id="lf-discovery">
+      <div class="phase-header">
+        <div class="phase-title-wrap">
+          <span class="phase-num">LONG-FORM 16:9</span>
+          <h2>Documentary Concept Discovery &amp; Audit</h2>
+        </div>
+        <span class="phase-meta">6–9 min default &bull; Weekend 16:9 Slot</span>
+      </div>
+      <div class="phase-body">
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Long-Form 16:9 Concepts</div>
+            <span class="prompt-where">Gemini + Notebook open</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="inputs-row">
+              <div class="field-group">
+                <label for="lf_dur_preset">Target Video Duration</label>
+                <select id="lf_dur_preset" data-field="lf_dur_preset">
+                  <option value="6_9" selected>6–9 min (Default Weekend Doc, ~900–1,350w)</option>
+                  <option value="4_6">4–6 min (Tight Single Case Study, ~600–900w)</option>
+                  <option value="9_12">9–12 min (Deep Multi-Act Doc, ~1,350–1,800w)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="lf_pillar">Target Pillar</label>
+                <select id="lf_pillar" data-field="lf_pillar">
+                  <option value="History &amp; Hidden Stories">History &amp; Hidden Stories</option>
+                  <option value="Curiosity, Facts &amp; Mysteries">Curiosity, Facts &amp; Mysteries</option>
+                  <option value="Interesting Short Stories" disabled>Interesting Short Stories (HOLD)</option>
+                </select>
+              </div>
+            </div>
+            <div class="inputs-row">
+              <div class="field-group">
+                <label for="lf_p1a_theme">Theme / Focus (Optional)</label>
+                <input type="text" id="lf_p1a_theme" data-field="lf_p1a_theme" placeholder="Default: India + Global Ingenuity, Espionage, or Engineering">
+              </div>
+              <div class="field-group">
+                <label for="lf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
+                <input type="text" id="lf_p1a_avoid" data-field="lf_p1a_avoid" placeholder="Default: None beyond Notebook &amp; registry">
+              </div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_lf_p1a"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="lf_p1a">&#128203; Copy Long-Form Prompt 1A</button></div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Long-Form Idea</div>
+            <span class="prompt-where">Gemini + Notebook open</span>
+          </div>
+          <div class="inputs-panel">
+            <div class="field-group">
+              <label for="lf_p1b_idea">Your Documentary Topic / Hook Idea</label>
+              <textarea id="lf_p1b_idea" data-field="lf_p1b_idea" placeholder="e.g., The Fresnel Lens — How stepped glass rings saved coastal ships"></textarea>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <pre class="prompt-preview" id="preview_lf_p1b"></pre>
+            <div class="copy-bar"><button type="button" class="btn-copy" data-copy="lf_p1b">&#128203; Copy Long-Form Prompt 1B</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pageFooter">Wonder &amp; More &bull; Off-Queue Topic Discovery &amp; Audit Lab</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VERSIONS_PATHS = ['./versions.json'];
+    const STORAGE_KEY = 'wm_discover_v1';
+    const ANTI_REPEAT_RULE = 'Cross-check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log"), base/production_registry.json (both records and active_workstreams), and base/topic_queue.json to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
+
+    const LF_PROFILES = {
+      '4_6': { label: '4–6 min', words: '~600–900w', arc: 'Tight 1-mechanism case study' },
+      '6_9': { label: '6–9 min', words: '~900–1,350w', arc: '3-act historical engineering doc + archival cold open' },
+      '9_12': { label: '9–12 min', words: '~1,350–1,800w', arc: 'Multi-act deep dive with recurring tension pivots' },
+    };
+
+    let fields = {};
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function val(k, fallback) {
+      const v = (fields[k] || '').trim();
+      return v || fallback;
+    }
+
+    function buildPrompt(id) {
+      if (id === 's0a') {
+        return `DISCOVER TOPICS
+
+Focus / Pillar: ${val('s0a_pillar', 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries')}
+Theme / Angle Direction: ${val('s0a_theme', 'Open high-retention series discovery across Indian + global themes')}
+Extra Exclusions: ${val('s0a_avoid', 'None beyond Wonder And More Notebook, base/production_registry.json & base/topic_queue.json')}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | one still per narration scene change | AutoAssembler)
+Audience: Global English general audiences (India + US, UK, Canada, Australia)
+
+MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
+1. ${ANTI_REPEAT_RULE}
+2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources + 1–2 public-domain archival visuals) and pass the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -> Cause -> Friction -> Mechanism -> Payoff).
+3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`;
+      }
+      if (id === 's0b') {
+        return `AUDIT SERIES: ${val('s0b_idea', '[PASTE YOUR 3-EPISODE SERIES IDEA ABOVE]')}
+
+Target Pillar: ${val('s0b_pillar', 'Auto-detect best approved pillar')}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
+Anti-Repeat & Anti-Slop Check: ${ANTI_REPEAT_RULE}
+Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), archival PD visual leads, 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`;
+      }
+      if (id === 's0c') {
+        return `PRODUCTION HANDOVER: ${val('s0c_winner', '[PASTE WINNING SERIES TITLE ABOVE]')}`;
+      }
+      if (id === 'qf_p1a') {
+        return `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Swipe-First Lab Shorts — "Interesting Facts | Wonder & More")
+
+Focus / Theme: ${val('qf_p1a_theme', 'Balanced mix of Indian + Global high-retention facts')}
+Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond Notebook, registry & topic_queue.json')}
+Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words | seamless_loop | Wonder OFF) — zero padding.
+
+MANDATORY ANTI-REPEAT CHECK:
+${ANTI_REPEAT_RULE}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
+1. Open with a 0:00–0:03 paradox/mechanism hook (NO "Did you know...", "Have you ever wondered..."), center on a verifiable causal mechanism, and resonate globally.
+2. Evidence Level A or B ONLY + at least 1 real public-domain/CC archival visual URL.
+3. High 2D visual/diagram potential (clean objects, cutaways, or simple stickmen).
+4. Give each candidate a verdict (APPROVE / REJECT), Evidence Level, pros/cons, 1-sentence hook, 0–2s visual proof idea, and recommend the #1 strongest pick.`;
+      }
+      if (id === 'qf_p1b') {
+        return `AUDIT HOOK-FIRST QUICK FACT IDEA (Retention & Swipe-First Lab Short — "Interesting Facts | Wonder & More")
+
+Candidate Topic / Fact:
+${val('qf_p1b_idea', '[PASTE YOUR TOPIC IDEA ABOVE]')}
+
+MANDATORY CHECKS:
+1. Anti-Repeat Check: ${ANTI_REPEAT_RULE}
+2. Fact Verification: Verify the core claim against authoritative sources and assign Evidence Level (A/B/C/D) + 1–2 PD archival visual leads.
+3. Hook & Retention Fit (Lab Tight Shorts 35–55s | ~85–135 words | seamless_loop): Confirm instant 0:00–0:03 pattern-interrupt hook and tight payoff.
+4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Pros/Cons, epistemic caveats, and a punchy 0:00–0:03 hook suggestion.`;
+      }
+      const dp = LF_PROFILES[fields.lf_dur_preset || '6_9'] || LF_PROFILES['6_9'];
+      if (id === 'lf_p1a') {
+        return `DISCOVER & AUDIT 5 LONG-FORM 16:9 VIDEO CONCEPTS (${dp.label} | Wonder & More)
+
+Target Video Duration: ${dp.label} (${dp.words})
+Recommended Structure: ${dp.arc}
+Focus / Theme: ${val('lf_p1a_theme', 'India + Global Ingenuity, Espionage, or Ancient Engineering')}
+Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
+Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond Notebook, registry & topic_queue.json')}
+
+MANDATORY ANTI-REPEAT CHECK:
+${ANTI_REPEAT_RULE}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
+1. Causal mechanism & archival cold open fit for ${dp.label}; zero listicle trivia or AI-slop filler.
+2. Evidence Level A or B ONLY + 1–2 real public-domain archival visuals.
+3. Search-intent title (<50 chars, zero hashtags) + uncluttered 16:9 thumbnail paradox (2–4 words).
+4. Score on 100-Point Audit Rubric, list Pros/Cons, write a 2-sentence cold hook preview, and pick #1.`;
+      }
+      if (id === 'lf_p1b') {
+        return `AUDIT LONG-FORM 16:9 TOPIC & BUILD DURATION-MATCHED BLUEPRINT (${dp.label})
+
+Candidate Idea:
+${val('lf_p1b_idea', '[PASTE YOUR LONG-FORM IDEA ABOVE]')}
+
+Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
+Anti-Repeat Check: ${ANTI_REPEAT_RULE}
+Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
+      }
+      return '';
+    }
+
+    const ALL_IDS = ['s0a', 's0b', 's0c', 'qf_p1a', 'qf_p1b', 'lf_p1a', 'lf_p1b'];
+
+    function renderAll() {
+      ALL_IDS.forEach((id) => {
+        const pre = document.getElementById(`preview_${id}`);
+        if (pre) pre.textContent = buildPrompt(id);
+      });
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fields)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved && typeof saved === 'object') fields = saved;
+      } catch (e) {}
+      document.querySelectorAll('[data-field]').forEach((el) => {
+        const k = el.getAttribute('data-field');
+        if (fields[k] !== undefined) el.value = fields[k];
+        else fields[k] = el.value;
+      });
+    }
+
+    async function loadVersionsFromJson() {
+      for (const p of VERSIONS_PATHS) {
+        try {
+          const res = await fetch(p, { cache: 'no-store' });
+          if (res.ok) {
+            const v = await res.json();
+            const ver = (v.github_pages_hub || {})['discover.html'] || '';
+            const badge = document.getElementById('hdrBadge');
+            if (badge && ver) badge.textContent = `Wonder & More • Off-Queue Discovery v${ver}`;
+            const ft = document.getElementById('pageFooter');
+            if (ft && ver) ft.textContent = `Wonder & More • Off-Queue Topic Discovery & Audit Lab (v${ver})`;
+            if (ver) document.title = `Wonder & More — Off-Queue Topic Discovery (v${ver})`;
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      loadVersionsFromJson();
+
+      document.querySelectorAll('[data-field]').forEach((el) => {
+        const handler = () => {
+          fields[el.getAttribute('data-field')] = el.value;
+          saveState();
+          renderAll();
+        };
+        el.addEventListener('input', handler);
+        el.addEventListener('change', handler);
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-copy');
+          navigator.clipboard.writeText(buildPrompt(id)).then(() => {
+            btn.classList.add('copied');
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied Prompt!';
+            showToast('Prompt copied to clipboard');
+            setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
+          }, () => showToast('Copy blocked — select manually'));
+        });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('Clear all off-queue discovery inputs?')) return;
+        fields = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          if (el.tagName === 'SELECT') el.selectedIndex = 0;
+          else el.value = '';
+          fields[el.getAttribute('data-field')] = el.value;
+        });
+        renderAll();
+        showToast('Discovery inputs cleared');
+      });
+    });
+  </script>
+  <script src="./hub_shell.js?v=3"></script>
+</body>
+</html>

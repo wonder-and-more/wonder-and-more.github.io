@@ -285,7 +285,7 @@
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Progress</a>
       <a class="nav-pill" href="#phase0">0. Kit &amp; Beat-First Rules</a>
-      <a class="nav-pill" href="#phase1">1. Audit</a>
+      <a class="nav-pill" href="./discover.html#qf-discovery">Discover ↗</a>
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase3">3. beats_plan &amp; Visuals</a>
       <a class="nav-pill" href="#phase4">4. episode.json &amp; Colab</a>
@@ -428,56 +428,7 @@
     </div>
   </details>
 
-  <section class="phase-card" id="phase1">
-    <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 1</span><h2>Hook-First Discovery &amp; Anti-Repeat Audit</h2></div>
-      <span class="phase-meta">~3 mins &bull; Gemini + Notebook</span>
-    </div>
-    <div class="phase-body">
-      <div class="prompt-box" id="box_p1a">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Hook-First Quick Facts</div>
-          <span class="prompt-where">Gemini + Notebook open</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group">
-              <div class="field-label-row"><label for="p1a_theme">Theme / Focus (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p1a_theme')">Clear</button></div>
-              <input type="text" id="p1a_theme" data-field="p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts">
-            </div>
-            <div class="field-group">
-              <div class="field-label-row"><label for="p1a_avoid">Extra Topics to Avoid (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p1a_avoid')">Clear</button></div>
-              <input type="text" id="p1a_avoid" data-field="p1a_avoid" placeholder="Default: None beyond Notebook Tracker &amp; Interesting Facts Log">
-            </div>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_p1a"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p1a', this)">&#128203; Copy Full Prompt 1A</button></div>
-        </div>
-      </div>
-
-      <div class="prompt-box" id="box_p1b">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Topic Idea</div>
-          <span class="prompt-where">Gemini + Notebook open</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="p1b_idea">Your Fact / Topic Idea</label>
-              <div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('p1b_idea')">Paste</button><button type="button" class="mini-btn" onclick="clearField('p1b_idea')">Clear</button></div>
-            </div>
-            <textarea id="p1b_idea" data-field="p1b_idea" placeholder="Paste or type your fact idea here..."></textarea>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_p1b"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p1b', this)">&#128203; Copy Full Prompt 1B</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="hook-check-line" id="phase1Moved" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span><strong>Topic discovery moved:</strong> Pick a pre-locked Quick Fact from the loader above and start at <strong>Phase 2</strong>. Need an off-queue fact?</span><a href="./discover.html#qf-discovery" style="color:var(--gold);font-weight:800;text-decoration:none;white-space:nowrap;">Open Discover &rarr;</a></div>
 
   <section class="phase-card" id="phase2">
     <div class="phase-header">
@@ -1503,7 +1454,7 @@ Confirm once saved to Drive registry and Notebook.`
 
 function renderAllPrompts() {
   updateAttachmentStrip5A();
-  ['p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'p4a', 'p5a', 'p5b', 'p5c', 'p6'].forEach(id => {
+  ['p2a', 'p2b', 'p3a', 'p3b', 'p4a', 'p5a', 'p5b', 'p5c', 'p6'].forEach(id => {
     const el = document.getElementById('preview_' + id);
     if (el) el.innerHTML = buildPrompt(id).html;
   });

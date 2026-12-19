@@ -552,6 +552,21 @@
         <span class="cta">Open Topic Queue &rarr;</span>
       </a>
 
+      <a class="card" href="./discover.html">
+        <div class="card-top">
+          <span class="pill pill-backup">Off-Queue Search</span>
+          <span class="version" id="ver_discover">versions.json</span>
+        </div>
+        <h2>Topic Discovery Lab</h2>
+        <p>Ad-hoc discovery &amp; audit prompts moved off the format pages: <strong>Main Series (0A–0C)</strong>, <strong>Quick Facts (1A–1B)</strong>, and <strong>Long-Form 16:9 (1A–1B)</strong>.</p>
+        <ul class="meta-list">
+          <li>Off-queue search</li>
+          <li>Pillar 3 disabled</li>
+          <li>Links back to Queue</li>
+        </ul>
+        <span class="cta">Open Discover Lab &rarr;</span>
+      </a>
+
       <a class="card" href="./schedule.html">
         <div class="card-top">
           <span class="pill pill-backup">Locked Cadence</span>
@@ -1134,6 +1149,10 @@ Output format:
       if (vTopics && hub['topics.html']) {
         vTopics.textContent = `v${hub['topics.html']} • live JSON`;
       }
+      const vDiscover = document.getElementById('ver_discover');
+      if (vDiscover && hub['discover.html']) {
+        vDiscover.textContent = `v${hub['discover.html']} • ad-hoc`;
+      }
       if (colabs.riko_tts) {
         const el = document.getElementById('lnk_colab_riko');
         if (el) {
@@ -1306,6 +1325,7 @@ Output format:
         { label: 'Quick Facts 9:16', url: './quick-facts.html' },
         { label: 'Long-Form 16:9', url: './longform.html' },
         { label: 'LF-to-Shorts Funnel', url: './shorts-funnel.html' },
+        { label: 'Off-Queue Discover Lab', url: './discover.html' },
         { label: 'Shorts-Funnel Colab', url: (loadedVersions?.colabs?.shorts_funnel?.url) || 'https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414' },
         { label: 'Long-Form Colab', url: (loadedVersions?.colabs?.longform_16x9?.url) || 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
         { label: 'Riko TTS Colab', url: (loadedVersions?.colabs?.riko_tts?.url) || 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414' },
