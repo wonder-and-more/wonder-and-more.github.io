@@ -882,7 +882,8 @@
         <code>ground_y_ratio: 0.64</code> (Shorts, clears captions at <code>margin_v: 470</code>) / <code>0.78</code> (16:9) &bull;
         <code>shorts_safe_x_range: [0.22, 0.74]</code> &bull; <code>show_hud: false</code>.<br>
         <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/stickman_lab/characters/&lt;role&gt;/</code> &mdash; <code>render_role_scene.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
-        <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.
+        <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.<br>
+        <strong>2-ZIP auto-intake:</strong> Upload your Google Flow Images ZIP + Stickman Sprites ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Strips Flow hash suffixes (<code>.png_965e02a8.png</code>), blocks ID mismatches, checks <code>beats_plan.json</code>, and routes multi-role sprite zips via subfolder (<code>engineer/walk.png</code>) or prefix (<code>engineer__walk.png</code>).
       </div>
     </section>
     </details>

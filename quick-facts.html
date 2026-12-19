@@ -501,7 +501,6 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
     </div>
   </section>
@@ -590,10 +589,21 @@
       <span class="phase-meta">~2 mins &bull; beats_plan.json &rarr; episode.json &rarr; Colab</span>
     </div>
     <div class="phase-body">
+      <div class="colab-banner" id="assetIntakeStickmanBanner">
+        <div class="colab-banner-text">
+          <strong>&#128230; Before Prompt 4A &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (No Wonder in QF)</strong>
+          1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
+          2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/stickman_lab/characters/&lt;role&gt;/</code>).
+          3) Render supporting-role stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).
+        </div>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+      </div>
+
       <div class="steps-card">
         <h4>Step-by-Step: Two-Stage JSON &amp; Colab AutoAssembler Render</h4>
         <ol class="steps-list">
-          <li><strong>Stage A (<code>beats_plan.json</code>):</strong> Run <strong>Prompt 3A</strong> after the approved WAV and <code>meta.json</code> duration are on Drive so Gemini <strong>overwrites</strong> the scaffold stub <code>beats_plan.json</code> (non-empty <code>beats</code> with validator fields) and generates your beat-driven Flow stills into <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/assets/</code>.</li>
+          <li><strong>Stage A (<code>beats_plan.json</code> + Flow):</strong> Run <strong>Prompt 3A</strong> after the approved WAV and <code>meta.json</code> duration are on Drive so your AI <strong>overwrites</strong> the scaffold stub <code>beats_plan.json</code> (non-empty <code>beats</code> with validator fields) and generates Flow still + stickman sprite prompts.</li>
+          <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> Upload both Flow ZIPs in <code>base/colab_asset_intake.ipynb</code> (auto-validates &amp; routes to <code>assets/</code> and <code>base/stickman_lab/characters/&lt;role&gt;/</code>), then render any animated stickman shots in <code>base/colab_stickman.ipynb</code>.</li>
           <li><strong>Stage B (<code>episode.json</code>):</strong> Run <strong>Prompt 4A</strong> to <strong>overwrite</strong> scaffold stub <code>episode.json</code> on Drive from a non-empty <code>beats_plan.json</code> + approved assets (non-empty <code>shots</code>; do not only print JSON in chat).</li>
           <li><strong>Launch Shorts Colab:</strong> Only after Prompt 4A leaves a non-empty <code>shots</code> list — open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_9x16_FINAL.mp4</code>.</li>
         </ol>

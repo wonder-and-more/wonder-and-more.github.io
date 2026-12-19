@@ -527,7 +527,6 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
 
       <div class="prompt-box highlight-new" id="box_g56">
@@ -571,6 +570,16 @@
       <span class="phase-meta">AutoAssembler &bull; OpenCV Telea &bull; Whisper small.en</span>
     </div>
     <div class="phase-body">
+      <div class="colab-banner" id="assetIntakeStickmanBanner">
+        <div class="colab-banner-text">
+          <strong>&#128230; Ordered Step 7.5 &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (Before Gate 8)</strong>
+          1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (build custom actions in <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
+          2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/stickman_lab/characters/&lt;role&gt;/</code>).
+          3) Render animated clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then run Gate 8 below.
+        </div>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+      </div>
+
       <div class="prompt-box highlight-new" id="box_g89">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">GATE 8</span> Compile episode.json + 4-Line Pre-Export Micro-Check</div>

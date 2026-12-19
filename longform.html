@@ -465,7 +465,6 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
     </div>
   </section>
@@ -513,10 +512,21 @@
   <section class="phase-card" id="phase4">
     <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode_16x9.json</code> &amp; LongForm Auto-Assembly</h2></div><span class="phase-meta">1920&times;1080 HD &bull; beats_plan.json &rarr; episode_16x9.json</span></div>
     <div class="phase-body">
+      <div class="colab-banner" id="assetIntakeStickmanBanner">
+        <div class="colab-banner-text">
+          <strong>&#128230; Before Prompt 4A &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (16:9 ground_y 0.78)</strong>
+          1) Download your Google Flow <strong>16:9 Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
+          2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/stickman_lab/characters/&lt;role&gt;/</code>).
+          3) Render any animated stickman shots in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).
+        </div>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+      </div>
+
       <div class="steps-card">
         <h4>Step-by-Step: Two-Stage JSON &amp; Long-Form Colab Render</h4>
         <ol class="steps-list">
-          <li><strong>Upload Assets &amp; Compile JSON:</strong> Verify <code>script.txt</code>, the approved WAV, and matching <code>meta.json</code> duration, confirm the approved WAV and all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero <code>.mp4</code> clips) are inside <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
+          <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> Upload your Google Flow Images ZIP + Sprites ZIP in <code>base/colab_asset_intake.ipynb</code>, then render any animated stickman clips in <code>base/colab_stickman.ipynb</code> into <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</li>
+          <li><strong>Verify Assets &amp; Compile JSON:</strong> Verify <code>script.txt</code>, the approved WAV, and matching <code>meta.json</code> duration, confirm all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero/stickman <code>.mp4</code> clips) are inside <code>assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
           <li><strong>Preflight Audit (Cell 3):</strong> Only after Prompt 4A — open <strong>Long-Form Colab</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
           <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>.</li>
           <li><strong>Collect Outputs:</strong> Colab exports <code>outputs/&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>outputs/&lt;LF_ID&gt;_SUBTITLES.srt</code>, <code>outputs/&lt;LF_ID&gt;_CHAPTERS.txt</code>, and <code>outputs/&lt;LF_ID&gt;_meta.json</code>, and upserts root <code>production_registry.json</code> + <code>logs/</code>.</li>
