@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wonder &amp; More — Long-Form 16:9 Cheat Sheet (Seamless Flow v1)</title>
+<link rel="stylesheet" href="./hub_shell.css?v=2">
+<style>
+  :root {
+    --navy: #122857;
+    --navy-dark: #0b1938;
+    --navy-light: #1e3d7b;
+    --gold: #FFBC3D;
+    --gold-soft: #fff4d9;
+    --cream: #FDF3E7;
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --text: #1c2434;
+    --muted: #5a657a;
+    --border: #e2dcd0;
+    --green: #16803c;
+    --green-bg: #e7f7ed;
+    --amber-bg: #fff8e6;
+    --amber-border: #f0b429;
+    --radius: 14px;
+    --shadow: 0 3px 12px rgba(18, 40, 87, 0.07);
+  }
+  * { box-sizing: border-box; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 1000;
+    padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+    font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 70px; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+    color: var(--cream); padding: 16px 16px 12px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .brand-badge {
+    display: inline-block; background: var(--gold); color: var(--navy-dark); font-weight: 800;
+    font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .btn-hdr {
+    background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .btn-hdr.gold-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .btn-hdr:active { transform: scale(0.97); }
+  button.progress-wrap {
+    width: 100%; margin-top: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    background: transparent; border: none; padding: 0; font: inherit; color: inherit; text-align: left;
+  }
+  button.progress-wrap:focus-visible { outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; border-radius: 8px; }
+  .progress-bar-bg { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.18); border-radius: 999px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease; }
+  .progress-text { font-size: 12px; font-weight: 700; color: var(--gold); min-width: 82px; text-align: right; }
+  .nav-pills { display: flex; gap: 6px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none; }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    text-decoration: none; color: var(--cream); background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16); padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .nav-pill:hover, .nav-pill:active { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  main { max-width: 900px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+  .session-card { background: var(--navy); color: var(--cream); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .session-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px; }
+  .session-grid { display: grid; grid-template-columns: 95px 1fr 185px 215px; gap: 10px; }
+  @media (max-width: 780px) { .session-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .session-grid { grid-template-columns: 1fr; } }
+  .session-card label { display: block; font-size: 11px; font-weight: 700; color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase; }
+  .session-card input, .session-card select {
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 16px; font-family: inherit;
+  }
+  .session-card select option { color: var(--navy-dark); background: #fff; }
+  .session-card input::placeholder { color: rgba(253, 243, 231, 0.45); }
+  .session-card input:focus, .session-card select:focus { outline: none; border-color: var(--gold); background: rgba(255, 255, 255, 0.16); }
+  .custom-dur-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.16); display: none; grid-template-columns: 180px 1fr; gap: 10px; align-items: end; }
+  .custom-dur-row.visible { display: grid; }
+  @media (max-width: 560px) { .custom-dur-row.visible { grid-template-columns: 1fr; } }
+  .dur-summary-pill {
+    margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 188, 61, 0.14);
+    border: 1px solid rgba(255, 188, 61, 0.45); font-size: 12.5px; color: var(--cream); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  }
+  .dur-summary-pill strong { color: var(--gold); }
+  details.hub-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
+  details.hub-card > summary { list-style: none; cursor: pointer; background: var(--amber-bg); padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--navy); }
+  details.hub-card > summary::-webkit-details-marker { display: none; }
+  .summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .summary-right { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--navy); }
+  .chevron { display: inline-block; transition: transform 0.2s ease; font-size: 13px; }
+  details[open] > summary .chevron { transform: rotate(180deg); }
+  .hub-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); }
+  details.chk-group { border: 1px solid var(--border); border-radius: 10px; background: #fcfaf7; overflow: hidden; }
+  details.chk-group > summary { list-style: none; cursor: pointer; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--navy); background: #f7f4ee; }
+  details.chk-group > summary::-webkit-details-marker { display: none; }
+  .grp-count { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e8eef9; color: var(--navy); }
+  .grp-count.done { background: var(--green); color: #fff; }
+  .chk-group-list { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .check-item.checked { background: var(--green-bg); border-color: #b7e4c7; }
+  .check-item.checked .check-text { text-decoration: line-through; color: #2f5e41; }
+  .check-item input[type="checkbox"] { width: 19px; height: 19px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+  .check-text { font-size: 13.5px; color: var(--text); }
+  details.ref-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
+  details.ref-card > summary { list-style: none; cursor: pointer; background: #faf7f2; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  details.ref-card > summary::-webkit-details-marker { display: none; }
+  .ref-body { padding: 14px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .phase-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
+  .phase-header { background: #faf7f2; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .phase-title-wrap { display: flex; align-items: center; gap: 9px; }
+  .phase-num { background: var(--navy); color: var(--gold); font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 7px; white-space: nowrap; }
+  .phase-header h2, .ref-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--navy); }
+  .phase-meta { font-size: 11.5px; font-weight: 700; color: var(--muted); background: #efeae1; padding: 3px 9px; border-radius: 999px; }
+  .phase-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .steps-card { background: #f8fafd; border: 1.5px solid #d5e0f2; border-radius: 11px; padding: 12px 14px; }
+  .steps-card h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+  .steps-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text); }
+  .steps-list li { margin-bottom: 6px; }
+  .steps-list li:last-child { margin-bottom: 0; }
+  .steps-list code { background: #e9eff9; color: var(--navy-dark); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .tree-box {
+    margin: 8px 0 0; padding: 10px 12px; background: #0f2147; color: #FDF3E7; border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre; overflow-x: auto;
+  }
+  .tree-box .hl { color: #FFBC3D; font-weight: 700; }
+  .hook-check-line { background: var(--navy); color: var(--cream); border-left: 5px solid var(--gold); border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 600; }
+  .hook-check-line strong { color: var(--gold); }
+  .colab-banner {
+    background: linear-gradient(135deg, #0f2552 0%, #1d3c7a 100%); color: var(--cream); border-radius: 12px;
+    padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border: 1.5px solid var(--gold);
+  }
+  .colab-banner-text { font-size: 13px; flex: 1; min-width: 220px; }
+  .colab-banner-text strong { color: var(--gold); display: block; font-size: 14px; margin-bottom: 2px; }
+  .btn-colab {
+    background: var(--gold); color: var(--navy-dark); text-decoration: none; font-weight: 800; font-size: 13.5px;
+    padding: 10px 15px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-colab:active { transform: scale(0.97); }
+  .att-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table.att-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+  table.att-table th { background: var(--navy); color: #fff; text-align: left; padding: 8px 10px; font-size: 11.5px; text-transform: uppercase; }
+  table.att-table td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  table.att-table tr:nth-child(even) td { background: #fcfaf7; }
+  .prompt-box { border: 1px solid #e4d8c4; border-radius: 16px; background: #fffdf9; overflow: hidden; box-shadow: 0 8px 22px rgba(18, 40, 87, 0.06); }
+  .prompt-box.highlight-new { border-color: #e0c27a; box-shadow: inset 4px 0 0 var(--gold), 0 8px 22px rgba(18, 40, 87, 0.06); }
+  .prompt-header { background: linear-gradient(180deg, #173566 0%, var(--navy) 100%); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .prompt-label { font-weight: 800; font-size: 14px; line-height: 1.35; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .prompt-tag { background: var(--gold); color: var(--navy-dark); font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; }
+  .prompt-where { font-size: 11.5px; color: rgba(253, 243, 231, 0.8); font-weight: 600; }
+  .att-strip { background: #fff8e6; border-bottom: 1px solid #f2dfb1; padding: 8px 14px; font-size: 12px; color: #3a2b08; }
+  .att-strip strong { color: var(--navy-dark); }
+  .inputs-panel { padding: 14px 16px; background: #fbf7f0; border-bottom: 1px solid #eadfcb; display: flex; flex-direction: column; gap: 10px; }
+  .inputs-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; }
+  .field-group { display: flex; flex-direction: column; gap: 3px; }
+  .field-label-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .field-group label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
+  .sync-badge { font-size: 9.5px; font-weight: 700; background: #e1e9f8; color: var(--navy); padding: 1px 6px; border-radius: 999px; }
+  .field-actions { display: flex; gap: 5px; }
+  .mini-btn { background: #fff; border: 1px solid #c9d4e5; color: var(--navy); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer; }
+  .field-group input[type="text"], .field-group input[type="date"], .field-group input[type="number"], .field-group textarea, .field-group select {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+    font-size: 16px; font-family: inherit; background: #fff; color: var(--text);
+  }
+  .field-group textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
+  .preview-wrap { padding: 12px 14px 14px; background: #fffdf9; }
+  .prompt-preview {
+    margin: 0; padding: 14px 16px; background: #f7f1e6; border: 1px solid #eadfcb; border-radius: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; line-height: 1.65;
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; color: #1c2434; max-height: 340px; overflow-y: auto;
+  }
+  .filled-val { background: var(--gold-soft); color: var(--navy-dark); font-weight: 700; padding: 0 3px; border-radius: 3px; border-bottom: 1.5px solid var(--gold); }
+  .empty-val { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 0 3px; border-radius: 3px; }
+  .copy-bar { margin-top: 10px; display: flex; gap: 8px; }
+  .btn-copy {
+    flex: 1; background: var(--gold); color: var(--navy-dark); border: none; padding: 12px 16px; border-radius: 12px;
+    font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  }
+  .btn-copy:hover { background: #ffc85c; }
+  .btn-copy:focus-visible { outline: 3px solid rgba(18, 40, 87, 0.35); outline-offset: 2px; }
+  .btn-copy.copied { background: var(--green); color: #fff; }
+  #toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+    background: var(--navy-dark); color: #fff; padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    transition: transform 0.25s ease; z-index: 999; pointer-events: none; white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  header { padding-left: 0; padding-right: 0; }
+  .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
+  main { padding-left: 16px; padding-right: 16px; }
+  .brand-badge { max-width: 100%; white-space: normal; line-height: 1.35; }
+  .nav-pills { flex-wrap: wrap; overflow: visible; }
+  .nav-pill { white-space: normal; }
+  details.hub-card, details.ref-card, .phase-card { scroll-margin-top: 200px; }
+  details.hub-card > summary, details.ref-card > summary { flex-wrap: wrap; align-items: flex-start; }
+  .summary-left, .phase-title-wrap { flex: 1 1 220px; min-width: 0; }
+  .summary-right { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+  .phase-title-wrap { flex-wrap: wrap; }
+  .phase-header h2, .ref-title { min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+  .phase-meta { white-space: normal; }
+  details.chk-group > summary { gap: 8px; flex-wrap: wrap; }
+  .inputs-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); }
+  .colab-banner-text { min-width: min(100%, 220px); }
+  .btn-copy { white-space: normal; text-align: center; line-height: 1.3; }
+  #toast { max-width: calc(100vw - 28px); white-space: normal; text-align: center; }
+  .session-card input, .session-card select, .field-group input[type="text"], .field-group input[type="date"], .field-group input[type="number"], .field-group textarea, .field-group select { font-size: 16px; }
+  @media (max-width: 700px) {
+    .nav-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 8px; }
+    .nav-pills::-webkit-scrollbar { display: block; height: 4px; }
+    .nav-pill { white-space: nowrap; }
+    details.hub-card, details.ref-card, .phase-card { scroll-margin-top: 284px; }
+    .summary-right { width: 100%; justify-content: flex-end; }
+    .header-actions { width: 100%; }
+  }
+
+    /* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; 16:9 Long-Form &bull; Seamless Flow v1</span>
+        <h1 id="mainTitle">Long-Form 16:9 Cheat Sheet (3.5&ndash;4 min)</h1>
+      </div>
+      <div class="header-actions">
+        <a class="btn-hdr" href="./index.html">&larr; Hub</a>
+        <a class="btn-hdr" id="funnelNavBtn" href="./shorts-funnel.html">Funnel &rarr;</a>
+        <button class="btn-hdr gold-btn" onclick="openChecklistHub()">&#9745; Checklist</button>
+        <button class="btn-hdr" onclick="resetForNewEpisode()">&#8635; New Long-Form</button>
+      </div>
+    </div>
+    <button type="button" class="progress-wrap" onclick="openChecklistHub()" title="Tap to open/close grouped checklist" aria-label="Tap to open/close grouped checklist">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0/16 (0%)</div>
+    </button>
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Progress</a>
+      <a class="nav-pill" href="#phase0">0. Kit &amp; Beat-First</a>
+      <a class="nav-pill" href="#phase1">1. Audit &amp; Arc</a>
+      <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
+      <a class="nav-pill" href="#phase3">3. beats_plan &amp; 16:9 Visuals</a>
+      <a class="nav-pill" href="#phase4">4. episode_16x9 &amp; Colab</a>
+      <a class="nav-pill" href="#phase5">5. Thumb &amp; SEO</a>
+      <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
+      <a class="nav-pill" href="#publish-workflow">Publish</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="session-card">
+    <div class="session-title">Active Long-Form Session (Auto-Syncs Target Duration, Folder Name &amp; Prompts Across Phases 1&ndash;6)</div>
+    <div class="session-grid">
+      <div><label for="global_lf_id">Long-Form ID</label><input type="text" id="global_lf_id" data-sync="lf_id" placeholder="e.g., LF03"></div>
+      <div><label for="global_topic">Approved Topic / Title</label><input type="text" id="global_topic" data-sync="topic" placeholder="e.g., How the Fresnel Lens Saved Thousands of Ships"></div>
+      <div>
+        <label for="global_pillar">Channel Pillar</label>
+        <select id="global_pillar" data-sync="pillar">
+          <option value="History & Hidden Stories">History &amp; Hidden Stories</option>
+          <option value="Curiosity, Facts & Mysteries">Curiosity, Facts &amp; Mysteries</option>
+          <option value="Interesting Short Stories" disabled>Interesting Short Stories — HOLD (Pillar 3 disabled)</option>
+        </select>
+      </div>
+      <div>
+        <label for="global_dur_preset">Target Video Duration</label>
+        <select id="global_dur_preset" data-sync="dur_preset">
+          <option value="6_9" selected>6&ndash;9 min &mdash; Documentary (~900&ndash;1,300w, default)</option>
+          <option value="3.5_4">3.5&ndash;4 min &mdash; Optional Tight Episode (~540w)</option>
+          <option value="5_7">5&ndash;7 min &mdash; Mini-Doc (~850w)</option>
+          <option value="8_10">8&ndash;10.5 min &mdash; 3-Ch Doc (~1,350w)</option>
+          <option value="10_12">10&ndash;12 min &mdash; Deep Dive (~1,600w)</option>
+          <option value="custom">Custom Duration (Minutes)...</option>
+        </select>
+      </div>
+    </div>
+    <div class="custom-dur-row" id="customDurRow">
+      <div><label for="global_custom_min">Custom Target Minutes</label><input type="number" id="global_custom_min" data-sync="custom_min" min="2" max="30" step="0.5" placeholder="e.g., 4.5"></div>
+      <div><label for="global_custom_arc">Custom Structure / Chapters (Optional)</label><input type="text" id="global_custom_arc" data-sync="custom_arc" placeholder="e.g., Single focused story with 2 twist beats"></div>
+    </div>
+    <div class="dur-summary-pill" id="durSummaryPill"></div>
+  </section>
+
+  <details class="hub-card" id="checklistHub">
+    <summary>
+      <span class="summary-left">&#9745; Long-Form Production Checklist <span class="grp-count" id="hubTotalBadge">0/16 Done</span></span>
+      <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">&#9660;</span></span>
+    </summary>
+    <div class="hub-body">
+      <details class="chk-group" data-group="g1">
+        <summary><span>Phase 1 &mdash; Topic Audit &amp; Duration-Matched Blueprint</span><span class="grp-count" id="cnt_g1">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Topic passed <strong>100-Point Audit (&ge;80)</strong>, Evidence Level A/B, and Anti-Repeat check against Notebook &amp; registry.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text" id="chk_p1_2_txt">Locked <strong>Duration-Matched Story Arc</strong> with zero padding and immediate Cold Hook.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g2">
+        <summary><span>Phase 2 &mdash; Retention Script, Fact-Check &amp; Riko Voice</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text" id="chk_p2_1_txt">Generated duration-matched retention script &amp; scaffolded Drive folder via <code>base/scripts/scaffold_episode.py --format lf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Completed Step 3B Fact-Check (Level A/B sources verified; zero unverified claims).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Wrote locked <code>script.txt</code>, ran <code>base/colab_riko_tts.ipynb</code>, listened, and Approved one full-script <code>{ID}_Narration_vN_APPROVED.wav</code> with matching <code>meta.json</code> duration.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g3">
+        <summary><span>Phase 3 &mdash; Beat-First <code>beats_plan.json</code>, Cast-Continuity Flow Stills &amp; Hero Clips</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text" id="chk_p3_1_txt">Mapped one still per narration scene change (dwell comfort ~6.5&ndash;8.5s), <strong>overwrote</strong> scaffold stub <code>beats_plan.json</code> on Drive (<code>cast_continuity_v1</code>; non-empty <code>beats</code>; never <code>[]</code>) + generated clean <strong>16:9</strong> 2D stills (keyframes first, then fills).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text" id="chk_p3_2_txt">Hero Img2Vid stays OFF unless explicitly requested.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Uploaded all 16:9 stills/clips into <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g4">
+        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; LongForm Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed Gemini <strong>overwrote</strong> <code>episode_16x9.json</code> on Drive from a non-empty <code>beats_plan.json</code> (with <code>narration</code> anchors; non-empty shots; do not only print JSON in chat).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) to verify 0 missing files &amp; narration anchors before rendering.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> &rarr; exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified -16 LUFS audio balance, clean corners, and smooth 0.4&ndash;0.6s Fade to Black.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g5">
+        <summary><span>Phase 5 &mdash; 16:9 CTR Thumbnail, SEO &amp; Funnel Save</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR 16:9 Thumbnail (1280&times;720, bottom-right clear, Wonder Fig 1A+1B Facial Hair Lock, Costume Override &amp; Prop Lock).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Generated &amp; saved Funnel suggestions to <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code> &amp; uploaded to YouTube Studio (Education/None, Made for Kids = No).</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g6">
+        <summary><span>Phase 6 &mdash; Registry Logging &amp; Maintenance</span><span class="grp-count" id="cnt_g6">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p6_1" data-grp="g6"><span class="check-text">Ran <strong>YouTube Publish Colab</strong> (private upload auto Mark Published), then pasted the tracker prompt.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_2" data-grp="g6"><span class="check-text">Ran <strong>Prompt 6</strong> so Gemini logs episode in <strong>Wonder And More</strong> Notebook &amp; sets 48h/7d/28d checkpoints.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g0">
+        <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/longform_assembler/shared_audio/bgm/</code>.</span></label>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details class="ref-card" id="phase0">
+    <summary>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 0</span><span class="ref-title">Beat-Calibrated 16:9 Presets &amp; Shared Drive Config</span></div>
+      <span class="summary-right"><span class="phase-meta">Specs</span> <span class="chevron">&#9660;</span></span>
+    </summary>
+    <div class="ref-body">
+      <div class="att-table-wrap">
+        <table class="att-table">
+          <thead><tr><th>Duration Preset</th><th>Words (~145 WPM)</th><th>16:9 stills from narration scene changes</th><th>Best Use Case</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3.5&ndash;4.0 min</strong></td><td>~500&ndash;580w (Single-Pass Riko)</td><td>One still per narration scene change (~6.5&ndash;8.5s dwell comfort; not a shot quota) + 2&ndash;3 Hero</td><td>Fast turnaround, high % viewed (50&ndash;60%+), rapid Browse CTR testing, &amp; feeds funnel Shorts.</td></tr>
+            <tr><td><strong>5.0&ndash;7.0 min</strong></td><td>~725&ndash;1,000w (1 Riko WAV)</td><td>One still per narration scene change (~6.5&ndash;8.5s dwell comfort; not a shot quota) + 3&ndash;4 Hero</td><td>Focused 2-Chapter mini-documentary with deeper mechanism/context.</td></tr>
+            <tr><td><strong>8.0&ndash;10.5 min</strong></td><td>~1,150&ndash;1,550w (1 Riko WAV)</td><td>One still per narration scene change (~6.5&ndash;8.5s dwell comfort; not a shot quota) + 4&ndash;6 Hero</td><td>Full 3-Chapter flagship documentary; unlocks mid-roll ads (8+ min).</td></tr>
+            <tr><td><strong>10.0&ndash;12.0 min</strong></td><td>~1,450&ndash;1,750w (1 Riko WAV)</td><td>One still per narration scene change (~6.5&ndash;8.5s dwell comfort; not a shot quota) + 5&ndash;6 Hero</td><td>Deep-dive investigative documentary with 3&ndash;4 chapters.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="steps-card">
+        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON)</h4>
+        <pre class="tree-box">Wonder And More/
+├── <span class="hl">base/</span>
+│   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; unified registry
+│   ├── <span class="hl">config.json</span> &larr; Edit once here (or via Colab Cell 2) for Long-Form, Shorts &amp; Funnels
+│   ├── <span class="hl">scripts/shared.py</span> &larr; Shared Static Fredoka Bold (700) font, captions &amp; Whisper engine
+│   ├── <span class="hl">scripts/scaffold_episode.py</span> &amp; <span class="hl">scripts/parse_funnel_suggestions.py</span> &larr; CLI scaffolder &amp; funnel manifest validator
+│   ├── <span class="hl">docs/</span> &larr; readme, handover, master guide, skills_and_sop
+│   ├── <span class="hl">colab_longform.ipynb</span> &larr; 16:9 Long-Form Colab Runner
+│   ├── references/
+│   │   ├── figure_1a, figure_1b, figure_2 pack (2/2b/2c/2d), figure_3
+│   │   └── <span class="hl">fredoka_bold.ttf</span> &larr; Auto-cached static 700-weight font (Chapter Cards + Captions)
+│   └── longform_assembler/
+│       ├── <span class="hl">assemble_longform.py</span> &larr; 16:9 engine (1920&times;1080 @ 30fps — seamless chapter splits + registry)
+│       ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
+│       ├── shared_audio/bgm/ &larr; Copyright-safe documentary BGM tracks
+│       └── logs/ &larr; longform_production_log.csv &amp; longform_registry.json
+├── <span class="hl">episodes/long_form/</span>
+│   └── <span class="hl">&lt;LF_FOLDER&gt;/</span>
+│       ├── beats_plan.json + episode_16x9.json + assets/ &rarr; outputs/*_16x9_FINAL.mp4, .srt, _CHAPTERS.txt
+│       └── <span class="hl">funnel_shorts/</span> &larr; <span class="hl">funnels.json</span> + Nested 9:16 Funnel Shorts (&lt;LF_ID&gt;_FN01/, &lt;LF_ID&gt;_FN02/)
+└── archive/&lt;subfolder&gt;/ &larr; Centralized Archive root (separate from base/ and episodes/)</pre>
+      </div>
+    </div>
+  </details>
+
+  <section class="phase-card" id="phase1">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 1</span><h2>Duration-Matched Topic Discovery &amp; Blueprint</h2></div>
+      <span class="phase-meta" id="meta_p1">100-Point Audit &bull; 3.5&ndash;4 min Arc</span>
+    </div>
+    <div class="phase-body">
+      <div class="prompt-box highlight-new" id="box_p1a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> <span id="lbl_p1a">Discover &amp; Audit 5 Long-Form Concepts (Duration-Configured)</span></div>
+          <span class="prompt-where">Gemini + Notebook open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <label for="p1a_dur_preset">Target Video Duration <span class="sync-badge">Synced</span></label>
+              <select id="p1a_dur_preset" data-sync="dur_preset">
+                <option value="6_9" selected>6&ndash;9 min &mdash; Documentary (~900&ndash;1,300w, default)</option>
+          <option value="3.5_4">3.5&ndash;4 min &mdash; Optional Tight Episode (~540w)</option>
+                <option value="5_7">5&ndash;7 min &mdash; Mini-Doc (~850w)</option>
+                <option value="8_10">8&ndash;10.5 min &mdash; 3-Ch Doc (~1,350w)</option>
+                <option value="10_12">10&ndash;12 min &mdash; Deep Dive (~1,600w)</option>
+                <option value="custom">Custom Duration (Minutes)...</option>
+              </select>
+            </div>
+            <div class="field-group"><div class="field-label-row"><label for="p1a_theme">Theme / Focus (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p1a_theme')">Clear</button></div><input type="text" id="p1a_theme" data-field="p1a_theme" placeholder="Default: India + Global Ingenuity / Espionage / Engineering"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p1a_avoid">Extra Topics to Avoid</label><button type="button" class="mini-btn" onclick="clearField('p1a_avoid')">Clear</button></div><input type="text" id="p1a_avoid" data-field="p1a_avoid" placeholder="Default: None beyond Notebook Tracker &amp; Interesting Facts Log"></div>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p1a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p1a', this)">&#128203; Copy Full Prompt 1A</button></div></div>
+      </div>
+
+      <div class="prompt-box" id="box_p1b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> <span id="lbl_p1b">Audit My Own Topic &amp; Build Duration-Matched Blueprint</span></div>
+          <span class="prompt-where">Gemini + Notebook open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="field-group">
+            <div class="field-label-row"><label for="p1b_idea">Your Documentary Topic / Hook Story</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('p1b_idea')">Paste</button><button type="button" class="mini-btn" onclick="clearField('p1b_idea')">Clear</button></div></div>
+            <textarea id="p1b_idea" data-field="p1b_idea" placeholder="e.g., The Fresnel Lens — How Stacked Glass Prisms Replaced Bonfires at Sea..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p1b"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p1b', this)">&#128203; Copy Full Prompt 1B</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phase2">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 2</span><h2>Retention Script, Fact-Check, Scaffold Drive Folder &amp; Riko TTS</h2></div>
+      <p class="hook-check-line" style="margin:10px 16px 0">FOLDER WRITE LOCK: Prompt 2A must create <code>episodes/long_form/&lt;FOLDER&gt;/</code> via <code>scaffold_episode.py</code> and write <code>script.txt</code> on Drive. Chat-only scripts/JSON are incomplete.</p>
+      <span class="phase-meta" id="meta_p2">~500&ndash;580w &bull; Single-Pass Riko TTS</span>
+    </div>
+    <div class="phase-body">
+      <div class="hook-check-line" id="p2_callout"><strong>&#127919; Pacing Rule:</strong> Match script depth directly to your configured target duration &mdash; zero filler lead-ins and zero artificial stretching.</div>
+      <div class="prompt-box highlight-new" id="box_p2a">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> <span id="lbl_p2a">Write Retention Script, Fact-Check &amp; Scaffold Drive Folder</span></div><span class="prompt-where">Paste in your AI assistant (Auto-scaffolds Drive folder)</span></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p2a_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p2a_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p2a_folder">Drive Episode Folder <span class="sync-badge">Auto</span></label><button type="button" class="mini-btn" onclick="clearField('p2a_folder')">Auto</button></div><input type="text" id="p2a_folder" data-sync="folder" placeholder="Auto-derived from ID + Topic"></div>
+            <div class="field-group">
+              <label for="p2a_dur_preset">Target Duration <span class="sync-badge">Synced</span></label>
+              <select id="p2a_dur_preset" data-sync="dur_preset">
+                <option value="6_9" selected>6&ndash;9 min &mdash; Documentary (~900&ndash;1,300w, default)</option>
+          <option value="3.5_4">3.5&ndash;4 min &mdash; Optional Tight Episode (~540w)</option>
+                <option value="5_7">5&ndash;7 min &mdash; Mini-Doc (~850w)</option>
+                <option value="8_10">8&ndash;10.5 min &mdash; 3-Ch Doc (~1,350w)</option>
+                <option value="10_12">10&ndash;12 min &mdash; Deep Dive (~1,600w)</option>
+                <option value="custom">Custom Duration (Minutes)...</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group"><div class="field-label-row"><label for="p2a_topic">Approved Topic / Title <span class="sync-badge">Synced</span></label><button type="button" class="mini-btn" onclick="pasteInto('p2a_topic')">Paste</button></div><input type="text" id="p2a_topic" data-sync="topic" placeholder="Paste approved topic here..."></div>
+          <div class="field-group"><div class="field-label-row"><label for="p2a_notes">Outline / Angle Notes (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p2a_notes')">Clear</button></div><textarea id="p2a_notes" data-field="p2a_notes" placeholder="Paste outline beats or specific facts/guardrails to emphasize..."></textarea></div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p2a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p2a', this)">&#128203; Copy Full Prompt 2A</button></div></div>
+      </div>
+
+      <div class="prompt-box" id="box_p2b">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 2B</span> Locked Riko Style Prompt (One Full-Script WAV)</div><span class="prompt-where"><code>base/colab_riko_tts.ipynb</code> / <code>config.json</code> <code>riko_tts.style_prompt</code> (Temp 0.3)</span></div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p2b"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p2b', this)">&#128203; Copy Riko Style Prompt</button></div></div>
+      </div>
+
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong id="rikoColabTitle">&#127908; Riko TTS Colab</strong>
+          Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
+        </div>
+        <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phase3">
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Beat-First <code>beats_plan.json</code>, 16:9 Storyboard &amp; Flow Prompts</h2></div><span class="phase-meta" id="meta_p3">1920&times;1080 &bull; Beat-Calibrated (~6.5&ndash;8.5s Dwell Comfort)</span></div>
+    <div class="phase-body">
+      <div class="prompt-box highlight-new" id="box_p3a">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 3A</span> Generate <code>beats_plan.json</code>, 16:9 Storyboard &amp; Cast-Continuity Flow Prompts</div><span class="prompt-where">Paste in your AI assistant (Run per Chapter or Full Episode)</span></div>
+        <div class="att-strip">
+          <strong>Verify on Drive first:</strong> <code>script.txt</code>, approved <code>&lt;ID&gt;_Narration_vN_APPROVED.wav</code>, matching <code>meta.json</code> duration, and the draft sidecar for a new Gate 5 take. If <code>script.txt</code> is missing or empty, <strong>stop</strong> and name the missing file — do not write script from this later prompt. If Generate hit an API limit, Import the uploaded WAV in the Riko Colab, listen, and Approve. Do not rename a random download straight to the approved filename.
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p3a_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p3a_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><label for="p3a_dur">Locked Audio Duration <span class="sync-badge">Synced</span></label><input type="text" id="p3a_dur" data-sync="dur" placeholder="e.g., 3:48"></div>
+            <div class="field-group">
+              <label for="p3a_scope">Generation Scope</label>
+              <select id="p3a_scope" data-field="p3a_scope">
+                <option value="Full Episode (All Chapters in 1 Pass)">Full Episode (All Chapters in 1 Pass)</option>
+                <option value="Chapter 1 + Cold Hook">Chapter 1 + Cold Hook</option>
+                <option value="Chapter 2 (by narration chapters)">Chapter 2 (by narration chapters)</option>
+                <option value="Chapter 3 + Climax + Outro">Chapter 3 + Climax + Outro</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-item"><input type="checkbox" id="p3a_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <div class="field-group"><div class="field-label-row"><label for="p3a_script">Locked Script / Chapter Text <span class="sync-badge">Synced</span></label><button type="button" class="mini-btn" onclick="pasteInto('p3a_script')">Paste</button></div><textarea id="p3a_script" data-sync="script" placeholder="Paste the locked script or current chapter text..."></textarea></div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p3a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3a', this)">&#128203; Copy Full Prompt 3A (beats_plan.json + Flow)</button></div></div>
+      </div>
+
+      <div class="prompt-box" id="box_p3b">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 3B</span> 16:9 Hero Img2Vid Animation Lock Line (For Hook &amp; Twists)</div><span class="prompt-where">Google Flow &rarr; Video &rarr; Frames (16:9, 4s/6s)</span></div>
+        <div class="inputs-panel">
+          <div class="field-group"><div class="field-label-row"><label for="p3b_motion">Subtle Documentary Motion + Camera Move</label><button type="button" class="mini-btn" onclick="clearField('p3b_motion')">Clear</button></div><input type="text" id="p3b_motion" data-field="p3b_motion" placeholder="e.g., Slow cinematic push-in as mist drifts over the river border and flags sway gently."></div>
+          <div class="field-group"><div class="field-label-row"><label for="p3b_file">Target Filename</label><button type="button" class="mini-btn" onclick="clearField('p3b_file')">Clear</button></div><input type="text" id="p3b_file" data-field="p3b_file" placeholder="e.g., LF02_SH01_16x9_Wonder_Hook_APPROVED.png"></div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p3b"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3b', this)">&#128203; Copy Full Prompt 3B</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phase4">
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode_16x9.json</code> &amp; LongForm Auto-Assembly</h2></div><span class="phase-meta">1920&times;1080 HD &bull; beats_plan.json &rarr; episode_16x9.json</span></div>
+    <div class="phase-body">
+      <div class="steps-card">
+        <h4>Step-by-Step: Two-Stage JSON &amp; Long-Form Colab Render</h4>
+        <ol class="steps-list">
+          <li><strong>Upload Assets &amp; Compile JSON:</strong> Verify <code>script.txt</code>, the approved WAV, and matching <code>meta.json</code> duration, confirm the approved WAV and all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero <code>.mp4</code> clips) are inside <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
+          <li><strong>Preflight Audit (Cell 3):</strong> Only after Prompt 4A — open <strong>Long-Form Colab</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
+          <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>.</li>
+          <li><strong>Collect Outputs:</strong> Colab exports <code>outputs/&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>outputs/&lt;LF_ID&gt;_SUBTITLES.srt</code>, <code>outputs/&lt;LF_ID&gt;_CHAPTERS.txt</code>, and <code>outputs/&lt;LF_ID&gt;_meta.json</code>, and upserts root <code>production_registry.json</code> + <code>logs/</code>.</li>
+        </ol>
+      </div>
+
+      <div class="prompt-box highlight-new" id="box_p4a">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode_16x9.json</code> for Long-Form Colab</div><span class="prompt-where">Paste in your AI assistant &rarr; Auto-Uploads to Drive</span></div>
+        <div class="att-strip">
+          <strong>Verify on Drive first:</strong> <code>script.txt</code>, approved <code>&lt;ID&gt;_Narration_vN_APPROVED.wav</code>, matching <code>meta.json</code> duration, and the draft sidecar for a new Gate 5 take. If <code>script.txt</code> is missing or empty, <strong>stop</strong> and name the missing file — do not write script from this later prompt. If Generate hit an API limit, Import the uploaded WAV in the Riko Colab, listen, and Approve. Do not rename a random download straight to the approved filename.
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p4a_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p4a_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><label for="p4a_dur">Total Audio Duration <span class="sync-badge">Synced</span></label><input type="text" id="p4a_dur" data-sync="dur" placeholder="e.g., 3:48"></div>
+            <div class="field-group"><label for="p4a_folder">Drive Episode Folder <span class="sync-badge">Auto</span></label><input type="text" id="p4a_folder" data-sync="folder" placeholder="Auto-derived"></div>
+          </div>
+          <div class="inputs-row">
+            <div class="field-group"><label for="p4a_chapters">Chapter / Section Titles (Optional for 3.5&ndash;4m)</label><input type="text" id="p4a_chapters" data-field="p4a_chapters" placeholder="Leave blank for single-arc 3.5–4m, or comma-separated chapters"></div>
+            <div class="field-group"><label for="p4a_bgm">BGM Track Name (Optional)</label><input type="text" id="p4a_bgm" data-field="p4a_bgm" placeholder="Leave blank for auto: longform_doc_bed.mp3 in base/shared_audio/bgm/"></div>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p4a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p4a', this)">&#128203; Copy Full Prompt 4A (episode_16x9.json)</button></div></div>
+      </div>
+
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Long-Form Colab (Shared Config + Seamless Chapter Splits + Registry)</strong>
+          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions, &amp; root <code>production_registry.json</code> upsert.
+        </div>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phase5">
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 5</span><h2>16:9 High-CTR Thumbnail (5A) &amp; Long-Form SEO + Funnel Save (5B)</h2></div><span class="phase-meta">1280&times;720 Browse CTR &bull; Saves funnels.json &amp; funnel_shorts/</span></div>
+    <div class="phase-body">
+      <div class="prompt-box highlight-new" id="box_p5a">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 5A</span> Google Flow 16:9 High-CTR Thumbnail (Wonder + Visual Paradox)</div><span class="prompt-where">Gemini &rarr; Paste in Google Flow Agent mode (16:9)</span></div>
+        <div class="att-strip" id="att_strip_5a"></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p5a_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p5a_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group">
+              <label for="p5a_mode">Branding Mode</label>
+              <select id="p5a_mode" data-field="p5a_mode">
+                <option value="Full Branded 16:9 High-CTR (Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen)">Full Branded 16:9 (Fig 1A + 1B + 3)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="p5a_stickmen">Include Stickmen?</label>
+              <select id="p5a_stickmen" data-field="p5a_stickmen">
+                <option value="Yes — include simple Stickmen (Figure 2 pack: figure_2 + 2b + 2c)">Yes &mdash; Include Stickmen (Fig 2 pack)</option>
+                <option value="No stickmen needed (Wonder + dramatic scene only)">No Stickmen (Wonder + Scene)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group"><label for="p5a_headline">2&ndash;4 Word Oversized Thumbnail Punch Headline (Distinct from Title)</label><input type="text" id="p5a_headline" data-field="p5a_headline" placeholder="e.g., 2 COUNTRIES, 1 ISLAND"></div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p5a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p5a', this)">&#128203; Copy Full 16:9 Thumbnail Prompt 5A</button></div></div>
+      </div>
+
+      <div class="prompt-box highlight-new" id="box_p5b">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Long-Form SEO Package + Auto-Save Funnel Suggestions to Drive &amp; Notebook</div><span class="prompt-where">Paste in your AI assistant (Saves episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json)</span></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p5b_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p5b_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><label for="p5b_topic">Approved Topic <span class="sync-badge">Synced</span></label><input type="text" id="p5b_topic" data-sync="topic" placeholder="Auto-filled"></div>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p5b"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p5b', this)">&#128203; Copy Full Publishing Prompt 5B</button></div></div>
+      </div>
+
+      <div class="prompt-box highlight-new" id="box_p5c">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 5C</span> Finalize outputs/publish_package.json</div><span class="prompt-where">Paste in your AI assistant after Prompt 5B</span></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p5c_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p5c_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><label for="p5c_topic">Approved Topic <span class="sync-badge">Synced</span></label><input type="text" id="p5c_topic" data-sync="topic" placeholder="Auto-filled"></div>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p5c"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p5c', this)">&#128203; Copy Finalize Prompt 5C</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="phase6">
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Production Registry &amp; Notebook Tracker Sync</h2></div><span class="phase-meta">production_registry.json + Notebook Sync</span></div>
+    <div class="phase-body">
+      <div class="prompt-box" id="box_p6">
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Long-Form Video to Registry &amp; Notebook Tracker</div><span class="prompt-where">Gemini + Notebook open</span></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p6_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p6_lf_id" data-sync="lf_id" placeholder="LF03"></div>
+            <div class="field-group"><label for="p6_date">Publish Date</label><input type="date" id="p6_date" data-field="p6_date"></div>
+            <div class="field-group"><label for="p6_dur">Final Runtime <span class="sync-badge">Synced</span></label><input type="text" id="p6_dur" data-sync="dur" placeholder="e.g., 3:48"></div>
+          </div>
+          <div class="inputs-row">
+            <div class="field-group"><label for="p6_title">Published YouTube Title</label><input type="text" id="p6_title" data-field="p6_title" placeholder="Paste live YouTube title..."></div>
+            <div class="field-group"><label for="p6_url">Live YouTube URL</label><input type="text" id="p6_url" data-field="p6_url" placeholder="https://www.youtube.com/watch?v=..."></div>
+          </div>
+        </div>
+        <div class="preview-wrap"><pre class="prompt-preview" id="preview_p6"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p6', this)">&#128203; Copy Full Prompt 6</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase-card" id="publish-workflow">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PUBLISH</span><h2>Publish package, private upload, and Mark Published</h2></div>
+      <span class="phase-meta">outputs/publish_package.json &bull; schema 1.0</span>
+    </div>
+    <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong id="publishColabTitle">YouTube Publish Colab</strong>
+          Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
+        </div>
+        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+      </div>
+      <ol>
+        <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
+        <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, clears matching <code>active_workstreams</code>, and prints the Notebook tracker prompt. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+
+        <li>Paste the tracker prompt into your AI assistant and sync the Wonder And More Notebook.</li>
+      </ol>
+      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Unknown names fall back to the alternating zoom.</p>
+      <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
+
+<script>
+const STORAGE_KEY = 'wm_longform_v1_10_state';
+const VERSIONS_PATHS = ['./versions.json'];
+let loadedVersions = null;
+
+async function loadVersionsFromJson() {
+  for (const p of VERSIONS_PATHS) {
+    try {
+      const res = await fetch(p, { cache: 'no-store' });
+      if (res.ok) {
+        loadedVersions = await res.json();
+        const hub = loadedVersions.github_pages_hub || {};
+        const colabs = loadedVersions.colabs || {};
+        const vStr = hub['longform.html'] ? `v${hub['longform.html']}` : 'Seamless Flow v1';
+        const colabObj = colabs.longform_16x9 || {};
+        const colabStr = colabObj.version ? `Colab v${colabObj.version}` : 'Colab';
+        const fnStr = hub['shorts-funnel.html'] ? `Funnel v${hub['shorts-funnel.html']} \u2192` : 'Funnel \u2192';
+
+        document.title = `Wonder & More — Long-Form 16:9 Cheat Sheet (${vStr} • Beat-First + ${colabStr})`;
+        const hb = document.getElementById('hdrBadge');
+        if (hb) hb.textContent = `Wonder & More • 16:9 Long-Form ${vStr} • Beat-First + ${colabStr}`;
+        const fnb = document.getElementById('funnelNavBtn');
+        if (fnb) fnb.textContent = fnStr;
+        const bt = document.getElementById('colabBannerTitle');
+        if (bt) bt.textContent = `\ud83d\ude80 After Prompt 4A \u2014 Long-Form ${colabStr} (Shared Config + Seamless Chapter Splits + Registry)`;
+        const bb = document.getElementById('colabBannerBtn');
+        if (bb) {
+          if (colabObj.url) bb.href = colabObj.url;
+          bb.textContent = `\u25b6 Open Long-Form ${colabStr}`;
+        }
+        const riko = colabs.riko_tts || {};
+        const rb = document.getElementById('rikoColabBtn');
+        if (rb) {
+          if (riko.url) rb.href = riko.url;
+          rb.textContent = `\u25b6 Open Riko TTS Colab${riko.version ? ' v' + riko.version : ''}`;
+        }
+        const rt = document.getElementById('rikoColabTitle');
+        if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
+        const pub = colabs.youtube_publish || {};
+        const pb = document.getElementById('publishColabBtn');
+        if (pb) {
+          if (pub.url) pb.href = pub.url;
+          pb.textContent = `\u25b6 Open Publish Colab${pub.version ? ' v' + pub.version : ''}`;
+        }
+        const pt = document.getElementById('publishColabTitle');
+        if (pt && pub.version) pt.textContent = `YouTube Publish Colab v${pub.version}`;
+        return loadedVersions;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
+
+const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
+- Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
+- Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
+- If the episode folder is missing, run the exact scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
+- If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
+const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
+- Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
+- Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
+- If the episode folder is missing, run the exact <code>scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
+- If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
+
+const FLOW_2D_LOCK_16X9 = `Smooth 16:9 2D storybook-documentary animation. Preserve the exact hand-drawn line art, flat shading, and Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette of the start frame. Restrained cinematic motion only—no morphing, no style shift, no on-screen text, no music.`;
+function agentOrganizeFooterRaw(filename) {
+  return `---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${filename}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`;
+}
+function agentOrganizeFooterHtml(filenameHtml) {
+  return `---<br>AGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):<br>After this image is generated, rename that new asset to exactly:<br>${filenameHtml}<br>Character-for-character. No prefixes/suffixes. Do not regenerate to rename.`;
+}
+
+const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (figure_1a_wonder_master_sheet.png) and face close-up reference (figure_1b_wonder_face_closeup.png) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
+FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder & More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
+PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
+Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
+
+const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
+
+const ANTI_REPEAT_RULE = `Cross-check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json (both records and active_workstreams) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps recorded in the Wonder And More Notebook and base/production_registry.json (records and active_workstreams), including every published QF ID and in-flight workstreams.`;
+
+const DURATION_PRESETS = {
+  '6_9': {
+    shortLabel: '6–9 min', label: '6.0–9.0 minutes', words: '~900–1,300 spoken words at ~145 WPM', wordsShort: '~900–1,300w',
+    stills: 'Scene changes in the narration (mix 1–2+ public-domain archival visuals)', audioPasses: '1 Riko WAV (chapter splits in assemble_longform.py)', arcType: '2–3 Chapter Hidden Engineering Documentary Arc', hookWindow: '0:00–0:20',
+    discoveryRule: 'Search-intent title answering the exact question viewers type. Must sustain 6.0–9.0 minutes (~900–1,300 spoken words) with zero padding and archival proof.',
+    auditArc: 'Hidden Engineering Doc Arc (Archival Cold Hook 0:00–0:20 → Chapter 1 → Earned Subscribe Trigger ~3:00 → Chapter 2 Mechanism & Cutaway → Payoff & Perspective Shift)',
+    scriptArch: `- 0:00–0:20 (Archival Cold Hook): Start directly inside the engineering problem with real primary-source proof. Zero slow intro.
+- Chapter 1 (~0:20–3:15): Setup + Constraint + Historical Attempt + 1-sentence EARNED SUBSCRIBE TRIGGER naming "Wonder and More".
+- Chapter 2 (~3:15–6:30): Deep Mechanism + Archival/Cutaway Proof + Real-World Payoff.
+- Closer (~6:30–8:30): Legacy + crisp closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: '1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write locked script to script.txt and Approve one full-script WAV. Spell "Wonder and More" without "&".',
+    storyboardPacing: 'One 16:9 still per narration scene change (include real public-domain archival scans/patents/schematics for key proof shots). Dwell comfort ~6.5–8.5s; round(D/7.5) is a check only. Img2Vid OFF by default.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py snaps chapter audio splits cleanly.',
+    funnelCount: '1–2 optional Funnel Short extracts (35–45s)',
+    p2Callout: '<strong>&#127919; Weekend 6–9 Min Doc Rule:</strong> Pair a search-led title + uncluttered 16:9 thumb (target 4–5%+ CTR) with an archival cold open (target 40%+ APV).',
+    defaultScope: 'Full Episode (All Chapters in 1 Pass)', durPlaceholder: 'e.g., 7:30'
+  },
+  '3.5_4': {
+    shortLabel: '3.5–4 min', label: '3.5–4.0 minutes', words: '~500–580 spoken words at ~145 WPM', wordsShort: '~500–580w',
+    stills: 'Scene changes in the narration', audioPasses: '1 Riko WAV (chapter splits in assemble_longform.py)', arcType: 'Tight Single-Story / 2-Beat Episode Arc', hookWindow: '0:00–0:15',
+    discoveryRule: 'Must fit naturally into 3.5–4.0 minutes (~500–580 spoken words) as one punchy, self-contained story with ZERO artificial padding and ZERO rushed endings.',
+    auditArc: 'Tight Single-Episode Arc (Cold Hook 0:00–0:15 → Setup & Stakes → Re-Hook #1 → Deep Mechanism & 2D Cutaway → Re-Hook #2 / Twist + BGM Shift → Real-World Payoff → Perspective-Shift Closer & Spoken Outro)',
+    scriptArch: `- 0:00–0:15 (Immediate Visual Paradox Hook): High-stakes historical/scientific paradox. Zero filler ("In today's video...") and zero recap.
+- Beat 1 (~0:15–1:05): Setup, stakes, and Re-Hook #1.
+- Beat 2 (~1:05–2:15): Deep Mechanism & 2D Cutaway Diagram, peaking at Re-Hook #2.
+- Beat 3 (~2:15–3:55): Real-world payoff, perspective-shift reflection, and closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: '1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write the locked script to script.txt, generate one full-script WAV, listen, and Approve. Spell "Wonder and More" without "&", spell numbers naturally, zero stage directions, plus phonetic guide.',
+    storyboardPacing: 'One 16:9 still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/7.5). That formula is a dwell check only. Dwell comfort is ~6.5–8.5s; split a long scene only when the narration introduces a new visual idea. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Img2Vid OFF by default; only mark Hero Img2Vid shots if explicitly requested.',
+    chapterCardRule: 'For 3.5–4 min episodes, keep pacing fluid: chapter cards are optional (0–1 clean title card after the 0:15 Cold Hook, or 2–3 lightweight chapter markers in *_CHAPTERS.txt).',
+    funnelCount: '1–2 Funnel Short suggestions (35–45s)',
+    p2Callout: '<strong>&#127919; 3.5–4 Min Tight Episode Rule:</strong> Use one full-script Riko WAV (~500–580 words), open with a sharp 0:00–0:15 paradox hook, skip mid-video subscribe interruptions, and land the payoff cleanly before the spoken outro.',
+    defaultScope: 'Full Episode (All Chapters in 1 Pass)', durPlaceholder: 'e.g., 3:48'
+  },
+  '5_7': {
+    shortLabel: '5–7 min', label: '5.0–7.0 minutes', words: '~725–1,000 spoken words at ~145 WPM', wordsShort: '~725–1,000w',
+    stills: 'Scene changes in the narration', audioPasses: '1 Riko WAV (chapter splits in assemble_longform.py)', arcType: '2-Chapter Mini-Documentary Arc', hookWindow: '0:00–0:25',
+    discoveryRule: 'Must sustain 5.0–7.0 minutes (~725–1,000 spoken words) with a natural 2-Chapter mini-documentary arc and zero padding.',
+    auditArc: '2-Chapter Mini-Doc Arc (Cold Hook 0:00–0:25 → Chapter 1 → Earned 1-Sentence Subscribe Trigger ~3:00 → Chapter 2 → Perspective-Shift Finale)',
+    scriptArch: `- 0:00–0:25 (Cinematic Cold Hook): High-stakes paradox validating the thumbnail click. Zero filler.
+- Chapter 1 (~0:25–3:00): Setup + Complication + Twist + 1-sentence EARNED SUBSCRIBE TRIGGER naming "Wonder and More".
+- Chapter 2 (~3:00–6:15): Escalation + payoff + perspective-shift reflection + warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: '1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write the locked script to script.txt and Approve one full-script WAV. Spell "Wonder and More" without "&".',
+    storyboardPacing: 'One 16:9 still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/7.5). That formula is a dwell check only. Dwell comfort is ~6.5–8.5s. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Img2Vid OFF by default; only mark Hero Img2Vid shots if explicitly requested.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
+    p2Callout: '<strong>&#127919; 5–7 Min Mini-Doc Rule:</strong> Place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:00) when curiosity peaks, plus a warm closing CTA.',
+    defaultScope: 'Full Episode (All Chapters in 1 Pass)', durPlaceholder: 'e.g., 6:15'
+  },
+  '8_10': {
+    shortLabel: '8–10.5 min', label: '8.0–10.5 minutes', words: '~1,150–1,550 spoken words at ~145 WPM', wordsShort: '~1,150–1,550w',
+    stills: 'Scene changes in the narration', audioPasses: '1 Riko WAV (chapter splits in assemble_longform.py)', arcType: '3-Chapter Documentary Arc', hookWindow: '0:00–0:40',
+    discoveryRule: 'Must sustain 8.0–10.5 minutes (~1,150–1,550 spoken words) with a natural 3-Chapter documentary arc (mid-roll eligible) and zero padding.',
+    auditArc: '3-Chapter Documentary Arc (Cold Hook 0:00–0:40 → Chapter 1 → Earned Subscribe Trigger ~3:30 → Chapter 2 → Chapter 3 → Perspective-Shift Finale)',
+    scriptArch: `- 0:00–0:40 (Cinematic Cold Hook): High-stakes paradox.
+- Chapter 1 (~0:40–3:30): Setup + Complication + Twist + 1-sentence EARNED SUBSCRIBE TRIGGER naming "Wonder and More".
+- Chapter 2 (~3:30–6:30): Escalation + global/Indian connection.
+- Chapter 3 (~6:30–9:30): Climax, payoff, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: '1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write the locked script to script.txt and Approve one full-script WAV. Spell "Wonder and More" without "&".',
+    storyboardPacing: 'One 16:9 still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/7.5). That formula is a dwell check only. Dwell comfort is ~6.5–8.5s. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Img2Vid OFF by default; only mark Hero Img2Vid shots if explicitly requested.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
+    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1\'s climax (~3:15–3:45) when viewer trust peaks.',
+    defaultScope: 'Chapter 1 + Cold Hook', durPlaceholder: 'e.g., 9:24'
+  },
+  '10_12': {
+    shortLabel: '10–12 min', label: '10.0–12.0 minutes', words: '~1,450–1,750 spoken words at ~145 WPM', wordsShort: '~1,450–1,750w',
+    stills: 'Scene changes in the narration', audioPasses: '1 Riko WAV (chapter splits in assemble_longform.py)', arcType: '3-to-4-Chapter Deep-Dive Documentary Arc', hookWindow: '0:00–0:45',
+    discoveryRule: 'Must sustain 10.0–12.0 minutes (~1,450–1,750 spoken words) with a rich 3-to-4-Chapter investigative arc and zero padding.',
+    auditArc: '3–4 Chapter Deep-Dive Arc (Cold Hook 0:00–0:45 → Chapter 1 → Earned Subscribe Trigger ~3:30 → Chapter 2 → Chapter 3 → Chapter 4 / Aftermath → Perspective-Shift Finale)',
+    scriptArch: `- 0:00–0:45 (Cinematic Cold Hook).
+- Chapter 1 (~0:45–3:30): Setup + Complication + Twist + Earned Subscribe Trigger.
+- Chapter 2 (~3:30–7:00): Deep escalation + global/Indian connection.
+- Chapter 3–4 (~7:00–11:30): Climax, aftermath, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: '1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write the locked script to script.txt and Approve one full-script WAV. Spell "Wonder and More" without "&".',
+    storyboardPacing: 'One 16:9 still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/7.5). That formula is a dwell check only. Dwell comfort is ~6.5–8.5s. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Img2Vid OFF by default; only mark Hero Img2Vid shots if explicitly requested.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
+    p2Callout: '<strong>&#127919; 10–12 Min Deep-Dive Rule:</strong> Reset curiosity every ~2 minutes with a mini-cliffhanger and place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:30).',
+    defaultScope: 'Chapter 1 + Cold Hook', durPlaceholder: 'e.g., 11:10'
+  }
+};
+
+let state = {
+  sync: { lf_id: 'LF03', topic: '', pillar: 'History & Hidden Stories', dur_preset: '6_9', custom_min: '7.5', custom_arc: '', folder: '', script: '', dur: '' },
+  fields: {
+    p1a_theme: '', p1a_avoid: '', p1b_idea: '', p2a_notes: '', p3a_scope: 'Full Episode (All Chapters in 1 Pass)', p3b_motion: '',
+    p4a_chapters: '', p4a_bgm: '',
+    p5a_mode: 'Full Branded 16:9 High-CTR (Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen)',
+    p5a_stickmen: 'Yes — include simple Stickmen (Figure 2 pack: figure_2 + 2b + 2c)', p5a_headline: '', p6_date: new Date().toISOString().slice(0, 10), p6_title: '', p6_url: ''
+  },
+  folderManual: false,
+  checks: {}
+};
+
+function getActiveDurationProfile() {
+  const key = state.sync.dur_preset || '6_9';
+  if (key !== 'custom' && DURATION_PRESETS[key]) return DURATION_PRESETS[key];
+  const mins = Math.max(2, Math.min(30, parseFloat(state.sync.custom_min) || 4.5));
+  const wLow = Math.round(mins * 138 / 10) * 10, wHigh = Math.round(mins * 152 / 10) * 10;
+  const passes = '1 Riko WAV (chapter splits in assemble_longform.py)';
+  const hookSec = mins <= 4.5 ? '0:00–0:15' : (mins <= 7.5 ? '0:00–0:25' : '0:00–0:40');
+  const customArc = (state.sync.custom_arc || '').trim();
+  const arcType = customArc || (mins <= 4.5 ? 'Tight Single-Story Arc' : (mins <= 7.5 ? '2-Chapter Mini-Doc Arc' : '3-Chapter Documentary Arc'));
+  const motionRule = 'Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion.';
+  return {
+    shortLabel: `~${mins} min`, label: `~${mins} minutes`, words: `~${wLow}–${wHigh} spoken words at ~145 WPM`, wordsShort: `~${wLow}–${wHigh}w`,
+    stills: 'Scene changes in the narration', audioPasses: passes, arcType: arcType, hookWindow: hookSec,
+    discoveryRule: `Must fit naturally into ~${mins} minutes (~${wLow}–${wHigh} spoken words) with a ${arcType} and ZERO artificial padding or rushed endings.`,
+    auditArc: `${arcType} (${hookSec} Cold Hook → Escalating Mechanism/Twists → Real-World Payoff → Perspective-Shift Closer & Spoken Outro)`,
+    scriptArch: `- ${hookSec} (Cold Hook): High-stakes paradox validating the thumbnail click immediately. Zero filler.
+- Body (~${mins} min total pacing): ${arcType}${mins >= 5.5 ? ' + 1-sentence earned Subscribe Trigger around ~3:00–3:30' : ''}.
+- Finale: Concrete payoff, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
+    ttsRule: `1 Clean Single-Pass Riko TTS Block for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — write the locked script to script.txt and Approve one full-script WAV. Spell "Wonder and More" without "&".`,
+    storyboardPacing: `One 16:9 still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/7.5). That formula is a dwell check only. Dwell comfort is ~6.5–8.5s. ${motionRule} Img2Vid OFF by default; only mark Hero Img2Vid shots if explicitly requested.`,
+    chapterCardRule: mins <= 4.5 ? 'Optional 0–1 clean chapter card after the Cold Hook, plus "narration" anchor phrases on every shot for Whisper word sync.' : 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py auto-renders Chapter Cards AND exports *_CHAPTERS.txt.',
+    funnelCount: mins <= 4.5 ? '1–2 Funnel Short suggestions (35–45s)' : '2 Funnel Short suggestions (35–45s)',
+    p2Callout: `<strong>&#127919; Custom ~${mins} Min Rule:</strong> Target ~${wLow}–${wHigh} spoken words (${passes}) with zero filler lead-ins and beat-calibrated visual shifts (~6.5–8.5s avg dwell).`,
+    defaultScope: mins <= 6 ? 'Full Episode (All Chapters in 1 Pass)' : 'Chapter 1 + Cold Hook',
+    durPlaceholder: `e.g., ${Math.floor(mins)}:${String(Math.round((mins % 1) * 60)).padStart(2, '0')}`
+  };
+}
+
+function updateDurationUI() {
+  const dp = getActiveDurationProfile();
+  const isCustom = state.sync.dur_preset === 'custom';
+  const customRow = document.getElementById('customDurRow');
+  if (customRow) customRow.classList.toggle('visible', isCustom);
+  const mainTitle = document.getElementById('mainTitle');
+  if (mainTitle) mainTitle.textContent = `Long-Form 16:9 Cheat Sheet (${dp.shortLabel})`;
+  const pill = document.getElementById('durSummaryPill');
+  if (pill) pill.innerHTML = `<span><strong>Active Target:</strong> ${escHtml(dp.label)} (${escHtml(dp.wordsShort)})</span><span><strong>Structure:</strong> ${escHtml(dp.arcType)}</span><span><strong>Visuals:</strong> ${escHtml(dp.stills)} (Img2Vid off unless requested)</span><span><strong>Audio:</strong> ${escHtml(dp.audioPasses)}</span>`;
+  const m1 = document.getElementById('meta_p1'); if (m1) m1.textContent = `100-Point Audit • ${dp.shortLabel} Arc`;
+  const m2 = document.getElementById('meta_p2'); if (m2) m2.textContent = `${dp.wordsShort} • ${dp.audioPasses}`;
+  const m3 = document.getElementById('meta_p3'); if (m3) m3.textContent = `1920×1080 • ${dp.stills}`;
+  const l1a = document.getElementById('lbl_p1a'); if (l1a) l1a.textContent = `Discover & Audit 5 Long-Form Concepts (${dp.shortLabel})`;
+  const l1b = document.getElementById('lbl_p1b'); if (l1b) l1b.textContent = `Audit My Own Topic & Build ${dp.shortLabel} Blueprint`;
+  const l2a = document.getElementById('lbl_p2a'); if (l2a) l2a.textContent = `Write ${dp.shortLabel} Retention Script, Fact-Check & Scaffold Drive Folder`;
+  const p2c = document.getElementById('p2_callout'); if (p2c) p2c.innerHTML = dp.p2Callout;
+  const c12 = document.getElementById('chk_p1_2_txt'); if (c12) c12.innerHTML = `Locked <strong>${escHtml(dp.arcType)}</strong> (${escHtml(dp.shortLabel)} target, ${escHtml(dp.hookWindow)} Cold Hook, zero padding).`;
+  const c21 = document.getElementById('chk_p2_1_txt'); if (c21) c21.innerHTML = `Generated <strong>${escHtml(dp.wordsShort)}</strong> script (${escHtml(dp.audioPasses)}) &amp; scaffolded Drive folder via <code>base/scripts/scaffold_episode.py --format lf</code>.`;
+  const c31 = document.getElementById('chk_p3_1_txt'); if (c31) c31.innerHTML = `Mapped beats (<code>${escHtml(dp.stills)}</code>), <strong>overwrote</strong> scaffold stub <code>beats_plan.json</code> on Drive (<code>cast_continuity_v1</code>) + generated clean <strong>16:9</strong> 2D stills (keyframes then fills).`;
+  const c32 = document.getElementById('chk_p3_2_txt'); if (c32) c32.innerHTML = `Hero Img2Vid stays OFF unless explicitly requested.`;
+  ['p3a_dur', 'p4a_dur', 'p6_dur'].forEach(id => { const el = document.getElementById(id); if (el) el.placeholder = dp.durPlaceholder; });
+}
+
+function deriveFolder(idRaw, topicRaw) {
+  const id = (idRaw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+  if (!id) return '';
+  const stop = new Set(['the','a','an','of','in','on','at','to','for','and','with','from','by','that','this','how','why']);
+  const words = (topicRaw || '').replace(/['’]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const sig = words.filter(w => !stop.has(w.toLowerCase()));
+  const chosen = (sig.length >= 2 ? sig : words).slice(0, 4);
+  const slug = chosen.map(w => w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()).join('_');
+  return slug ? `${id}_${slug}` : `${id}_Documentary`;
+}
+
+function autoSyncFolder() {
+  if (state.folderManual) return;
+  const derived = deriveFolder(state.sync.lf_id, state.sync.topic);
+  state.sync.folder = derived;
+  document.querySelectorAll('[data-sync="folder"]').forEach(el => { if (el.value !== derived) el.value = derived; });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wm_longform_v1_9_state');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      state.sync = { ...state.sync, ...(saved.sync || {}) };
+      state.fields = { ...state.fields, ...(saved.fields || {}) };
+      state.folderManual = !!saved.folderManual;
+      state.checks = { ...(saved.checks || {}) };
+    }
+  } catch (e) {}
+  if (!state.fields.p6_date) state.fields.p6_date = new Date().toISOString().slice(0, 10);
+  if (state.fields.flow_single_prompt === undefined || state.fields.flow_single_prompt === null || state.fields.flow_single_prompt === '') {
+    state.fields.flow_single_prompt = true;
+  }
+  if (!state.folderManual) state.sync.folder = deriveFolder(state.sync.lf_id, state.sync.topic);
+}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtVal(val, fallback, req=false) {
+  const t = (val || '').trim();
+  if (t) return { raw: t, html: `<span class="filled-val">${escHtml(t)}</span>` };
+  return { raw: fallback, html: req ? `<span class="empty-val">${escHtml(fallback)}</span>` : `<span class="filled-val">${escHtml(fallback)}</span>` };
+}
+function isFlowSinglePrompt() {
+  const v = state.fields.flow_single_prompt;
+  return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function fieldValue(el) {
+  return el.type === 'checkbox' ? el.checked : el.value;
+}
+function syncFieldEl(el) {
+  const k = el.getAttribute('data-field');
+  if (el.type === 'checkbox') {
+    el.checked = isFlowSinglePrompt();
+    el.closest('.check-item')?.classList.toggle('checked', el.checked);
+  } else if (el.value !== (state.fields[k] || '')) {
+    el.value = state.fields[k] || '';
+  }
+}
+function flowStillsDeliverable16x9() {
+  const agentNote = 'Optional Google Flow project Agent Instruction (set once): Never paint ASSET NAME, Target Filename, or any *_APPROVED.png string into images; rename is organize-only after generate.';
+  if (!isFlowSinglePrompt()) {
+    return {
+      d3: `Operators paste each still in Google Flow Agent mode. Copy-pasteable Google Flow 16:9 image prompts (Aspect Ratio 16:9 | 1920x1080): Generate all keyframe shots first, then all fill shots (per shot_role; within each phase order by narration story order). Attach refs per beat.attachments. Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action/keyframe poses. When continuity_from is set, also attach that prior shot's approved still in Flow as a soft reference (injected at generate time — never in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), Prop Lock (no default magnifying glass; varied hand poses or story-relevant props shot-by-shot). Stickman/wonder+stickman: verbatim Stickman Lock + recurring visual anchors. env/proof/maps/diagrams: no figure attachments unless a named prop ref is required.`,
+      d4: `All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony. End EVERY Flow Agent prompt with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. Hero animation prompts use that same still filename. ${agentNote}`
+    };
+  }
+  return {
+    d3: `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 16:9 images (1920x1080), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Order images as all keyframe shots first, then all fill shots (per shot_role; within each phase order by narration story order). Keep each shot's visual brief verbatim. List the union of figure attachments once at the top of the paste (attach those refs once for the whole run). Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action/keyframe poses. When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), Prop Lock (no default magnifying glass; varied hand poses or story-relevant props shot-by-shot). Stickman/wonder+stickman: verbatim Stickman Lock + recurring visual anchors. env/proof/maps/diagrams: no figure attachments unless a named prop ref is required.`,
+    d4: `All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony. End EACH image section with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. Hero animation prompts remain a separate deliverable and use that same still filename. ${agentNote}`
+  };
+}
+
+function openChecklistHub() {
+  const hub = document.getElementById('checklistHub');
+  if (!hub) return;
+  hub.open = !hub.open;
+  if (hub.open) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateAttachmentStrip5A() {
+  const strip = document.getElementById('att_strip_5a');
+  if (!strip) return;
+  const hasS = (state.fields.p5a_stickmen || '').startsWith('Yes');
+  let files = ['<code>figure_1a_wonder_master_sheet.png</code>', '<code>figure_1b_wonder_face_closeup.png</code>'];
+  if (hasS) files.push('<code>figure_2_stickmen_reference.png</code>', '<code>figure_2b_stickmen_turnaround.png</code>', '<code>figure_2c_stickmen_expressions.png</code>');
+  files.push('<code>figure_3_typography_reference.png</code>');
+  strip.innerHTML = `<strong>Attach in Google Flow (16:9):</strong> ${files.join(' + ')} &mdash; <em>Full Branded 16:9 CTR workflow.</em>`;
+}
+
+function buildPrompt(id) {
+  const s = state.sync, f = state.fields;
+  const dp = getActiveDurationProfile();
+  const lf = fmtVal(s.lf_id, '[LF_ID]', true);
+  const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
+  const pillar = fmtVal(s.pillar, 'History & Hidden Stories');
+  const folder = fmtVal(s.folder, deriveFolder(s.lf_id, s.topic));
+  const durTargetRaw = `${dp.label} (${dp.words})`;
+  const durTargetHtml = `<span class="filled-val">${escHtml(durTargetRaw)}</span>`;
+
+  if (id === 'p1a') {
+    const theme = fmtVal(f.p1a_theme, 'India + Global Ingenuity, Espionage, or Ancient Engineering');
+    const avoid = fmtVal(f.p1a_avoid, 'None beyond Notebook Tracker & Interesting Facts Log');
+    return {
+      raw: `DISCOVER & AUDIT 5 LONG-FORM 16:9 VIDEO CONCEPTS (${dp.label} | Wonder & More)
+
+Target Video Duration: ${durTargetRaw}
+Recommended Structure: ${dp.arcType}
+Focus / Theme: ${theme.raw}
+Target Pillar: ${pillar.raw}
+Extra Topics to Avoid: ${avoid.raw}
+
+MANDATORY ANTI-REPEAT CHECK:
+${ANTI_REPEAT_RULE}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0 ANTI-SLOP & DURATION-CALIBRATED):
+1. Scope-to-Duration Fit & Causal Mechanism: ${dp.discoveryRule} Every factual candidate must center on a verifiable causal mechanism (zero listicle trivia or AI-slop filler) and open on a 0–3s paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered...").
+2. Evidence Level A or B ONLY (authoritative historical/scientific sources; zero viral myths; state open uncertainties plainly).
+3. High Browse CTR potential for Indian + International English audiences (dual-audience mechanism resonance, zero clichés/stereotypes) — mobile-safe Title (<50 chars) + 2–4 word 16:9 Thumbnail visual paradox.
+4. Score each candidate on our 100-Point Audit Rubric, write a 2-sentence ${dp.hookWindow} Cold Hook preview, and recommend the #1 flagship pick.`,
+      html: `DISCOVER &amp; AUDIT 5 LONG-FORM 16:9 VIDEO CONCEPTS (<span class="filled-val">${escHtml(dp.label)}</span> | Wonder &amp; More)
+
+Target Video Duration: ${durTargetHtml}
+Recommended Structure: <span class="filled-val">${escHtml(dp.arcType)}</span>
+Focus / Theme: ${theme.html}
+Target Pillar: ${pillar.html}
+Extra Topics to Avoid: ${avoid.html}
+
+MANDATORY ANTI-REPEAT CHECK:
+${escHtml(ANTI_REPEAT_RULE)}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0 ANTI-SLOP &amp; DURATION-CALIBRATED):
+1. Scope-to-Duration Fit &amp; Causal Mechanism: ${escHtml(dp.discoveryRule)} Every factual candidate must center on a verifiable causal mechanism (zero listicle trivia or AI-slop filler) and open on a 0–3s paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered...").
+2. Evidence Level A or B ONLY (authoritative historical/scientific sources; zero viral myths; state open uncertainties plainly).
+3. High Browse CTR potential for Indian + International English audiences (dual-audience mechanism resonance, zero clichés/stereotypes) — mobile-safe Title (&lt;50 chars) + 2–4 word 16:9 Thumbnail visual paradox.
+4. Score each candidate on our 100-Point Audit Rubric, write a 2-sentence ${escHtml(dp.hookWindow)} Cold Hook preview, and recommend the #1 flagship pick.`
+    };
+  }
+  if (id === 'p1b') {
+    const idea = fmtVal(f.p1b_idea, '[PASTE YOUR LONG-FORM IDEA ABOVE]', true);
+    return {
+      raw: `AUDIT LONG-FORM 16:9 TOPIC & BUILD DURATION-MATCHED BLUEPRINT (${dp.label})
+
+Candidate Topic:
+${idea.raw}
+Pillar: ${pillar.raw}
+Target Video Duration: ${durTargetRaw}
+
+DELIVERABLES:
+1. Anti-Repeat Check: ${ANTI_REPEAT_RULE}
+2. Duration-Fit Check: Confirm whether this topic naturally fits ${dp.label} (${dp.words}) without padding or rushing.
+3. Official 100-Point Topic Audit Score + Evidence Level (A/B/C/D) + key authoritative sources.
+4. Blueprint Arc: ${dp.auditArc}.
+5. High-CTR Mobile-Safe 16:9 Title (<50 chars) + 2–4 Word Thumbnail Paradox Hook.`,
+      html: `AUDIT LONG-FORM 16:9 TOPIC &amp; BUILD DURATION-MATCHED BLUEPRINT (<span class="filled-val">${escHtml(dp.label)}</span>)
+
+Candidate Topic:
+${idea.html}
+Pillar: ${pillar.html}
+Target Video Duration: ${durTargetHtml}
+
+DELIVERABLES:
+1. Anti-Repeat Check: ${escHtml(ANTI_REPEAT_RULE)}
+2. Duration-Fit Check: Confirm whether this topic naturally fits ${escHtml(dp.label)} (${escHtml(dp.words)}) without padding or rushing.
+3. Official 100-Point Topic Audit Score + Evidence Level (A/B/C/D) + key authoritative sources.
+4. Blueprint Arc: ${escHtml(dp.auditArc)}.
+5. High-CTR Mobile-Safe 16:9 Title (&lt;50 chars) + 2–4 Word Thumbnail Paradox Hook.`
+    };
+  }
+  if (id === 'p2a') {
+    const notes = fmtVal(f.p2a_notes, 'None');
+    const scaffoldCmd = `python3 base/scripts/scaffold_episode.py --format lf --id ${lf.raw} --folder ${folder.raw} --title "${topic.raw}"`;
+    return {
+      raw: `ACTIVE PROJECT: ${lf.raw} | WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK & RIKO TTS BLOCK(S) (${dp.label})
+
+Long-Form ID: ${lf.raw}
+Approved Topic: ${topic.raw}
+Pillar: ${pillar.raw}
+Drive Episode Folder: ${folder.raw}
+Target Duration: ${durTargetRaw}
+Outline / Angle Notes: ${notes.raw}
+
+RETENTION ARCHITECTURE (${dp.arcType} — Cause -> Friction -> Mechanism -> Payoff):
+${dp.scriptArch}
+- Hook & Honesty Lock: Open on a 0–3s paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered..."). State open uncertainties/debates plainly; label Pillar 3 fiction explicitly. Include 1 Specific Pinned Comment Question for Studio only (NO generic "What do you think?"). NO spoken Share/Save/Subscribe bait in narration.
+
+DELIVERABLES REQUIRED:
+1. Complete Fact-Check Verification Log (Evidence Level A/B, separating Verified Fact from Interpretation/Estimate).
+2. Word count & estimated runtime at ~145 WPM (strictly aligned with ${dp.label}).
+3. ${dp.ttsRule}
+${DRIVE_ARTIFACT_RULE_RAW}
+4. FOLDER WRITE LOCK (required — before Riko): Run exactly from the Wonder And More project root:
+   ${scaffoldCmd}
+   Re-read episodes/long_form/${folder.raw}/meta.json on Drive and confirm the folder exists with empty script.txt + beats_plan.json stub. Register/update base/production_registry.json active_workstreams on Drive (write the registry file — chat JSON is not enough). If the folder is missing, STOP.
+5. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/long_form/${folder.raw}/script.txt on Drive (overwrite the empty scaffold file). Spell "Wonder and More" without "&". Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. For a new Gate 5 / Riko Approve take, also write the matching DRAFT.txt sidecar beside the approved WAV.
+6. Run base/colab_riko_tts.ipynb, listen, and Approve one full-script WAV. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`,
+      html: `ACTIVE PROJECT: ${lf.html} | WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK &amp; RIKO TTS BLOCK(S) (<span class="filled-val">${escHtml(dp.label)}</span>)
+
+Long-Form ID: ${lf.html}
+Approved Topic: ${topic.html}
+Pillar: ${pillar.html}
+Drive Episode Folder: ${folder.html}
+Target Duration: ${durTargetHtml}
+Outline / Angle Notes: ${notes.html}
+
+RETENTION ARCHITECTURE (<span class="filled-val">${escHtml(dp.arcType)}</span> — Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff):
+${escHtml(dp.scriptArch)}
+- Hook &amp; Honesty Lock: Open on a 0–3s paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered..."). State open uncertainties/debates plainly; label Pillar 3 fiction explicitly. Include 1 Specific Pinned Comment Question for Studio only (NO generic "What do you think?"). NO spoken Share/Save/Subscribe bait in narration.
+
+DELIVERABLES REQUIRED:
+1. Complete Fact-Check Verification Log (Evidence Level A/B, separating Verified Fact from Interpretation/Estimate).
+2. Word count &amp; estimated runtime at ~145 WPM (strictly aligned with ${escHtml(dp.label)}).
+3. ${escHtml(dp.ttsRule)}
+${DRIVE_ARTIFACT_RULE_HTML}
+4. FOLDER WRITE LOCK (required — before Riko): Run exactly from the Wonder And More project root:
+   ${escHtml(scaffoldCmd)}
+   Re-read episodes/long_form/${folder.html}/meta.json on Drive and confirm the folder exists with empty script.txt + beats_plan.json stub. Register/update base/production_registry.json active_workstreams on Drive (write the registry file — chat JSON is not enough). If the folder is missing, STOP.
+5. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/long_form/${folder.html}/script.txt on Drive (overwrite the empty scaffold file). Spell "Wonder and More" without "&amp;". Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. For a new Gate 5 / Riko Approve take, also write the matching DRAFT.txt sidecar beside the approved WAV.
+6. Run base/colab_riko_tts.ipynb, listen, and Approve one full-script WAV. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`
+    };
+  }
+  if (id === 'p2b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
+  if (id === 'p3a') {
+    const dur = fmtVal(s.dur, dp.durPlaceholder);
+    const scope = fmtVal(f.p3a_scope, dp.defaultScope);
+    const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT / CHAPTER ABOVE]', true);
+    const flowParts = flowStillsDeliverable16x9();
+    return {
+      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD & CAST-CONTINUITY FLOW PROMPTS
+
+Long-Form ID: ${lf.raw}
+Topic: ${topic.raw}
+Drive Episode Folder: ${folder.raw}
+Target Duration Tier: ${dp.label}
+Locked Riko Audio Duration (D): ${dur.raw}
+Generation Scope: ${scope.raw}
+
+Locked Script Text:
+${script.raw}
+
+DELIVERABLES REQUIRED:
+0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
+1. Beat-First 16:9 Storyboard: ${dp.storyboardPacing} — only create a shot on a narrative/visual beat shift (new visual idea, subject shift, or retention pivot); zero slideshow filler.
+${DRIVE_ARTIFACT_RULE_RAW}
+2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/long_form/${folder.raw}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_role (keyframe|fill — auto-suggest keyframe for stickman/wonder+stickman action-chain heads and beats with continuity_from set; others default fill; allow explicit override), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the 16:9 frame edge-to-edge; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1.
+3. ${flowParts.d3}
+4. ${flowParts.d4}`,
+      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD &amp; CAST-CONTINUITY FLOW PROMPTS
+
+Long-Form ID: ${lf.html}
+Topic: ${topic.html}
+Drive Episode Folder: ${folder.html}
+Target Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
+Locked Riko Audio Duration (D): ${dur.html}
+Generation Scope: ${scope.html}
+
+Locked Script Text:
+${script.html}
+
+DELIVERABLES REQUIRED:
+0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
+1. Beat-First 16:9 Storyboard: ${escHtml(dp.storyboardPacing)} — only create a shot on a narrative/visual beat shift (new visual idea, subject shift, or retention pivot); zero slideshow filler.
+${DRIVE_ARTIFACT_RULE_HTML}
+2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/long_form/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_role (keyframe|fill — auto-suggest keyframe for stickman/wonder+stickman action-chain heads and beats with continuity_from set; others default fill; allow explicit override), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the 16:9 frame edge-to-edge; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1.
+3. ${escHtml(flowParts.d3)}
+4. ${escHtml(flowParts.d4)}`
+    };
+  }
+  if (id === 'p3b') {
+    const m = (f.p3b_motion || '').trim();
+    const file = fmtVal(f.p3b_file, '[SHOT_FILENAME]_APPROVED.png', true);
+    const bodyRaw = m ? `${m} ${FLOW_2D_LOCK_16X9}` : FLOW_2D_LOCK_16X9;
+    const bodyHtml = m ? `<span class="filled-val">${escHtml(m)}</span> ${escHtml(FLOW_2D_LOCK_16X9)}` : escHtml(FLOW_2D_LOCK_16X9);
+    return { raw: `${bodyRaw}\n\n${agentOrganizeFooterRaw(file.raw)}`, html: `${bodyHtml}<br><br>${agentOrganizeFooterHtml(file.html)}` };
+  }
+  if (id === 'p4a') {
+    const dur = fmtVal(s.dur, dp.durPlaceholder);
+    const ch = fmtVal(f.p4a_chapters, dp.shortLabel === '3.5–4 min' ? 'Single-arc (optional 1 title card)' : 'Chapter 1, Chapter 2, Chapter 3');
+    const bgm = fmtVal(f.p4a_bgm, 'auto → longform_doc_bed.mp3 in base/shared_audio/bgm/');
+    return {
+      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE_16X9.JSON FOR LONG-FORM COLAB (Phase 4)
+
+Long-Form ID: ${lf.raw}
+Topic / Title: ${topic.raw}
+Pillar: ${pillar.raw}
+Drive Episode Folder: ${folder.raw}
+Target Duration Tier: ${dp.label}
+Total Riko Audio Duration: ${dur.raw}
+Chapter / Section Titles: ${ch.raw}
+BGM Setting: ${bgm.raw}
+
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py + base/scripts/shared.py + config.json):
+${DRIVE_ARTIFACT_RULE_RAW}
+0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
+1. FILE WRITE LOCK — episode_16x9.json (required): Read episodes/long_form/${folder.raw}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Prompt 3A / Stage 1 before compiling. Then overwrite/upload episode_16x9.json directly into episodes/long_form/${folder.raw}/ on Drive. Do not only print JSON in chat — shots/visuals must be a non-empty list. After writing, re-read the Drive file and confirm it is non-empty.
+2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm": "auto" (resolves to longform_doc_bed.mp3 unless a filename is named), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
+3. Chapter Cards: ${dp.chapterCardRule}
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
+5. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Use exact filenames matching Phase 3 approved assets.`,
+      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE_16X9.JSON FOR LONG-FORM COLAB (Phase 4)
+
+Long-Form ID: ${lf.html}
+Topic / Title: ${topic.html}
+Pillar: ${pillar.html}
+Drive Episode Folder: ${folder.html}
+Target Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
+Total Riko Audio Duration: ${dur.html}
+Chapter / Section Titles: ${ch.html}
+BGM Setting: ${bgm.html}
+
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py + base/scripts/shared.py + config.json):
+${DRIVE_ARTIFACT_RULE_HTML}
+0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
+1. FILE WRITE LOCK — episode_16x9.json (required): Read episodes/long_form/${folder.html}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Prompt 3A / Stage 1 before compiling. Then overwrite/upload episode_16x9.json directly into episodes/long_form/${folder.html}/ on Drive. Do not only print JSON in chat — shots/visuals must be a non-empty list. After writing, re-read the Drive file and confirm it is non-empty.
+2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm": "auto" (resolves to longform_doc_bed.mp3 unless a filename is named), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
+3. Chapter Cards: ${escHtml(dp.chapterCardRule)}
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
+5. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Use exact filenames matching Phase 3 approved assets.`
+    };
+  }
+  if (id === 'p5a') {
+    const hasS = (f.p5a_stickmen || '').startsWith('Yes');
+    const head = fmtVal(f.p5a_headline, '[2–4 WORD OVERSIZED PUNCH HEADLINE]', true);
+    const stickRaw = hasS ? `
+
+STICKMAN LOCK (Attach Figure 2 pack: figure_2 + figure_2b + figure_2c; add figure_2d on strong poses):
+${STICKMAN_IDENTITY_LOCK}` : '';
+    const modeVal = (f.p5a_mode || 'Full Branded 16:9 High-CTR (Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen)').trim();
+    const brandRaw = `FULL BRANDED 16:9 CTR MODE (Attach figure_3): Top-left stacked Deep Navy (#122857) "Wonder & More" + Golden Yellow (#FFBC3D) swoosh + "Discover • Learn • Explore" on Warm Cream (#FDF3E7) mist. Oversized Fredoka Bold headline "${head.raw}" (Warm Cream + Golden Yellow emphasis, thick Deep Navy outline, clean dark backdrop contrast for 160px mobile readability). Keep bottom-right timestamp corner 100% clear.`;
+    const thumbFileRaw = `${lf.raw}_Thumbnail_16x9_CTR_APPROVED.png`;
+    const thumbFileHtml = `<span class="filled-val">${escHtml(lf.raw)}_Thumbnail_16x9_CTR_APPROVED.png</span>`;
+    return {
+      raw: `GENERATE 16:9 HIGH-CTR GOOGLE FLOW THUMBNAIL PROMPT (1280x720 Browse Ready — paste in Google Flow Agent mode)
+
+Long-Form ID: ${lf.raw}
+Video Topic: ${topic.raw}
+Branding Mode: ${modeVal}
+2–4 Word Oversized Thumbnail Headline: ${head.raw}
+
+WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE & PROP LOCK (Attach figure_1a + figure_1b):
+${WONDER_IDENTITY_LOCK}${stickRaw}
+
+COMPOSITION & BRANDING:
+- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- ${brandRaw}
+- Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.
+
+${agentOrganizeFooterRaw(thumbFileRaw)}`,
+      html: `GENERATE 16:9 HIGH-CTR GOOGLE FLOW THUMBNAIL PROMPT (1280x720 Browse Ready — paste in Google Flow Agent mode)
+
+Long-Form ID: ${lf.html}
+Video Topic: ${topic.html}
+Branding Mode: <span class="filled-val">${escHtml(modeVal)}</span>
+2–4 Word Oversized Thumbnail Headline: ${head.html}
+
+WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE &amp; PROP LOCK (Attach figure_1a + figure_1b):
+${escHtml(WONDER_IDENTITY_LOCK)}${escHtml(stickRaw)}
+
+COMPOSITION &amp; BRANDING:
+- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- ${escHtml(brandRaw)}
+- Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.
+
+${agentOrganizeFooterHtml(thumbFileHtml)}`
+    };
+  }
+  if (id === 'p5b') {
+    const funnelNestedDir = `episodes/long_form/${folder.raw}/funnel_shorts`;
+    const manifestPath = `episodes/long_form/${folder.raw}/funnel_shorts/funnels.json`;
+    return {
+      raw: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL & SAVE PACKAGE
+
+Long-Form ID: ${lf.raw}
+Topic: ${topic.raw}
+Pillar: ${pillar.raw}
+Duration Tier: ${dp.label}
+Nested Funnel Save Path: ${funnelNestedDir}/
+Funnel Manifest Path: ${manifestPath}
+
+DELIVERABLES REQUIRED:
+1. Default title = early-locked meta.json title; optional 5–10 browse-optimized alternates (STRICTLY under 50 chars, no "Ep. X" clutter) only with explicit creator re-approval.
+2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam; titles stay hashtag-free).
+3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula — not #hashtags).
+4. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?") + End-Screen recommendation (best existing playlist/video). NO spoken Share/Save bait.
+5. FILE WRITE LOCK — funnels.json (required): ${dp.funnelCount} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab & Funnel Cheat Sheet). Overwrite ${manifestPath} on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under ${funnelNestedDir}/${lf.raw}_Funnel_Suggestions.md (with nested subfolders ${lf.raw}_FN01/ and ${lf.raw}_FN02/) AND inside the "Wonder And More" Notebook.
+6. Upload Settings: Playlist = config.youtube_publish.playlists.pillars for pillar ${pillar.raw} (History & Hidden Stories | Wonder & More / Curiosity, Facts & Mysteries | Wonder & More / Interesting Short Stories | Wonder & More) | Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`,
+      html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL &amp; SAVE PACKAGE
+
+Long-Form ID: ${lf.html}
+Topic: ${topic.html}
+Pillar: ${pillar.html}
+Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
+Nested Funnel Save Path: <span class="filled-val">${escHtml(funnelNestedDir)}/</span>
+Funnel Manifest Path: <span class="filled-val">${escHtml(manifestPath)}</span>
+
+DELIVERABLES REQUIRED:
+1. Default title = early-locked meta.json title; optional 5–10 browse-optimized alternates (STRICTLY under 50 chars, no "Ep. X" clutter) only with explicit creator re-approval.
+2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam; titles stay hashtag-free).
+3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula — not #hashtags).
+4. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?") + End-Screen recommendation (best existing playlist/video). NO spoken Share/Save bait.
+5. FILE WRITE LOCK — funnels.json (required): ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab &amp; Funnel Cheat Sheet). Overwrite <span class="filled-val">${escHtml(manifestPath)}</span> on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under <span class="filled-val">${escHtml(funnelNestedDir)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> (with nested subfolders ${escHtml(lf.raw)}_FN01/ and ${escHtml(lf.raw)}_FN02/) AND inside the "Wonder And More" Notebook.
+6. Upload Settings: Playlist = config.youtube_publish.playlists.pillars for pillar ${pillar.html} | Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`
+    };
+  }
+  if (id === 'p5c') {
+    return {
+      raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+Long-Form ID: ${lf.raw}
+Topic: ${topic.raw}
+Drive folder: episodes/long_form/${folder.raw}/
+Read first: base/config.json and base/versions.json.
+Read episodes/long_form/${folder.raw}/meta.json and default "title" to the early-locked meta.json title (Prompt 5B alternates only after explicit creator re-approval).
+Use Prompt 5B full SEO description, 15 tags, pinned comment, and end-screen/related recommendation.
+If outputs/*_CHAPTERS.txt exists, append that chapter text to description.
+
+Write episodes/long_form/${folder.raw}/outputs/publish_package.json schema 1.0 with format "lf".
+Set "playlist" from config.youtube_publish.playlists.pillars matching pillar ${pillar.raw}:
+- History & Hidden Stories → history → History & Hidden Stories | Wonder & More
+- Curiosity, Facts & Mysteries → curiosity → Curiosity, Facts & Mysteries | Wonder & More
+- Interesting Short Stories → stories → Interesting Short Stories | Wonder & More
+Detect outputs/*_FINAL.mp4 and *_SUBTITLES.srt. Detect the thumbnail from outputs/, then assets/.
+Load category_id, privacy_status, made_for_kids, and languages from config.youtube_publish.
+Save to Drive and print the saved path plus title, tags, privacy, playlist, and filenames.`,
+      html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+Long-Form ID: ${lf.html}
+Topic: ${topic.html}
+Drive folder: episodes/long_form/${folder.html}/
+Read first: base/config.json and base/versions.json.
+Default title from episodes/long_form/${folder.html}/meta.json (explicit re-approval only to change). Use Prompt 5B SEO description, tags, pinned comment, end-screen/related.
+If outputs/*_CHAPTERS.txt exists, append chapter text to description.
+
+Write episodes/long_form/${folder.html}/outputs/publish_package.json schema 1.0 with format "lf".
+Set playlist from config.youtube_publish.playlists.pillars for pillar ${pillar.html} (history / curiosity / stories titles).
+Detect outputs/*_FINAL.mp4 and *_SUBTITLES.srt. Detect the thumbnail from outputs/, then assets/.
+Load category_id, privacy_status, made_for_kids, and languages from config.youtube_publish.
+Save to Drive and print the saved path plus title, tags, privacy, playlist, and filenames.`
+    };
+  }
+  if (id === 'p6') {
+    const title = fmtVal(f.p6_title, '[PASTE PUBLISHED YOUTUBE TITLE]', true);
+    const url = fmtVal(f.p6_url, '[PASTE LIVE YOUTUBE URL]', true);
+    const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
+    const dur = fmtVal(s.dur, dp.durPlaceholder);
+    return {
+      raw: `LOG LONG-FORM VIDEO TO REGISTRY & WONDER AND MORE TRACKER
+
+Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this published 16:9 Long-Form Video into "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook (setting 48h / 7d / 28d Gate 12 analytics checkpoints):
+
+- Long-Form ID: ${lf.raw}
+- Published Title: ${title.raw}
+- Pillar: ${pillar.raw}
+- Duration Tier: ${dp.label}
+- Final Runtime: ${dur.raw}
+- Live YouTube URL: ${url.raw}
+- Publish Date: ${dt.raw}
+- Renderer: Long-Form Colab (assemble_longform.py + base/scripts/shared.py | 1920x1080 HD)
+
+Confirm once saved to Drive registry and Notebook.`,
+      html: `LOG LONG-FORM VIDEO TO REGISTRY &amp; WONDER AND MORE TRACKER
+
+Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this published 16:9 Long-Form Video into "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook (setting 48h / 7d / 28d Gate 12 analytics checkpoints):
+
+- Long-Form ID: ${lf.html}
+- Published Title: ${title.html}
+- Pillar: ${pillar.html}
+- Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
+- Final Runtime: ${dur.html}
+- Live YouTube URL: ${url.html}
+- Publish Date: ${dt.html}
+- Renderer: Long-Form Colab (assemble_longform.py + base/scripts/shared.py | 1920x1080 HD)
+
+Confirm once saved to Drive registry and Notebook.`
+    };
+  }
+  return { raw: '', html: '' };
+}
+
+function renderAllPrompts() {
+  updateDurationUI();
+  updateAttachmentStrip5A();
+  ['p1a','p1b','p2a','p2b','p3a','p3b','p4a','p5a','p5b','p5c','p6'].forEach(id => {
+    const el = document.getElementById('preview_' + id);
+    if (el) el.innerHTML = buildPrompt(id).html;
+  });
+}
+
+function updateProgress() {
+  const cbs = Array.from(document.querySelectorAll('[data-check]:not([data-keep="1"])'));
+  const total = cbs.length, done = cbs.filter(c => c.checked).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${done}/${total} (${pct}%)`;
+  const hubBadge = document.getElementById('hubTotalBadge');
+  if (hubBadge) { hubBadge.textContent = `${done}/${total} Done`; hubBadge.classList.toggle('done', total > 0 && done === total); }
+  ['g0','g1','g2','g3','g4','g5','g6'].forEach(grp => {
+    const gcbs = Array.from(document.querySelectorAll(`[data-grp="${grp}"]`));
+    const gdone = gcbs.filter(c => c.checked).length;
+    const badge = document.getElementById('cnt_' + grp);
+    if (badge) { badge.textContent = `${gdone}/${gcbs.length}`; badge.classList.toggle('done', gcbs.length > 0 && gdone === gcbs.length); }
+  });
+}
+
+function syncUI() {
+  document.querySelectorAll('[data-sync]').forEach(el => { const k = el.getAttribute('data-sync'); if (el.value !== (state.sync[k] || '')) el.value = state.sync[k] || ''; });
+  document.querySelectorAll('[data-field]').forEach(syncFieldEl);
+  document.querySelectorAll('[data-check]').forEach(cb => { const k = cb.getAttribute('data-check'); cb.checked = !!state.checks[k]; cb.closest('.check-item').classList.toggle('checked', cb.checked); });
+  updateProgress();
+  renderAllPrompts();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function copyPrompt(id, btn) {
+  const text = buildPrompt(id).raw;
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  const orig = btn.innerHTML; btn.classList.add('copied'); btn.innerHTML = '&#9989; Copied Full Prompt!';
+  showToast('Full prompt copied!');
+  setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1800);
+}
+
+async function pasteInto(elId) {
+  const el = document.getElementById(elId); if (!el) return;
+  try {
+    const clip = await navigator.clipboard.readText();
+    if (clip) { el.value = clip; el.dispatchEvent(new Event('input', { bubbles: true })); showToast('Pasted!'); }
+  } catch (e) { el.focus(); showToast('Tap inside box to paste'); }
+}
+
+function clearField(elId) {
+  const el = document.getElementById(elId); if (!el) return;
+  if (el.getAttribute('data-sync') === 'folder') {
+    state.folderManual = false; autoSyncFolder(); saveState(); renderAllPrompts(); showToast('Folder reset to auto-derived name!'); return;
+  }
+  el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function resetForNewEpisode() {
+  if (!confirm('Start a new Long-Form Video? Clears inputs & Phases 1–6 checks (Phase 0 & Target Duration stay kept).')) return;
+  let nextId = 'LF03';
+  const m = (state.sync.lf_id || '').trim().match(/^(LF)(\d+)$/i);
+  if (m) nextId = 'LF' + String(parseInt(m[2], 10) + 1).padStart(2, '0');
+  const keepPreset = state.sync.dur_preset || '6_9';
+  const keepCustomMin = state.sync.custom_min || '4.5';
+  const keepCustomArc = state.sync.custom_arc || '';
+  state.folderManual = false;
+  state.sync = {
+    lf_id: nextId, topic: '', pillar: 'History & Hidden Stories',
+    dur_preset: keepPreset, custom_min: keepCustomMin, custom_arc: keepCustomArc,
+    folder: deriveFolder(nextId, ''), script: '', dur: ''
+  };
+  const dp = getActiveDurationProfile();
+  state.fields = {
+    p1a_theme: '', p1a_avoid: '', p1b_idea: '', p2a_notes: '', p3a_scope: dp.defaultScope, flow_single_prompt: true, p3b_motion: '',
+    p4a_chapters: '', p4a_bgm: '',
+    p5a_mode: 'Full Branded 16:9 High-CTR (Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen)',
+    p5a_stickmen: 'Yes — include simple Stickmen (Figure 2 pack: figure_2 + 2b + 2c)', p5a_headline: '', p6_date: new Date().toISOString().slice(0, 10), p6_title: '', p6_url: ''
+  };
+  document.querySelectorAll('[data-check]:not([data-keep="1"])').forEach(cb => delete state.checks[cb.getAttribute('data-check')]);
+  saveState(); syncUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`Ready for ${nextId}!`);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadVersionsFromJson();
+  loadState();
+  document.querySelectorAll('[data-sync]').forEach(el => {
+    const h = () => {
+      const k = el.getAttribute('data-sync'); state.sync[k] = el.value;
+      if (k === 'folder') state.folderManual = el.value.trim().length > 0;
+      document.querySelectorAll(`[data-sync="${k}"]`).forEach(o => { if (o !== el) o.value = el.value; });
+      if (k === 'lf_id' || k === 'topic') autoSyncFolder();
+      if (k === 'dur_preset') {
+        const dp = getActiveDurationProfile();
+        state.fields.p3a_scope = dp.defaultScope;
+        const sc = document.getElementById('p3a_scope');
+        if (sc) sc.value = dp.defaultScope;
+      }
+      saveState(); renderAllPrompts();
+    };
+    el.addEventListener('input', h); el.addEventListener('change', h);
+  });
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const h = () => {
+      const k = el.getAttribute('data-field');
+      state.fields[k] = fieldValue(el);
+      if (el.type === 'checkbox') el.closest('.check-item')?.classList.toggle('checked', el.checked);
+      saveState(); renderAllPrompts();
+    };
+    el.addEventListener('input', h); el.addEventListener('change', h);
+  });
+  document.querySelectorAll('[data-check]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.checks[cb.getAttribute('data-check')] = cb.checked;
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      saveState(); updateProgress();
+    });
+  });
+  syncUI();
+});
+</script>
+<script src="./hub_shell.js?v=2" defer></script>
+
+</body>
+</html>

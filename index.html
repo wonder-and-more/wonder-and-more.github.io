@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Production Cheat Sheets Hub (Seamless Flow v1)</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=2">
+  <style>
+    :root {
+      --navy: #122857;
+      --navy-dark: #0b1938;
+      --navy-light: #1e3d7b;
+      --gold: #FFBC3D;
+      --gold-soft: #fff4d9;
+      --cream: #FDF3E7;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657a;
+      --border: #e2dcd0;
+      --green: #16803c;
+      --green-bg: #e7f7ed;
+      --warn-bg: #fff4e5;
+      --warn-border: #e07a16;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hub-toc {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 14px; background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hub-toc a {
+      text-decoration: none; color: var(--navy); font-size: 12.5px; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .hub-toc a:hover, .hub-toc a:focus-visible {
+      border-color: var(--gold); background: var(--gold-soft); outline: none;
+    }
+    .hub-orient {
+      margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45;
+    }
+    .ql-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .ql-group-label {
+      width: 100%; margin: 4px 0 0; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream);
+      padding: 28px 16px 24px;
+      box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+    }
+    .header-inner { max-width: 980px; margin: 0 auto; }
+    .brand-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; color: rgba(253, 243, 231, 0.82); font-weight: 500; }
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(18, 40, 87, 0.14);
+      outline: none;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-main { background: var(--navy); color: var(--gold); border: 1px solid var(--navy-dark); }
+    .pill-shorts { background: var(--gold-soft); color: var(--navy-dark); border: 1px solid #f0c96a; }
+    .pill-longform { background: #e9effb; color: var(--navy); border: 1px solid #c6d6f5; }
+    .pill-funnel { background: #e7f7ed; color: #166534; border: 1px solid #a7e3bc; }
+    .pill-backup { background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; }
+    .pill-audit { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pill-cleanup { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .pill-dedupe { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .version { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .card p { margin: 0 0 16px; font-size: 14px; color: var(--muted); flex: 1; }
+    .meta-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-list li {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .card:hover .cta { background: var(--gold); color: var(--navy-dark); }
+    .guide-card, #formats {
+      scroll-margin-top: 20px;
+    }
+    .guide-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .guide-card.navy-accent { border-left-color: var(--navy); }
+    .guide-card.audit-accent { border-left-color: #d97706; }
+    .guide-card.cleanup-accent { border-left-color: var(--green); }
+    .guide-card.dedupe-accent { border-left-color: #dc2626; }
+    .guide-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .guide-card h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+    .guide-header h3 { margin: 0; }
+    .guide-steps { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--text); }
+    .guide-steps li { margin-bottom: 7px; }
+    .guide-steps code, .sub-panel code, .audit-table code {
+      background: #f1f4f9;
+      color: var(--navy);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    .prompt-box code, .cmd-box code {
+      display: block;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      font-family: inherit;
+    }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    .split-grid:has(.prompt-box) { grid-template-columns: 1fr; }
+    @media (max-width: 720px) { .split-grid { grid-template-columns: 1fr; } }
+    .sub-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .sub-panel h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .cmd-box, .prompt-box {
+      position: relative;
+      background: linear-gradient(180deg, #17345f 0%, #10244c 100%);
+      color: var(--cream);
+      border-radius: 14px;
+      border: 1px solid #2a4a82;
+      box-shadow: inset 4px 0 0 var(--gold), 0 10px 24px rgba(11, 25, 56, 0.16);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .prompt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px 10px 16px;
+      border-bottom: 1px solid rgba(255, 188, 61, 0.22);
+      background: rgba(8, 18, 41, 0.28);
+    }
+    .prompt-kicker {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .prompt-box code, .cmd-box code {
+      display: block;
+      max-height: 340px;
+      overflow: auto;
+      padding: 14px 16px 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      color: #f7efe3;
+    }
+    .cmd-box code { max-height: none; font-size: 12.5px; }
+    .copy-btn {
+      position: static;
+      flex: none;
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.06); }
+    .copy-btn:focus-visible { outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    .audit-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-top: 8px; }
+    table.audit-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.audit-table th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    table.audit-table td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+    table.audit-table tr:nth-child(even) td { background: #fcfaf7; }
+    .audit-task-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .audit-item.checked { background: var(--green-bg); border-color: #b7e4c7; }
+    .audit-item.checked span { text-decoration: line-through; color: #2f5e41; }
+    .audit-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .audit-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .audit-status-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #e9effb; color: var(--navy); }
+    .audit-status-badge.synced { background: var(--green-bg); color: var(--green); border: 1px solid #a7e3bc; }
+    .audit-report-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .ql-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .ql-btn:hover { opacity: 0.9; }
+    .ql-btn.gold { background: var(--gold); color: var(--navy-dark); }
+    .ql-btn.outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .ql-btn.outline:hover { border-color: var(--navy); opacity: 1; }
+    footer { text-align: center; padding: 18px 16px 28px; font-size: 12px; color: var(--muted); }
+    header { padding-left: 0; padding-right: 0; }
+    .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
+    .card h2, .card p, .guide-card, .sub-panel, .tagline { overflow-wrap: anywhere; }
+    .version { text-align: right; line-height: 1.35; }
+    .meta-list li { max-width: 100%; overflow-wrap: anywhere; }
+    .prompt-toolbar { flex-wrap: wrap; }
+    table.audit-table { table-layout: fixed; width: 100%; }
+    table.audit-table th, table.audit-table td { overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      h1 { font-size: 26px; }
+      .card { padding: 18px 16px; }
+      .guide-card { padding: 16px; }
+      table.audit-table th, table.audit-table td { font-size: 12px; }
+    }
+  
+    /* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* Quick-Launch Colab Strip & Collapsible Maintenance Accordions */
+    .launch-strip {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .launch-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .launch-strip-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .launch-strip-head span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .launch-strip .quick-links { margin-top: 4px; gap: 10px 16px; }
+    .launch-strip .ql-group { margin-top: 0; gap: 7px; }
+    .hub-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 -6px;
+      padding-top: 8px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .hub-section-heading h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    details.hub-accordion {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.hub-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #fff;
+      transition: background 0.14s ease;
+    }
+    details.hub-accordion > summary::-webkit-details-marker { display: none; }
+    details.hub-accordion > summary:hover { background: #faf7f1; }
+    details.hub-accordion > summary::after {
+      content: "Show ▾";
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      flex-shrink: 0;
+    }
+    details.hub-accordion[open] > summary::after {
+      content: "Hide ▴";
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy-dark);
+    }
+    details.hub-accordion[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    details.hub-accordion > .guide-card {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .sum-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .hub-toc { scroll-margin-top: 72px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand-badge" id="hubHeaderBadge">Wonder &amp; More &bull; Seamless Flow v1</div>
+      <h1>Production Cheat Sheets Hub</h1>
+      <p class="tagline" id="hubTagline">Discover &bull; Learn &bull; Explore &mdash; Seamless Flow v1 + Beat-First Shot Sizing (<code>beats_plan.json</code> &rarr; <code>episode.json</code>), Deep Sync Audit &amp; Cleanup</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="hub-orient">Jump straight to any active Colab or format cheat sheet below. Maintenance prompts and audits are tucked neatly under the divider so daily work stays clutter-free.</p>
+
+    <section class="launch-strip" id="quick-launch" aria-label="Quick Colab and Hub Launchers">
+      <div class="launch-strip-head">
+        <h2>&#9889; Quick Launch — Colabs &amp; Links</h2>
+        <span>1 click from any page via the top <strong>Colabs &#9662;</strong> menu</span>
+      </div>
+      <div class="quick-links">
+        <div class="ql-group" aria-label="Create and render Colabs">
+          <div class="ql-group-label">Create &amp; Render</div>
+          <a class="ql-btn gold" id="lnk_colab_riko" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Riko TTS Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
+          <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
+          <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
+        </div>
+        <div class="ql-group" aria-label="Ship and maintain Colabs">
+          <div class="ql-group-label">Ship &amp; Maintain</div>
+          <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Publish Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
+          <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
+          <a class="ql-btn outline is-disabled" id="lnk_colab_playground" aria-disabled="true" tabindex="-1">&#9654; Playground (No URL yet)</a>
+        </div>
+        <div class="ql-group" aria-label="Docs and repo">
+          <div class="ql-group-label">Hub, Docs &amp; Notebook</div>
+          <a class="ql-btn" id="lnk_live_hub" href="https://wonder-and-more.github.io/" target="_blank" rel="noopener">Open Live Hub</a>
+          <a class="ql-btn outline" id="lnk_pages_repo" href="https://github.com/wonder-and-more/wonder-and-more.github.io" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">NotebookLM</a>
+          <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide</a>
+          <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">Skills Folder</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" id="formats">
+      <a class="card" href="./main-series.html">
+        <div class="card-top">
+          <span class="pill pill-main">Main Series 9:16 (Mon &amp; Fri)</span>
+          <span class="version" id="ver_main">versions.json</span>
+        </div>
+        <h2>Episode-Wise Main Shorts (Gates 1&ndash;12)</h2>
+        <p><strong>Active flagship engine</strong> (Mon &amp; Fri): 2:00&ndash;2:50 | 300&ndash;400w | 3 Re-Hooks, archival proof, hybrid curiosity closer (<code>outro_fade</code>), one still per narration scene change, <code>beats_plan.json</code> &rarr; <code>episode.json</code>.</p>
+        <ul class="meta-list">
+          <li>Beat-first dwell ~4.5&ndash;5.5s</li>
+          <li>Gates 1&ndash;12 One-by-One</li>
+          <li>AutoAssembler + base/scripts/shared.py</li>
+        </ul>
+        <span class="cta">Open Main Series (Gates 1&ndash;12) &rarr;</span>
+      </a>
+
+      <a class="card" href="./quick-facts.html">
+        <div class="card-top">
+          <span class="pill pill-shorts">9:16 Lab Tight Shorts</span>
+          <span class="version" id="ver_qf">versions.json</span>
+        </div>
+        <h2>Hook-First Quick Facts &amp; 9:16 Shorts</h2>
+        <p><strong>Wed hook/topic feeder:</strong> Tight Shorts <strong>35&ndash;55s | ~85&ndash;135w</strong>, Wonder OFF (<code>cast: env|proof</code>), Option 5 <code>seamless_loop</code> (no spoken CTA), &le;5m paradox-first thumb, archival proof, <code>beats_plan.json</code> &rarr; <code>episode.json</code>.</p>
+        <ul class="meta-list">
+          <li>Wed 35&ndash;55s | Wonder OFF</li>
+          <li>AutoAssembler + base/scripts/shared.py</li>
+          <li>beats_plan.json &rarr; episode.json</li>
+        </ul>
+        <span class="cta">Open Quick Facts &rarr;</span>
+      </a>
+
+      <a class="card" href="./schedule.html">
+        <div class="card-top">
+          <span class="pill pill-backup">Locked Cadence</span>
+          <span class="version" id="ver_schedule">versions.json</span>
+        </div>
+        <h2>Publish Schedule</h2>
+        <p>Mon / Wed / Fri <strong>Head-to-Head Lab</strong>: 2 Story Shorts (Mon/Fri) + 1 Tight Short (Wed) @ 18:00 IST (Fri Tier-1 test shifts to 20:30&ndash;21:30 IST). Optional <strong>weekend 16:9</strong>. Max 1 public video/day.</p>
+        <ul class="meta-list">
+          <li>3 / week @ 18:00 IST</li>
+          <li>Weekend 16:9 plan active</li>
+          <li>Never stack same-day publics</li>
+        </ul>
+        <span class="cta">Open Publish Schedule &rarr;</span>
+      </a>
+
+      <a class="card" id="lnk_publish_card" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="pill pill-backup">Private API Upload</span>
+          <span class="version" id="ver_publish">Publish Colab</span>
+        </div>
+        <h2 id="publishCardTitle">YouTube Publish Colab</h2>
+        <p>Private upload from each episode&rsquo;s <code>outputs/publish_package.json</code> (schema 1.0). Opens <code>colab_youtube_publish.ipynb</code>.</p>
+        <ul class="meta-list">
+          <li>publish_package.json</li>
+          <li>Mark Published</li>
+          <li>Tracker prompt</li>
+        </ul>
+        <span class="cta">Open Publish Colab &rarr;</span>
+      </a>
+
+      <a class="card" href="./longform.html">
+        <div class="card-top">
+          <span class="pill pill-longform">16:9 Long-Form (Weekends)</span>
+          <span class="version" id="ver_lf">versions.json</span>
+        </div>
+        <h2>Long-Form 16:9 Cheat Sheet</h2>
+        <p>Configurable-duration widescreen workflow with beat-calibrated shot sizing (~6.5&ndash;8.5s dwell), <code>beats_plan.json</code> &rarr; <code>episode_16x9.json</code>, Prompt 5B <code>funnels.json</code>, and LongForm Colab assembly.</p>
+        <ul class="meta-list">
+          <li>Beat-Calibrated (~6.5&ndash;8.5s Dwell Comfort)</li>
+          <li>LongForm Assembler + base/scripts/shared.py</li>
+          <li>Pre-Flight --check</li>
+        </ul>
+        <span class="cta">Open Long-Form &rarr;</span>
+      </a>
+
+      <a class="card" href="./shorts-funnel.html">
+        <div class="card-top">
+          <span class="pill pill-funnel">16:9 &rarr; 9:16 Funnel (optional)</span>
+          <span class="version" id="ver_funnel">versions.json</span>
+        </div>
+        <h2>LF-to-Shorts Funnel Cheat Sheet</h2>
+        <p>Build 35&ndash;45s beat-driven vertical Funnel Shorts inside <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/</code> (<code>beats_plan.json</code> &rarr; <code>funnels.json</code>), with watermark cleaning + shared typography/audio from <code>base/scripts/shared.py</code>.</p>
+        <ul class="meta-list">
+          <li>Beat-Driven (~3.5&ndash;4.5s Dwell)</li>
+          <li>funnels.json Auto-Load</li>
+          <li>Shorts-Funnel Colab (WM Fix Active)</li>
+        </ul>
+        <span class="cta">Open Shorts Funnel &rarr;</span>
+      </a>
+    </div>
+
+    <div class="hub-section-heading">
+      <h2>Maintenance, Audit &amp; Backup Tools</h2>
+      <nav class="hub-toc" aria-label="Maintenance section jumps">
+        <a href="#pipeline-notes">Pipeline</a>
+        <a href="#publish-colab">Publish Notes</a>
+        <a href="#reference-audit">Audit</a>
+        <a href="#drift-fix-cleanup">Cleanup</a>
+        <a href="#legacy-duplicate-sweep">Dedupe</a>
+        <a href="#backup-setup">Backup</a>
+      </nav>
+    </div>
+
+    <details class="hub-accordion" id="acc-pipeline">
+      <summary><span class="sum-title">Beat-First Two-Stage JSON Pipeline &amp; Shared Config</span></summary>
+    <section class="guide-card" id="pipeline-notes">
+      <h3>Beat-First Two-Stage JSON Pipeline, Shared Config &amp; Direct Colab Launchers</h3>
+      <ol class="guide-steps">
+        <li><strong>Narration Scene-Change Shot Sizing (Anti-Slideshow Standard):</strong> Make one still only when the locked narration changes scene: a new subject, place, mechanism step, comparison, or retention pivot. Do not add or drop stills to hit a duration quota. After the beats exist, use dwell only as a comfort check against the locked Riko audio (~145 WPM): Main Series 9:16 about 4.5&ndash;5.5s, Quick Facts and Funnel Shorts about 3.5&ndash;4.5s, and 16:9 Long-Form about 6.5&ndash;8.5s. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell comfort checks only. Split a long scene only when the narration itself introduces a new visual idea. New episodes set a varied motion on each beat: <code>punch_in</code> or <code>crash_zoom</code> on the hook, <code>hold</code> or <code>punch_in</code> on the mechanism, <code>drift_left</code> or <code>drift_right</code> on wide comparisons, and <code>hold</code> on the payoff.</li>
+        <li><strong>Two-Stage JSON Handoff (<code>beats_plan.json</code> &rarr; <code>episode.json</code>):</strong> Stage 1 prompts must <strong>overwrite</strong> the scaffold stub <code>beats_plan.json</code> on Drive (FILE WRITE LOCK — non-empty <code>beats</code> with <code>beat_id</code>, <code>spoken</code>, <code>job</code>, <code>visible_proof</code>, <code>motion</code>, <code>scene_change: true</code>; empty <code>[]</code> fails strict Colab preflight; do not only print JSON in chat). Then Stage 2 overwrites <code>episode.json</code> / <code>episode_16x9.json</code> / <code>funnels.json</code> with a non-empty <code>shots</code> list after validating Stage 1.</li>
+        <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (live <code>production_registry.json</code> + Notebook keyword &amp; mechanism anti-overlap + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (render &amp; registry sync). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
+        <li><strong>Unified Source of Truth:</strong> <code>versions.json</code> (single source of truth for all version numbers), <code>production_registry.json</code> (<code>records</code> + <code>active_workstreams</code>), <code>base/scripts/shared.py</code>, <code>config.json</code>, and static <code>fredoka_bold.ttf</code> (<code>700</code>) keep all Colab runners and HTML portals synchronized.</li>
+      </ol>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-publish">
+      <summary><span class="sum-title">YouTube Publish Colab &mdash; Private Upload Steps</span></summary>
+    <section class="guide-card" id="publish-colab">
+      <h3 id="publishSectionTitle">YouTube Publish Colab &mdash; Private Upload</h3>
+      <ol class="guide-steps">
+        <li><strong>Package:</strong> Confirm thumbnail (lab Shorts = paradox-first 1 subject + ≤4 words; Main/LF when active may use Full Branded), then Finalize <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> and the approved publishing package.</li>
+        <li><strong>Notebook:</strong> Open <code>base/colab_youtube_publish.ipynb</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
+        <li><strong>OAuth:</strong> Place Desktop OAuth JSON at <code>Wonder And More/secrets/client_secret.json</code>. Never zip or print that file. In Colab, Cell 3 prints a Google login URL; open it and paste the redirected address-bar URL back into the cell.</li>
+        <li><strong>Mark Published:</strong> Publish Colab private upload auto Mark Publishes and prints the tracker prompt. Paste that prompt after Studio QC.</li>
+      </ol>
+      <div class="quick-links">
+        <a class="ql-btn gold" id="lnk_colab_publish_notes" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+      </div>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-audit">
+      <summary><span class="sum-title">Deep Cross-Asset &amp; Gemini Skill Parity Audit <span class="pill pill-audit">Sync Tasks</span></span></summary>
+    <section class="guide-card audit-accent" id="reference-audit">
+      <div class="guide-header">
+        <h3>Dedicated Task: Deep Cross-Asset &amp; Gemini Skill Parity Audit</h3>
+        <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Verify value-level 1:1 parity across every active project file except old episodes and <code>archive/</code>: Gemini skills, knowledge base, hub prompts, Colabs, scripts, tests, references, shared audio, configs, docs, human-archive stubs under <code>base/docs/gdoc_mirrors/</code>, and Notebook snapshots. Old episode media stays out of the content rewrite. Archive policy is checked; archive contents are not rewritten.
+      </p>
+
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Project Component</th>
+              <th>Expected Baseline / Target (Seamless Flow v1 + Beat-to-Shot JSON)</th>
+              <th>Sync Risk to Watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Active Gemini Skills &lt;-&gt; Drive Mirrors</strong><br><code>wonder-more-production-assistant</code> &amp; <code>wonder-more-topic-intelligence-audit</code> vs. <code>base/docs/skills_and_sop/</code></td>
+              <td>Full 1:1 content &amp; value parity (with <code>base/versions.json</code> as single version source): Main 9:16 <code>2:00–2:50 | 300–400w | one still per narration scene change</code>; Quick Facts <code>35–55s | ~85–135w | one still per narration scene change</code>; Long-Form <code>one still per narration scene change</code>; Funnels <code>35–45s | one still per narration scene change</code></td>
+              <td>Summarized Drive skill files diverging from active Gemini skill instructions or retaining stale Quick Facts specs</td>
+            </tr>
+            <tr>
+              <td><strong>Hub &amp; Cheat Sheets</strong><br><code>index.html</code>, <code>schedule.html</code>, <code>main-series.html</code>, <code>quick-facts.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code></td>
+              <td>All 6 portals fetch versions only from <code>./versions.json</code> in the same GitHub folder as the HTML, and use <code>beats_plan.json</code> &rarr; <code>episode.json</code> + <code>outputs/</code> standard (no hardcoded exclusion lists)</td>
+              <td>Missing <code>versions.json</code> copy in GitHub, broken <code>./main-series.html</code> link, legacy <code>05_Final/</code> refs, or outdated Colab URLs</td>
+            </tr>
+            <tr>
+              <td><strong>Python Helpers &amp; Registries</strong><br><code>base/scripts/shared.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code>, <code>base/scripts/scaffold_episode.py</code>, <code>base/scripts/parse_funnel_suggestions.py</code></td>
+              <td><code>base/scripts/</code> helpers including <code>riko_tts.py</code>, Colabs including <code>colab_riko_tts.ipynb</code> and <code>colab_youtube_publish.ipynb</code>, <code>versions.json</code>, <code>config.json</code> &amp; <code>production_registry.json</code> in <code>base/</code>; dwell targets stay comfort checks; static <code>fredoka_bold.ttf</code> (700); auto-upsert &amp; sidecar <code>outputs/&lt;id&gt;_meta.json</code></td>
+              <td>Missing helper scripts in <code>base/scripts/</code>, formulas used as shot quotas, or a Publish Colab launcher that does not match <code>versions.json</code></td>
+            </tr>
+            <tr>
+              <td><strong>Drive Paths, Archive Rule &amp; Notebook</strong><br><code>archive/&lt;subfolder&gt;/</code>, SOP, cheat sheet, naming canon, quality checklist, <code>readme.md</code>, <code>ai_agent_handover.md</code>, <code>master_guide.md</code>, <code>master_guide.docx</code>, Notebook snapshots</td>
+              <td>Every active file outside old episodes and <code>archive/</code> is inventoried and compared. Archived files live only inside subfolders of top-level <code>archive/</code>. Current operating text matches the scene-change rule, publish JSON flow, and knowledge base.</td>
+              <td>A skipped active file, a stale knowledge-base or test, extra <code>archive/</code> folders, a current shot quota, erased formula names, or unlogged Notebook entries. A dated changelog may keep an old number only when it names that date and version</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>
+            <span>Audit Task Checklist (Saved in Browser)</span>
+            <span class="audit-status-badge" id="auditSummaryPill">In Progress</span>
+          </h4>
+          <div class="audit-task-list" id="auditChecklist">
+            <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Single-Source Versions:</strong> Checked <code>index.html</code>, <code>schedule.html</code>, <code>main-series.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> read from <code>versions.json</code>, use FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>), and <code>outputs/</code> paths.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the active <code>colab_riko_tts.ipynb</code>, <code>colab_shorts.ipynb</code>, <code>colab_longform.ipynb</code>, <code>colab_shorts_funnel.ipynb</code>, <code>colab_youtube_publish.ipynb</code>, and <code>colab_backup.ipynb</code> notebooks. Confirm every <code>colabs.*.url</code> is a Drive link (<code>colab.research.google.com/drive/...</code>), never a GitHub Colab URL, and the Riko launcher uses <code>colabs.riko_tts.url</code> from <code>versions.json</code>.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts, Versions &amp; Registry:</strong> Confirmed <code>versions.json</code>, <code>config.json</code>, <code>production_registry.json</code>, <code>base/scripts/shared.py</code>, <code>base/scripts/riko_tts.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code>, <code>base/scripts/scaffold_episode.py</code>, <code>base/scripts/parse_funnel_suggestions.py</code>, and <code>base/scripts/youtube_publish.py</code> match. New scaffolds write empty <code>script.txt</code>.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of top-level <code>archive/</code> (no per-directory <code>archive/</code> folders), <code>episodes/{quick_facts,main_series,long_form}/</code> &amp; nested <code>funnel_shorts/</code> paths exist, and active folders have zero stray duplicates.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Gemini Skills &lt;-&gt; Drive Docs 1:1 Parity:</strong> Verified active Gemini skills match <code>production_assistant_skill.md</code>, <code>topic_intelligence_audit_skill.md</code>, <code>production_sop.md</code>, <code>unified_prompts_cheat_sheet.md</code>, <code>NAMING_AND_SETUP_CANON.md</code>, <code>quality_gate_checklist.md</code>, <code>readme.md</code>, <code>ai_agent_handover.md</code>, <code>base/docs/knowledge_base/</code>, <code>master_guide.md</code>, and <code>master_guide.docx</code>. Current text uses one still per narration scene change. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell checks.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Notebook Tracker Sync:</strong> Confirmed recent episodes, funnel suggestions, and published URLs are logged in the <strong>Wonder And More</strong> Notebook, and every file in <code>base/docs/notebooklm_snapshot/</code> matches the scene-change rule.</span></label>
+          </div>
+          <div class="audit-toolbar">
+            <button type="button" class="ql-btn gold" onclick="runHubSelfAudit()">&#128269; Run Hub Link &amp; Version Check</button>
+            <button type="button" class="ql-btn outline" onclick="resetAuditChecks()">&#8635; Reset Audit Tasks</button>
+          </div>
+          <div class="audit-report-box" id="auditSelfReport">Click <strong>Run Hub Link &amp; Version Check</strong> to scan links, <code>versions.json</code> loading, and expected targets on this hub page.</div>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Deep Cross-Asset Sync Audit Prompt</span></h4>
+          <p>Paste this prompt in Gemini with your <strong>Wonder And More</strong> Notebook open to audit every active project file except old episodes and <code>archive/</code>.</p>
+          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="auditPromptCode">AUDIT ALL PROJECT REFERENCES, ACTIVE GEMINI SKILLS &amp; CROSS-FILE SYNC FOR WONDER &amp; MORE
+
+Perform a deep, value-level (not just version-number) sync audit across the whole Wonder And More project: Google Drive, active Gemini chat skills, HTML hub prompts, Python helpers, Colab notebooks, config, and every Notebook source.
+
+Read base/versions.json first. It is the version source of truth. Publish the hub with base/colab_github_pages_publish.ipynb, which writes versions.json beside the six hub HTML files in the GitHub repo. Each hub page fetches only ./versions.json.
+
+SCOPE: Audit every active file under My Drive/Wonder And More/ except old episodes and archive/.
+- Include: base/, tests/, Wonder And More/secrets/ presence only, and active_workstreams path checks in base/production_registry.json.
+- Exclude from content rewrite: old/published episode folders under episodes/, and every file under archive/. Confirm episode path templates exist. Do not open or rewrite old episode media.
+- List the live Drive tree first. Any extra active file that is not in the inventory below is still in scope. Flag a stale inventory.
+- Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
+- Inventory to check:
+  Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt, base/production_registry.json (schema v1.3 + analytics_schema v1.1).
+  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb.
+  Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
+  Assembler assets: shorts and longform watermark_mask files; base/longform_assembler/logs/longform_registry.json and longform_production_log.csv.
+  Hub: base/github_pages/index.html, schedule.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json beside the HTML.
+  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and human-archive .gdoc stubs under base/docs/gdoc_mirrors/ (readme, handover, master_guide, SOP, skill, cheat sheet, topic audit).
+  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
+  Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
+  Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
+  Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
+  References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
+  Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
+  Tests: every file in tests/, including tests/test_youtube_publish_package.py and tests/test_hub_versions_source.py.
+  Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
+
+MANDATORY DEEP CHECKS:
+1. Active Gemini Skills vs. Drive Skill Mirrors (1:1 Parity Check):
+ - Expand and read the active Gemini skills (wonder-more-production-assistant &amp; wonder-more-topic-intelligence-audit) in this chat AND read the full content of base/docs/skills_and_sop/production_assistant_skill.md and base/docs/skills_and_sop/topic_intelligence_audit_skill.md.
+ - Compare every numeric threshold, word count, runtime, shot-sizing rule, Riko TTS rule, character lock, publish step, and workflow step. Specifically verify:
+   * Unified 5-Stage Flow (Stage 0 Anti-Slop/Novelty keyword + mechanism anti-overlap vs. records + active_workstreams; Stage 1 0–3s Paradox Hook + Cause -> Friction -> Mechanism -> Payoff + Specific Pinned Comment (lab: no spoken Share/Save/Subscribe); Stage 2 base/scripts/scaffold_episode.py + locked script.txt + base/colab_riko_tts.ipynb Approve + meta.json duration; Stage 3 verify script.txt / approved Narration_v WAV / meta.json then Two-Stage JSON; Stage 4 Render + 4-Line Micro-Check + Sync) &amp; Multi-Project Isolation (ACTIVE PROJECT / SWITCH PROJECT / LIST ACTIVE PROJECTS).
+   * Main Series 9:16: 2:00–2:50 | 300–400w | one still per narration scene change (dwell comfort ~4.5–5.5s)
+   * Lab Tight Shorts / Quick Facts 9:16 (ACTIVE DEFAULT): 35–55s | ~85–135w (zero padding) | Option 5 / hard payoff (no spoken CTA) | one still per narration scene change (dwell comfort ~3.5–4.5s)
+   * 16:9 Long-Form &amp; Compilations: one still per narration scene change (dwell comfort ~6.5–8.5s)
+   * LF-to-Shorts Funnels: 35–45s | one still per narration scene change (dwell comfort ~3.5–4.5s)
+   * Do not add or drop stills to match round(D/5), round(D/4), or round(D/7.5). Those formulas are dwell comfort checks only. Split a scene only when the narration introduces a new visual idea.
+   * Reject any current rule that still requires 28–36 shots, ~6–10 shots, or ~24–32 shots as a quota.
+   * New beats set a varied motion: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift on wide comparisons, hold on the payoff. Default motion.profile stays legacy. Do not repeat one motion for more than two consecutive shots.
+   * Two-Stage JSON Pipeline: FILE WRITE LOCK — overwrite scaffold stub beats_plan.json on Drive (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) -> overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots.
+   * Active Policy Authority (channel_spine_90d.md / publish_schedule.md / lab_ship_card.md): Mon/Wed/Fri Head-to-Head Lab (Mon & Fri Story Shorts 2:00–2:50 with Wonder selective ~20–30% shots, OUT of SH01; Wed Tight Shorts 35–55s Wonder OFF, seamless_loop) + optional weekend 16:9 (S01_COMP / gated LF03+); Pillar 3 HOLD; 1–2 real PD archival visuals per video; max 1 public/day; Gate 12 logs subs_per_1k_engaged, shares_per_1k_engaged, viewed_pct, apv_pct by ending_mode, min_data_status (<200 engaged = insufficient_data); isolate v1 from wonder-and-more-v2.
+   * Display name Wonder & More (not WonderAndMoreOfficial); handle @Wonder-and-More; descriptions 0–3 topic hashtags max (no #india/#british/#Shorts clutter).
+   * Publish: Finalize outputs/publish_package.json schema 1.0 from the hub publishing package and base/config.json youtube_publish defaults. The Publish Colab loads every upload field from that JSON and config.json, uploads privately, auto Mark Publishes, prints the tracker prompt, Notebook tracker sync. Same for all formats. Use the Publish Colab URL from versions.json. Knowledge base: base/docs/knowledge_base/youtube_publish.md.
+2. HTML Hub Prompts (base/github_pages/: index.html, schedule.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html):
+ - Verify dynamic version loading from ./versions.json, STORAGE_KEYs, beat-first prompts, outputs/ paths (no 05_Final), and Colab URLs (colab_shorts.ipynb / colab_longform.ipynb / colab_shorts_funnel.ipynb / colab_youtube_publish.ipynb / colab_backup.ipynb). Verify Gate 5 uses base/colab_riko_tts.ipynb, script.txt, approved Narration_v WAV, and meta.json duration. Bind the Riko launcher to colabs.riko_tts.url. If Generate hits an API limit, Import an uploaded WAV, listen, and Approve. VERIFY AUDIO LOCK on format hubs must stop when script.txt is missing (do not write script from later hub prompts).
+ - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty).
+ - Later prompts must stop when script.txt, the approved WAV named in meta.json, or matching audio_duration_sec is missing. For a new Gate 5 take, also confirm the matching DRAFT.txt sidecar. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar.
+ - Verify every copy-paste production prompt names helper scripts as base/scripts/shared.py, base/scripts/scaffold_episode.py, and base/scripts/parse_funnel_suggestions.py where those scripts are required.
+ - Verify accordions start collapsed, and prompts still use the scene-change shot rule.
+ - Cheat sheets intentionally omit hardcoded exclusion lists (anti-repeat reads live from Notebook + base/production_registry.json).
+3. Core Configs, Registries, Colabs &amp; Python Helpers in base/:
+ - Read versions.json, config.json including youtube_publish and riko_tts, production_registry.json, base/scripts/shared.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, shorts_assembler/assemble_short.py, longform_assembler/assemble_longform.py, and all Colab notebooks including base/colab_riko_tts.ipynb and base/colab_github_pages_publish.ipynb.
+ - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, and versions match.
+4. SOP, Skills Folder, Handover, README, Quality Checklist, Naming Canon &amp; Master Guide:
+ - Read base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, and base/docs/master_guide.docx.
+ - Current operating text must use the scene-change rule, base/scripts/ paths, base/docs/skills_and_sop/ paths, outputs/, and publish schema 1.0.
+ - Flag broken replacements where a formula was overwritten by the words "narration scene changes" and the formula itself disappeared.
+ - A dated changelog line may keep an old number only when it names the historical date and old version. Current body text may not keep that old number.
+ - Also flag stale Quick Facts ~25–45s / ~65–110w, Option 4-as-default, Share/Save Trigger on lab Shorts, 1 video/day cadence, flat-and-uniform Riko, 50–58s / 12–16 shots, deprecated external NLE/template workflows, and legacy path claims in current text.
+5. Drive Folder Tree, Archive Policy &amp; Notebook Sources:
+ - Confirm top-level Wonder And More/ contains base/, episodes/, secrets/, and archive/. Superseded files live only under archive/ subfolders. No per-directory archive/ folders and no duplicates in active directories.
+ - Read every file in base/docs/notebooklm_snapshot/, including the series tracker and the engagement snapshot. Current Notebook rules must match the scene-change shot rule, script paths, and published URLs. Do not invent missing URLs.
+
+Output format:
+- Summary verdict (IN SYNC / DRIFT DETECTED)
+- Section-by-section comparison table (Component | Active Standard | Drive/HTML/Notebook Value | Status)
+- Exact actionable fix list for any mismatch in numbers, rules, links, paths, or version strings.</code></div>
+        </div>
+      </div>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-cleanup">
+      <summary><span class="sum-title">Drift Remediation, Drive Updates &amp; Duplicate Cleanup <span class="pill pill-cleanup">Checklist</span></span></summary>
+    <section class="guide-card cleanup-accent" id="drift-fix-cleanup">
+      <div class="guide-header">
+        <h3>Drift Remediation, Drive File Updates &amp; Duplicate Cleanup</h3>
+        <span class="pill pill-cleanup" id="cleanupBadge">0 / 5 Cleanup Steps Complete</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Run this remediation workflow after an audit to fix version/path/spec drift across Gemini skills, HTML portals, Google Drive docs and scripts, and archive all superseded files so only active files remain in working folders.
+      </p>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>
+            <span>Cleanup &amp; Drive Sync Checklist</span>
+            <span class="audit-status-badge" id="cleanupSummaryPill">Pending</span>
+          </h4>
+          <div class="audit-task-list" id="cleanupChecklist">
+            <label class="audit-item"><input type="checkbox" data-cleanup="c1"><span><strong>1. HTML Single-Source Versions &amp; Paths:</strong> Standardize <code>./versions.json</code> loading, FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>; do not only print JSON in chat), <code>STORAGE_KEY</code> values, Colab URLs, <code>base/scripts/</code> paths, collapsed accordions, and <code>outputs/</code> paths across all <strong>6</strong> HTML files (<code>index</code>, <code>schedule</code>, <code>main-series</code>, <code>quick-facts</code>, <code>longform</code>, <code>shorts-funnel</code>). Copy-paste prompts must use the scene-change rule and keep the three formulas as dwell checks.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c2"><span><strong>2. Single Main Archive Root:</strong> Keep only one top-level <code>archive/</code> directory under <code>Wonder And More/</code> with organized subfolders (<code>github_pages_old/</code>, <code>funnel_colab_old/</code>, <code>root_old_notebooks_and_backups/</code>) and zero per-directory <code>archive/</code> folders.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c3"><span><strong>3. Archive Old &amp; Superseded Files:</strong> Move superseded <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, and <code>*_backup*</code> scripts/notebooks/HTML files into <code>archive/</code> subfolders out of active folders.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c4"><span><strong>4. Sync Gemini Skills &amp; Drive Docs 1:1:</strong> Keep active Gemini skills, both skill mirrors, knowledge base, SOP, cheat sheet, naming canon, quality checklist, readme, handover, tests, <code>master_guide.md</code>, <code>master_guide.docx</code>, <code>versions.json</code>, and <code>config.json</code> matched 1:1. Do not rewrite old episodes or <code>archive/</code>. Current body text keeps the scene-change rule. Dated changelog lines may keep an old number only when they name that date and version.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c5"><span><strong>5. Refresh Notebook Tracker &amp; Sources:</strong> Ensure the series tracker, the engagement snapshot, and Notebook sources match current versions and the scene-change rule, then re-check skills, hub prompts, docs, configs, Colabs, and scripts.</span></label>
+          </div>
+          <div class="audit-toolbar">
+            <button type="button" class="ql-btn" onclick="markAllCleanupDone()">&#9989; Mark All Cleanup Done</button>
+            <button type="button" class="ql-btn outline" onclick="resetCleanupChecks()">&#8635; Reset Cleanup</button>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Drift Fix &amp; Full Sync Prompt</span></h4>
+          <p>Paste this prompt to fix every detected drift in every active project file except old episodes and <code>archive/</code>.</p>
+          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="cleanupPromptCode">FIX ALL DETECTED DRIFTS &amp; SYNC ALL PROJECT ASSETS FOR WONDER &amp; MORE
+
+Read base/versions.json first. Do not invent YouTube URLs, Drive folder IDs, or audio files. Use the Publish Colab URL recorded in versions.json. Keep assembler pins in versions.json matched to assemble_short.py / assemble_longform.py headers (currently 3.10 / 1.11); run tests/test_assembler_version_sync.py if either changes. Keep motion.profile legacy unless a later approved render changes it.
+
+SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes and archive/.
+- Include: base/, tests/, Wonder And More/secrets/ presence only, and active_workstreams path checks in base/production_registry.json.
+- Exclude from content rewrite: old/published episode folders under episodes/, and every file under archive/. Confirm episode path templates exist. Do not open or rewrite old episode media.
+- List the live Drive tree first. Any extra active file that is not in the inventory below is still in scope. Flag a stale inventory.
+- Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
+- Inventory to check:
+  Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt, base/production_registry.json (schema v1.3 + analytics_schema v1.1).
+  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb.
+  Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
+  Assembler assets: shorts and longform watermark_mask files; base/longform_assembler/logs/longform_registry.json and longform_production_log.csv.
+  Hub: base/github_pages/index.html, schedule.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json beside the HTML.
+  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and human-archive .gdoc stubs under base/docs/gdoc_mirrors/ (readme, handover, master_guide, SOP, skill, cheat sheet, topic audit).
+  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
+  Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
+  Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
+  Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
+  References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
+  Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
+  Tests: every file in tests/, including tests/test_youtube_publish_package.py and tests/test_hub_versions_source.py.
+  Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
+
+1. Sync Active Gemini Skills &lt;-&gt; Drive Skill Mirrors 1:1:
+ - Align base/docs/skills_and_sop/production_assistant_skill.md and base/docs/skills_and_sop/topic_intelligence_audit_skill.md with the active Gemini skills in this chat, and update any editable Gemini skill if needed.
+ - Match runtime, word count, scene-change shot rule, dwell comfort, Two-Stage JSON FILE WRITE LOCK (overwrite stub beats_plan.json with non-empty validator beats; overwrite episode manifests with non-empty shots; do not only print JSON in chat), Riko TTS prompt, character lock, motion vocabulary, and publish flow. Sync Gate 5 to script.txt, base/colab_riko_tts.ipynb, approved Narration_v WAV, and meta.json duration. Later prompts stop when those files are missing.
+ - Enforce active channel_spine_90d.md authority everywhere current operating text applies: Mon/Wed/Fri Head-to-Head Lab + weekend 16:9, Wonder split rule (selective ~20–30% on Story Shorts, OUT of SH01; OFF on Tight Shorts), Pillar 3 HOLD, 1–2 archival proof visuals, schema v1.3 / analytics_schema v1.1; channel_spine_90d.md + lab_ship_card.md + topic_queue_90d.md + publish_schedule.md must be in the inventory.
+ - Main 9:16 (Mon/Fri flagship) 2:00–2:50 / 300–400w, dwell ~4.5–5.5s. Tight Shorts / Quick Facts (Wed feeder) 35–55s / ~85–135w (Option 5 seamless_loop, Wonder OFF), dwell ~3.5–4.5s. Long-Form 16:9 (weekend 6–9m doc / S01_COMP) dwell ~6.5–8.5s. Funnels 35–45s (optional), dwell ~3.5–4.5s.
+ - Replace any remaining 28–36, ~6–10, or ~24–32 shot quota. Keep round(D/5), round(D/4), and round(D/7.5) only as named dwell checks. If a replacement erased those formula names, restore the formula names as dwell checks only.
+2. Sync HTML Hub Prompts (base/github_pages/):
+ - Fix version loader, STORAGE_KEY, Colab URL, beat-first prompt, accordion default, and path drift across index.html, schedule.html, main-series.html, quick-facts.html, longform.html, and shorts-funnel.html.
+ - Keep locked publish cadence on schedule.html aligned with base/docs/knowledge_base/publish_schedule.md (Mon/Wed/Fri Head-to-Head Lab + Fri Tier-1 time test + optional weekend 16:9; never stack same-day publics).
+ - Enforce FILE WRITE LOCK on every Stage 1/2 prompt: overwrite scaffold stub beats_plan.json (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots.
+ - Publish with base/colab_github_pages_publish.ipynb. That Colab copies base/versions.json into the GitHub repo beside the HTML. Pages fetch only ./versions.json.
+ - Production prompts must name base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/shared.py, and base/colab_riko_tts.ipynb for Gate 5.
+ - Include colab_youtube_publish.ipynb in the publish path. Launch it from the Publish Colab URL in versions.json. Format pages must keep the finalize prompts that write outputs/publish_package.json from base/config.json youtube_publish defaults.
+3. Sync Drive Docs, Notebook Snapshots, Registries &amp; Configs:
+ - Update every inventoried active doc, including base/docs/knowledge_base/README.md, channel_spine_90d.md, publish_schedule.md, topic_queue_90d.md, riko_tts.md, youtube_publish.md, studio_cleanup_checklist.md, studio_cleanup_paste.md, every tests/ file that asserts current publish, hub, or Riko TTS behavior, base/docs/skills_and_sop/production_sop.md, base/docs/skills_and_sop/unified_prompts_cheat_sheet.md, base/docs/skills_and_sop/NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, base/docs/master_guide.docx, and every file in base/docs/notebooklm_snapshot/. Historical snapshots may keep old tool names. Current operating files may not.
+ - Current operating text must match the scene-change rule, base/scripts/ paths, base/docs/ paths, outputs/, publish_package.json schema 1.0, and the knowledge base at base/docs/knowledge_base/.
+ - Keep dated changelog lines when they name the historical date and old version. Do not leave an old quota in current body text.
+ - Update base/versions.json, base/config.json, and base/production_registry.json only when a recorded value is actually wrong. If assembler source headers change, bump the matching pins in versions.json in the same pass (and keep the sync test green).
+4. Enforce Single Main Archive Root:
+ - Move superseded _OLD, _DUPLICATE, PRE_*, and *_backup* files into subfolders under top-level Wonder And More/archive/ only. Zero per-directory archive/ folders. Zero duplicates in active folders. Delete a duplicate only when a kept copy has the same SHA-256.
+5. Refresh Wonder And More Notebook &amp; Re-Verify:
+ - Update Notebook sources: SOP, Cheat Sheet, Series &amp; Episode Tracker, and the engagement snapshot.
+ - Re-run the full audit across every active file except old episodes and archive/. Report IN SYNC only when every inventoried current operating file matches.</code></div>
+        </div>
+      </div>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-dedupe">
+      <summary><span class="sum-title">Legacy &amp; Duplicate File Sweep <span class="pill pill-dedupe">Inventory</span></span></summary>
+    <section class="guide-card dedupe-accent" id="legacy-duplicate-sweep">
+      <div class="guide-header">
+        <h3>Full-Project Legacy &amp; Duplicate File Listing + Cleanup</h3>
+        <span class="pill pill-dedupe">Complete Inventory &bull; Zero Leftovers</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Run a project-wide sweep across <strong>every folder</strong> in <code>My Drive/Wonder And More/</code> (top-level <code>base/</code>, <code>episodes/</code>, and <code>archive/</code>) to list and clean up <strong>EVERYTHING that is duplicate or legacy</strong>—including same-name Google Docs vs. raw files, <code>(1)</code> copies, <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, <code>*_backup*</code>, and stray <code>__pycache__</code> artifacts.
+      </p>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4><span>What the Full Duplicate &amp; Legacy Sweep Covers</span></h4>
+          <ol class="guide-steps">
+            <li><strong>Complete Project-Wide Listing:</strong> Scans every directory and subfolder under <code>Wonder And More/</code> and outputs a full inventory table grouped by folder showing <em>Active Canonical File</em> vs. <em>Duplicate / Legacy Copy</em>.</li>
+            <li><strong>Cross-Format Duplicate Detection:</strong> Catches auto-converted Google Docs sitting next to raw files (e.g., <code>index</code> vs. <code>index.html</code>, <code>longform</code> vs. <code>longform.html</code>, <code>README</code> vs. <code>readme.md</code>).</li>
+            <li><strong>Archive Consolidation &amp; Trash List:</strong> Moves any remaining stray duplicates out of active folders into <code>archive/&lt;subfolder&gt;/</code>.</li>
+          </ol>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Full Legacy &amp; Duplicate Listing + Cleanup Prompt</span></h4>
+          <p>Paste this prompt to list <strong>every single duplicate and legacy file</strong> across the entire Wonder &amp; More project and clean up all active folders.</p>
+          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="dedupePromptCode">LIST AND CLEAN UP ALL LEGACY &amp; DUPLICATE FILES ACROSS THE ENTIRE WONDER &amp; MORE PROJECT
+
+Within My Drive/Wonder And More/, scan EVERY folder and subfolder (top-level base/, episodes/, archive/, plus base/github_pages/, base/docs/skills_and_sop/, base/longform_assembler/, base/shorts_assembler/, base/references/, episodes/quick_facts/, episodes/main_series/, and episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/) to find EVERYTHING that is a duplicate, superseded version, or legacy artifact.
+
+Required Output &amp; Actions:
+- Step 1 (Full Listing): Output a complete folder-by-folder table of ALL duplicate and legacy items found (Filename, Current Folder, Type/Size, Canonical Active File It Duplicates, and Action Taken).
+- Step 2 (Active Folder Cleanup): Move every duplicate or legacy item out of active folders into the appropriate subfolder under the single top-level Wonder And More/archive/ root (never leaving duplicates in Wonder And More/ root, base/, base/github_pages/, base/docs/skills_and_sop/, or assembler folders).
+- Step 3 (Final Clean Verification): List the exact remaining active files in each folder to prove zero duplicates remain anywhere outside archive/.</code></div>
+        </div>
+      </div>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-backup">
+      <summary><span class="sum-title">Base Setup Backup &amp; New System / AI Agent Migration <span class="pill pill-backup">Portable Pack</span></span></summary>
+    <section class="guide-card navy-accent" id="backup-setup">
+      <div class="guide-header">
+        <h3>Base Setup Backup &amp; New System / AI Agent Migration</h3>
+        <span class="pill pill-backup">Portable Pack &bull; No Episodes</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>1. Run 1-Click Complete Base Setup Backup (Colab or Local)</h4>
+          <p>Packages your complete <code>Wonder And More/base/</code> setup&mdash;including automatic exports of all 7 Google Docs&mdash;into one self-contained <code>.zip</code> saved to <code>archive/root_old_notebooks_and_backups/</code> and downloaded to your device (excluding <code>episodes/</code> and <code>archive/</code>).</p>
+          <ol class="guide-steps">
+            <li><strong>In Colab (1-Click):</strong> Open <strong>Full Backup Tool Colab</strong> below and click <strong>Runtime &rarr; Run all</strong> to generate &amp; download <code>base_backup_YYYY-MM-DD.zip</code>.</li>
+            <li><strong>On Local Desktop / CLI (1-Click):</strong> Run <code>python base/scripts/export_portable_backup.py</code> to build the exact same self-contained archive locally.</li>
+            <li><strong>Included automatically (Zero Manual Exports):</strong> <code>versions.json</code>, <code>config.json</code>, <code>production_registry.json</code>, active <code>.py</code> assemblers &amp; helpers, all Colab <code>.ipynb</code> runners, <code>base/references/</code> (4-Asset Kit + <code>fredoka_bold.ttf</code>), <code>shared_audio/</code> (including empty <code>bgm/</code> &amp; <code>sfx/</code> folders), <code>watermark_mask/</code>, <code>github_pages/</code>, all 7 Google Docs auto-exported as <code>.md</code> (<code>docs/skills_and_sop/*.md</code>, <code>docs/readme.md</code>, <code>docs/ai_agent_handover.md</code>, <code>docs/master_guide.md</code> + <code>docs/master_guide.docx</code> with embedded images), plus <code>EXPORT_MANIFEST.json</code> &amp; <code>START_HERE_FOR_ANY_TOOL.md</code>.</li>
+          </ol>
+        </div>
+
+        <div class="sub-panel">
+          <h4>2. Set Up on a New Laptop, Mobile, or AI Agent</h4>
+          <ol class="guide-steps">
+            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>base/</code> folder into <code>My Drive/Wonder And More/</code> (alongside <code>episodes/</code> and <code>archive/</code>), open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong>.</li>
+            <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Install <strong>Python 3.10+</strong> and <strong>FFmpeg</strong> (with <code>libass</code>/<code>libfreetype</code>), then install dependencies:
+              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Install command</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>pip install faster-whisper opencv-python-headless numpy Pillow fonttools</code></div>
+            </li>
+            <li><strong>Handover to Any AI Agent:</strong> Share <code>base/docs/ai_agent_handover.md</code> + <code>versions.json</code> + <code>production_assistant_skill.md</code> &amp; <code>topic_intelligence_audit_skill.md</code> from <code>base/docs/skills_and_sop/</code> + <code>unified_prompts_cheat_sheet.md</code> + <code>base/docs/master_guide.md</code> and <code>base/docs/master_guide.docx</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <a class="ql-btn" href="https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">readme.md</a>
+        <a class="ql-btn" href="https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">ai_agent_handover.md</a>
+        <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">base/docs/skills_and_sop/</a>
+        <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">master_guide</a>
+        <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">Wonder And More Notebook</a>
+      </div>
+    </section>
+    </details>
+  </main>
+
+  <footer id="hubFooter">
+    Wonder &amp; More &bull; Production Workflow Portal (Seamless Flow v1)
+  </footer>
+
+  <script>
+    const AUDIT_STORAGE_KEY   = 'wm_hub_reference_audit_v4';
+    const CLEANUP_STORAGE_KEY = 'wm_hub_drift_cleanup_v3';
+    const VERSIONS_PATHS      = ['./versions.json'];
+    let loadedVersions         = null;
+
+    function copyCmd(btn) {
+      const container = btn.closest('.prompt-box, .cmd-box') || btn.parentElement;
+      const codeEl = container ? container.querySelector('code') : null;
+      if (!codeEl) return;
+
+      const text = codeEl.textContent || codeEl.innerText || '';
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.trim();
+
+      const flashLabel = (label, ms = 1600) => {
+        btn.textContent = label;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = btn.dataset.origLabel;
+        }, ms);
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        flashLabel(ok ? 'Copied!' : 'Select & Copy', ok ? 1600 : 2000);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => flashLabel('Copied!'))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    async function loadVersionsFromJson() {
+      for (const p of VERSIONS_PATHS) {
+        try {
+          const res = await fetch(p, { cache: 'no-store' });
+          if (res.ok) {
+            loadedVersions = await res.json();
+            applyVersionsToUI(loadedVersions);
+            return loadedVersions;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function applyVersionsToUI(v) {
+      if (!v) return;
+      const hub = v.github_pages_hub || {};
+      const colabs = v.colabs || {};
+      const sopV = v.sop_version ? `SOP v${v.sop_version}` : 'SOP';
+
+      const hb = document.getElementById('hubHeaderBadge');
+      if (hb && hub['index.html']) hb.textContent = `Wonder & More • ${hub['index.html']}`;
+      const ft = document.getElementById('hubFooter');
+      if (ft && hub['index.html']) ft.textContent = `Wonder & More • Production Workflow Portal (${hub['index.html']})`;
+      if (hub['index.html']) document.title = `Wonder & More — Production Cheat Sheets Hub (${hub['index.html']})`;
+      const tagline = document.getElementById('hubTagline');
+      if (tagline && v.workflow_name) {
+        const safeName = String(v.workflow_name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        tagline.innerHTML = `Discover • Learn • Explore — ${safeName} (<code>beats_plan.json</code> → <code>episode.json</code>), Deep Sync Audit &amp; Cleanup`;
+      }
+
+      const vMain = document.getElementById('ver_main');
+      if (vMain && hub['main-series.html']) {
+        const cv = colabs.quick_facts_and_main_9x16 ? `Colab v${colabs.quick_facts_and_main_9x16.version}` : 'Colab';
+        vMain.textContent = `v${hub['main-series.html']} • ${sopV} • ${cv}`;
+      }
+      const vQf = document.getElementById('ver_qf');
+      if (vQf && hub['quick-facts.html']) {
+        const cv = colabs.quick_facts_and_main_9x16 ? `Colab v${colabs.quick_facts_and_main_9x16.version}` : 'Colab';
+        vQf.textContent = `v${hub['quick-facts.html']} • ${cv}`;
+      }
+      const vLf = document.getElementById('ver_lf');
+      if (vLf && hub['longform.html']) {
+        const cv = colabs.longform_16x9 ? `Colab v${colabs.longform_16x9.version}` : 'Colab';
+        vLf.textContent = `v${hub['longform.html']} • ${cv}`;
+      }
+      const vFn = document.getElementById('ver_funnel');
+      if (vFn && hub['shorts-funnel.html']) {
+        const cv = colabs.shorts_funnel ? `Colab v${colabs.shorts_funnel.version}` : 'Colab';
+        vFn.textContent = `v${hub['shorts-funnel.html']} • ${cv}`;
+      }
+      const vSched = document.getElementById('ver_schedule');
+      if (vSched && hub['schedule.html']) {
+        vSched.textContent = `v${hub['schedule.html']} • locked`;
+      }
+      if (colabs.riko_tts) {
+        const el = document.getElementById('lnk_colab_riko');
+        if (el) {
+          if (colabs.riko_tts.url) el.href = colabs.riko_tts.url;
+          el.textContent = `\u25b6 Riko TTS Colab${colabs.riko_tts.version ? ' v' + colabs.riko_tts.version : ''}`;
+        }
+      }
+      if (colabs.quick_facts_and_main_9x16) {
+        const el = document.getElementById('lnk_colab_shorts');
+        if (el) {
+          if (colabs.quick_facts_and_main_9x16.url) el.href = colabs.quick_facts_and_main_9x16.url;
+          el.textContent = `\u25b6 Main & QF Colab v${colabs.quick_facts_and_main_9x16.version}`;
+        }
+      }
+      if (colabs.shorts_funnel) {
+        const el = document.getElementById('lnk_colab_funnel');
+        if (el) {
+          if (colabs.shorts_funnel.url) el.href = colabs.shorts_funnel.url;
+          el.textContent = `\u25b6 Shorts-Funnel Colab v${colabs.shorts_funnel.version}`;
+        }
+      }
+      if (colabs.longform_16x9) {
+        const el = document.getElementById('lnk_colab_lf');
+        if (el) {
+          if (colabs.longform_16x9.url) el.href = colabs.longform_16x9.url;
+          el.textContent = `\u25b6 Long-Form Colab v${colabs.longform_16x9.version}`;
+        }
+      }
+      if (colabs.full_backup_tool) {
+        const el = document.getElementById('lnk_colab_backup');
+        if (el) {
+          if (colabs.full_backup_tool.url) el.href = colabs.full_backup_tool.url;
+          if (colabs.full_backup_tool.version) el.textContent = `\u{1F4E6} Run 1-Click Backup Colab v${colabs.full_backup_tool.version}`;
+        }
+      }
+      if (colabs.github_pages_publish && colabs.github_pages_publish.url) {
+        const el = document.getElementById('lnk_colab_pages');
+        if (el) el.href = colabs.github_pages_publish.url;
+      }
+      if (colabs.playground) {
+        const el = document.getElementById('lnk_colab_playground');
+        if (el) {
+          if (colabs.playground.url) {
+            el.href = colabs.playground.url;
+            el.removeAttribute('aria-disabled');
+            el.removeAttribute('tabindex');
+            el.classList.remove('is-disabled');
+            el.textContent = `\u25b6 Playground${colabs.playground.version ? ' v' + colabs.playground.version : ''}`;
+          } else {
+            el.removeAttribute('href');
+            el.setAttribute('aria-disabled', 'true');
+            el.setAttribute('tabindex', '-1');
+            el.classList.add('is-disabled');
+            el.textContent = `\u25b6 Playground${colabs.playground.version ? ' v' + colabs.playground.version : ''} (No URL yet)`;
+          }
+        }
+      }
+      if (colabs.youtube_publish) {
+        const pub = colabs.youtube_publish;
+        const pubUrl = pub.url || '';
+        const pubV = pub.version || '';
+        ['lnk_colab_publish', 'lnk_colab_publish_notes', 'lnk_publish_card'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && pubUrl) el.href = pubUrl;
+        });
+        const launch = document.getElementById('lnk_colab_publish');
+        if (launch && pubV) launch.textContent = `\u25b6 Publish Colab v${pubV}`;
+        const notesLaunch = document.getElementById('lnk_colab_publish_notes');
+        if (notesLaunch && pubV) notesLaunch.textContent = `\u25b6 Open Publish Colab v${pubV}`;
+        const verPub = document.getElementById('ver_publish');
+        if (verPub && pubV) verPub.textContent = `Publish Colab v${pubV}`;
+        const cardTitle = document.getElementById('publishCardTitle');
+        if (cardTitle && pubV) cardTitle.textContent = `YouTube Publish Colab v${pubV}`;
+        const sectionTitle = document.getElementById('publishSectionTitle');
+        if (sectionTitle && pubV) sectionTitle.textContent = `YouTube Publish Colab v${pubV} — Private Upload`;
+      }
+    }
+
+    function loadAuditState() {
+      try {
+        const raw = localStorage.getItem(AUDIT_STORAGE_KEY) || localStorage.getItem('wm_hub_reference_audit_v3');
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) { return {}; }
+    }
+    function saveAuditState(auditChecks) {
+      try { localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(auditChecks)); } catch (e) {}
+    }
+    function loadCleanupState() {
+      try {
+        const raw = localStorage.getItem(CLEANUP_STORAGE_KEY) || localStorage.getItem('wm_hub_drift_cleanup_v2');
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) { return {}; }
+    }
+    function saveCleanupState(cleanupChecks) {
+      try { localStorage.setItem(CLEANUP_STORAGE_KEY, JSON.stringify(cleanupChecks)); } catch (e) {}
+    }
+
+    function updateAuditUI() {
+      const cbs = Array.from(document.querySelectorAll('[data-audit]'));
+      const total = cbs.length;
+      const done = cbs.filter(cb => cb.checked).length;
+      const badge = document.getElementById('auditBadge');
+      const pill = document.getElementById('auditSummaryPill');
+      if (badge) badge.textContent = `${done} / ${total} Sync Tasks Complete`;
+      if (pill) {
+        if (total > 0 && done === total) {
+          pill.textContent = 'All 6 Sync Tasks Checked';
+          pill.classList.add('synced');
+        } else {
+          pill.textContent = `${done} of ${total} Done`;
+          pill.classList.remove('synced');
+        }
+      }
+      cbs.forEach(cb => {
+        const row = cb.closest('.audit-item');
+        if (row) row.classList.toggle('checked', cb.checked);
+      });
+    }
+
+    function updateCleanupUI() {
+      const cbs = Array.from(document.querySelectorAll('[data-cleanup]'));
+      const total = cbs.length;
+      const done = cbs.filter(cb => cb.checked).length;
+      const badge = document.getElementById('cleanupBadge');
+      const pill = document.getElementById('cleanupSummaryPill');
+      if (badge) badge.textContent = `${done} / ${total} Cleanup Steps Complete`;
+      if (pill) {
+        if (total > 0 && done === total) {
+          pill.textContent = 'All 5 Cleanup Steps Done';
+          pill.classList.add('synced');
+        } else {
+          pill.textContent = `${done} of ${total} Done`;
+          pill.classList.remove('synced');
+        }
+      }
+      cbs.forEach(cb => {
+        const row = cb.closest('.audit-item');
+        if (row) row.classList.toggle('checked', cb.checked);
+      });
+    }
+
+    function resetAuditChecks() {
+      saveAuditState({});
+      document.querySelectorAll('[data-audit]').forEach(cb => { cb.checked = false; });
+      updateAuditUI();
+    }
+    function resetCleanupChecks() {
+      saveCleanupState({});
+      document.querySelectorAll('[data-cleanup]').forEach(cb => { cb.checked = false; });
+      updateCleanupUI();
+    }
+    function markAllCleanupDone() {
+      const next = {};
+      document.querySelectorAll('[data-cleanup]').forEach(cb => {
+        cb.checked = true;
+        next[cb.getAttribute('data-cleanup')] = true;
+      });
+      saveCleanupState(next);
+      updateCleanupUI();
+    }
+
+    async function runHubSelfAudit() {
+      if (!loadedVersions) await loadVersionsFromJson();
+      const expectedUrls = [
+        { label: 'Publish Schedule', url: './schedule.html' },
+        { label: 'Main Series (Gates 1-12)', url: './main-series.html' },
+        { label: 'Quick Facts 9:16', url: './quick-facts.html' },
+        { label: 'Long-Form 16:9', url: './longform.html' },
+        { label: 'LF-to-Shorts Funnel', url: './shorts-funnel.html' },
+        { label: 'Shorts-Funnel Colab', url: (loadedVersions?.colabs?.shorts_funnel?.url) || 'https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414' },
+        { label: 'Long-Form Colab', url: (loadedVersions?.colabs?.longform_16x9?.url) || 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
+        { label: 'Riko TTS Colab', url: (loadedVersions?.colabs?.riko_tts?.url) || 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414' },
+        { label: 'Main & QF Colab', url: (loadedVersions?.colabs?.quick_facts_and_main_9x16?.url) || 'https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414' },
+        { label: '1-Click Backup Colab', url: (loadedVersions?.colabs?.full_backup_tool?.url) || 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
+        { label: 'Deploy Hub Colab', url: (loadedVersions?.colabs?.github_pages_publish?.url) || 'https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414' },
+        { label: 'Publish Colab', url: (loadedVersions?.colabs?.youtube_publish?.url) || 'https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414' },
+        { label: 'Open Live Hub', url: 'https://wonder-and-more.github.io/' },
+        { label: 'GitHub Repo', url: 'https://github.com/wonder-and-more/wonder-and-more.github.io' },
+        { label: 'readme.md', url: 'https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414' },
+        { label: 'ai_agent_handover.md', url: 'https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414' },
+        { label: 'base/docs/skills_and_sop/', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
+        { label: 'master_guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
+        { label: 'Wonder And More Notebook', url: 'https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59' }
+      ];
+      const anchors = Array.from(document.querySelectorAll('a[href]'));
+      const hrefs = anchors.map(a => a.getAttribute('href').trim());
+      const missingUrls = expectedUrls.filter(item => !hrefs.includes(item.url));
+      const blankTargets = anchors.filter(a => a.getAttribute('target') === '_blank' && !a.getAttribute('rel'));
+
+      const bodyText = document.body.textContent || document.body.innerText;
+      const expectedTokens = [
+        'main-series.html', 'Gates 1–12',
+        'beats_plan.json', 'episode.json',
+        'base/', 'base/scripts/', 'base/docs/', 'versions.json', 'production_registry.json', 'base/scripts/shared.py',
+        'colab_shorts.ipynb', 'colab_youtube_publish.ipynb', 'episodes/quick_facts/', 'episodes/main_series/',
+        'episodes/long_form/', 'funnel_shorts/', 'one still per narration scene change',
+        'base/docs/knowledge_base/', 'youtube_publish', 'except old episodes and archive/'
+      ];
+      const missingTokens = expectedTokens.filter(tok => !bodyText.includes(tok));
+
+      const reportEl = document.getElementById('auditSelfReport');
+      const lines = [];
+      lines.push(`versions.json Source: ${loadedVersions ? 'Loaded from ./versions.json beside these HTML files' : 'Not found at ./versions.json beside these HTML files (fallback labels shown)'}`);
+      lines.push(`Hub Links Scanned: ${anchors.length} total links | ${expectedUrls.length - missingUrls.length}/${expectedUrls.length} core project links present.`);
+      lines.push(`Path Tokens: ${expectedTokens.length - missingTokens.length}/${expectedTokens.length} baseline markers verified.`);
+      if (missingUrls.length) {
+        lines.push(`Missing URLs: ${missingUrls.map(m => m.label).join(', ')}`);
+      } else {
+        lines.push(`All ${expectedUrls.length} portal, Colab, Drive, Guide, and Notebook URLs match expected targets.`);
+      }
+      if (missingTokens.length) lines.push(`Missing Tokens: ${missingTokens.join(', ')}`);
+      if (blankTargets.length) {
+        lines.push(`Security Note: ${blankTargets.length} target="_blank" link(s) missing rel attribute.`);
+      } else {
+        lines.push('All external target="_blank" links include rel="noopener".');
+      }
+      if (reportEl) reportEl.textContent = lines.join('\n');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadVersionsFromJson();
+      const savedAudit = loadAuditState();
+      document.querySelectorAll('[data-audit]').forEach(cb => {
+        const key = cb.getAttribute('data-audit');
+        cb.checked = !!savedAudit[key];
+        cb.addEventListener('change', () => {
+          const next = loadAuditState();
+          next[key] = cb.checked;
+          saveAuditState(next);
+          updateAuditUI();
+        });
+      });
+      const savedCleanup = loadCleanupState();
+      document.querySelectorAll('[data-cleanup]').forEach(cb => {
+        const key = cb.getAttribute('data-cleanup');
+        cb.checked = !!savedCleanup[key];
+        cb.addEventListener('change', () => {
+          const next = loadCleanupState();
+          next[key] = cb.checked;
+          saveCleanupState(next);
+          updateCleanupUI();
+        });
+      });
+      updateAuditUI();
+      updateCleanupUI();
+      document.querySelectorAll('.hub-toc a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          const id = (link.getAttribute('href') || '').slice(1);
+          const target = id ? document.getElementById(id) : null;
+          const acc = target ? target.closest('details.hub-accordion') : null;
+          if (acc) acc.open = true;
+        });
+      });
+    });
+  </script>
+  <script src="./hub_shell.js?v=2" defer></script>
+</body>
+</html>

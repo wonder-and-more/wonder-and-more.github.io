@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Publish Schedule</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=2">
+  <style>
+    :root {
+      --navy: #122857;
+      --navy-dark: #0b1938;
+      --navy-light: #1e3d7b;
+      --gold: #FFBC3D;
+      --gold-soft: #fff4d9;
+      --cream: #FDF3E7;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657a;
+      --border: #e2dcd0;
+      --green: #16803c;
+      --green-bg: #e7f7ed;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream);
+      padding: 22px 16px 20px;
+      box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+    }
+    .header-inner { max-width: 860px; margin: 0 auto; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-badge {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; color: rgba(253, 243, 231, 0.82); font-weight: 500; }
+    .btn-hdr {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; background: transparent; color: var(--cream);
+      border: 1.5px solid rgba(253, 243, 231, 0.35); border-radius: 10px;
+      font-size: 13px; font-weight: 700; padding: 8px 12px;
+    }
+    .btn-hdr:hover, .btn-hdr:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    .btn-hdr.gold-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    main {
+      max-width: 860px; width: 100%; margin: 22px auto; padding: 0 16px 28px;
+      flex: 1; display: flex; flex-direction: column; gap: 16px;
+    }
+    .lock-banner {
+      background: var(--navy); color: var(--cream); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow); border-left: 5px solid var(--gold);
+    }
+    .lock-banner h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #fff; }
+    .lock-banner p { margin: 0; font-size: 14px; color: rgba(253, 243, 231, 0.88); }
+    .lock-banner strong { color: var(--gold); }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 18px 18px 16px; box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--navy);
+    }
+    .card p, .card li { font-size: 14px; color: var(--text); }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+    .card ol, .card ul { margin: 0; padding-left: 20px; }
+    .card li { margin-bottom: 7px; }
+    .card code {
+      background: #f1f4f9; color: var(--navy); padding: 1px 6px; border-radius: 5px; font-size: 12.5px;
+    }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
+    .stat {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .stat .label {
+      display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+    }
+    .stat .value { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .stat .hint { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    table.sched {
+      width: 100%; border-collapse: collapse; font-size: 13.5px;
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff;
+    }
+    table.sched th {
+      background: var(--navy); color: #fff; text-align: left; padding: 9px 11px;
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    table.sched td { padding: 9px 11px; border-top: 1px solid var(--border); vertical-align: top; }
+    table.sched tr:nth-child(even) td { background: #fcfaf7; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.4px; padding: 2px 8px; border-radius: 999px;
+    }
+    .pill-qf { background: var(--gold-soft); color: var(--navy-dark); border: 1px solid #f0c96a; }
+    .pill-main { background: var(--navy); color: var(--gold); }
+    .pill-lf { background: #e9effb; color: var(--navy); border: 1px solid #c6d6f5; }
+    .pill-funnel { background: var(--green-bg); color: #166534; border: 1px solid #a7e3bc; }
+    .pill-rest { background: #eee; color: var(--muted); border: 1px solid var(--border); }
+    .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .rules { grid-template-columns: 1fr; } }
+    .rule-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .rule-box h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .rule-box ul { margin: 0; padding-left: 18px; }
+    .rule-box li { margin-bottom: 6px; font-size: 13.5px; }
+    .near {
+      background: var(--green-bg); border: 1px solid #a7e3bc; border-radius: 12px; padding: 12px 14px;
+    }
+    .near h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: #166534; }
+    .near ol { margin: 0; padding-left: 18px; }
+    .near li { margin-bottom: 6px; font-size: 13.5px; color: var(--text); }
+    footer { text-align: center; padding: 8px 16px 28px; font-size: 12px; color: var(--muted); }
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 10px 12px; background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 12px; box-shadow: var(--shadow);
+    }
+    .toc a {
+      text-decoration: none; color: var(--navy); font-size: 12.5px; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .toc a:hover, .toc a:focus-visible { border-color: var(--gold); background: var(--gold-soft); outline: none; }
+    .next-slot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--gold-soft); border: 1.5px solid #f0c96a; border-radius: 12px;
+      padding: 11px 15px; font-size: 13.5px; color: var(--navy-dark); font-weight: 700;
+    }
+    .next-slot .next-label {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--navy); color: var(--gold); padding: 3px 9px; border-radius: 999px;
+    }
+    .next-slot a { color: var(--navy); text-decoration: none; font-weight: 800; border-bottom: 1.5px solid var(--navy); white-space: nowrap; }
+    .next-slot a:hover { color: var(--navy-light); }
+    table.sched a.pill-link { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    table.sched a.pill-link:hover .pill { filter: brightness(0.95); box-shadow: 0 0 0 2px var(--gold); }
+    .slot-time-note { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+    .card ul a.inline-fmt { color: var(--navy); font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--navy-light); }
+    .card ul a.inline-fmt:hover { border-bottom-style: solid; }
+
+    /* Weekly Tracker Checklist */
+    .wt-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .wt-head h2 { margin: 0; }
+    .wt-week-nav { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .wt-week-label {
+      font-size: 12.5px; font-weight: 800; color: var(--navy); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; white-space: nowrap;
+    }
+    .wt-btn {
+      background: #fff; color: var(--navy); border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 12px; font-weight: 700; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+    }
+    .wt-btn:hover, .wt-btn:focus-visible { border-color: var(--gold); background: var(--gold-soft); outline: none; }
+    .wt-btn.gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    .wt-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .wt-bar { flex: 1; height: 10px; background: #e8e2d6; border-radius: 999px; overflow: hidden; }
+    .wt-bar-fill { height: 100%; width: 0%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+    .wt-progress-text { font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .wt-slots { display: flex; flex-direction: column; gap: 10px; }
+    .wt-slot {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 13px; background: #fcfaf7;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .wt-slot.is-done { background: var(--green-bg); border-color: #a7e3bc; }
+    .wt-slot-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .wt-slot-title { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .wt-guide-link {
+      font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none;
+      background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+    }
+    .wt-guide-link:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .wt-note {
+      width: 100%; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+      background: #fff; color: var(--text); font-size: 16px; margin-bottom: 9px;
+    }
+    .wt-note:focus { outline: none; border-color: var(--navy); }
+    .wt-checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 640px) { .wt-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .wt-chk {
+      display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 12.5px; font-weight: 700; color: var(--text); cursor: pointer;
+    }
+    .wt-chk input { width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .wt-chk.checked { background: var(--green-bg); border-color: #a7e3bc; color: #166534; }
+    .wt-chk.checked span { text-decoration: line-through; }
+    .wt-hygiene { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .wt-hygiene h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
+    .wt-hygiene-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    @media (max-width: 640px) { .wt-hygiene-grid { grid-template-columns: 1fr; } }
+    .wt-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .wt-toast { font-size: 12px; font-weight: 700; color: var(--green); min-height: 18px; }
+
+    /* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Publish Schedule</span>
+          <h1>Locked Publish Schedule</h1>
+          <p class="tagline" id="hdrTagline">Mon/Wed/Fri Head-to-Head Lab (2 Story + 1 Tight) &middot; Optional Weekend 16:9</p>
+        </div>
+        <a class="btn-hdr gold-btn" href="./index.html">&larr; Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="toc" aria-label="On this page">
+      <a href="#core-lock">Core lock</a>
+      <a href="#weekly-tracker">Weekly tracker</a>
+      <a href="#formats">Formats</a>
+      <a href="#example-weeks">Example weeks</a>
+      <a href="#rules">Rules</a>
+      <a href="#near-term">Near-term</a>
+    </nav>
+
+    <section class="lock-banner" id="core-lock">
+      <h2>Core lock (Mon/Wed/Fri Head-to-Head Lab + Weekend 16:9)</h2>
+      <p>
+        <strong>3 Shorts per week</strong> (48&ndash;72h spacing, max 1 public video/day):
+        <strong>Mon 18:00 IST</strong> Story Short &middot; <strong>Wed 18:00 IST</strong> Tight Short &middot;
+        <strong>Fri 18:00 IST</strong> (Wks 1&ndash;2) &rarr; <strong>20:30&ndash;21:30 IST</strong> (Wks 3&ndash;6 Tier-1 test) Story Short.
+        Optional quiet <strong>weekend 16:9</strong> (<code>S01_COMP</code> test, then graduated <code>LF03+</code>).
+      </p>
+    </section>
+
+    <div class="next-slot" aria-live="polite">
+      <span class="next-label">Next Upload Slot</span>
+      <span id="wmNextUpload">Mon / Wed / Fri @ 18:00 IST &mdash; <a href="./main-series.html">Open Main Series&nbsp;&rarr;</a></span>
+    </div>
+
+    <section class="card" id="weekly-tracker" aria-label="Weekly tracker checklist">
+      <div class="wt-head">
+        <h2>&#9745; Weekly Progress Tracker (Saved in Browser)</h2>
+        <div class="wt-week-nav">
+          <button type="button" class="wt-btn" id="wtPrevWeek" aria-label="Previous week">&larr; Prev</button>
+          <span class="wt-week-label" id="wtWeekLabel">This Week</span>
+          <button type="button" class="wt-btn" id="wtThisWeek">Today</button>
+          <button type="button" class="wt-btn" id="wtNextWeek" aria-label="Next week">Next &rarr;</button>
+        </div>
+      </div>
+      <div class="wt-progress">
+        <div class="wt-bar"><div class="wt-bar-fill" id="wtBarFill"></div></div>
+        <span class="wt-progress-text" id="wtProgressText">0 / 16 done (0%)</span>
+      </div>
+      <div class="wt-slots" id="wtSlots"></div>
+      <div class="wt-hygiene">
+        <h3>Weekly Quality &amp; Sync Hygiene</h3>
+        <div class="wt-hygiene-grid" id="wtHygiene"></div>
+      </div>
+      <div class="wt-actions">
+        <span class="wt-toast" id="wtToast" aria-live="polite"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="wt-btn gold" id="wtCopySummary">Copy Week Summary</button>
+          <button type="button" class="wt-btn" id="wtResetWeek">Reset Week</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-row" aria-label="Schedule summary">
+      <div class="stat">
+        <span class="label">Cadence (wks 1&ndash;4)</span>
+        <span class="value">3 / week</span>
+        <span class="hint">Tight Shorts 35&ndash;55s</span>
+      </div>
+      <div class="stat">
+        <span class="label">Go-live time</span>
+        <span class="value">18:00 IST</span>
+        <span class="hint">When viewers are on YouTube</span>
+      </div>
+      <div class="stat">
+        <span class="label">Main / LF / Funnel</span>
+        <span class="value">Story Active</span>
+        <span class="hint">Weekend 16:9 test slot</span>
+      </div>
+    </div>
+
+    <section class="card" id="formats">
+      <h2>How formats fit</h2>
+      <ul>
+        <li><a class="inline-fmt" href="./quick-facts.html"><span class="pill pill-qf">Tight Shorts / QF</span></a> &mdash; Wed hook/topic feeder (35&ndash;55s, <code>seamless_loop</code>, pinned comment only).</li>
+        <li><a class="inline-fmt" href="./main-series.html"><span class="pill pill-main">Main Series</span></a> &mdash; <strong>Active Mon &amp; Fri</strong> flagship subscriber engine (2:00&ndash;2:50, <code>outro_fade</code>).</li>
+        <li><a class="inline-fmt" href="./shorts-funnel.html"><span class="pill pill-funnel">Funnel Shorts</span></a> &mdash; Optional only when paired with a weekend 16:9 graduation.</li>
+        <li><a class="inline-fmt" href="./longform.html"><span class="pill pill-lf">Long-form / COMP</span></a> &mdash; Quiet <strong>weekend 16:9 slot</strong>: <code>S01_COMP</code> test first; new <code>LF03+</code> (6&ndash;9 min) after 300&ndash;500 subs or a top-quartile Story Short winner.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="example-weeks">
+      <h2>Example weeks</h2>
+      <p>Lab templates &mdash; never more than one public video per day.</p>
+
+      <h2 style="font-size:14px;margin-top:14px;">Weeks 1&ndash;4 (floor)</h2>
+      <div style="overflow-x:auto;margin-bottom:14px;">
+        <table class="sched">
+          <thead>
+            <tr><th>Day</th><th>Publish</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mon</td><td><a class="pill-link" href="./main-series.html"><span class="pill pill-main">Story Short &rarr;</span><span class="slot-time-note">18:00 IST</span></a></td></tr>
+            <tr><td>Tue</td><td><span class="pill pill-rest">Rest (48h runway)</span></td></tr>
+            <tr><td>Wed</td><td><a class="pill-link" href="./quick-facts.html"><span class="pill pill-qf">Tight Short &rarr;</span><span class="slot-time-note">18:00 IST</span></a></td></tr>
+            <tr><td>Thu</td><td><span class="pill pill-rest">Rest (48h runway)</span></td></tr>
+            <tr><td>Fri</td><td><a class="pill-link" href="./main-series.html"><span class="pill pill-main">Story Short &rarr;</span><span class="slot-time-note">18:00 IST (Wks 3&ndash;6: 20:30&ndash;21:30)</span></a></td></tr>
+            <tr><td>Sat</td><td><span class="pill pill-rest">Rest</span> or optional <a class="pill-link" href="./longform.html"><span class="pill pill-lf">16:9 Doc &rarr;</span></a></td></tr>
+            <tr><td>Sun</td><td><span class="pill pill-rest">Rest</span> or optional <a class="pill-link" href="./longform.html"><span class="pill pill-lf">S01_COMP / 16:9 &rarr;</span></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:14px;">Scale-up week (only after Gate 12 thresholds)</h2>
+      <div style="overflow-x:auto;">
+        <table class="sched">
+          <thead>
+            <tr><th>Day</th><th>Publish</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mon&ndash;Sun</td><td>Up to <span class="pill pill-qf">1 Tight Short / day</span> (5&ndash;7 total); never stacked</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;">Unlock only when swipe &ge;70% viewed, APV &ge;75%, and time-to-ship &le;~3h.</p>
+    </section>
+
+    <section class="card" id="rules">
+      <h2>Hard rules</h2>
+      <div class="rules">
+        <div class="rule-box">
+          <h3>Release discipline</h3>
+          <ul>
+            <li>Never 2+ public videos the same day</li>
+            <li>48&ndash;72h spacing between Shorts (anti-overlap + anti-spam)</li>
+            <li>1&ndash;2 real public-domain archival visuals per video</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h3>Quality floor</h3>
+          <ul>
+            <li>Gate 12: Engaged views, swipe, APV, steepest drop</li>
+            <li>If swipe/APV slips &rarr; add rest days; do not raise cadence</li>
+            <li>Private upload via Publish Colab; go public at 18:00 IST</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="near" id="near-term">
+      <h3>Near-term order</h3>
+      <ol>
+        <li>Studio cleanup checklist</li>
+        <li>Clear overdue Gate 12 rows</li>
+        <li>Ship topic_queue test slate (Franklin &rarr; Bernhard &rarr; Florence zero &rarr; Harrison)</li>
+        <li>Optional S01/S02 COMP on a quiet Sunday only</li>
+      </ol>
+    </section>
+
+    <p style="margin:0;font-size:13px;color:var(--muted);">
+      Canonical knowledge-base copy: <code>base/docs/knowledge_base/publish_schedule.md</code>
+      &middot; Spine: <code>channel_spine_90d.md</code>.
+      Publish flow: <a href="./index.html#publish-colab" style="color:var(--navy);font-weight:700;">Hub Publish notes</a>.
+    </p>
+  </main>
+
+  <footer id="pageFooter">Wonder &amp; More &bull; Locked Publish Schedule</footer>
+
+  <script>
+    const VERSIONS_PATHS = ['./versions.json'];
+
+    async function loadVersionsFromJson() {
+      for (const p of VERSIONS_PATHS) {
+        try {
+          const res = await fetch(p, { cache: 'no-store' });
+          if (res.ok) {
+            applyVersionsToUI(await res.json());
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function applyVersionsToUI(v) {
+      if (!v) return;
+      const hub = v.github_pages_hub || {};
+      const ver = hub['schedule.html'] || '';
+      const badge = document.getElementById('hdrBadge');
+      if (badge && ver) badge.textContent = `Wonder & More • Schedule v${ver}`;
+      const ft = document.getElementById('pageFooter');
+      if (ft && ver) ft.textContent = `Wonder & More • Locked Publish Schedule (v${ver})`;
+      if (ver) document.title = `Wonder & More — Publish Schedule (v${ver})`;
+    }
+
+    loadVersionsFromJson();
+
+    // ── Persistent Weekly Tracker Checklist ──────────────────────────────
+    const WT_STORE_KEY = 'wm_weekly_tracker_v1';
+    const WT_SLOTS = [
+      { key: 'mon', day: 'Mon', pill: 'pill-main', badge: 'Story Short', time: '18:00 IST', href: './main-series.html', guide: 'Main Series', optional: false,
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+      { key: 'wed', day: 'Wed', pill: 'pill-qf', badge: 'Tight Short', time: '18:00 IST', href: './quick-facts.html', guide: 'Quick Facts', optional: false,
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+      { key: 'fri', day: 'Fri', pill: 'pill-main', badge: 'Story Short', time: '18:00 / 20:30 IST', href: './main-series.html', guide: 'Main Series', optional: false,
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+      { key: 'wknd', day: 'Sat/Sun', pill: 'pill-lf', badge: '16:9 Optional', time: 'Quiet slot', href: './longform.html', guide: 'Long-Form', optional: true,
+        steps: [{ id: 'prep', label: 'Prepped' }, { id: 'render', label: 'Rendered' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+    ];
+    const WT_HYGIENE = [
+      { id: 'h_pin', label: 'Pinned comment & Studio QC checked' },
+      { id: 'h_g12', label: 'Overdue Gate 12 KPIs logged (subs/1K, Tier-1 %)' },
+      { id: 'h_pd', label: '1–2 PD archival visuals used per video' },
+      { id: 'h_sync', label: 'Registry & NotebookLM tracker synced' },
+    ];
+
+    function getMondayOfWeek(offsetWeeks) {
+      const now = new Date();
+      const istMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000);
+      const d = new Date(istMs);
+      d.setHours(0, 0, 0, 0);
+      const dow = d.getDay() || 7;
+      d.setDate(d.getDate() - (dow - 1) + (offsetWeeks * 7));
+      return d;
+    }
+    function isoWeekKey(monDate) {
+      const tmp = new Date(monDate.getTime());
+      tmp.setDate(tmp.getDate() + 3);
+      const year = tmp.getFullYear();
+      const jan4 = new Date(year, 0, 4);
+      const jan4Dow = jan4.getDay() || 7;
+      const week1Thu = new Date(year, 0, 4 + (4 - jan4Dow));
+      const wk = 1 + Math.round((tmp - week1Thu) / (7 * 86400000));
+      return `${year}-W${String(wk).padStart(2, '0')}`;
+    }
+    function fmtShort(d) {
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+    function loadAllWeeks() {
+      try { return JSON.parse(localStorage.getItem(WT_STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveAllWeeks(data) {
+      try { localStorage.setItem(WT_STORE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    let wtOffset = 0;
+    function flashWt(msg) {
+      const t = document.getElementById('wtToast');
+      if (!t) return;
+      t.textContent = msg;
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.textContent = ''; }, 2200);
+    }
+
+    function renderWeeklyTracker() {
+      const mon = getMondayOfWeek(wtOffset);
+      const sun = new Date(mon.getTime() + 6 * 86400000);
+      const weekKey = isoWeekKey(mon);
+      const label = document.getElementById('wtWeekLabel');
+      if (label) label.textContent = `${weekKey} · ${fmtShort(mon)} – ${fmtShort(sun)}`;
+
+      const all = loadAllWeeks();
+      const wk = all[weekKey] || { checks: {}, notes: {} };
+      wk.checks = wk.checks || {};
+      wk.notes = wk.notes || {};
+
+      const slotsWrap = document.getElementById('wtSlots');
+      const hygWrap = document.getElementById('wtHygiene');
+      if (!slotsWrap || !hygWrap) return;
+      slotsWrap.innerHTML = '';
+      hygWrap.innerHTML = '';
+
+      let coreDone = 0;
+      let coreTotal = 0;
+
+      WT_SLOTS.forEach((slot) => {
+        const slotKeys = slot.steps.map((s) => `${slot.key}_${s.id}`);
+        const doneCount = slotKeys.filter((k) => !!wk.checks[k]).length;
+        if (!slot.optional) {
+          coreDone += doneCount;
+          coreTotal += slotKeys.length;
+        }
+        const card = document.createElement('div');
+        card.className = 'wt-slot' + (doneCount === slotKeys.length ? ' is-done' : '');
+
+        const top = document.createElement('div');
+        top.className = 'wt-slot-top';
+        top.innerHTML = `<div class="wt-slot-title"><span>${slot.day}</span><span class="pill ${slot.pill}">${slot.badge}</span><span class="slot-time-note">${slot.time}</span></div>`;
+        const link = document.createElement('a');
+        link.className = 'wt-guide-link';
+        link.href = slot.href;
+        link.textContent = `${slot.guide} →`;
+        top.appendChild(link);
+        card.appendChild(top);
+
+        const note = document.createElement('input');
+        note.type = 'text';
+        note.className = 'wt-note';
+        note.placeholder = `Episode ID / topic for ${slot.day} (optional)`;
+        note.value = wk.notes[slot.key] || '';
+        note.addEventListener('input', () => {
+          const cur = loadAllWeeks();
+          cur[weekKey] = cur[weekKey] || { checks: {}, notes: {} };
+          cur[weekKey].notes = cur[weekKey].notes || {};
+          cur[weekKey].notes[slot.key] = note.value;
+          saveAllWeeks(cur);
+        });
+        card.appendChild(note);
+
+        const checksDiv = document.createElement('div');
+        checksDiv.className = 'wt-checks';
+        slot.steps.forEach((step) => {
+          const key = `${slot.key}_${step.id}`;
+          const lbl = document.createElement('label');
+          lbl.className = 'wt-chk' + (wk.checks[key] ? ' checked' : '');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !!wk.checks[key];
+          cb.addEventListener('change', () => {
+            const cur = loadAllWeeks();
+            cur[weekKey] = cur[weekKey] || { checks: {}, notes: {} };
+            cur[weekKey].checks = cur[weekKey].checks || {};
+            cur[weekKey].checks[key] = cb.checked;
+            saveAllWeeks(cur);
+            renderWeeklyTracker();
+          });
+          const sp = document.createElement('span');
+          sp.textContent = step.label;
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+          checksDiv.appendChild(lbl);
+        });
+        card.appendChild(checksDiv);
+        slotsWrap.appendChild(card);
+      });
+
+      let hygDone = 0;
+      WT_HYGIENE.forEach((h) => {
+        if (wk.checks[h.id]) hygDone++;
+        const lbl = document.createElement('label');
+        lbl.className = 'wt-chk' + (wk.checks[h.id] ? ' checked' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!wk.checks[h.id];
+        cb.addEventListener('change', () => {
+          const cur = loadAllWeeks();
+          cur[weekKey] = cur[weekKey] || { checks: {}, notes: {} };
+          cur[weekKey].checks = cur[weekKey].checks || {};
+          cur[weekKey].checks[h.id] = cb.checked;
+          saveAllWeeks(cur);
+          renderWeeklyTracker();
+        });
+        const sp = document.createElement('span');
+        sp.textContent = h.label;
+        lbl.appendChild(cb);
+        lbl.appendChild(sp);
+        hygWrap.appendChild(lbl);
+      });
+
+      const totalDone = coreDone + hygDone;
+      const totalAll = coreTotal + WT_HYGIENE.length;
+      const pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+      const fill = document.getElementById('wtBarFill');
+      const txt = document.getElementById('wtProgressText');
+      if (fill) fill.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${totalDone} / ${totalAll} done (${pct}%)`;
+    }
+
+    document.getElementById('wtPrevWeek')?.addEventListener('click', () => { wtOffset--; renderWeeklyTracker(); });
+    document.getElementById('wtNextWeek')?.addEventListener('click', () => { wtOffset++; renderWeeklyTracker(); });
+    document.getElementById('wtThisWeek')?.addEventListener('click', () => { wtOffset = 0; renderWeeklyTracker(); });
+    document.getElementById('wtResetWeek')?.addEventListener('click', () => {
+      const mon = getMondayOfWeek(wtOffset);
+      const weekKey = isoWeekKey(mon);
+      const all = loadAllWeeks();
+      delete all[weekKey];
+      saveAllWeeks(all);
+      renderWeeklyTracker();
+      flashWt(`Cleared ${weekKey}.`);
+    });
+    document.getElementById('wtCopySummary')?.addEventListener('click', () => {
+      const mon = getMondayOfWeek(wtOffset);
+      const sun = new Date(mon.getTime() + 6 * 86400000);
+      const weekKey = isoWeekKey(mon);
+      const wk = (loadAllWeeks()[weekKey]) || { checks: {}, notes: {} };
+      const lines = [`## Wonder & More — ${weekKey} (${fmtShort(mon)} – ${fmtShort(sun)})`];
+      WT_SLOTS.forEach((slot) => {
+        const note = (wk.notes && wk.notes[slot.key]) ? ` — ${wk.notes[slot.key]}` : '';
+        const steps = slot.steps.map((s) => `${(wk.checks && wk.checks[`${slot.key}_${s.id}`]) ? 'x' : ' '} ${s.label}`).join(' | ');
+        lines.push(`- **${slot.day} (${slot.badge})**${note}: [${steps}]`);
+      });
+      lines.push('### Weekly Hygiene');
+      WT_HYGIENE.forEach((h) => {
+        lines.push(`- [${(wk.checks && wk.checks[h.id]) ? 'x' : ' '}] ${h.label}`);
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => flashWt('Copied Markdown summary!')).catch(() => flashWt('Select & copy manually'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); flashWt('Copied Markdown summary!'); } catch (e) { flashWt('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+    });
+
+    renderWeeklyTracker();
+  </script>
+  <script src="./hub_shell.js?v=2" defer></script>
+</body>
+</html>
