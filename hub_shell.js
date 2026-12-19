@@ -77,6 +77,7 @@
   };
 
   const DOC_LINKS = [
+    { label: 'Live Episode Tracker (Doc)', url: 'https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit' },
     { label: 'Wonder & More Notebook', url: 'https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59' },
     { label: 'Master Guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
     { label: 'Skills & SOP Folder', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
