@@ -346,7 +346,7 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; 3-Tier SEO Publishing Package (Step 8).</span></label>
           <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Published on YouTube Studio (Playlist = Series Playlist, Category = Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment set).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Synced <code>base/production_registry.json</code>, <code>meta.json</code>, and <strong>Wonder And More</strong> Notebook (plus 48h/7d/28d analytics &amp; Step 10 16:9 Compilation after Ep 3).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Logged via <code>log_cli.py</code> (<code>base/production_registry.json</code>, <code>meta.json</code>, <code>events.jsonl</code>, local exports + optional <code>sync-doc</code>; 48h/7d/28d analytics &amp; Step 10 16:9 Compilation after Ep 3).</span></label>
         </div>
       </details>
     </div>
@@ -654,7 +654,7 @@
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g12"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g12', this)">&#128203; Copy Update Tracker Prompt</button></div>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g12', this)">&#128203; Copy log_cli.py Publish Command</button></div>
         </div>
       </div>
     </div>
@@ -701,9 +701,9 @@
       <ol>
         <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
         <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, clears matching <code>active_workstreams</code>, and prints the Notebook tracker prompt. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Paste the tracker prompt into your AI assistant and sync the Wonder And More Notebook.</li>
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -898,7 +898,7 @@ function buildPrompt(id) {
   if (id === 's0a') {
     const pillar = fmtVal(f.s0a_pillar, 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries');
     const theme = fmtVal(f.s0a_theme, 'Open high-retention series discovery across Indian + global themes');
-    const avoid = fmtVal(f.s0a_avoid, 'None beyond Wonder And More Notebook & base/production_registry.json');
+    const avoid = fmtVal(f.s0a_avoid, 'None beyond base/production_registry.json & Live Tracker Doc');
     return {
       raw: `DISCOVER TOPICS
 
@@ -909,7 +909,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
-1. Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json (both records and active_workstreams) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps recorded in the Wonder And More Notebook and base/production_registry.json (records and active_workstreams), including every published QF ID and in-flight workstreams.
+1. Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
 2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -> Cause -> Friction -> Mechanism -> Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`,
       html: `DISCOVER TOPICS
@@ -921,7 +921,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP &amp; QUALITY CHECKS (STAGE 0):
-1. Check my Wonder And More Notebook ("Wonder &amp; More — Series &amp; Episode Tracker" and "Wonder &amp; More — Interesting Facts Log") and base/production_registry.json (both records and active_workstreams) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps recorded in the Wonder And More Notebook and base/production_registry.json (records and active_workstreams), including every published QF ID and in-flight workstreams.
+1. Run `python base/scripts/log_cli.py check-overlap "&lt;topic&gt;"` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
 2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -&gt; Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`
     };
@@ -934,13 +934,13 @@ MANDATORY ANTI-REPEAT, ANTI-SLOP &amp; QUALITY CHECKS (STAGE 0):
 
 Target Pillar: ${pillar.raw}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat & Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap with Wonder And More Notebook ("Series & Episode Tracker" + "Interesting Facts Log") and base/production_registry.json (records + active_workstreams); confirm verifiable causal mechanism (Level A/B).
+Anti-Repeat & Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via `log_cli.py check-overlap` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`,
       html: `AUDIT SERIES: ${idea.html}
 
 Target Pillar: ${pillar.html}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat &amp; Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap with Wonder And More Notebook ("Series &amp; Episode Tracker" + "Interesting Facts Log") and base/production_registry.json (records + active_workstreams); confirm verifiable causal mechanism (Level A/B).
+Anti-Repeat &amp; Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via `log_cli.py check-overlap` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`
     };
   }
@@ -1128,13 +1128,13 @@ ${DRIVE_ARTIFACT_RULE_HTML}
 Series Playlist: ${pl.raw}
 Deliver:
 1. Full Branded 9:16 CTR Thumbnail Prompt (paste in Google Flow Agent mode; Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen; Episode Costume Anchor + Prop Lock). End that Flow Agent prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep.raw}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.
-2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates only with explicit creator re-approval. Concise description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam). Separately: Studio Tags 3-Tier (4–8 Tier 1 / Pillar & Format Tier 2 / 1–2 Tier 3). Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against Notebook & production_registry.json.`,
+2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates only with explicit creator re-approval. Concise description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam). Separately: Studio Tags 3-Tier (4–8 Tier 1 / Pillar & Format Tier 2 / 1–2 Tier 3). Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against base/production_registry.json & Live Tracker Doc.`,
       html: `Run Step 8 (YouTube Publishing Package + Full Branded CTR Thumbnail) for ${ep.html} — "${topic.html}"
 
 Series Playlist: ${pl.html}
 Deliver:
 1. Full Branded 9:16 CTR Thumbnail Prompt (paste in Google Flow Agent mode; Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen; Episode Costume Anchor + Prop Lock). End that Flow Agent prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep.html}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.
-2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates only with explicit creator re-approval. Concise description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam). Separately: Studio Tags 3-Tier (4–8 Tier 1 / Pillar &amp; Format Tier 2 / 1–2 Tier 3). Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against Notebook &amp; production_registry.json.`
+2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates only with explicit creator re-approval. Concise description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam). Separately: Studio Tags 3-Tier (4–8 Tier 1 / Pillar &amp; Format Tier 2 / 1–2 Tier 3). Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against base/production_registry.json &amp; Live Tracker Doc.`
     };
   }
   if (id === 'g10b') {
@@ -1152,7 +1152,7 @@ Use Step 8 description, 3-Tier tags, pinned comment, related video, and series p
 ${DRIVE_ARTIFACT_RULE_RAW}
 
 FILE WRITE LOCK — publish_package.json (required): Write episodes/main_series/${folder.raw}/outputs/publish_package.json schema 1.0 with the same keys as the Quick Facts finalize prompt, format "main".
-Series playlist (Ep 1: ${pl.raw}; Ep 2+: reuse the same series playlist from Ep 1 / Notebook — do not use empty config.youtube_publish.playlists.main): ${pl.raw}
+Series playlist (Ep 1: ${pl.raw}; Ep 2+: reuse the same series playlist from Ep 1 in base/production_registry.json — do not use empty config.youtube_publish.playlists.main): ${pl.raw}
 Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Keep privacy private and made_for_kids false.
 Save to Drive and print the saved path plus title, tags, privacy, and filenames.`,
       html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
@@ -1175,20 +1175,18 @@ Save to Drive and print the saved path plus title, tags, privacy, and filenames.
     const url = fmtVal(f.g12_url, '[PASTE LIVE YOUTUBE URL / VIDEO ID]', true);
     const dt = fmtVal(f.g12_date, new Date().toISOString().slice(0, 10));
     return {
-      raw: `Update Tracker
+      raw: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
 
-Mark ${ep.raw} ("${topic.raw}") as PUBLISHED in base/production_registry.json (move/clear from active_workstreams into records), episodes/main_series/${folder.raw}/meta.json, and my Wonder And More Notebook:
-- Live URL / Video ID: ${url.raw}
-- Publish Date: ${dt.raw}
-- Renderer: AutoAssembler (assemble_short.py + base/scripts/shared.py)
-- Schedule Gate 12 Analytics Checkpoints (48h / 7d / 28d).`,
-      html: `Update Tracker
+Run:
+python base/scripts/log_cli.py publish --id ${ep.raw} --folder "${folder.raw}" --title "${topic.raw}" --url "${url.raw}" --date ${dt.raw} --format main --sync-doc
 
-Mark ${ep.html} ("${topic.html}") as PUBLISHED in base/production_registry.json (move/clear from active_workstreams into records), episodes/main_series/${folder.html}/meta.json, and my Wonder And More Notebook:
-- Live URL / Video ID: ${url.html}
-- Publish Date: ${dt.html}
-- Renderer: AutoAssembler (assemble_short.py + base/scripts/shared.py)
-- Schedule Gate 12 Analytics Checkpoints (48h / 7d / 28d).`
+Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`,
+      html: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
+
+Run:
+python base/scripts/log_cli.py publish --id ${ep.html} --folder "${folder.html}" --title "${topic.html}" --url "${url.html}" --date ${dt.html} --format main --sync-doc
+
+Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`
     };
   }
   if (id === 'fix') {

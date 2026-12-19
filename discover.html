@@ -200,7 +200,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">STEP 0A</span> Discover &amp; Rank 5 New 3-Episode Series Concepts</div>
-            <span class="prompt-where">Gemini + Wonder And More Notebook</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -219,8 +219,8 @@
               </div>
             </div>
             <div class="field-group">
-              <label for="s0a_avoid">Extra Exclusions Beyond Notebook &amp; Registry (Optional)</label>
-              <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: Live check against Notebook, production_registry.json &amp; topic_queue.json">
+              <label for="s0a_avoid">Extra Exclusions Beyond Registry &amp; Queue (Optional)</label>
+              <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: log_cli.py check-overlap + production_registry.json &amp; topic_queue.json">
             </div>
           </div>
           <div class="preview-wrap">
@@ -232,7 +232,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">STEP 0B</span> Audit Your Own 3-Episode Series Idea</div>
-            <span class="prompt-where">Gemini + Notebook</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -283,13 +283,13 @@
           <span class="phase-num">QUICK FACTS</span>
           <h2>Hook-First Discovery &amp; Anti-Repeat Audit</h2>
         </div>
-        <span class="phase-meta">35–55s Tight Shorts &bull; Gemini + Notebook</span>
+        <span class="phase-meta">35–55s Tight Shorts &bull; Registry + Live Tracker Doc</span>
       </div>
       <div class="phase-body">
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Hook-First Quick Facts</div>
-            <span class="prompt-where">Gemini + Notebook open</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -299,7 +299,7 @@
               </div>
               <div class="field-group">
                 <label for="qf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
-                <input type="text" id="qf_p1a_avoid" data-field="qf_p1a_avoid" placeholder="Default: None beyond Notebook &amp; registry">
+                <input type="text" id="qf_p1a_avoid" data-field="qf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json">
               </div>
             </div>
           </div>
@@ -312,7 +312,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Quick Fact Idea</div>
-            <span class="prompt-where">Gemini + Notebook open</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="field-group">
@@ -341,7 +341,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Long-Form 16:9 Concepts</div>
-            <span class="prompt-where">Gemini + Notebook open</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -369,7 +369,7 @@
               </div>
               <div class="field-group">
                 <label for="lf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
-                <input type="text" id="lf_p1a_avoid" data-field="lf_p1a_avoid" placeholder="Default: None beyond Notebook &amp; registry">
+                <input type="text" id="lf_p1a_avoid" data-field="lf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json">
               </div>
             </div>
           </div>
@@ -382,7 +382,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Long-Form Idea</div>
-            <span class="prompt-where">Gemini + Notebook open</span>
+            <span class="prompt-where">Antigravity / Gemini + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="field-group">
@@ -405,7 +405,7 @@
   <script>
     const VERSIONS_PATHS = ['./versions.json'];
     const STORAGE_KEY = 'wm_discover_v1';
-    const ANTI_REPEAT_RULE = 'Cross-check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log"), base/production_registry.json (both records and active_workstreams), and base/topic_queue.json to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
+    const ANTI_REPEAT_RULE = 'Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or check the read-only Live Episode Tracker Google Doc on mobile) to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
 
     const LF_PROFILES = {
       '4_6': { label: '4–6 min', words: '~600–900w', arc: 'Tight 1-mechanism case study' },
@@ -435,7 +435,7 @@
 
 Focus / Pillar: ${val('s0a_pillar', 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries')}
 Theme / Angle Direction: ${val('s0a_theme', 'Open high-retention series discovery across Indian + global themes')}
-Extra Exclusions: ${val('s0a_avoid', 'None beyond Wonder And More Notebook, base/production_registry.json & base/topic_queue.json')}
+Extra Exclusions: ${val('s0a_avoid', 'None beyond base/production_registry.json, base/topic_queue.json & Live Tracker Doc')}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | one still per narration scene change | AutoAssembler)
 Audience: Global English general audiences (India + US, UK, Canada, Australia)
 
@@ -459,7 +459,7 @@ Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence L
         return `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Swipe-First Lab Shorts — "Interesting Facts | Wonder & More")
 
 Focus / Theme: ${val('qf_p1a_theme', 'Balanced mix of Indian + Global high-retention facts')}
-Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond Notebook, registry & topic_queue.json')}
+Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words | seamless_loop | Wonder OFF) — zero padding.
 
 MANDATORY ANTI-REPEAT CHECK:
@@ -491,7 +491,7 @@ Target Video Duration: ${dp.label} (${dp.words})
 Recommended Structure: ${dp.arc}
 Focus / Theme: ${val('lf_p1a_theme', 'India + Global Ingenuity, Espionage, or Ancient Engineering')}
 Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
-Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond Notebook, registry & topic_queue.json')}
+Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 
 MANDATORY ANTI-REPEAT CHECK:
 ${ANTI_REPEAT_RULE}

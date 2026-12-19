@@ -293,7 +293,7 @@
           <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>outputs/</code> to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs in <code>production_registry.json</code>, <code>meta.json</code>, &amp; the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs via <code>log_cli.py</code> (<code>production_registry.json</code>, <code>meta.json</code>, <code>events.jsonl</code> + optional <code>sync-doc</code>).</span></label>
         </div>
       </details>
 
@@ -441,7 +441,7 @@
 
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Thumbnails, YouTube Studio SEO, Registry &amp; Notebook Tracker Log</h2></div>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Thumbnails, YouTube Studio SEO &amp; log_cli.py Publish Log</h2></div>
       <span class="phase-meta">9:16 CTR Cover &bull; Education / None</span>
     </div>
     <div class="phase-body">
@@ -518,7 +518,7 @@
       <div class="prompt-box" id="box_p4">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Log Published Funnel Shorts to Registry &amp; Tracker</div>
-          <span class="prompt-where">Gemini + Wonder And More Notebook open</span>
+          <span class="prompt-where">Local terminal / Antigravity</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
@@ -550,9 +550,9 @@
       <ol>
         <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
         <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, clears matching <code>active_workstreams</code>, and prints the Notebook tracker prompt. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Paste the tracker prompt into your AI assistant and sync the Wonder And More Notebook.</li>
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -899,22 +899,16 @@ Save each JSON to Drive and print both saved paths.`
     const u1 = fmtVal(f.p4_sf1_url, '[PASTE FN01 LIVE SHORTS URL]', true);
     const u2 = fmtVal(f.p4_sf2_url, '[PASTE FN02 LIVE SHORTS URL]', true);
     return {
-      raw: `UPDATE REGISTRY & TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.raw}
+      raw: `LOG PUBLISHED SHORTS FUNNELS VIA LOG_CLI.PY
 
-Please update base/production_registry.json (move/clear from active_workstreams into records) + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
-- ${lf.raw}_FN01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
-- ${lf.raw}_FN02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
-- Renderer: Shorts-Funnel Colab (episodes/long_form/${folder.raw}/funnel_shorts/funnels.json + episodes/long_form/${folder.raw}/funnel_shorts/ + assemble_short.py)
+Run:
+python base/scripts/log_cli.py publish --id ${lf.raw}_FN01 --url "${u1.raw}" --format funnel
+python base/scripts/log_cli.py publish --id ${lf.raw}_FN02 --url "${u2.raw}" --format funnel --sync-doc`,
+      html: `LOG PUBLISHED SHORTS FUNNELS VIA LOG_CLI.PY
 
-Confirm once permanently saved to Drive registry and Notebook.`,
-      html: `UPDATE REGISTRY &amp; TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
-
-Please update base/production_registry.json (move/clear from active_workstreams into records) + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
-- ${lf.html}_FN01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
-- ${lf.html}_FN02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
-- Renderer: Shorts-Funnel Colab (episodes/long_form/${folder.html}/funnel_shorts/funnels.json + episodes/long_form/${folder.html}/funnel_shorts/ + assemble_short.py)
-
-Confirm once permanently saved to Drive registry and Notebook.`
+Run:
+python base/scripts/log_cli.py publish --id ${lf.html}_FN01 --url "${u1.html}" --format funnel
+python base/scripts/log_cli.py publish --id ${lf.html}_FN02 --url "${u2.html}" --format funnel --sync-doc`
     };
   }
   return { raw: '', html: '' };

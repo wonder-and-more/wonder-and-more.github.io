@@ -314,7 +314,7 @@
       <details class="chk-group" data-group="g1">
         <summary><span>Phase 1 &mdash; Topic Audit &amp; Duration-Matched Blueprint</span><span class="grp-count" id="cnt_g1">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Topic passed <strong>100-Point Audit (&ge;80)</strong>, Evidence Level A/B, and Anti-Repeat check against Notebook &amp; registry.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Topic passed <strong>100-Point Audit (&ge;80)</strong>, Evidence Level A/B, and Anti-Repeat check via <code>log_cli.py check-overlap</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text" id="chk_p1_2_txt">Locked <strong>Duration-Matched Story Arc</strong> with zero padding and immediate Cold Hook.</span></label>
         </div>
       </details>
@@ -358,8 +358,8 @@
       <details class="chk-group" data-group="g6">
         <summary><span>Phase 6 &mdash; Registry Logging &amp; Maintenance</span><span class="grp-count" id="cnt_g6">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p6_1" data-grp="g6"><span class="check-text">Ran <strong>YouTube Publish Colab</strong> (private upload auto Mark Published), then pasted the tracker prompt.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p6_2" data-grp="g6"><span class="check-text">Ran <strong>Prompt 6</strong> so Gemini logs episode in <strong>Wonder And More</strong> Notebook &amp; sets 48h/7d/28d checkpoints.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_1" data-grp="g6"><span class="check-text">Ran <strong>YouTube Publish Colab</strong> (private upload auto Mark Published + <code>events.jsonl</code> + local exports).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_2" data-grp="g6"><span class="check-text">Optional: ran <code>log_cli.py sync-doc</code> to refresh the read-only Live Episode Tracker Doc; review Gate 12 in <code>base/logs/dashboard.html</code>.</span></label>
         </div>
       </details>
 
@@ -579,7 +579,7 @@
       </div>
 
       <div class="prompt-box highlight-new" id="box_p5b">
-        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Long-Form SEO Package + Auto-Save Funnel Suggestions to Drive &amp; Notebook</div><span class="prompt-where">Paste in your AI assistant (Saves episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json)</span></div>
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Long-Form SEO Package + Auto-Save Funnel Suggestions to Drive</div><span class="prompt-where">Paste in your AI assistant (Saves episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json)</span></div>
         <div class="inputs-panel">
           <div class="inputs-row">
             <div class="field-group"><label for="p5b_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p5b_lf_id" data-sync="lf_id" placeholder="LF03"></div>
@@ -603,10 +603,10 @@
   </section>
 
   <section class="phase-card" id="phase6">
-    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Production Registry &amp; Notebook Tracker Sync</h2></div><span class="phase-meta">production_registry.json + Notebook Sync</span></div>
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Registry, Event Log &amp; Live Doc Sync</h2></div><span class="phase-meta">log_cli.py + events.jsonl + dashboard.html</span></div>
     <div class="phase-body">
       <div class="prompt-box" id="box_p6">
-        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Long-Form Video to Registry &amp; Notebook Tracker</div><span class="prompt-where">Gemini + Notebook open</span></div>
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Long-Form Video via log_cli.py</div><span class="prompt-where">Local terminal / Antigravity</span></div>
         <div class="inputs-panel">
           <div class="inputs-row">
             <div class="field-group"><label for="p6_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p6_lf_id" data-sync="lf_id" placeholder="LF03"></div>
@@ -639,9 +639,9 @@
       <ol>
         <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
         <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, clears matching <code>active_workstreams</code>, and prints the Notebook tracker prompt. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Paste the tracker prompt into your AI assistant and sync the Wonder And More Notebook.</li>
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -733,7 +733,7 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 
 const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
 
-const ANTI_REPEAT_RULE = `Cross-check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json (both records and active_workstreams) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps recorded in the Wonder And More Notebook and base/production_registry.json (records and active_workstreams), including every published QF ID and in-flight workstreams.`;
+const ANTI_REPEAT_RULE = `Run \`python base/scripts/log_cli.py check-overlap "<topic>"\` against base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.`;
 
 const DURATION_PRESETS = {
   '6_9': {
@@ -982,7 +982,7 @@ function buildPrompt(id) {
 
   if (id === 'p1a') {
     const theme = fmtVal(f.p1a_theme, 'India + Global Ingenuity, Espionage, or Ancient Engineering');
-    const avoid = fmtVal(f.p1a_avoid, 'None beyond Notebook Tracker & Interesting Facts Log');
+    const avoid = fmtVal(f.p1a_avoid, 'None beyond production_registry.json & Live Tracker Doc');
     return {
       raw: `DISCOVER & AUDIT 5 LONG-FORM 16:9 VIDEO CONCEPTS (${dp.label} | Wonder & More)
 
@@ -1264,7 +1264,7 @@ DELIVERABLES REQUIRED:
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam; titles stay hashtag-free).
 3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula — not #hashtags).
 4. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?") + End-Screen recommendation (best existing playlist/video). NO spoken Share/Save bait.
-5. FILE WRITE LOCK — funnels.json (required): ${dp.funnelCount} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab & Funnel Cheat Sheet). Overwrite ${manifestPath} on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under ${funnelNestedDir}/${lf.raw}_Funnel_Suggestions.md (with nested subfolders ${lf.raw}_FN01/ and ${lf.raw}_FN02/) AND inside the "Wonder And More" Notebook.
+5. FILE WRITE LOCK — funnels.json (required): ${dp.funnelCount} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab & Funnel Cheat Sheet). Overwrite ${manifestPath} on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under ${funnelNestedDir}/${lf.raw}_Funnel_Suggestions.md (with nested subfolders ${lf.raw}_FN01/ and ${lf.raw}_FN02/).
 6. Upload Settings: Playlist = config.youtube_publish.playlists.pillars for pillar ${pillar.raw} (History & Hidden Stories | Wonder & More / Curiosity, Facts & Mysteries | Wonder & More / Interesting Short Stories | Wonder & More) | Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`,
       html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL &amp; SAVE PACKAGE
 
@@ -1280,7 +1280,7 @@ DELIVERABLES REQUIRED:
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india geo spam; titles stay hashtag-free).
 3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula — not #hashtags).
 4. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?") + End-Screen recommendation (best existing playlist/video). NO spoken Share/Save bait.
-5. FILE WRITE LOCK — funnels.json (required): ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab &amp; Funnel Cheat Sheet). Overwrite <span class="filled-val">${escHtml(manifestPath)}</span> on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under <span class="filled-val">${escHtml(funnelNestedDir)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> (with nested subfolders ${escHtml(lf.raw)}_FN01/ and ${escHtml(lf.raw)}_FN02/) AND inside the "Wonder And More" Notebook.
+5. FILE WRITE LOCK — funnels.json (required): ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (one still per narration scene change, ready for Shorts-Funnel Colab &amp; Funnel Cheat Sheet). Overwrite <span class="filled-val">${escHtml(manifestPath)}</span> on Drive with a non-empty machine-readable funnel list (do not only print JSON in chat). Validate with base/scripts/parse_funnel_suggestions.py. After writing, re-read the Drive file and confirm it is non-empty. Also persist suggestions under <span class="filled-val">${escHtml(funnelNestedDir)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> (with nested subfolders ${escHtml(lf.raw)}_FN01/ and ${escHtml(lf.raw)}_FN02/).
 6. Upload Settings: Playlist = config.youtube_publish.playlists.pillars for pillar ${pillar.html} | Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`
     };
   }
@@ -1326,34 +1326,18 @@ Save to Drive and print the saved path plus title, tags, privacy, playlist, and 
     const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
     const dur = fmtVal(s.dur, dp.durPlaceholder);
     return {
-      raw: `LOG LONG-FORM VIDEO TO REGISTRY & WONDER AND MORE TRACKER
+      raw: `LOG PUBLISHED LONG-FORM VIDEO VIA LOG_CLI.PY
 
-Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this published 16:9 Long-Form Video into "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook (setting 48h / 7d / 28d Gate 12 analytics checkpoints):
+Run:
+python base/scripts/log_cli.py publish --id ${lf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format lf --sync-doc
 
-- Long-Form ID: ${lf.raw}
-- Published Title: ${title.raw}
-- Pillar: ${pillar.raw}
-- Duration Tier: ${dp.label}
-- Final Runtime: ${dur.raw}
-- Live YouTube URL: ${url.raw}
-- Publish Date: ${dt.raw}
-- Renderer: Long-Form Colab (assemble_longform.py + base/scripts/shared.py | 1920x1080 HD)
+Review 48h / 7d / 28d Gate 12 checkpoints in base/logs/dashboard.html.`,
+      html: `LOG PUBLISHED LONG-FORM VIDEO VIA LOG_CLI.PY
 
-Confirm once saved to Drive registry and Notebook.`,
-      html: `LOG LONG-FORM VIDEO TO REGISTRY &amp; WONDER AND MORE TRACKER
+Run:
+python base/scripts/log_cli.py publish --id ${lf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format lf --sync-doc
 
-Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this published 16:9 Long-Form Video into "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook (setting 48h / 7d / 28d Gate 12 analytics checkpoints):
-
-- Long-Form ID: ${lf.html}
-- Published Title: ${title.html}
-- Pillar: ${pillar.html}
-- Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
-- Final Runtime: ${dur.html}
-- Live YouTube URL: ${url.html}
-- Publish Date: ${dt.html}
-- Renderer: Long-Form Colab (assemble_longform.py + base/scripts/shared.py | 1920x1080 HD)
-
-Confirm once saved to Drive registry and Notebook.`
+Review 48h / 7d / 28d Gate 12 checkpoints in base/logs/dashboard.html.`
     };
   }
   return { raw: '', html: '' };

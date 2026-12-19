@@ -320,7 +320,7 @@
       <details class="chk-group" data-group="g1">
         <summary><span>Phase 1 &mdash; Topic Discovery &amp; Audit</span><span class="grp-count" id="cnt_g1">0/1</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_done" data-grp="g1"><span class="check-text">Picked 1 <strong>APPROVE</strong> topic (Level A/B, instant 0:00&ndash;0:03 hook, zero repeat vs. Notebook &amp; registry) &amp; pasted into Session Bar.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_done" data-grp="g1"><span class="check-text">Picked 1 <strong>APPROVE</strong> topic (Level A/B, instant 0:00&ndash;0:03 hook, zero repeat via <code>log_cli.py check-overlap</code>) &amp; pasted into Session Bar.</span></label>
         </div>
       </details>
 
@@ -361,9 +361,9 @@
       </details>
 
       <details class="chk-group" data-group="g6">
-        <summary><span>Phase 6 &mdash; Registry &amp; Notebook Tracker Sync</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
+        <summary><span>Phase 6 &mdash; Registry, Event Log &amp; Live Doc Sync</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Confirmed live YouTube URL is updated in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <strong>Wonder And More</strong> Notebook.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Confirmed live YouTube URL is logged in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <code>base/logs/events.jsonl</code> (optional: <code>log_cli.py sync-doc</code>).</span></label>
         </div>
       </details>
 
@@ -702,7 +702,7 @@
             <div class="field-group"><div class="field-label-row"><label for="p5b_topic">Approved Topic <span class="sync-badge">Synced</span></label></div><input type="text" id="p5b_topic" data-sync="topic" placeholder="Auto-filled from Session Bar"></div>
             <div class="field-group">
               <div class="field-label-row"><label for="p5b_related">Flagship Related Video (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p5b_related')">Auto</button></div>
-              <input type="text" id="p5b_related" data-field="p5_related" list="published_related" placeholder="Blank = Auto-pick best match from Notebook / registry">
+              <input type="text" id="p5b_related" data-field="p5_related" list="published_related" placeholder="Blank = Auto-pick best match from registry / Live Tracker Doc">
               <datalist id="published_related">
                 <option value="QF01 — Plane window hole (wTgtCQfko2U)">QF01 — Plane window hole (wTgtCQfko2U)</option>
                 <option value="QF02 — Kailasa Temple (4MnFSrGvlyY)">QF02 — Kailasa Temple (4MnFSrGvlyY)</option>
@@ -760,13 +760,13 @@
   <section class="phase-card" id="phase6">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Registry &amp; Anti-Repeat Tracker Sync</h2></div>
-      <span class="phase-meta">~1 min &bull; Gemini + production_registry.json + Notebook</span>
+      <span class="phase-meta">~1 min &bull; log_cli.py + events.jsonl + Live Tracker Doc</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box" id="box_p6">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Short to Registry &amp; Notebook Tracker</div>
-          <span class="prompt-where">Gemini + Wonder And More Notebook open</span>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Short via log_cli.py (Events + Exports + Live Doc)</div>
+          <span class="prompt-where">Local terminal / Antigravity</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
@@ -816,9 +816,9 @@
       <ol>
         <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</li>
         <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, clears matching <code>active_workstreams</code>, and prints the Notebook tracker prompt. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports (<code>trackers.csv</code>, <code>dashboard.html</code>, <code>live_tracker_doc.md</code>). Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Paste the tracker prompt into your AI assistant and sync the Wonder And More Notebook.</li>
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -883,7 +883,7 @@ async function loadVersionsFromJson() {
 const DEFAULT_CLOSER = 'DEFAULT (LOCKED) — Lab ending: Option 5 seamless loop OR hard payoff cut. NO spoken Subscribe/Share/Save line and NO visual outro card. End on the mechanism payoff, or on a crisp grammatical lead-in that loops to the 0:00 hook. Write the Specific Pinned Comment Question for YouTube Studio only — never speak it.';
 const DEFAULT_OUTRO = 'seamless_loop (LAB DEFAULT — hard payoff or loop; fade_to_black_sec: 0; NO spoken Subscribe/Share/Save; NO visual outro card)';
 const DEFAULT_HERO_COUNT = '0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)';
-const DEFAULT_RELATED = 'Auto-pick the best thematic match from published episodes in Wonder And More Notebook / production_registry.json';
+const DEFAULT_RELATED = 'Auto-pick the best thematic match from published episodes in base/production_registry.json / Live Episode Tracker Doc';
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
@@ -914,7 +914,7 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 
 const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
 
-const ANTI_REPEAT_RULE = `Cross-check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json (both records and active_workstreams) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps recorded in the Wonder And More Notebook and base/production_registry.json (records and active_workstreams), including every published QF ID and in-flight workstreams.`;
+const ANTI_REPEAT_RULE = `Run \`python base/scripts/log_cli.py check-overlap "<topic>"\` against base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.`;
 
 let state = {
   sync: { qf_id: '', topic: '', folder: '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT },
@@ -1031,7 +1031,7 @@ function buildPrompt(id) {
   const s = state.sync, f = state.fields;
   if (id === 'p1a') {
     const theme = fmtVal(f.p1a_theme, 'Balanced mix of Indian + Global high-retention facts');
-    const avoid = fmtVal(f.p1a_avoid, 'None beyond Notebook Tracker & Interesting Facts Log');
+    const avoid = fmtVal(f.p1a_avoid, 'None beyond production_registry.json & Live Tracker Doc');
     return {
       raw: `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Swipe-First Lab Shorts — "Interesting Facts | Wonder & More")
 
@@ -1341,7 +1341,7 @@ DELIVERABLES REQUIRED:
 1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: NO hashtags, NO "Ep." / "Part", NO "${qf.raw}" clutter.
 2. Concise YouTube Description (2–3 lines). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags. NO #india / geo-hashtag spam. Separately list Studio Tags (not #hashtags): 3-Tier formula — 4–8 Tier 1 / Pillar & Format Tier 2 / 1–2 Tier 3.
 3. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?"). Lab Shorts: pin only — do NOT add spoken Share/Save/Subscribe lines to the script or description CTA block.
-4. Best Flagship Related Video recommendation (with 1-line reason, checked live against Wonder And More Notebook / production_registry.json).
+4. Best Flagship Related Video recommendation (with 1-line reason, checked live against base/production_registry.json / Live Tracker Doc).
 5. Upload Settings: Playlist = "Interesting Facts | Wonder & More" (or Series Playlist) | Category = Education (sub-fields: None) | Made for Kids = No.`,
       html: `GENERATE YOUTUBE PUBLISHING PACKAGE &amp; FLAGSHIP FUNNEL
 
@@ -1352,7 +1352,7 @@ DELIVERABLES REQUIRED:
 1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: NO hashtags, NO "Ep." / "Part", NO "${qf.html}" clutter.
 2. Concise YouTube Description (2–3 lines). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags. NO #india / geo-hashtag spam. Separately list Studio Tags (not #hashtags): 3-Tier formula — 4–8 Tier 1 / Pillar &amp; Format Tier 2 / 1–2 Tier 3.
 3. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?"). Lab Shorts: pin only — do NOT add spoken Share/Save/Subscribe lines to the script or description CTA block.
-4. Best Flagship Related Video recommendation (with 1-line reason, checked live against Wonder And More Notebook / production_registry.json).
+4. Best Flagship Related Video recommendation (with 1-line reason, checked live against base/production_registry.json / Live Tracker Doc).
 5. Upload Settings: Playlist = "Interesting Facts | Wonder &amp; More" (or Series Playlist) | Category = Education (sub-fields: None) | Made for Kids = No.`
     };
   }
@@ -1421,32 +1421,18 @@ Detect files from outputs/. Save the JSON to Drive beside the final MP4 and prin
     const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
     const mode = fmtVal(f.p6_mode, 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)');
     return {
-      raw: `LOG PUBLISHED SHORT TO REGISTRY & WONDER AND MORE TRACKER
+      raw: `LOG PUBLISHED SHORT VIA LOG_CLI.PY (NO NOTEBOOK PASTE NEEDED)
 
-Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this Short inside my Wonder And More Notebook ("Wonder & More — Interesting Facts Log" or "Wonder & More — Series & Episode Tracker"):
+Run:
+python base/scripts/log_cli.py publish --id ${qf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format qf --sync-doc
 
-- Episode / QF ID: ${qf.raw}
-- Published Title: ${title.raw}
-- Core Topic & Blocked Keywords: ${keywords.raw}
-- Live YouTube URL / Video ID: ${url.raw}
-- Publish Date: ${dt.raw}
-- Visual Mode Used: ${mode.raw}
-- Renderer: AutoAssembler (assemble_short.py + base/scripts/shared.py)
+This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, rebuilds trackers.csv / dashboard.html / live_tracker_doc.md, and refreshes the read-only Live Episode Tracker Google Doc.`,
+      html: `LOG PUBLISHED SHORT VIA LOG_CLI.PY (NO NOTEBOOK PASTE NEEDED)
 
-Confirm once saved to Drive registry and Notebook.`,
-      html: `LOG PUBLISHED SHORT TO REGISTRY &amp; WONDER AND MORE TRACKER
+Run:
+python base/scripts/log_cli.py publish --id ${qf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format qf --sync-doc
 
-Please update base/production_registry.json (move/clear from active_workstreams into records) + episode meta.json to PUBLISHED and log this Short inside my Wonder And More Notebook ("Wonder &amp; More — Interesting Facts Log" or "Wonder &amp; More — Series &amp; Episode Tracker"):
-
-- Episode / QF ID: ${qf.html}
-- Published Title: ${title.html}
-- Core Topic &amp; Blocked Keywords: ${keywords.html}
-- Live YouTube URL / Video ID: ${url.html}
-- Publish Date: ${dt.html}
-- Visual Mode Used: ${mode.html}
-- Renderer: AutoAssembler (assemble_short.py + base/scripts/shared.py)
-
-Confirm once saved to Drive registry and Notebook.`
+This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, rebuilds trackers.csv / dashboard.html / live_tracker_doc.md, and refreshes the read-only Live Episode Tracker Google Doc.`
     };
   }
   return { raw: '', html: '' };
