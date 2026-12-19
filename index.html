@@ -563,6 +563,7 @@
           <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
           <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
           <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
           <a class="ql-btn" id="lnk_colab_stickman" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Animation Colab</a>
         </div>
         <div class="ql-group" aria-label="Ship and maintain Colabs">
@@ -1420,6 +1421,13 @@ Output format:
         if (el) {
           if (colabs.shorts_funnel.url) el.href = colabs.shorts_funnel.url;
           el.textContent = `\u25b6 Shorts-Funnel Colab v${colabs.shorts_funnel.version}`;
+        }
+      }
+      if (colabs.asset_intake) {
+        const el = document.getElementById('lnk_colab_intake');
+        if (el) {
+          if (colabs.asset_intake.url) el.href = colabs.asset_intake.url;
+          el.textContent = `\u{1F4E6} Asset ZIP Intake Colab${colabs.asset_intake.version ? ' v' + colabs.asset_intake.version : ''}`;
         }
       }
       if (colabs.stickman_animation) {

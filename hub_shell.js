@@ -26,6 +26,12 @@
       url: 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414',
       version: '',
     },
+    asset_intake: {
+      label: 'Asset ZIP Intake',
+      group: 'create',
+      url: 'https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414',
+      version: '',
+    },
     stickman_animation: {
       label: 'Stickman Animation',
       group: 'create',

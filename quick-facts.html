@@ -596,6 +596,7 @@
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/stickman_lab/characters/&lt;role&gt;/</code>).
           3) Render supporting-role stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).
         </div>
+        <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
         <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
 
@@ -874,6 +875,12 @@ async function loadVersionsFromJson() {
         if (rb) {
           if (riko.url) rb.href = riko.url;
           rb.textContent = `\u25b6 Open Riko TTS Colab${riko.version ? ' v' + riko.version : ''}`;
+        }
+        const aiEntry = colabs.asset_intake || {};
+        const aib = document.getElementById('assetIntakeColabBtn');
+        if (aib) {
+          if (aiEntry.url) aib.href = aiEntry.url;
+          aib.textContent = `\u{1F4E6} Asset ZIP Intake${aiEntry.version ? ' v' + aiEntry.version : ''}`;
         }
         const sm = colabs.stickman_animation || {};
         const smb = document.getElementById('stickmanColabBtn');
