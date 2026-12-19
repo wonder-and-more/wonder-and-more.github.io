@@ -379,6 +379,7 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
     </div>
   </section>
@@ -404,6 +405,7 @@
             <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets one still per narration scene change, dwell comfort ~3.5–4.5s, 9:16 Google Flow prompts inside episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/, and funnels.json..."></textarea>
           </div>
           <label class="check-item"><input type="checkbox" id="p2a_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="p2a_stickman_sprites" data-field="stickman_sprites_on" checked><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; 9:16 ground_y 0.64)</span></label>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_p2a"></pre>
@@ -597,6 +599,12 @@ async function loadVersionsFromJson() {
           if (riko.url) rb.href = riko.url;
           rb.textContent = `\u25b6 Open Riko TTS Colab${riko.version ? ' v' + riko.version : ''}`;
         }
+        const sm = colabs.stickman_animation || {};
+        const smb = document.getElementById('stickmanColabBtn');
+        if (smb) {
+          if (sm.url) smb.href = sm.url;
+          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
+        }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
         const pub = colabs.youtube_publish || {};
@@ -619,7 +627,7 @@ const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, cris
 let state = {
   sync: { lf_id: 'LF02', folder: 'LF02_Indian_Cotton_Sparked_Global', lf_url: 'https://youtu.be/utOAn8RghKE' },
   fields: {
-    p2a_angles: '', flow_single_prompt: true, p3b_slot: 'FN01', p3b_stickmen: 'no', p3b_title: '', p3b_headline: '', p3b_scene: '', p4_sf1_url: '', p4_sf2_url: ''
+    p2a_angles: '', flow_single_prompt: true, stickman_sprites_on: true, p3b_slot: 'FN01', p3b_stickmen: 'no', p3b_title: '', p3b_headline: '', p3b_scene: '', p4_sf1_url: '', p4_sf2_url: ''
   },
   checks: {}
 };
@@ -643,6 +651,9 @@ function loadState() {
   if (state.fields.flow_single_prompt === undefined || state.fields.flow_single_prompt === null || state.fields.flow_single_prompt === '') {
     state.fields.flow_single_prompt = true;
   }
+  if (state.fields.stickman_sprites_on === undefined || state.fields.stickman_sprites_on === null || state.fields.stickman_sprites_on === '') {
+    state.fields.stickman_sprites_on = true;
+  }
 }
 
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -655,6 +666,14 @@ function fmtVal(val, fallback, req=false) {
 function isFlowSinglePrompt() {
   const v = state.fields.flow_single_prompt;
   return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function isStickmanSpritesOn() {
+  const v = state.fields.stickman_sprites_on;
+  return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function stickmanSpriteDeliverableSf() {
+  if (!isStickmanSpritesOn()) return '';
+  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/stickman_lab/characters/ or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <action>[_<expression>].png (keep filenames out of the visual brief). Output starter stickman_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -761,7 +780,7 @@ DELIVERABLES REQUIRED:
 0. VERIFY AUDIO LOCK for ${lf.raw}_FN01 and ${lf.raw}_FN02: If a script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 ${DRIVE_ARTIFACT_RULE_RAW}
 1. FILE WRITE LOCK — beats_plan.json (required): For each funnel folder episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/, overwrite the scaffold stub beats_plan.json on Drive. Do not only print JSON in chat — beats must be a non-empty list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. ${flowClauseRaw} After writing each beats_plan.json, re-read the Drive file and confirm beats.length >= 1.
-2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py & config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.`,
+2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py & config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.${stickmanSpriteDeliverableSf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
 
 Source Long-Form ID: ${lf.html}
@@ -776,7 +795,7 @@ DELIVERABLES REQUIRED:
 0. VERIFY AUDIO LOCK for ${lf.html}_FN01 and ${lf.html}_FN02: If a script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 ${DRIVE_ARTIFACT_RULE_HTML}
 1. FILE WRITE LOCK — beats_plan.json (required): For each funnel folder episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/, overwrite the scaffold stub beats_plan.json on Drive. Do not only print JSON in chat — beats must be a non-empty list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. ${flowClauseHtml} After writing each beats_plan.json, re-read the Drive file and confirm beats.length &gt;= 1.
-2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py &amp; config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.`
+2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py &amp; config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.${escHtml(stickmanSpriteDeliverableSf())}`
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };

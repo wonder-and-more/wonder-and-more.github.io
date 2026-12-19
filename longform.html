@@ -465,6 +465,7 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
     </div>
   </section>
@@ -492,6 +493,7 @@
             </div>
           </div>
           <label class="check-item"><input type="checkbox" id="p3a_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="p3a_stickman_sprites" data-field="stickman_sprites_on" checked><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; 16:9 ground_y 0.78)</span></label>
           <div class="field-group"><div class="field-label-row"><label for="p3a_script">Locked Script / Chapter Text <span class="sync-badge">Synced</span></label><button type="button" class="mini-btn" onclick="pasteInto('p3a_script')">Paste</button></div><textarea id="p3a_script" data-sync="script" placeholder="Paste the locked script or current chapter text..."></textarea></div>
         </div>
         <div class="preview-wrap"><pre class="prompt-preview" id="preview_p3a"></pre><div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3a', this)">&#128203; Copy Full Prompt 3A (beats_plan.json + Flow)</button></div></div>
@@ -686,6 +688,12 @@ async function loadVersionsFromJson() {
         if (rb) {
           if (riko.url) rb.href = riko.url;
           rb.textContent = `\u25b6 Open Riko TTS Colab${riko.version ? ' v' + riko.version : ''}`;
+        }
+        const sm = colabs.stickman_animation || {};
+        const smb = document.getElementById('stickmanColabBtn');
+        if (smb) {
+          if (sm.url) smb.href = sm.url;
+          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
         }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
@@ -913,6 +921,9 @@ function loadState() {
   if (state.fields.flow_single_prompt === undefined || state.fields.flow_single_prompt === null || state.fields.flow_single_prompt === '') {
     state.fields.flow_single_prompt = true;
   }
+  if (state.fields.stickman_sprites_on === undefined || state.fields.stickman_sprites_on === null || state.fields.stickman_sprites_on === '') {
+    state.fields.stickman_sprites_on = true;
+  }
   if (!state.folderManual) state.sync.folder = deriveFolder(state.sync.lf_id, state.sync.topic);
 }
 
@@ -926,6 +937,14 @@ function fmtVal(val, fallback, req=false) {
 function isFlowSinglePrompt() {
   const v = state.fields.flow_single_prompt;
   return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function isStickmanSpritesOn() {
+  const v = state.fields.stickman_sprites_on;
+  return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function stickmanSpriteDeliverableLf() {
+  if (!isStickmanSpritesOn()) return '';
+  return '\n5. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a 16:9 beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/stickman_lab/characters/ (wonder_trenchcoat: walk, point_smirk, react_surprise) or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <action>[_<expression>].png (keep filenames out of the visual brief). Also output starter episodes/long_form/<FOLDER>/stickman_scenes/<SH##>.json (format: "16x9", 24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.78, show_hud: false) and the matching episode_16x9.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1126,7 +1145,7 @@ DELIVERABLES REQUIRED:
 ${DRIVE_ARTIFACT_RULE_RAW}
 2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/long_form/${folder.raw}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_role (keyframe|fill — auto-suggest keyframe for stickman/wonder+stickman action-chain heads and beats with continuity_from set; others default fill; allow explicit override), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the 16:9 frame edge-to-edge; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1.
 3. ${flowParts.d3}
-4. ${flowParts.d4}`,
+4. ${flowParts.d4}${stickmanSpriteDeliverableLf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD &amp; CAST-CONTINUITY FLOW PROMPTS
 
 Long-Form ID: ${lf.html}
@@ -1145,7 +1164,7 @@ DELIVERABLES REQUIRED:
 ${DRIVE_ARTIFACT_RULE_HTML}
 2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/long_form/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_role (keyframe|fill — auto-suggest keyframe for stickman/wonder+stickman action-chain heads and beats with continuity_from set; others default fill; allow explicit override), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the 16:9 frame edge-to-edge; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1.
 3. ${escHtml(flowParts.d3)}
-4. ${escHtml(flowParts.d4)}`
+4. ${escHtml(flowParts.d4)}${escHtml(stickmanSpriteDeliverableLf())}`
     };
   }
   if (id === 'p3b') {

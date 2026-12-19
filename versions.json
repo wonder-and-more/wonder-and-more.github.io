@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
   "updated_at": "2026-12-18",
-  "sop_version": "5.16",
+  "sop_version": "5.17",
   "cheat_sheet_version": "9.11",
   "master_guide_version": "5.7",
   "naming_canon": "1.8",
   "skills": {
-    "production_assistant_skill": "5.16",
+    "production_assistant_skill": "5.17",
     "topic_intelligence_audit_skill": "5.4"
   },
   "shot_sizing_standard": {
@@ -42,7 +42,7 @@
   },
   "core_scripts": {
     "shared.py": "1.11",
-    "image_shot_contract.py": "1.1",
+    "image_shot_contract.py": "1.2",
     "assemble_short.py": "3.11",
     "assemble_longform.py": "1.11",
     "scaffold_episode.py": "1.2",
@@ -59,9 +59,9 @@
     "validate_topic_queue.py": "1.0"
   },
   "stickman_lab": {
-    "version": "1.0",
+    "version": "1.1",
     "sprite_animator.py": "1.0",
-    "render_role_scene.py": "2.1"
+    "render_role_scene.py": "2.2"
   },
   "colabs": {
     "quick_facts_and_main_9x16": {
@@ -105,19 +105,19 @@
       "url": "https://colab.research.google.com/drive/1hbCEv914Bi2qtC5BW1yY0jbDSDs9ONoe?ouid=107554365776648332414"
     },
     "stickman_animation": {
-      "version": "1.0",
+      "version": "1.1",
       "notebook": "colab_stickman.ipynb",
       "url": "https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414"
     }
   },
   "github_pages_hub": {
-    "index.html": "1.23",
+    "index.html": "1.24",
     "schedule.html": "1.4",
     "topics.html": "1.0",
-    "main-series.html": "1.22",
-    "quick-facts.html": "6.27",
-    "longform.html": "1.32",
-    "shorts-funnel.html": "1.25",
+    "main-series.html": "1.23",
+    "quick-facts.html": "6.28",
+    "longform.html": "1.33",
+    "shorts-funnel.html": "1.26",
     "discover.html": "1.0"
   },
   "paths": {
@@ -138,11 +138,11 @@
   "colab_lf": "1.13",
   "colab_funnel": "1.8",
   "colab_publish": "1.5",
-  "hub_qf": "6.27",
-  "hub_lf": "1.32",
-  "hub_funnel": "1.25",
-  "sop": "5.16",
-  "cheat_sheet": "9.11",
-  "updated": "2026-12-18",
-  "hub_main": "1.22"
+  "hub_qf": "6.28",
+  "hub_lf": "1.33",
+  "hub_funnel": "1.26",
+  "sop": "5.17",
+  "cheat_sheet": "9.12",
+  "updated": "2026-12-19",
+  "hub_main": "1.23"
 }

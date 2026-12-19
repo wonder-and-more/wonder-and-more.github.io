@@ -460,6 +460,82 @@
       min-width: 0;
     }
     .hub-toc { scroll-margin-top: 72px; }
+    .sm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .sm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .sm-field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .sm-field input,
+    .sm-field select,
+    .sm-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 16px !important;
+      font-family: inherit;
+    }
+    .sm-field textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+    .sm-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .sm-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .sm-refs {
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 188, 61, 0.55);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+    .sm-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sm-rules {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .sm-hidden { display: none; }
   </style>
 </head>
 <body>
@@ -487,6 +563,7 @@
           <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
           <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
           <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
+          <a class="ql-btn" id="lnk_colab_stickman" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Animation Colab</a>
         </div>
         <div class="ql-group" aria-label="Ship and maintain Colabs">
           <div class="ql-group-label">Ship &amp; Maintain</div>
@@ -627,6 +704,21 @@
         <span class="cta">Open Shorts Funnel &rarr;</span>
       </a>
 
+      <a class="card" href="#stickman-studio" id="lnk_stickman_card" onclick="const a=document.getElementById('acc-stickman'); if(a) a.open=true;">
+        <div class="card-top">
+          <span class="pill pill-main">Method 2 &bull; On By Default</span>
+          <span class="version" id="ver_stickman">versions.json</span>
+        </div>
+        <h2>Stickman Animation Studio</h2>
+        <p>Generate on-demand <strong>Google Flow sprite-sheet prompts</strong> for any role, expression, or custom action &mdash; with <code>AGENT ORGANIZE ONLY</code> rename lock, CLI commands, and <code>episode.json</code> snippets.</p>
+        <ul class="meta-list">
+          <li>8 roles + Custom Role</li>
+          <li>6 actions + Custom Action</li>
+          <li>Cream / Green BG + WebM</li>
+        </ul>
+        <span class="cta">Open Prompt Studio &rarr;</span>
+      </a>
+
       <a class="card" id="lnk_dashboard_card" href="https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec" target="_blank" rel="noopener">
         <div class="card-top">
           <span class="pill pill-audit">Private &bull; Google Auth</span>
@@ -646,6 +738,7 @@
     <div class="hub-section-heading">
       <h2>Maintenance, Audit &amp; Backup Tools</h2>
       <nav class="hub-toc" aria-label="Maintenance section jumps">
+        <a href="#stickman-studio">Stickman Studio</a>
         <a href="#pipeline-notes">Pipeline</a>
         <a href="#publish-colab">Publish Notes</a>
         <a href="#reference-audit">Audit</a>
@@ -654,6 +747,145 @@
         <a href="#backup-setup">Backup</a>
       </nav>
     </div>
+
+    <details class="hub-accordion" id="acc-stickman">
+      <summary><span class="sum-title">Stickman Sprite-Sheet Prompt Studio (Method 2 &bull; Google Flow &rarr; <code>base/stickman_lab/</code>)</span></summary>
+    <section class="guide-card" id="stickman-studio">
+      <h3>Interactive Google Flow Sprite-Sheet Prompt Builder</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
+        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/stickman_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Stickman Animation Colab</a> or local CLI.
+      </p>
+      <div class="sm-grid">
+        <div class="sm-field">
+          <label for="sm_role">Character Role</label>
+          <select id="sm_role">
+            <option value="wonder_trenchcoat">Wonder Host (Trench Coat) &mdash; Main only</option>
+            <option value="engineer">Engineer / Inventor</option>
+            <option value="scientist">Scientist</option>
+            <option value="detective">Detective</option>
+            <option value="king">King / Ruler</option>
+            <option value="medieval_peasant">Medieval Peasant</option>
+            <option value="explorer">Explorer / Navigator</option>
+            <option value="astronaut">Astronaut</option>
+            <option value="custom">Custom Role (new character)</option>
+          </select>
+        </div>
+        <div class="sm-field">
+          <label for="sm_action">Action Template</label>
+          <select id="sm_action">
+            <option value="walk">walk (6 frames &bull; walk_across)</option>
+            <option value="run">run (6 frames &bull; walk_across)</option>
+            <option value="point">point (4 frames &bull; in_place)</option>
+            <option value="react">react (4 frames &bull; jump/shock)</option>
+            <option value="idle">idle (2 frames &bull; breathing/blink)</option>
+            <option value="operate_tool">operate_tool (4 frames &bull; prop)</option>
+            <option value="custom">Custom Action (any new animation)</option>
+          </select>
+        </div>
+        <div class="sm-field">
+          <label for="sm_expression">Expression</label>
+          <select id="sm_expression">
+            <option value="">(default / action neutral)</option>
+            <option value="neutral">neutral</option>
+            <option value="curious">curious</option>
+            <option value="focus">focus</option>
+            <option value="smirk">smirk</option>
+            <option value="surprise">surprise</option>
+            <option value="worry">worry</option>
+            <option value="delight">delight</option>
+            <option value="strain">strain</option>
+          </select>
+        </div>
+        <div class="sm-field">
+          <label for="sm_bg">Background Mode</label>
+          <select id="sm_bg">
+            <option value="cream">Warm Cream (#FDF3E7 &bull; flood-fill)</option>
+            <option value="green">Chroma Green (#00FF00 &bull; chroma)</option>
+          </select>
+        </div>
+        <div class="sm-field">
+          <label for="sm_frames">Frame Count (2&ndash;8)</label>
+          <input type="number" id="sm_frames" min="2" max="8" value="6">
+        </div>
+        <div class="sm-field">
+          <label for="sm_format">Episode Format</label>
+          <select id="sm_format">
+            <option value="9x16">9:16 Shorts (ground_y 0.64)</option>
+            <option value="16x9">16:9 Long-Form (ground_y 0.78)</option>
+          </select>
+        </div>
+        <div class="sm-field">
+          <label for="sm_shot_id">Shot ID</label>
+          <input type="text" id="sm_shot_id" value="SH01" placeholder="e.g., SH01">
+        </div>
+        <div class="sm-field">
+          <label for="sm_duration">Duration (sec)</label>
+          <input type="number" id="sm_duration" min="0.5" max="30" step="0.1" value="3.2">
+        </div>
+        <div class="sm-field">
+          <label for="sm_output">Clip Output Mode</label>
+          <select id="sm_output">
+            <option value="mp4">MP4 (solid background clip)</option>
+            <option value="webm">WebM VP9 (transparent overlay)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sm-grid sm-hidden" id="sm_custom_role_row">
+        <div class="sm-field">
+          <label for="sm_custom_role_id">Custom Role Slug</label>
+          <input type="text" id="sm_custom_role_id" placeholder="e.g., lighthouse_keeper">
+        </div>
+        <div class="sm-field" style="grid-column: span 2;">
+          <label for="sm_custom_costume">Custom Costume Prompt</label>
+          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, rubber boots">
+        </div>
+      </div>
+
+      <div class="sm-grid sm-hidden" id="sm_custom_action_row">
+        <div class="sm-field">
+          <label for="sm_custom_action_slug">Custom Action Slug</label>
+          <input type="text" id="sm_custom_action_slug" placeholder="e.g., crank_lever">
+        </div>
+        <div class="sm-field" style="grid-column: span 2;">
+          <label for="sm_custom_action_desc">Action / Motion Progression (Left &rarr; Right)</label>
+          <input type="text" id="sm_custom_action_desc" placeholder="e.g., pulling a brass steam lever from upright to down and leaning back">
+        </div>
+      </div>
+
+      <div class="sm-field" style="margin-bottom:8px;">
+        <label for="sm_prop">Optional Story Prop Lock (empty if hands are empty)</label>
+        <input type="text" id="sm_prop" placeholder="e.g., brass steam lever, rolled nautical map, telescope">
+      </div>
+
+      <div class="sm-checks">
+        <label><input type="checkbox" id="sm_agent_footer" checked> Include <code>AGENT ORGANIZE ONLY</code> rename footer</label>
+        <label><input type="checkbox" id="sm_show_preview_json"> Show <code>stickman_scenes/&lt;SH##&gt;.json</code> starter</label>
+      </div>
+
+      <div class="sm-refs" id="sm_refs_box"></div>
+
+      <pre class="prompt-code" id="sm_prompt_out"></pre>
+      <div class="sm-btn-row">
+        <button type="button" class="btn-copy" onclick="copySmSnippet('prompt', this)">&#128203; Copy Flow Agent Sprite Prompt</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_render', this)">Copy render_role_scene.py CLI</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('cli_sprite', this)">Copy sprite_animator.py CLI</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('episode_json', this)">Copy episode.json Snippet</button>
+        <button type="button" class="btn-copy secondary" onclick="copySmSnippet('scene_json', this)">Copy Scene JSON</button>
+      </div>
+
+      <pre class="prompt-code sm-hidden" id="sm_scene_json_out" style="margin-top:10px;"></pre>
+
+      <div class="sm-rules">
+        <strong>Locked Method 2 Rules (<code>base/config.json</code> &rarr; <code>"stickman_lab"</code>):</strong>
+        <code>output_fps: 24</code> &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend black ink!) &bull; <code>valid_anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
+        <code>ground_y_ratio: 0.64</code> (Shorts, clears captions at <code>margin_v: 470</code>) / <code>0.78</code> (16:9) &bull;
+        <code>shorts_safe_x_range: [0.22, 0.74]</code> &bull; <code>show_hud: false</code>.<br>
+        <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/stickman_lab/characters/&lt;role&gt;/</code> &mdash; <code>render_role_scene.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
+        <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.
+      </div>
+    </section>
+    </details>
 
     <details class="hub-accordion" id="acc-pipeline">
       <summary><span class="sum-title">Beat-First Two-Stage JSON Pipeline &amp; Shared Config</span></summary>
@@ -692,7 +924,7 @@
         <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
       </div>
       <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Verify value-level 1:1 parity across every active project file except old episodes and <code>archive/</code>: Gemini skills, knowledge base, hub prompts, Colabs, scripts, tests, references, shared audio, configs, docs, human-archive stubs under <code>base/docs/gdoc_mirrors/</code>, and Notebook snapshots. Old episode media stays out of the content rewrite. Archive policy is checked; archive contents are not rewritten.
+        Verify value-level 1:1 parity across every active project file except old episodes and <code>archive/</code>: Gemini skills, knowledge base, hub prompts, Colabs, scripts, tests, references, shared audio, configs, docs, <code>base/docs/gdoc_mirrors/master_guide.gdoc</code>, and Notebook snapshots. Old episode media stays out of the content rewrite. Archive policy is checked; archive contents are not rewritten.
       </p>
 
       <div class="audit-table-wrap">
@@ -770,7 +1002,7 @@ SCOPE: Audit every active file under My Drive/Wonder And More/ except old episod
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
   Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
-  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and human-archive .gdoc stubs under base/docs/gdoc_mirrors/ (readme, handover, master_guide, SOP, skill, cheat sheet, topic audit).
+  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
   Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
   Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
   Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
@@ -874,7 +1106,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
   Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
-  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and human-archive .gdoc stubs under base/docs/gdoc_mirrors/ (readme, handover, master_guide, SOP, skill, cheat sheet, topic audit).
+  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
   Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
   Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
   Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
@@ -1189,6 +1421,20 @@ Output format:
           el.textContent = `\u25b6 Shorts-Funnel Colab v${colabs.shorts_funnel.version}`;
         }
       }
+      if (colabs.stickman_animation) {
+        const el = document.getElementById('lnk_colab_stickman');
+        if (el) {
+          if (colabs.stickman_animation.url) el.href = colabs.stickman_animation.url;
+          el.textContent = `\u25b6 Stickman Animation Colab${colabs.stickman_animation.version ? ' v' + colabs.stickman_animation.version : ''}`;
+        }
+        const sl = document.getElementById('lnk_stickman_studio_colab');
+        if (sl && colabs.stickman_animation.url) sl.href = colabs.stickman_animation.url;
+      }
+      const vSm = document.getElementById('ver_stickman');
+      if (vSm && v.stickman_lab) {
+        const cv = colabs.stickman_animation && colabs.stickman_animation.version ? `Colab v${colabs.stickman_animation.version}` : 'Colab';
+        vSm.textContent = `Lab v${v.stickman_lab.version} • ${cv}`;
+      }
       if (colabs.longform_16x9) {
         const el = document.getElementById('lnk_colab_lf');
         if (el) {
@@ -1391,8 +1637,267 @@ Output format:
       if (reportEl) reportEl.textContent = lines.join('\n');
     }
 
+    const SM_ROLES = {
+      wonder_trenchcoat: {
+        name: 'Wonder Host (Trench Coat)',
+        ref: 'base/references/figure_2b_stickmen_turnaround.png',
+        costume: 'messy dark brown/black hair, white round head, crisp black ink outline, dark navy belted trench coat with lapels and white undershirt peek, thin black stick legs, cartoon white hands, and minimal oval shoes',
+      },
+      scientist: {
+        name: 'Scientist',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'round glasses, neat hair, white lab coat over navy shirt, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+      },
+      engineer: {
+        name: 'Engineer / Inventor',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'practical work apron or rolled-sleeve waistcoat, goggles pushed up on forehead, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and sturdy boots',
+      },
+      astronaut: {
+        name: 'Astronaut',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'simplified white 2D spacesuit with navy chest trim, clear visor helmet framing white round head, crisp black ink outline, thin black stick legs, cartoon gloves, and boots',
+      },
+      king: {
+        name: 'King / Ruler',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'small golden crown, navy and gold-trimmed royal tunic/cape, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+      },
+      medieval_peasant: {
+        name: 'Medieval Peasant',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'simple muted linen tunic with rope belt and cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and worn shoes',
+      },
+      explorer: {
+        name: 'Explorer / Navigator',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'field coat or maritime jacket with scarf/hat, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and boots',
+      },
+      detective: {
+        name: 'Detective',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+      },
+    };
+
+    const SM_EXPRESSIONS = {
+      neutral: 'calm friendly oval dot eyes and gentle small smile',
+      curious: 'slightly raised eyebrows, attentive tilted head, and small intrigued smile',
+      focus: 'slanted determined eyebrows, concentrated eyes, and tight thoughtful mouth',
+      smirk: 'one eyebrow playfully raised, crooked confident smirk',
+      surprise: 'wide round white eyes with tiny pupils, raised eyebrows, and tall open O-mouth',
+      worry: 'tilted inner-raised eyebrows and small tense frown',
+      delight: 'curved happy laughing arc eyes and big joyful open smile',
+      strain: 'squeezed > < eyes and clenched gritted teeth expression',
+    };
+
+    const SM_ACTIONS = {
+      walk: {
+        frames: 6,
+        fps: 8,
+        motion: 'walk_across',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing a smooth side-profile WALK cycle facing right: Frame 1 contact (right heel forward, left toe back), Frame 2 down/recoil, Frame 3 passing, Frame 4 opposite contact (left heel forward, right toe back), Frame 5 opposite down/recoil, Frame 6 opposite passing`,
+      },
+      run: {
+        frames: 6,
+        fps: 12,
+        motion: 'walk_across',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing an energetic side-profile RUN cycle facing right, leaning slightly forward with pumping arms`,
+      },
+      point: {
+        frames: 4,
+        fps: 3,
+        motion: 'in_place',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 view explaining an idea to the right: Frame 1 relaxed stance, Frame 2 raising arm slightly, Frame 3 arm extended pointing right clearly, Frame 4 relaxed follow-through gesture`,
+      },
+      react: {
+        frames: 4,
+        fps: 6,
+        motion: 'in_place',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses reacting dynamically: Frame 1 anticipation crouch, Frame 2 launching upward with arms raised, Frame 3 peak mid-air jump with splayed cartoon hands, Frame 4 landing crouch absorbing impact`,
+      },
+      idle: {
+        frames: 2,
+        fps: 2,
+        motion: 'in_place',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 front view standing naturally (Frame 1 relaxed breathing posture, Frame 2 subtle blinking / slight nod)`,
+      },
+      operate_tool: {
+        frames: 4,
+        fps: 6,
+        motion: 'in_place',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses operating/inspecting a prop or tool with clear natural cartoon hand movement`,
+      },
+    };
+
+    function smSlug(val, fallback) {
+      const s = String(val || '').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+      return s || fallback;
+    }
+
+    function buildStickmanStudioData() {
+      const roleSel = document.getElementById('sm_role').value;
+      const actSel = document.getElementById('sm_action').value;
+      const expr = document.getElementById('sm_expression').value;
+      const bg = document.getElementById('sm_bg').value;
+      const framesInput = document.getElementById('sm_frames');
+      const nFrames = Math.max(2, Math.min(8, parseInt(framesInput.value || '4', 10) || 4));
+      const fmt = document.getElementById('sm_format').value;
+      const shotId = (document.getElementById('sm_shot_id').value || 'SH01').trim().toUpperCase();
+      const duration = Math.max(0.5, parseFloat(document.getElementById('sm_duration').value || '3.2') || 3.2);
+      const outputMode = document.getElementById('sm_output').value;
+      const prop = (document.getElementById('sm_prop').value || '').trim();
+      const withFooter = document.getElementById('sm_agent_footer').checked;
+
+      const isCustomRole = roleSel === 'custom';
+      const isCustomAction = actSel === 'custom';
+      const rid = isCustomRole ? smSlug(document.getElementById('sm_custom_role_id').value, 'new_role') : roleSel;
+      const roleMeta = isCustomRole
+        ? {
+            name: rid,
+            ref: 'base/references/figure_2_stickmen_reference.png',
+            costume: (document.getElementById('sm_custom_costume').value || '').trim() || 'white round head, crisp black ink outline, simple story-appropriate tunic/coat, thin black stick legs, cartoon white hands, and oval shoes',
+          }
+        : SM_ROLES[roleSel];
+
+      const act = isCustomAction ? smSlug(document.getElementById('sm_custom_action_slug').value, 'custom_action') : actSel;
+      const actMeta = isCustomAction ? null : SM_ACTIONS[actSel];
+      const customDesc = (document.getElementById('sm_custom_action_desc').value || '').trim() || `performing a smooth repeatable ${act.replace(/_/g, ' ')} motion`;
+      const layout = actMeta ? actMeta.layout(nFrames) : `arranged in ONE horizontal row of ${nFrames} evenly spaced poses showing the exact same character ${customDesc}, progressing cleanly left to right with clear readable silhouettes`;
+      const animFps = actMeta ? actMeta.fps : 6;
+      const motion = actMeta ? actMeta.motion : 'in_place';
+
+      const filename = expr ? `${act}_${expr}.png` : `${act}.png`;
+      const saveRel = `base/stickman_lab/characters/${rid}/${filename}`;
+      const exprClause = expr ? ` Facial expression in key frames: ${SM_EXPRESSIONS[expr]}.` : '';
+      const propClause = prop ? ` Story prop (keep consistent in every frame): ${prop}.` : '';
+      const bgClause = bg === 'green' ? 'Solid flat pure chroma green background (#00FF00).' : 'Solid flat pure warm cream background (#FDF3E7).';
+      const animBgFlags = bg === 'green' ? ' --bg-mode chroma --tolerance 70' : ' --clear-pockets';
+
+      const refs = [roleMeta.ref];
+      if (expr) refs.push('base/references/figure_2c_stickmen_expressions.png');
+      if (['point', 'react', 'run', 'operate_tool'].includes(act) || isCustomAction) {
+        refs.push('base/references/figure_2d_stickmen_poses.png');
+      }
+
+      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders.`;
+      const footer = withFooter
+        ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${filename}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
+        : '';
+
+      const groundY = fmt === '16x9' ? 0.78 : 0.64;
+      const ext = outputMode === 'webm' ? 'webm' : 'mp4';
+      const exprFlag = expr ? ` --expression ${expr}` : '';
+      const alphaFlag = outputMode === 'webm' ? ' --alpha' : '';
+
+      const cliRender = `python base/stickman_lab/render_role_scene.py --role ${rid} --action ${act}${exprFlag} --format ${fmt} --duration ${duration.toFixed(1)}${alphaFlag} --contact-sheet`;
+      const cliSprite = `python base/stickman_lab/sprite_animator.py ${saveRel} --slice-mode components --preserve-y${animBgFlags} --anim-fps ${animFps} --duration ${duration.toFixed(1)} --motion ${motion}${alphaFlag} --contact-sheet`;
+      const episodeJson = JSON.stringify({
+        id: shotId,
+        type: 'video',
+        file: `assets/${shotId}_stickman_APPROVED.${ext}`,
+        duration: Number(duration.toFixed(1)),
+        fit_mode: 'cover',
+        remove_watermark: false,
+        crop_watermark: false,
+        motion: 'static',
+      }, null, 2);
+
+      const shotEvent = {
+        role: rid,
+        action: act,
+        duration: Number(duration.toFixed(1)),
+        facing: 'right',
+        motion,
+        anim_fps: animFps,
+        crossfade_sec: 0.0,
+        height_ratio: fmt === '16x9' ? 0.50 : 0.42,
+      };
+      if (expr) shotEvent.expression = expr;
+      if (motion === 'walk_across') {
+        shotEvent.x_start = fmt === '16x9' ? 0.16 : 0.22;
+        shotEvent.x_end = fmt === '16x9' ? 0.84 : 0.74;
+        shotEvent.dust = true;
+      } else {
+        shotEvent.x = 0.48;
+      }
+      const sceneJson = JSON.stringify({
+        format: fmt,
+        fps: 24,
+        show_hud: false,
+        ground_y_ratio: groundY,
+        shots: [shotEvent],
+      }, null, 2);
+
+      return { refs, saveRel, prompt: visual + footer, cliRender, cliSprite, episodeJson, sceneJson, isCustomRole, isCustomAction };
+    }
+
+    function renderStickmanStudio() {
+      const box = document.getElementById('sm_prompt_out');
+      if (!box) return;
+      const data = buildStickmanStudioData();
+      document.getElementById('sm_custom_role_row').classList.toggle('sm-hidden', !data.isCustomRole);
+      document.getElementById('sm_custom_action_row').classList.toggle('sm-hidden', !data.isCustomAction);
+      document.getElementById('sm_refs_box').innerHTML =
+        `<strong>Attach in Google Flow:</strong> ${data.refs.map(r => `<code>${r}</code>`).join(' + ')}<br>` +
+        `<strong>Save asset to:</strong> <code>${data.saveRel}</code>` +
+        (data.isCustomRole ? ' &nbsp;<span style="color:#7d2a2a;">(also copy <code>_template/role.json</code> &amp; register in <code>registry.json</code>)</span>' : '');
+      box.textContent = data.prompt;
+      const sjOut = document.getElementById('sm_scene_json_out');
+      const showSj = document.getElementById('sm_show_preview_json').checked;
+      sjOut.classList.toggle('sm-hidden', !showSj);
+      sjOut.textContent = data.sceneJson;
+    }
+
+    function copySmSnippet(kind, btn) {
+      const data = buildStickmanStudioData();
+      const map = {
+        cli_render: data.cliRender,
+        cli_sprite: data.cliSprite,
+        episode_json: data.episodeJson,
+        scene_json: data.sceneJson,
+      };
+      const text = map[kind] || data.prompt;
+      const orig = btn ? btn.textContent : '';
+      const flash = (msg) => {
+        if (!btn) return;
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => flash('Copied!')).catch(() => flash('Copy failed'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); flash('Copied!'); } catch (e) { flash('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       loadVersionsFromJson();
+      const smActionEl = document.getElementById('sm_action');
+      if (smActionEl) {
+        smActionEl.addEventListener('change', () => {
+          const tpl = SM_ACTIONS[smActionEl.value];
+          if (tpl) document.getElementById('sm_frames').value = String(tpl.frames);
+          renderStickmanStudio();
+        });
+      }
+      ['sm_role', 'sm_expression', 'sm_bg', 'sm_frames', 'sm_format', 'sm_shot_id', 'sm_duration', 'sm_output',
+       'sm_custom_role_id', 'sm_custom_costume', 'sm_custom_action_slug', 'sm_custom_action_desc', 'sm_prop',
+       'sm_agent_footer', 'sm_show_preview_json'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderStickmanStudio);
+          el.addEventListener('change', renderStickmanStudio);
+        }
+      });
+      renderStickmanStudio();
       const savedAudit = loadAuditState();
       document.querySelectorAll('[data-audit]').forEach(cb => {
         const key = cb.getAttribute('data-audit');

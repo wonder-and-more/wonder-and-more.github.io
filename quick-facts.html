@@ -501,6 +501,7 @@
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve.
         </div>
         <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
       </div>
     </div>
   </section>
@@ -548,6 +549,7 @@
             </select>
           </div>
           <label class="check-item"><input type="checkbox" id="p3a_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="p3a_stickman_sprites" data-field="stickman_sprites_on" checked><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; Lab Shorts: supporting roles only, no Wonder)</span></label>
           <div class="field-group">
             <div class="field-label-row"><label for="p3a_script">Locked Script <span class="sync-badge">Synced to Ph 4 &amp; 5</span></label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('p3a_script')">Paste</button><button type="button" class="mini-btn" onclick="clearField('p3a_script')">Clear</button></div></div>
             <textarea id="p3a_script" data-sync="script" placeholder="Paste finalized script from Phase 2..."></textarea>
@@ -863,6 +865,12 @@ async function loadVersionsFromJson() {
           if (riko.url) rb.href = riko.url;
           rb.textContent = `\u25b6 Open Riko TTS Colab${riko.version ? ' v' + riko.version : ''}`;
         }
+        const sm = colabs.stickman_animation || {};
+        const smb = document.getElementById('stickmanColabBtn');
+        if (smb) {
+          if (sm.url) smb.href = sm.url;
+          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
+        }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
         const pub = colabs.youtube_publish || {};
@@ -981,6 +989,9 @@ function loadState() {
   if (state.fields.flow_single_prompt === undefined || state.fields.flow_single_prompt === null || state.fields.flow_single_prompt === '') {
     state.fields.flow_single_prompt = true;
   }
+  if (state.fields.stickman_sprites_on === undefined || state.fields.stickman_sprites_on === null || state.fields.stickman_sprites_on === '') {
+    state.fields.stickman_sprites_on = true;
+  }
 }
 
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -993,6 +1004,14 @@ function fmtVal(val, fallback, isRequired = false) {
 function isFlowSinglePrompt() {
   const v = state.fields.flow_single_prompt;
   return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function isStickmanSpritesOn() {
+  const v = state.fields.stickman_sprites_on;
+  return !(v === false || v === '0' || v === 0 || v === 'false');
+}
+function stickmanSpriteDeliverableQf() {
+  if (!isStickmanSpritesOn()) return '';
+  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion (Lab Shorts lock: NO wonder_trenchcoat in SH01 or story beats — supporting roles only: engineer, scientist, detective, king, medieval_peasant, explorer, astronaut, or a new role), mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <action>[_<expression>].png (keep filenames out of the visual brief). Also output starter episodes/<catDir>/<FOLDER>/stickman_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1175,7 +1194,7 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${qf.raw}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 1. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/${catDir}/${folder.raw}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1.
 2. ${flowStills}
-3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}"). Start each animation prompt with Target Filename using that still's filename.`,
+3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}"). Start each animation prompt with Target Filename using that still's filename.${stickmanSpriteDeliverableQf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS &amp; HERO PROMPTS
 
 Episode / QF ID: ${qf.html}
@@ -1195,7 +1214,7 @@ ${DRIVE_ARTIFACT_RULE_HTML}
 0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${qf.html}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 1. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/${catDir}/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1.
 2. ${escHtml(flowStills)}
-3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}"). Start each animation prompt with Target Filename using that still's filename.`
+3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}"). Start each animation prompt with Target Filename using that still's filename.${escHtml(stickmanSpriteDeliverableQf())}`
     };
   }
   if (id === 'p3b') {
@@ -1517,6 +1536,7 @@ function resetForNewShort() {
     p1a_theme: '', p1a_avoid: '', p1b_idea: '', p2a_closer: DEFAULT_CLOSER, p2a_notes: '',
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     flow_single_prompt: true,
+    stickman_sprites_on: true,
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
     p5b_mode: 'Paradox-first lab Shorts (1 subject + ≤4 words; no logo/tagline/Ep badge; no Wonder/Fig 3)',
