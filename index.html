@@ -496,11 +496,9 @@
           <a class="ql-btn outline is-disabled" id="lnk_colab_playground" aria-disabled="true" tabindex="-1">&#9654; Playground (No URL yet)</a>
         </div>
         <div class="ql-group" aria-label="Docs and repo">
-          <div class="ql-group-label">Hub, Docs &amp; Tracker</div>
+          <div class="ql-group-label">Hub &amp; Docs</div>
           <a class="ql-btn" id="lnk_live_hub" href="https://wonder-and-more.github.io/" target="_blank" rel="noopener">Open Live Hub</a>
-          <a class="ql-btn gold" id="lnk_live_tracker_doc" href="https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit" target="_blank" rel="noopener">&#128203; Live Tracker Doc</a>
           <a class="ql-btn outline" id="lnk_pages_repo" href="https://github.com/wonder-and-more/wonder-and-more.github.io" target="_blank" rel="noopener">GitHub Repo</a>
-          <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">NotebookLM (Static Docs)</a>
           <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide</a>
           <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">Skills Folder</a>
         </div>
@@ -1033,8 +1031,6 @@ Output format:
         <a class="ql-btn" href="https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">ai_agent_handover.md</a>
         <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">base/docs/skills_and_sop/</a>
         <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">master_guide</a>
-        <a class="ql-btn gold" href="https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit" target="_blank" rel="noopener">Live Tracker Doc</a>
-        <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">NotebookLM (Static Docs)</a>
       </div>
     </section>
     </details>
@@ -1341,9 +1337,7 @@ Output format:
         { label: 'readme.md', url: 'https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414' },
         { label: 'ai_agent_handover.md', url: 'https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414' },
         { label: 'base/docs/skills_and_sop/', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
-        { label: 'master_guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
-        { label: 'Live Tracker Doc', url: 'https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit' },
-        { label: 'NotebookLM (Static Docs)', url: 'https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59' }
+        { label: 'master_guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' }
       ];
       const anchors = Array.from(document.querySelectorAll('a[href]'));
       const hrefs = anchors.map(a => a.getAttribute('href').trim());
@@ -1369,7 +1363,7 @@ Output format:
       if (missingUrls.length) {
         lines.push(`Missing URLs: ${missingUrls.map(m => m.label).join(', ')}`);
       } else {
-        lines.push(`All ${expectedUrls.length} portal, Colab, Drive, Guide, and Notebook URLs match expected targets.`);
+        lines.push(`All ${expectedUrls.length} portal, Colab, Drive, and Guide URLs match expected targets.`);
       }
       if (missingTokens.length) lines.push(`Missing Tokens: ${missingTokens.join(', ')}`);
       if (blankTargets.length) {
