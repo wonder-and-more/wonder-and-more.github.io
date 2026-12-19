@@ -528,7 +528,7 @@
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g2"></pre>
           <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g2', this)">&#128203; Copy Gate 2 Brief Prompt</button></div>
-          <div class="hook-check-line" style="margin-top:10px">FOLDER WRITE LOCK: Gate 2 must leave a real <code>episodes/main_series/&lt;FOLDER&gt;/</code> on Drive via <code>scaffold_episode.py</code>. Chat plans without that folder are incomplete — Riko / Colab will not see the episode.</div>
+          <div class="hook-check-line" style="margin-top:10px">FOLDER WRITE LOCK: Gate 2 must leave a real <code>episodes/main_series/&lt;FOLDER&gt;/</code> on Drive via <code>base/scripts/scaffold_episode.py</code>. Chat plans without that folder are incomplete — Riko / Colab will not see the episode.</div>
         </div>
       </div>
     </div>
@@ -852,12 +852,12 @@ const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, cris
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact base/scripts/scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact <code>scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact <code>base/scripts/scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 
 let state = {
@@ -1086,13 +1086,13 @@ Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration s
     return {
       raw: `ACTIVE PROJECT: ${ep.raw} | ${stage.raw} — "${topic.raw}"
 
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.raw}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (scaffold_episode.py) first — do not draft against a chat-only episode ID.
+FOLDER PRECHECK: Confirm episodes/main_series/${folder.raw}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (base/scripts/scaffold_episode.py) first — do not draft against a chat-only episode ID.
 
 Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -> Friction -> Mechanism -> Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&").${guard ? `
 Fact-Check Guardrail: ${guard}` : ''}`,
       html: `ACTIVE PROJECT: ${ep.html} | ${stage.html} — "${topic.html}"
 
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.html}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (<code>scaffold_episode.py</code>) first — do not draft against a chat-only episode ID.
+FOLDER PRECHECK: Confirm episodes/main_series/${folder.html}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (<code>base/scripts/scaffold_episode.py</code>) first — do not draft against a chat-only episode ID.
 
 Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&amp;").${guard ? `
 Fact-Check Guardrail: <span class="filled-val">${escHtml(guard)}</span>` : ''}`

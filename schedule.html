@@ -299,7 +299,7 @@
       <div class="stat">
         <span class="label">Cadence (wks 1&ndash;4)</span>
         <span class="value">3 / week</span>
-        <span class="hint">Tight Shorts 35&ndash;55s</span>
+        <span class="hint">2 Story (2:00&ndash;2:50) + 1 Tight (35&ndash;55s)</span>
       </div>
       <div class="stat">
         <span class="label">Go-live time</span>
@@ -345,18 +345,19 @@
         </table>
       </div>
 
-      <h2 style="font-size:14px;">Scale-up week (only after Gate 12 thresholds)</h2>
+      <h2 style="font-size:14px;">Day-21 Checkpoint &amp; Fail Branch</h2>
       <div style="overflow-x:auto;">
         <table class="sched">
           <thead>
-            <tr><th>Day</th><th>Publish</th></tr>
+            <tr><th>Gate</th><th>Action</th></tr>
           </thead>
           <tbody>
-            <tr><td>Mon&ndash;Sun</td><td>Up to <span class="pill pill-qf">1 Tight Short / day</span> (5&ndash;7 total); never stacked</td></tr>
+            <tr><td>Day-21 (~9 Shorts)</td><td>If Story beats Tight by &ge;2&times; on <code>subs_per_1k_engaged</code> &rarr; shift to <span class="pill pill-main">3 Story / wk</span> (or 2 Story + 1 Tight feeder) + weekend 16:9</td></tr>
+            <tr><td>Fail Branch</td><td>If both formats fall below <strong>55% stayed</strong> or <strong>&lt;5 subs/1K</strong> across 6+ videos (<code>&ge;200</code> engaged) &rarr; pause to <strong>2/week</strong>, audit 0&ndash;3s drop-offs, run 3-video human-voice A/B</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:10px;">Unlock only when swipe &ge;70% viewed, APV &ge;75%, and time-to-ship &le;~3h.</p>
+      <p style="margin-top:10px;">Uploads with <code>&lt;200</code> engaged views log <code>min_data_status: &quot;insufficient_data&quot;</code> and do not block new Gate 1 topics. See <code>base/docs/knowledge_base/channel_spine_90d.md</code>.</p>
     </section>
 
     <section class="card" id="rules">
@@ -386,8 +387,8 @@
       <ol>
         <li>Studio cleanup checklist</li>
         <li>Clear overdue Gate 12 rows</li>
-        <li>Ship topic_queue test slate (Franklin &rarr; Bernhard &rarr; Florence zero &rarr; Harrison)</li>
-        <li>Optional S01/S02 COMP on a quiet Sunday only</li>
+        <li>Ship de-confounded <code>topic_queue_90d.md</code> slate (Mon Story &rarr; Wed QF17 Franklin &rarr; Fri Story &rarr; Mon Story &rarr; Wed QF20 Harrison; QF18 Bernhard &amp; QF19 Florence parked Weeks 3&ndash;4 Wed)</li>
+        <li><code>S01_COMP</code> test first on a quiet Sunday, then graduated <code>LF03+</code> (300&ndash;500 subs or top-quartile Story Short winner)</li>
       </ol>
     </section>
 

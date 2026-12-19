@@ -470,7 +470,7 @@
   <section class="phase-card" id="phase2">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 2</span><h2>Retention Script, Fact-Check, Scaffold Drive Folder &amp; Riko TTS</h2></div>
-      <p class="hook-check-line" style="margin:10px 16px 0">FOLDER WRITE LOCK: Prompt 2A must create <code>episodes/long_form/&lt;FOLDER&gt;/</code> via <code>scaffold_episode.py</code> and write <code>script.txt</code> on Drive. Chat-only scripts/JSON are incomplete.</p>
+      <p class="hook-check-line" style="margin:10px 16px 0">FOLDER WRITE LOCK: Prompt 2A must create <code>episodes/long_form/&lt;FOLDER&gt;/</code> via <code>base/scripts/scaffold_episode.py</code> and write <code>script.txt</code> on Drive. Chat-only scripts/JSON are incomplete.</p>
       <span class="phase-meta" id="meta_p2">~500&ndash;580w &bull; Single-Pass Riko TTS</span>
     </div>
     <div class="phase-body">
@@ -754,12 +754,12 @@ const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, cris
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact base/scripts/scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact <code>scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact <code>base/scripts/scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 
 const FLOW_2D_LOCK_16X9 = `Smooth 16:9 2D storybook-documentary animation. Preserve the exact hand-drawn line art, flat shading, and Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette of the start frame. Restrained cinematic motion only—no morphing, no style shift, no on-screen text, no music.`;

@@ -693,12 +693,12 @@ function openChecklistHub() {
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact base/scripts/scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact <code>scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
+- If the episode folder is missing, run the exact <code>base/scripts/scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
 - If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
 
 function buildPrompt(id) {
