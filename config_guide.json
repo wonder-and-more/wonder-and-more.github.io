@@ -1105,8 +1105,14 @@
     "blender_lab.mode": {
       "group": "blender_lab",
       "label": "mode",
-      "short": "blender_lab: mode defaults to \"2.5d_4frame\".",
-      "detail": "`blender_lab.mode` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"2.5d_4frame\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "short": "blender_lab: mode defaults to \"2.5d_sprite\".",
+      "detail": "`blender_lab.mode` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"2.5d_sprite\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.default_frames": {
+      "group": "blender_lab",
+      "label": "default_frames",
+      "short": "Default Method 2 sprite pose count.",
+      "detail": "`blender_lab.default_frames` is the Method 2 default pose count. Current value: 8. A beat may use 4 to 12 poses chosen from narration duration and action. Edit Drive `base/config.json`."
     },
     "blender_lab.executable_hints": {
       "group": "blender_lab",
@@ -1118,7 +1124,7 @@
       "group": "blender_lab",
       "label": "still_cinema",
       "short": "Optional still-cinema switch. Off by default.",
-      "detail": "Off by default. When true, `blender_runner.py --batch` may also write optional cinema drafts after Method 2. Production assembly keeps approved stills, Telea watermark removal, Whisper, and ffmpeg/OpenCV motion. Do not wire cinema drafts."
+      "detail": "Off by default. When true, `blender_runner.py --batch` may also write optional cinema drafts after Method 2. Production assembly keeps approved cover stills as type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema drafts."
     },
     "blender_lab.still_engine": {
       "group": "blender_lab",
@@ -1136,7 +1142,7 @@
       "group": "blender_lab",
       "label": "crossfade_sec",
       "short": "Sprite crossfade duration.",
-      "detail": "Keep `0.0`. Alpha-blending black ink frames creates muddy ghosts. Hard cuts between the 4 frames are the Method 2 look."
+      "detail": "Keep `0.0`. Alpha-blending black ink frames creates muddy ghosts. Hard cuts between sprite poses are the Method 2 look."
     },
     "blender_lab.shorts_ground_y_ratio": {
       "group": "blender_lab",

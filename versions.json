@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
   "updated_at": "2026-12-20",
-  "sop_version": "5.23",
-  "cheat_sheet_version": "9.18",
+    "sop_version": "5.24",
+  "cheat_sheet_version": "9.19",
   "master_guide_version": "5.10",
   "naming_canon": "1.9",
   "skills": {
-    "production_assistant_skill": "5.23",
+    "production_assistant_skill": "5.24",
     "topic_intelligence_audit_skill": "5.5"
   },
   "shot_sizing_standard": {
@@ -58,7 +58,7 @@
     "export_skills_bundle.py": "1.0",
     "export_episode_assets_backup.py": "1.0",
     "validate_topic_queue.py": "1.1",
-    "asset_intake.py": "1.0"
+    "asset_intake.py": "1.1"
   },
   "blender_lab": {
     "version": "1.4",
@@ -110,7 +110,7 @@
       "url": "https://colab.research.google.com/drive/1hbCEv914Bi2qtC5BW1yY0jbDSDs9ONoe?ouid=107554365776648332414"
     },
     "asset_intake": {
-      "version": "1.1",
+      "version": "1.2",
       "notebook": "colab_asset_intake.ipynb",
       "url": "https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414"
     },
@@ -121,13 +121,13 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.32",
+    "index.html": "1.33",
     "schedule.html": "1.7",
     "topics.html": "1.2",
-    "main-series.html": "1.30",
-    "quick-facts.html": "6.35",
-    "longform.html": "1.39",
-    "shorts-funnel.html": "1.32",
+    "main-series.html": "1.31",
+    "quick-facts.html": "6.36",
+    "longform.html": "1.40",
+    "shorts-funnel.html": "1.33",
     "discover.html": "1.1",
     "config.html": "1.1"
   },
@@ -149,11 +149,11 @@
   "colab_lf": "1.15",
   "colab_funnel": "1.10",
   "colab_publish": "1.6",
-  "hub_qf": "6.35",
-  "hub_lf": "1.39",
-  "hub_funnel": "1.32",
-  "sop": "5.23",
-  "cheat_sheet": "9.18",
+  "hub_qf": "6.36",
+  "hub_lf": "1.40",
+  "hub_funnel": "1.33",
+  "sop": "5.24",
+  "cheat_sheet": "9.19",
   "updated": "2026-12-20",
-  "hub_main": "1.30"
+  "hub_main": "1.31"
 }

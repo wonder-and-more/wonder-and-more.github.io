@@ -262,7 +262,8 @@
   },
   "blender_lab": {
     "enabled": true,
-    "mode": "2.5d_4frame",
+    "mode": "2.5d_sprite",
+    "default_frames": 8,
     "executable_hints": [
       "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
       "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",

@@ -7,7 +7,7 @@
       "config_key": "blender_lab.default_role"
     },
     "index.html.sm_action": {
-      "short": "Choose a reusable action template or Custom Action. Method 2 templates default to 4 frames.",
+      "short": "Choose a reusable action template or Custom Action. Method 2 templates default to 8 frames, and the count may change with the beat.",
       "default": "",
       "config_key": ""
     },
@@ -22,8 +22,8 @@
       "config_key": "brand_palette.warm_cream"
     },
     "index.html.sm_frames": {
-      "short": "Sprite frame count from 2 to 8. Method 2 default is 4 frames.",
-      "default": "4",
+      "short": "Sprite frame count from 4 to 12. Method 2 default is 8 frames, chosen from narration duration and action.",
+      "default": "8",
       "config_key": ""
     },
     "index.html.sm_format": {
@@ -152,7 +152,7 @@
       "config_key": ""
     },
     "quick-facts.html.p3b_motion": {
-      "short": "Optional single motion + camera note for one still, for example a slow push-in. New episodes should still vary motion across beats.",
+      "short": "Optional single motion + camera note for one still. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static.",
       "default": "",
       "config_key": ""
     },
@@ -512,7 +512,7 @@
       "config_key": ""
     },
     "longform.html.p3b_motion": {
-      "short": "Subtle documentary motion plus camera move for one 16:9 still.",
+      "short": "Subtle documentary motion plus camera move for one 16:9 still. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static.",
       "default": "",
       "config_key": ""
     },
@@ -1067,12 +1067,12 @@
       "config_key": ""
     },
     "colab_asset_intake.ipynb.UPLOAD_IMAGES_ZIP": {
-      "short": "On when this run includes the episode stills ZIP.",
+      "short": "On when this run includes the episode stills ZIP or one mixed Flow export ZIP.",
       "default": "true",
       "config_key": ""
     },
     "colab_asset_intake.ipynb.UPLOAD_SPRITES_ZIP": {
-      "short": "On when this run includes a stickman sprite ZIP.",
+      "short": "On only for a separate sprites ZIP. Leave off when one mixed Flow ZIP already holds the sprites.",
       "default": "false",
       "config_key": ""
     },
@@ -1112,7 +1112,7 @@
       "config_key": ""
     },
     "colab_asset_intake.ipynb.FALLBACK_TO_DEFAULT_ROLE": {
-      "short": "Keep on so unnamed sprites still land in the default role instead of failing closed with no folder.",
+      "short": "Used only for a sprites-only ZIP. A mixed ZIP skips unmatched extras instead of falling them into the default role.",
       "default": "true",
       "config_key": ""
     },

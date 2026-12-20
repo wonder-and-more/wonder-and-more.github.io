@@ -763,7 +763,7 @@
       <ol class="guide-steps">
         <li><strong>Narration Scene-Change Shot Sizing (Anti-Slideshow Standard):</strong> Make one still only when the locked narration changes scene: a new subject, place, mechanism step, comparison, or retention pivot. Do not add or drop stills to hit a duration quota. After the beats exist, use dwell only as a comfort check against the locked Riko audio (~145 WPM): Main Series 9:16 about 4.5&ndash;5.5s, Quick Facts and Funnel Shorts about 3.5&ndash;4.5s, and 16:9 Long-Form about 6.5&ndash;8.5s. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell comfort checks only. Split a long scene only when the narration itself introduces a new visual idea. New episodes set a varied motion on each beat: <code>punch_in</code> or <code>crash_zoom</code> on the hook, <code>hold</code> or <code>punch_in</code> on the mechanism, <code>drift_left</code> or <code>drift_right</code> on wide comparisons, and <code>hold</code> on the payoff.</li>
         <li><strong>Two-Stage JSON Handoff (<code>beats_plan.json</code> &rarr; <code>episode.json</code>):</strong> Stage 1 prompts must <strong>overwrite</strong> the scaffold stub <code>beats_plan.json</code> on Drive (FILE WRITE LOCK — non-empty <code>beats</code> with <code>beat_id</code>, <code>spoken</code>, <code>job</code>, <code>visible_proof</code>, <code>motion</code>, <code>scene_change: true</code>; empty <code>[]</code> fails strict Colab preflight; do not only print JSON in chat). Before Stage 2, keep approved stills on the assembler path. If Method 2 beats exist, run <code>python base/blender_lab/blender_runner.py --batch --episode &lt;folder&gt;</code> and wire approved Blender clips as <code>type: video</code>. Do not wire cinema draft clips. Then Stage 2 overwrites <code>episode.json</code> / <code>episode_16x9.json</code> / <code>funnels.json</code> with a non-empty <code>shots</code> list after validating Stage 1.</li>
-        <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (<code>log_cli.py check-overlap</code> across <code>production_registry.json</code> + <code>topic_queue.json</code> + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (2-ZIP intake and Blender when a beat uses stickman sprites, assembler render, micro-check, thumbnail and <code>publish_package.json</code>, Publish Colab private upload, then optional <code>log_cli.py sync-doc</code>). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
+        <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (<code>log_cli.py check-overlap</code> across <code>production_registry.json</code> + <code>topic_queue.json</code> + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (mixed-ZIP intake and Blender when a beat uses stickman sprites, assembler render, micro-check, thumbnail and <code>publish_package.json</code>, Publish Colab private upload, then optional <code>log_cli.py sync-doc</code>). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
         <li><strong>Unified Source of Truth:</strong> <code>versions.json</code> (single source of truth for all version numbers), <code>production_registry.json</code> (<code>records</code> + <code>active_workstreams</code>), <code>base/scripts/shared.py</code>, <code>config.json</code>, and static <code>fredoka_bold.ttf</code> (<code>700</code>) keep all Colab runners and HTML portals synchronized.</li>
       </ol>
     </section>
@@ -790,18 +790,21 @@
             <option value="colonial_forger">Colonial Forger</option>
             <option value="colonial_printer">Colonial Printer</option>
             <option value="colonial_engraver">Colonial Engraver</option>
+            <option value="craftsman_1940s">1940s Banknote Craftsman</option>
+            <option value="bank_examiner">1940s Bank Examiner</option>
+            <option value="bank_clerk">1940s Bank Clerk</option>
             <option value="custom">Custom Role (new character)</option>
           </select>
         </div>
         <div class="sm-field">
           <label for="sm_action">Action Template</label>
           <select id="sm_action" data-help="index.html.sm_action">
-            <option value="walk">walk (4 frames &bull; walk_across)</option>
-            <option value="run">run (4 frames &bull; walk_across)</option>
-            <option value="point">point (4 frames &bull; in_place)</option>
-            <option value="react">react (4 frames &bull; jump/shock)</option>
-            <option value="idle">idle (4 frames &bull; breathing/blink)</option>
-            <option value="operate_tool">operate_tool (4 frames &bull; prop)</option>
+            <option value="walk">walk (8 frames default &bull; walk_across)</option>
+            <option value="run">run (8 frames default &bull; walk_across)</option>
+            <option value="point">point (8 frames default &bull; in_place)</option>
+            <option value="react">react (8 frames default &bull; jump/shock)</option>
+            <option value="idle">idle (8 frames default &bull; breathing/blink)</option>
+            <option value="operate_tool">operate_tool (8 frames default &bull; prop)</option>
             <option value="custom">Custom Action (any new animation)</option>
           </select>
         </div>
@@ -827,8 +830,8 @@
           </select>
         </div>
         <div class="sm-field">
-          <label for="sm_frames">Frame Count (2&ndash;8)</label>
-          <input type="number" id="sm_frames" min="2" max="8" value="4" data-help="index.html.sm_frames">
+          <label for="sm_frames">Frame Count (4&ndash;12)</label>
+          <input type="number" id="sm_frames" min="4" max="12" value="8" data-help="index.html.sm_frames">
         </div>
         <div class="sm-field">
           <label for="sm_format">Episode Format</label>
@@ -901,12 +904,12 @@
 
       <div class="sm-rules">
         <strong>Locked Method 2 Rules (<code>base/config.json</code> &rarr; <code>"blender_lab"</code>):</strong>
-        <code>output_fps: 30</code> &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend black ink!) &bull; <code>motion_profile: recoil_jump|press_lean|carve_struggle|idle_breath</code> &bull; optional sprite-cycle <code>anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
+        <code>output_fps: 30</code> &bull; <code>default_frames: 8</code>, dynamic 4&ndash;12 &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend black ink!) &bull; <code>motion_profile: recoil_jump|press_lean|carve_struggle|idle_breath</code> &bull; optional sprite-cycle <code>anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
         <code>ground_y_ratio: 0.64</code> (Shorts, clears captions at <code>margin_v: 470</code>) / <code>0.78</code> (16:9) &bull;
         <code>shorts_safe_x_range: [0.22, 0.74]</code> &bull; <code>show_hud: false</code>.<br>
         <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/blender_lab/characters/&lt;role&gt;/</code> &mdash; <code>blender_runner.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
         <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.<br>
-        <strong>2-ZIP auto-intake:</strong> Upload your Google Flow Images ZIP + Stickman Sprites ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Strips Flow hash suffixes (<code>.png_965e02a8.png</code>), blocks ID mismatches, checks <code>beats_plan.json</code>, and routes multi-role sprite zips via subfolder (<code>engineer/walk.png</code>) or prefix (<code>engineer__walk.png</code>).
+        <strong>Mixed ZIP auto-intake:</strong> Upload one Google Flow export ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Intake keeps only matching files: stills and <code>SH##_bg.png</code> plates go to the episode <code>assets/</code> folder, sprites go to <code>base/blender_lab/characters/&lt;role&gt;/</code>, Flow hash suffixes are stripped, and unmatched extras are skipped. Separate images and sprites ZIPs still work.
       </div>
     </section>
     </details>
@@ -916,7 +919,7 @@
     <section class="guide-card" id="still-cinema">
       <h3>Still assembly for Quick Facts, Main Series, Long-Form, and Funnels</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Approved stills stay on the assembler: Telea watermark removal, Whisper, and OpenCV/ffmpeg motion. Method 2 runs only for sprite beats. Do not wire cinema draft clips.
+        Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
       </p>
       <ol class="guide-steps">
         <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: False</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer.</li>
@@ -924,8 +927,8 @@
         <li><strong>Method 2 batch:</strong> Only when sprite beats exist. Quick Facts <code>episodes/quick_facts/&lt;FOLDER&gt;</code>, Main Series <code>episodes/main_series/&lt;FOLDER&gt;</code>, Long-Form <code>episodes/long_form/&lt;FOLDER&gt;</code>, Funnel <code>episodes/long_form/&lt;LF&gt;/funnel_shorts/&lt;FN&gt;</code>. Write <code>blender_scenes/&lt;SH##&gt;.json</code>, then run <code>python base/blender_lab/blender_runner.py --batch --episode &lt;episode folder&gt;</code>. Missing scenes fail the batch.</li>
         <li><strong>Colab batch:</strong> Open <a id="lnk_still_cinema_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
         <li><strong>Review:</strong> Watch Method 2 drafts in <code>assets/</code>. Keep a Blender clip only when the character motion reads cleanly. Approved stills stay stills.</li>
-        <li><strong>Assemble stills:</strong> Keep approved stills as <code>type: still</code> with watermark removal ON and the beat motion. AutoAssembler Telea, Whisper, and OpenCV/ffmpeg motion stay on. Method 2 only: render <code>blender_scenes</code> and wire approved Blender MP4s as <code>type: video</code> with watermark removal off. Do not wire cinema draft clips.</li>
-        <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing OpenCV still motion in place.</li>
+        <li><strong>Assemble stills:</strong> Approved cover stills stay <code>type: still</code>. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path: render <code>blender_scenes</code> and wire approved Blender MP4s as <code>type: video</code> with watermark removal off. Do not wire cinema draft clips.</li>
+        <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing still-effect assembly and living camera motion in place.</li>
         <li><strong>Publish this hub:</strong> Drive edits appear on the live GitHub Pages site only after <code>base/colab_github_pages_publish.ipynb</code> is run.</li>
       </ol>
     </section>
@@ -1061,19 +1064,19 @@ MANDATORY DEEP CHECKS:
    * Active Policy Authority (channel_spine_90d.md / publish_schedule.md / lab_ship_card.md): Mon/Wed/Fri Head-to-Head Lab (Mon & Fri Story Shorts 2:00–2:50 with Wonder selective ~20–30% shots, OUT of SH01; Wed Tight Shorts 35–55s Wonder OFF, seamless_loop) + optional weekend 16:9 (S01_COMP / gated LF03+); Pillar 3 HOLD; 1–2 real PD archival visuals per video; max 1 public/day; Gate 12 logs subs_per_1k_engaged, shares_per_1k_engaged, viewed_pct, apv_pct by ending_mode, min_data_status (<200 engaged = insufficient_data); isolate v1 from wonder-and-more-v2.
    * Display name Wonder & More (not WonderAndMoreOfficial); handle @Wonder-and-More; descriptions 0–3 topic hashtags max (no #india/#british/#Shorts clutter).
    * Publish: Finalize outputs/publish_package.json schema 1.0 from the hub publishing package and base/config.json youtube_publish defaults. The Publish Colab loads every upload field from that JSON and config.json, uploads privately, auto Mark Publishes (meta.json + registry + base/logs/events.jsonl + local exports). Optional: log_cli.py sync-doc updates the read-only Live Tracker Doc. NotebookLM is static canonical docs only. Same for all formats. Use the Publish Colab URL from versions.json. Knowledge base: base/docs/knowledge_base/youtube_publish.md.
-   * Blender Method 2: config.json blender_lab.output_fps 30; stickman_spec uses frames: 4 and motion_profile (recoil_jump|press_lean|carve_struggle|idle_breath); anim_fps is an optional sprite-cycle rate, not the video fps. Hub Method 2 toggle is DEFAULT ON, but a beat is marked stickman_sprite only when it benefits. Scene JSON uses format/fps/duration/layers.background/actor.sprite_sheet, not a shots[] stub at 24 fps. Intake is base/colab_asset_intake.ipynb + base/scripts/asset_intake.py; render is base/colab_blender.ipynb. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.
-   * Still assembly: keep approved stills as type still with watermark removal ON and the beat motion. AutoAssembler Telea, Whisper, and OpenCV/ffmpeg motion stay on. Method 2 only: render blender_scenes and wire approved Blender MP4s as type video with watermark removal off. Do not wire cinema draft clips.
+   * Blender Method 2: config.json blender_lab.output_fps 30; stickman_spec uses frames default 8, dynamic 4-12 from duration and action, and motion_profile (recoil_jump|press_lean|carve_struggle|idle_breath); anim_fps is an optional sprite-cycle rate, not the video fps. Hub Method 2 toggle is DEFAULT ON, but a beat is marked stickman_sprite only when it benefits. Scene JSON uses format/fps/duration/layers.background/actor.sprite_sheet, not a shots[] stub at 24 fps. Intake is base/colab_asset_intake.ipynb + base/scripts/asset_intake.py; render is base/colab_blender.ipynb. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.
+   * Still assembly: Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
 2. HTML Hub Prompts (base/github_pages/: index.html, schedule.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html):
  - Verify dynamic version loading from ./versions.json, STORAGE_KEYs, beat-first prompts, outputs/ paths (no 05_Final), and Colab URLs (colab_shorts.ipynb / colab_longform.ipynb / colab_shorts_funnel.ipynb / colab_youtube_publish.ipynb / colab_backup.ipynb / colab_asset_intake.ipynb / colab_blender.ipynb). Verify Gate 5 uses base/colab_riko_tts.ipynb, script.txt, approved Narration_v WAV, and meta.json duration. Bind the Riko launcher to colabs.riko_tts.url. Bind Asset Intake and Blender launchers to colabs.asset_intake.url and colabs.blender_animation.url. If Generate hits an API limit, Import an uploaded WAV, listen, and Approve. VERIFY AUDIO LOCK on format hubs must stop when script.txt is missing (do not write script from later hub prompts).
- - Verify Stickman Studio and every format-page Method 2 prompt use output_fps/fps 30, frames: 4, motion_profile, and blender_scenes JSON with layers.background + actor.sprite_sheet. Reject any current hub rule that still writes 24 fps scene starters or a shots[] scene stub.
- - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty). Stage 2 prompts must keep approved stills as type still with watermark removal ON, and wire Method 2 Blender clips as type video only when sprite beats exist. Do not wire cinema draft clips.
+ - Verify Stickman Studio and every format-page Method 2 prompt use output_fps/fps 30, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, and blender_scenes JSON with layers.background + actor.sprite_sheet. Reject any current hub rule that still writes 24 fps scene starters or a shots[] scene stub.
+ - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty). Stage 2 prompts must keep approved cover stills as type still, keep Telea watermark removal on, animate matching effects already painted in the still, and keep living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
  - Later prompts must stop when script.txt, the approved WAV named in meta.json, or matching audio_duration_sec is missing. For a new Gate 5 take, also confirm the matching DRAFT.txt sidecar. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar.
  - Verify every copy-paste production prompt names helper scripts as base/scripts/shared.py, base/scripts/scaffold_episode.py, and base/scripts/parse_funnel_suggestions.py where those scripts are required.
  - Verify accordions start collapsed, and prompts still use the scene-change shot rule.
  - Cheat sheets intentionally omit hardcoded exclusion lists (anti-repeat runs live via log_cli.py check-overlap against base/production_registry.json + base/topic_queue.json).
 3. Core Configs, Registries, Colabs &amp; Python Helpers in base/:
  - Read versions.json, config.json including youtube_publish, riko_tts, and blender_lab, production_registry.json, base/scripts/shared.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/asset_intake.py, shorts_assembler/assemble_short.py, longform_assembler/assemble_longform.py, base/blender_lab/, and all Colab notebooks including base/colab_riko_tts.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb, and base/colab_github_pages_publish.ipynb.
- - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, blender output_fps 30, and versions match. Render Colabs must mention intake → colab_blender → episode.json type video when stickman clips are used. Method 2 batches use blender_runner.py --batch or colab_blender.ipynb BATCH. Approved stills stay type still. Do not wire cinema draft clips.
+ - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, blender output_fps 30, and versions match. Render Colabs must mention intake → colab_blender → episode.json type video when stickman clips are used. Method 2 batches use blender_runner.py --batch or colab_blender.ipynb BATCH. Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
 4. SOP, Skills Folder, Handover, README, Quality Checklist, Naming Canon &amp; Master Guide:
  - Read base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, and base/docs/master_guide.docx.
  - Current operating text must use the scene-change rule, base/scripts/ paths, base/docs/skills_and_sop/ paths, outputs/, and publish schema 1.0.
@@ -1154,12 +1157,12 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
 
 1. Sync Active Gemini Skills &lt;-&gt; Drive Skill Mirrors 1:1:
  - Align base/docs/skills_and_sop/production_assistant_skill.md and base/docs/skills_and_sop/topic_intelligence_audit_skill.md with the active Gemini skills in this chat, and update any editable Gemini skill if needed.
- - Match runtime, word count, scene-change shot rule, dwell comfort, Two-Stage JSON FILE WRITE LOCK (overwrite stub beats_plan.json with non-empty validator beats; overwrite episode manifests with non-empty shots; do not only print JSON in chat), Riko TTS prompt, character lock, motion vocabulary, Blender Method 2 (30 fps, frames: 4, motion_profile, optional anim_fps sprite cycle), and publish flow. Sync Gate 5 to script.txt, base/colab_riko_tts.ipynb, approved Narration_v WAV, and meta.json duration. Later prompts stop when those files are missing.
+ - Match runtime, word count, scene-change shot rule, dwell comfort, Two-Stage JSON FILE WRITE LOCK (overwrite stub beats_plan.json with non-empty validator beats; overwrite episode manifests with non-empty shots; do not only print JSON in chat), Riko TTS prompt, character lock, motion vocabulary, Blender Method 2 (30 fps, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, optional anim_fps sprite cycle), and publish flow. Sync Gate 5 to script.txt, base/colab_riko_tts.ipynb, approved Narration_v WAV, and meta.json duration. Later prompts stop when those files are missing.
  - Enforce active channel_spine_90d.md authority everywhere current operating text applies: Mon/Wed/Fri Head-to-Head Lab + weekend 16:9, Wonder split rule (selective ~20–30% on Story Shorts, OUT of SH01; OFF on Tight Shorts), Pillar 3 HOLD, 1–2 archival proof visuals, schema v1.3 / analytics_schema v1.1; channel_spine_90d.md + lab_ship_card.md + topic_queue_90d.md + publish_schedule.md must be in the inventory.
  - Main 9:16 (Mon/Fri flagship) 2:00–2:50 / 300–400w, dwell ~4.5–5.5s. Tight Shorts / Quick Facts (Wed feeder) 35–55s / ~85–135w (Option 5 seamless_loop, Wonder OFF), dwell ~3.5–4.5s. Long-Form 16:9 (weekend 6–9m doc / S01_COMP) dwell ~6.5–8.5s. Funnels 35–45s (optional), dwell ~3.5–4.5s.
  - Replace any remaining 28–36, ~6–10, or ~24–32 shot quota. Keep round(D/5), round(D/4), and round(D/7.5) only as named dwell checks. If a replacement erased those formula names, restore the formula names as dwell checks only.
 2. Sync HTML Hub Prompts (base/github_pages/):
- - Fix version loader, STORAGE_KEY, Colab URL, beat-first prompt, accordion default, and path drift across index.html, schedule.html, main-series.html, quick-facts.html, longform.html, and shorts-funnel.html. Align Stickman Studio and format Method 2 prompts to config.json blender_lab.output_fps 30, frames: 4, motion_profile, and blender_scenes JSON with layers.background + actor.sprite_sheet. Do not leave 24 fps scene starters.
+ - Fix version loader, STORAGE_KEY, Colab URL, beat-first prompt, accordion default, and path drift across index.html, schedule.html, main-series.html, quick-facts.html, longform.html, and shorts-funnel.html. Align Stickman Studio and format Method 2 prompts to config.json blender_lab.output_fps 30, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, and blender_scenes JSON with layers.background + actor.sprite_sheet. Do not leave 24 fps scene starters.
  - Keep locked publish cadence on schedule.html aligned with base/docs/knowledge_base/publish_schedule.md (Mon/Wed/Fri Head-to-Head Lab + Fri Tier-1 time test + optional weekend 16:9; never stack same-day publics).
  - Enforce FILE WRITE LOCK on every Stage 1/2 prompt: overwrite scaffold stub beats_plan.json (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots. Stage 2 prompts must keep approved stills on the assembler path and wire Method 2 Blender clips only when sprite beats exist.
  - Publish with base/colab_github_pages_publish.ipynb. That Colab copies base/versions.json into the GitHub repo beside the HTML. Pages fetch only ./versions.json.
@@ -1167,7 +1170,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
  - Include colab_youtube_publish.ipynb in the publish path. Launch it from the Publish Colab URL in versions.json. Format pages must keep the finalize prompts that write outputs/publish_package.json from base/config.json youtube_publish defaults.
 3. Sync Drive Docs, Notebook Snapshots, Registries &amp; Configs:
  - Update every inventoried active doc, including base/docs/knowledge_base/README.md, channel_spine_90d.md, publish_schedule.md, topic_queue_90d.md, riko_tts.md, youtube_publish.md, studio_cleanup_checklist.md, studio_cleanup_paste.md, every tests/ file that asserts current publish, hub, or Riko TTS behavior, base/docs/skills_and_sop/production_sop.md, base/docs/skills_and_sop/unified_prompts_cheat_sheet.md, base/docs/skills_and_sop/NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, base/docs/master_guide.docx, and every file in base/docs/notebooklm_snapshot/. Historical snapshots may keep old tool names. Current operating files may not.
- - Current operating text must match the scene-change rule, base/scripts/ paths, base/docs/ paths, outputs/, publish_package.json schema 1.0, the knowledge base at base/docs/knowledge_base/, Blender Method 2 at 30 fps with motion_profile, approved stills kept as type still with watermark removal ON, and no cinema draft clips wired as video.
+ - Current operating text must match the scene-change rule, base/scripts/ paths, base/docs/ paths, outputs/, publish_package.json schema 1.0, the knowledge base at base/docs/knowledge_base/, Blender Method 2 at 30 fps with motion_profile, approved cover stills kept as type still with Telea watermark removal ON, matching painted effects animated with the still, living camera motion including hold and static, and no cinema draft clips wired as video.
  - Keep dated changelog lines when they name the historical date and old version. Do not leave an old quota in current body text.
  - Update base/versions.json, base/config.json, and base/production_registry.json only when a recorded value is actually wrong. If assembler source headers change, bump the matching pins in versions.json in the same pass (and keep the sync test green).
 4. Enforce Single Main Archive Root:
@@ -1744,6 +1747,21 @@ Output format:
         ref: 'base/references/figure_2_stickmen_reference.png',
         costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, thin black stick legs, cartoon white hands, and dark buckled shoes',
       },
+      craftsman_1940s: {
+        name: '1940s Banknote Craftsman',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat short dark combed hair, muted Slate Blue (#6D7890) 1940s workshop coat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, dark trousers, thin black stick legs, cartoon white hands, and simple dark leather shoes',
+      },
+      bank_examiner: {
+        name: '1940s Bank Examiner',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat parted dark 1940s hair, tailored Deep Navy (#122857) wool suit jacket and waistcoat over crisp Warm Cream (#FDF3E7) collared shirt and subtle Antique Gold (#D4B36A) pocket watch chain accent, dark trousers, thin black stick legs, cartoon white hands, and dark polished leather shoes',
+      },
+      bank_clerk: {
+        name: '1940s Bank Clerk',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat dark side-parted hair, Deep Navy (#122857) buttoned waistcoat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, thin black dark tie, dark trousers, thin black stick legs, cartoon white hands, and simple dark leather shoes',
+      },
     };
 
     const SM_EXPRESSIONS = {
@@ -1757,48 +1775,54 @@ Output format:
       strain: 'squeezed > < eyes and clenched gritted teeth expression',
     };
 
+    function smSheetArrange(n) {
+      return n >= 8
+        ? `TWO horizontal rows of ${Math.ceil(n / 2)} evenly spaced poses (${n} poses total, left to right, top row then bottom row)`
+        : `ONE horizontal row of ${n} evenly spaced poses`;
+    }
+
     const SM_ACTIONS = {
       walk: {
-        frames: 4,
+        frames: 8,
         fps: 8,
         motion: 'walk_across',
         motion_profile: 'press_lean',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing a smooth side-profile WALK cycle facing right, contact and passing poses progressing left to right`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} showing the exact same character performing a smooth side-profile WALK cycle facing right, with contact, down, passing, and up in-betweens progressing from Frame 1 through Frame ${n}`,
       },
       run: {
-        frames: 4,
+        frames: 8,
         fps: 12,
         motion: 'walk_across',
         motion_profile: 'press_lean',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing an energetic side-profile RUN cycle facing right, leaning slightly forward with pumping arms`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} showing the exact same character performing an energetic side-profile RUN cycle facing right, leaning slightly forward with pumping arms, Frame 1 through Frame ${n}`,
       },
       point: {
-        frames: 4,
+        frames: 8,
         fps: 3,
         motion: 'in_place',
         motion_profile: 'idle_breath',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 view explaining an idea to the right: Frame 1 relaxed stance, Frame 2 raising arm slightly, Frame 3 arm extended pointing right clearly, Frame 4 relaxed follow-through gesture`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} in a 3/4 view explaining an idea to the right, as in-betweens of one continuous gesture from Frame 1 relaxed stance through Frame ${n} relaxed follow-through, with the clearest point near the middle of the sequence`,
       },
       react: {
-        frames: 4,
+        frames: 8,
         fps: 6,
         motion: 'in_place',
         motion_profile: 'recoil_jump',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses reacting dynamically: Frame 1 anticipation crouch, Frame 2 launching upward with arms raised, Frame 3 peak mid-air jump with splayed cartoon hands, Frame 4 landing crouch absorbing impact`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} reacting dynamically as one continuous action from Frame 1 anticipation crouch through launch, peak mid-air jump, descent, landing, and Frame ${n} astonished settle`,
       },
       idle: {
-        frames: 4,
+        frames: 8,
         fps: 2,
         motion: 'in_place',
         motion_profile: 'idle_breath',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 front view standing naturally (Frame 1 relaxed breathing posture, Frame 2 subtle blinking / slight nod)`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} in a 3/4 front view standing naturally, with subtle breathing, blink, and nod in-betweens from Frame 1 through Frame ${n}`,
       },
       operate_tool: {
-        frames: 4,
+        frames: 8,
         fps: 6,
         motion: 'in_place',
         motion_profile: 'press_lean',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses operating/inspecting a prop or tool with clear natural cartoon hand movement`,
+        layout: (n) => `arranged in ${smSheetArrange(n)} operating or inspecting a prop as one continuous action from Frame 1 through Frame ${n}, with clear natural cartoon hand movement`,
       },
     };
 
@@ -1813,7 +1837,7 @@ Output format:
       const expr = document.getElementById('sm_expression').value;
       const bg = document.getElementById('sm_bg').value;
       const framesInput = document.getElementById('sm_frames');
-      const nFrames = Math.max(2, Math.min(8, parseInt(framesInput.value || '4', 10) || 4));
+      const nFrames = Math.max(4, Math.min(12, parseInt(framesInput.value || '8', 10) || 8));
       const fmt = document.getElementById('sm_format').value;
       const shotId = (document.getElementById('sm_shot_id').value || 'SH01').trim().toUpperCase();
       const duration = Math.max(0.5, parseFloat(document.getElementById('sm_duration').value || '3.2') || 3.2);
@@ -1835,7 +1859,7 @@ Output format:
       const act = isCustomAction ? smSlug(document.getElementById('sm_custom_action_slug').value, 'custom_action') : actSel;
       const actMeta = isCustomAction ? null : SM_ACTIONS[actSel];
       const customDesc = (document.getElementById('sm_custom_action_desc').value || '').trim() || `performing a smooth repeatable ${act.replace(/_/g, ' ')} motion`;
-      const layout = actMeta ? actMeta.layout(nFrames) : `arranged in ONE horizontal row of ${nFrames} evenly spaced poses showing the exact same character ${customDesc}, progressing cleanly left to right with clear readable silhouettes`;
+      const layout = actMeta ? actMeta.layout(nFrames) : `arranged in ${smSheetArrange(nFrames)} showing the exact same character ${customDesc}, progressing cleanly from Frame 1 through Frame ${nFrames} with clear readable silhouettes`;
       const animFps = actMeta ? actMeta.fps : 6;
       const motion = actMeta ? actMeta.motion : 'in_place';
       const motionProfile = actMeta ? actMeta.motion_profile : 'idle_breath';
@@ -1854,7 +1878,7 @@ Output format:
         refs.push('base/references/figure_2d_stickmen_poses.png');
       }
 
-      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames, motion_profile ${motionProfile}, Blender output_fps 30. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
+      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames for this beat, motion_profile ${motionProfile}, Blender output_fps 30, scene duration matches the narration beat, playback narration. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
       const footer = withFooter
         ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${flowUploadName}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
         : '';
@@ -1885,6 +1909,8 @@ Output format:
         motion,
         motion_profile: motionProfile,
         anim_fps: animFps,
+        frames: nFrames,
+        playback: 'narration',
         crossfade_sec: 0.0,
         height_ratio: fmt === '16x9' ? 0.50 : 0.42,
       };
