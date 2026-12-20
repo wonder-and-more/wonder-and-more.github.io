@@ -337,7 +337,7 @@
       <details class="chk-group" data-group="gd">
         <summary><span>Gates 8&ndash;9 &mdash; Audio Mix, episode.json &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_gd">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> After 2-ZIP intake, Stickman Colab when Method 2 beats exist, and still cinema with kept drafts wired as <code>type: video</code>, <strong>overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> After 2-ZIP intake, Blender Colab when Method 2 beats exist, and still cinema with kept drafts wired as <code>type: video</code>, <strong>overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g9" data-grp="gd"><span class="check-text"><strong>Gate 9:</strong> Rendered via <code>base/colab_shorts.ipynb</code> (<code>assemble_short.py</code> + <code>base/scripts/shared.py</code>, OpenCV Telea WM removal, Whisper <code>small.en</code>, <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black) into <code>outputs/</code> &amp; passed Step 7 Video Audit.</span></label>
         </div>
       </details>
@@ -576,11 +576,11 @@
           <strong>&#128230; Ordered Step 7.5 &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (Before Gate 8)</strong>
           1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (build custom actions in <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
-          3) Render animated clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then run Gate 8 below.<br>
+          3) Render animated clips in <strong>Blender Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then run Gate 8 below.<br>
           4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --batch --episode episodes/main_series/&lt;FOLDER&gt;</code>. Colab: Blender notebook with <code>BATCH</code> on. Review <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code> and wire kept clips as <code>type: video</code> before Gate 8. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender Colab</a>
       </div>
 
       <div class="prompt-box highlight-new" id="box_g89">
@@ -782,7 +782,7 @@ async function loadVersionsFromJson() {
         const smb = document.getElementById('stickmanColabBtn');
         if (smb) {
           if (sm.url) smb.href = sm.url;
-          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
+          smb.textContent = `\u25b6 Blender Colab${sm.version ? ' v' + sm.version : ''}`;
         }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
@@ -1367,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=9" defer></script>
+<script src="./hub_shell.js?v=10" defer></script>
 
 </body>
 </html>

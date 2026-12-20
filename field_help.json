@@ -7,7 +7,7 @@
       "config_key": "blender_lab.default_role"
     },
     "index.html.sm_action": {
-      "short": "Choose a reusable action template or Custom Action. Walk/run default to 6 frames; point/react/operate_tool to 4; idle to 2.",
+      "short": "Choose a reusable action template or Custom Action. Method 2 templates default to 4 frames.",
       "default": "",
       "config_key": ""
     },
@@ -22,8 +22,8 @@
       "config_key": "brand_palette.warm_cream"
     },
     "index.html.sm_frames": {
-      "short": "Sprite frame count from 2 to 8. Method 2 default for most actions is 4.",
-      "default": "6",
+      "short": "Sprite frame count from 2 to 8. Method 2 default is 4 frames.",
+      "default": "4",
       "config_key": ""
     },
     "index.html.sm_format": {
@@ -537,7 +537,7 @@
       "config_key": ""
     },
     "longform.html.p4a_chapters": {
-      "short": "Optional comma-separated chapter titles. Leave blank for a single-arc 3.5–4 minute piece.",
+      "short": "Optional comma-separated chapter titles. Leave blank for a single-arc 6–9 minute piece.",
       "default": "",
       "config_key": ""
     },

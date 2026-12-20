@@ -349,7 +349,7 @@
       <details class="chk-group" data-group="g4">
         <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; LongForm Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and Stickman Colab when Method 2 beats exist, then ran still cinema and wired kept drafts as <code>type: video</code>, landing approved files in <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and Blender Colab when Method 2 beats exist, then ran still cinema and wired kept drafts as <code>type: video</code>, landing approved files in <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> so Gemini <strong>overwrote</strong> <code>episode_16x9.json</code>, then ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) with 0 missing files before render.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> &rarr; exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified -16 LUFS audio balance, clean corners, and smooth 0.4&ndash;0.6s Fade to Black.</span></label>
@@ -517,11 +517,11 @@
           <strong>&#128230; Before Prompt 4A &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (16:9 ground_y 0.78)</strong>
           1) Download your Google Flow <strong>16:9 Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
-          3) Render any animated stickman shots in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).<br>
+          3) Render any animated stickman shots in <strong>Blender Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).<br>
           4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;FOLDER&gt;</code>. Chapter cards are skipped. Review drafts and wire kept clips as <code>type: video</code> before Prompt 4A. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender Colab</a>
       </div>
 
       <div class="steps-card">
@@ -713,7 +713,7 @@ async function loadVersionsFromJson() {
         const smb = document.getElementById('stickmanColabBtn');
         if (smb) {
           if (sm.url) smb.href = sm.url;
-          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
+          smb.textContent = `\u25b6 Blender Colab${sm.version ? ' v' + sm.version : ''}`;
         }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
@@ -1514,7 +1514,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=9" defer></script>
+<script src="./hub_shell.js?v=10" defer></script>
 
 </body>
 </html>

@@ -354,7 +354,7 @@
       <details class="chk-group" data-group="g4">
         <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and, for Method 2 beats, rendered stickman clips in <strong>Stickman Colab</strong> into <code>assets/</code>, then ran still cinema and wired kept <code>*_cinema_DRAFT.mp4</code> clips as <code>type: video</code> before compiling the manifest.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and, for Method 2 beats, rendered stickman clips in <strong>Blender Colab</strong> into <code>assets/</code>, then ran still cinema and wired kept <code>*_cinema_DRAFT.mp4</code> clips as <code>type: video</code> before compiling the manifest.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> was <strong>overwritten</strong> on Drive (non-empty <code>shots</code>, compiled from a non-empty <code>beats_plan.json</code>) and visual filenames in <code>assets/</code> match.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
@@ -594,18 +594,18 @@
           <strong>&#128230; Before Prompt 4A &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (No Wonder in QF)</strong>
           1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
-          3) Render supporting-role stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).<br>
-          4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --check</code>, then <code>python base/blender_lab/blender_runner.py --batch --episode episodes/quick_facts/&lt;FOLDER&gt;</code>. Review drafts and wire kept clips as <code>type: video</code> before Prompt 4A. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
+          3) Render supporting-role stickman clips in <strong>Blender Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).<br>
+          4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --check</code>, then <code>python base/blender_lab/blender_runner.py --batch --episode episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;</code>. Review drafts and wire kept clips as <code>type: video</code> before Prompt 4A. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender Colab</a>
       </div>
 
       <div class="steps-card">
         <h4>Step-by-Step: Two-Stage JSON &amp; Colab AutoAssembler Render</h4>
         <ol class="steps-list">
           <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> After Phase 3 Flow stills and sprite sheets, upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (auto-validates &amp; routes to <code>assets/</code> and <code>base/blender_lab/characters/&lt;role&gt;/</code>), then render any animated stickman shots in <code>base/colab_blender.ipynb</code>.</li>
-          <li><strong>Still cinema:</strong> Locally run <code>python base/blender_lab/blender_runner.py --check</code>, then <code>python base/blender_lab/blender_runner.py --batch --episode episodes/quick_facts/&lt;FOLDER&gt;</code>. Or open Blender Colab with <code>BATCH</code> on. Review <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code>, then wire kept clips as <code>type: video</code> before Prompt 4A. Full steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.</li>
+          <li><strong>Still cinema:</strong> Locally run <code>python base/blender_lab/blender_runner.py --check</code>, then <code>python base/blender_lab/blender_runner.py --batch --episode episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;</code>. Or open Blender Colab with <code>BATCH</code> on. Review <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code>, then wire kept clips as <code>type: video</code> before Prompt 4A. Full steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.</li>
           <li><strong>Stage B (<code>episode.json</code>):</strong> Run <strong>Prompt 4A</strong> to <strong>overwrite</strong> scaffold stub <code>episode.json</code> on Drive from a non-empty <code>beats_plan.json</code> + approved assets (non-empty <code>shots</code>; do not only print JSON in chat).</li>
           <li><strong>Launch Shorts Colab:</strong> Only after Prompt 4A leaves a non-empty <code>shots</code> list — open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_9x16_FINAL.mp4</code>.</li>
           <li><strong>Micro-check, then thumbnail:</strong> Confirm the render, then continue to Phase 5 for the CTR thumbnail and publish package.</li>
@@ -889,7 +889,7 @@ async function loadVersionsFromJson() {
         const smb = document.getElementById('stickmanColabBtn');
         if (smb) {
           if (sm.url) smb.href = sm.url;
-          smb.textContent = `\u25b6 Stickman Colab${sm.version ? ' v' + sm.version : ''}`;
+          smb.textContent = `\u25b6 Blender Colab${sm.version ? ' v' + sm.version : ''}`;
         }
         const rt = document.getElementById('rikoColabTitle');
         if (rt && riko.version) rt.textContent = `\ud83c\udf99 Riko TTS Colab v${riko.version}`;
@@ -1399,26 +1399,34 @@ DELIVERABLES REQUIRED:
     const qf = fmtVal(s.qf_id, 'QF10');
     const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const catDir = deriveShortCategory(s.qf_id);
+    const fmtCode = catDir === 'main_series' ? 'main' : 'qf';
+    const playlistLine = catDir === 'main_series'
+      ? 'Set playlist from the Main Series playlist rule in base/config.json youtube_publish. Do not invent a playlist title.'
+      : 'Set playlist from config.youtube_publish.playlists.qf (Interesting Facts | Wonder & More).';
+    const playlistValue = catDir === 'main_series'
+      ? '<Main Series playlist from config.youtube_publish>'
+      : 'Interesting Facts | Wonder & More';
     return {
       raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
 
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
-Drive folder: episodes/quick_facts/${folder.raw}/
+Drive folder: episodes/${catDir}/${folder.raw}/
 Read first: base/config.json and base/versions.json.
-Read episodes/quick_facts/${folder.raw}/meta.json and default "title" to the early-locked meta.json title. Prompt 5B alternates (if any) may replace it only after explicit creator re-approval — never silently swap the lock.
+Read episodes/${catDir}/${folder.raw}/meta.json and default "title" to the early-locked meta.json title. Prompt 5B alternates (if any) may replace it only after explicit creator re-approval — never silently swap the lock.
 Use approved Prompt 5B description, tags, pinned comment, and related video.
 
-Write episodes/quick_facts/${folder.raw}/outputs/publish_package.json with schema 1.0:
+Write episodes/${catDir}/${folder.raw}/outputs/publish_package.json with schema 1.0:
 {
   "schema_version": "1.0",
   "id": "${qf.raw}",
-  "format": "qf",
+  "format": "${fmtCode}",
   "folder": "${folder.raw}",
   "title": "<meta.json title unless creator re-approved an alternate>",
   "description": "<PROMPT 5B DESCRIPTION>",
   "tags": ["<PROMPT 5B TAGS>"],
-  "playlist": "Interesting Facts | Wonder & More",
+  "playlist": "${playlistValue}",
   "related_video": "<PROMPT 5B related video>",
   "pinned_comment": "<PROMPT 5B pinned comment>",
   "category_id": "<config.youtube_publish.category_id>",
@@ -1435,7 +1443,7 @@ Write episodes/quick_facts/${folder.raw}/outputs/publish_package.json with schem
 }
 
 Rules:
-- Load defaults from base/config.json youtube_publish. Set playlist from config.youtube_publish.playlists.qf (Interesting Facts | Wonder & More). Do not invent category, privacy, or Made for Kids.
+- Load defaults from base/config.json youtube_publish. ${playlistLine} Do not invent category, privacy, or Made for Kids.
 - Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Do not invent media filenames.
 - Keep privacy private.
 - Save the JSON to Drive beside the final MP4.
@@ -1444,10 +1452,10 @@ Rules:
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
-Drive folder: episodes/quick_facts/${folder.html}/
+Drive folder: episodes/${catDir}/${folder.html}/
 Read first: base/config.json and base/versions.json.
-Default title from episodes/quick_facts/${folder.html}/meta.json (explicit re-approval only to change). Use Prompt 5B description, tags, pinned comment, related video.
-Write episodes/quick_facts/${folder.html}/outputs/publish_package.json schema 1.0 with playlist Interesting Facts | Wonder &amp; More from config.youtube_publish.playlists.qf.
+Default title from episodes/${catDir}/${folder.html}/meta.json (explicit re-approval only to change). Use Prompt 5B description, tags, pinned comment, related video.
+Write episodes/${catDir}/${folder.html}/outputs/publish_package.json schema 1.0. ${playlistLine.replace(/&/g, '&amp;')}
 Load defaults from base/config.json youtube_publish. Keep privacy private and made_for_kids false.
 Detect files from outputs/. Save the JSON to Drive beside the final MP4 and print the saved path plus title, tags, privacy, and file names.`
     };
@@ -1612,7 +1620,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=9" defer></script>
+<script src="./hub_shell.js?v=10" defer></script>
 
 </body>
 </html>

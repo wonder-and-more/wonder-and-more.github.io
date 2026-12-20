@@ -561,7 +561,7 @@
           <div class="ql-group-label">Create &amp; Render</div>
           <a class="ql-btn gold" id="lnk_colab_riko" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Riko TTS Colab</a>
           <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-          <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
+          <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
           <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
           <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
           <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
@@ -773,7 +773,7 @@
     <section class="guide-card" id="stickman-studio">
       <h3>Interactive Google Flow Sprite-Sheet Prompt Builder</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/blender_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Stickman Animation Colab</a> or local CLI.
+        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/blender_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Blender Colab</a> or local CLI.
       </p>
       <div class="sm-grid">
         <div class="sm-field">
@@ -796,11 +796,11 @@
         <div class="sm-field">
           <label for="sm_action">Action Template</label>
           <select id="sm_action" data-help="index.html.sm_action">
-            <option value="walk">walk (6 frames &bull; walk_across)</option>
-            <option value="run">run (6 frames &bull; walk_across)</option>
+            <option value="walk">walk (4 frames &bull; walk_across)</option>
+            <option value="run">run (4 frames &bull; walk_across)</option>
             <option value="point">point (4 frames &bull; in_place)</option>
             <option value="react">react (4 frames &bull; jump/shock)</option>
-            <option value="idle">idle (2 frames &bull; breathing/blink)</option>
+            <option value="idle">idle (4 frames &bull; breathing/blink)</option>
             <option value="operate_tool">operate_tool (4 frames &bull; prop)</option>
             <option value="custom">Custom Action (any new animation)</option>
           </select>
@@ -828,7 +828,7 @@
         </div>
         <div class="sm-field">
           <label for="sm_frames">Frame Count (2&ndash;8)</label>
-          <input type="number" id="sm_frames" min="2" max="8" value="6" data-help="index.html.sm_frames">
+          <input type="number" id="sm_frames" min="2" max="8" value="4" data-help="index.html.sm_frames">
         </div>
         <div class="sm-field">
           <label for="sm_format">Episode Format</label>
@@ -922,7 +922,7 @@
         <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: True engine=numpy</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer. The numpy batch itself does not render through Blender.</li>
         <li><strong>Intake:</strong> Finish Flow intake so approved stills are in <code>assets/</code> and each beat in <code>beats_plan.json</code> has <code>cast</code>.</li>
         <li><strong>Local batch:</strong> Quick Facts <code>episodes/quick_facts/&lt;FOLDER&gt;</code>, Main Series <code>episodes/main_series/&lt;FOLDER&gt;</code>, Long-Form <code>episodes/long_form/&lt;FOLDER&gt;</code>, Funnel <code>episodes/long_form/&lt;LF&gt;/funnel_shorts/&lt;FN&gt;</code>. Command: <code>python base/blender_lab/blender_runner.py --batch --episode &lt;episode folder&gt;</code>. Long-Form reads <code>episode_16x9.json</code>.</li>
-        <li><strong>Colab batch:</strong> Open <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
+        <li><strong>Colab batch:</strong> Open <a id="lnk_still_cinema_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
         <li><strong>Review:</strong> Watch <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code>. Keep a clip only when faces stay intact, proof stays readable, and edges do not tear.</li>
         <li><strong>Wire:</strong> For each kept clip set <code>"type": "video"</code>, <code>"file": "assets/&lt;SH##_cinema_DRAFT.mp4&gt;"</code>, <code>"motion": "static"</code>, <code>"remove_watermark": false</code>, and <code>"crop_watermark": false</code>. Leave skipped shots as stills, then assemble.</li>
         <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing OpenCV still motion in place. <code>still_cinema: false</code> skips the cinema batch. A second batch skips clips already in <code>.cinema_cache.json</code>.</li>
@@ -938,7 +938,7 @@
       <h3 id="publishSectionTitle">YouTube Publish Colab &mdash; Private Upload</h3>
       <ol class="guide-steps">
         <li><strong>Package:</strong> Confirm thumbnail (lab Shorts = paradox-first 1 subject + ≤4 words; Main/LF when active may use Full Branded), then Finalize <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> and the approved publishing package.</li>
-        <li><strong>Notebook:</strong> Open <code>base/colab_youtube_publish.ipynb</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
+        <li><strong>Publish Colab:</strong> Open <code>base/colab_youtube_publish.ipynb</code> from the Publish Colab URL in <code>base/versions.json</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
         <li><strong>OAuth:</strong> Place Desktop OAuth JSON at <code>Wonder And More/secrets/client_secret.json</code>. Never zip or print that file. In Colab, Cell 3 prints a Google login URL; open it and paste the redirected address-bar URL back into the cell.</li>
         <li><strong>Mark Published:</strong> Publish Colab private upload auto Mark Publishes (<code>meta.json</code> + registry + <code>base/logs/events.jsonl</code> + local tracker exports). Optional: run <code>python base/scripts/log_cli.py sync-doc</code> for the read-only Live Tracker Doc.</li>
       </ol>
@@ -987,7 +987,7 @@
             <tr>
               <td><strong>Drive Paths, Archive Rule &amp; Notebook</strong><br><code>archive/&lt;subfolder&gt;/</code>, SOP, cheat sheet, naming canon, quality checklist, <code>readme.md</code>, <code>ai_agent_handover.md</code>, <code>master_guide.md</code>, <code>master_guide.docx</code>, Notebook snapshots</td>
               <td>Every active file outside old episodes and <code>archive/</code> is inventoried and compared. Archived files live only inside subfolders of top-level <code>archive/</code>. Current operating text matches the scene-change rule, publish JSON flow, and knowledge base.</td>
-              <td>A skipped active file, a stale knowledge-base or test, extra <code>archive/</code> folders, a current shot quota, erased formula names, or unlogged Notebook entries. A dated changelog may keep an old number only when it names that date and version</td>
+              <td>A skipped active file, a stale knowledge-base or test, extra <code>archive/</code> folders, a current shot quota, erased formula names, or an unlogged registry write. A dated changelog may keep an old number only when it names that date and version</td>
             </tr>
           </tbody>
         </table>
@@ -1016,7 +1016,7 @@
 
         <div class="sub-panel">
           <h4><span>Copy-Paste Deep Cross-Asset Sync Audit Prompt</span></h4>
-          <p>Paste this prompt in Gemini with your <strong>Wonder And More</strong> Notebook open to audit every active project file except old episodes and <code>archive/</code>.</p>
+          <p>Paste this prompt in Gemini with <code>base/production_registry.json</code> and <code>base/topic_queue.json</code> available to audit every active project file except old episodes and <code>archive/</code>.</p>
           <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="auditPromptCode">AUDIT ALL PROJECT REFERENCES, ACTIVE GEMINI SKILLS &amp; CROSS-FILE SYNC FOR WONDER &amp; MORE
 
 Perform a deep, value-level (not just version-number) sync audit across the whole Wonder And More project: Google Drive, active Gemini chat skills, HTML hub prompts, Python helpers, Colab notebooks, config, and every Notebook source.
@@ -1115,7 +1115,7 @@ Output format:
             <label class="audit-item"><input type="checkbox" data-cleanup="c2"><span><strong>2. Single Main Archive Root:</strong> Keep only one top-level <code>archive/</code> directory under <code>Wonder And More/</code> with organized subfolders (<code>github_pages_old/</code>, <code>funnel_colab_old/</code>, <code>root_old_notebooks_and_backups/</code>) and zero per-directory <code>archive/</code> folders.</span></label>
             <label class="audit-item"><input type="checkbox" data-cleanup="c3"><span><strong>3. Archive Old &amp; Superseded Files:</strong> Move superseded <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, and <code>*_backup*</code> scripts/notebooks/HTML files into <code>archive/</code> subfolders out of active folders.</span></label>
             <label class="audit-item"><input type="checkbox" data-cleanup="c4"><span><strong>4. Sync Gemini Skills &amp; Drive Docs 1:1:</strong> Keep active Gemini skills, both skill mirrors, knowledge base, SOP, cheat sheet, naming canon, quality checklist, readme, handover, tests, <code>master_guide.md</code>, <code>master_guide.docx</code>, <code>versions.json</code>, <code>config.json</code>, and <code>base/blender_lab/</code> matched 1:1. Do not rewrite old episodes or <code>archive/</code>. Current body text keeps the scene-change rule and the Blender 30 fps / <code>motion_profile</code> contract. Dated changelog lines may keep an old number only when they name that date and version.</span></label>
-            <label class="audit-item"><input type="checkbox" data-cleanup="c5"><span><strong>5. Refresh Notebook Tracker &amp; Sources:</strong> Ensure the series tracker, the engagement snapshot, and Notebook sources match current versions and the scene-change rule, then re-check skills, hub prompts, docs, configs, Colabs, and scripts.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c5"><span><strong>5. Refresh tracker exports &amp; NotebookLM snapshots:</strong> Ensure the series tracker, the engagement snapshot, and Notebook sources match current versions and the scene-change rule, then re-check skills, hub prompts, docs, configs, Colabs, and scripts.</span></label>
           </div>
           <div class="audit-toolbar">
             <button type="button" class="ql-btn" onclick="markAllCleanupDone()">&#9989; Mark All Cleanup Done</button>
@@ -1471,10 +1471,12 @@ Output format:
         const el = document.getElementById('lnk_colab_blender');
         if (el) {
           if (colabs.blender_animation.url) el.href = colabs.blender_animation.url;
-          el.textContent = `\u25b6 Stickman Animation Colab${colabs.blender_animation.version ? ' v' + colabs.blender_animation.version : ''}`;
+          el.textContent = `\u25b6 Blender 2.5D Animation Colab${colabs.blender_animation.version ? ' v' + colabs.blender_animation.version : ''}`;
         }
         const sl = document.getElementById('lnk_stickman_studio_colab');
         if (sl && colabs.blender_animation.url) sl.href = colabs.blender_animation.url;
+        const cinemaLink = document.getElementById('lnk_still_cinema_blender');
+        if (cinemaLink && colabs.blender_animation.url) cinemaLink.href = colabs.blender_animation.url;
       }
       const vSm = document.getElementById('ver_stickman');
       if (vSm && v.blender_lab) {
@@ -1638,7 +1640,7 @@ Output format:
         { label: 'Long-Form Colab', url: (loadedVersions?.colabs?.longform_16x9?.url) || 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
         { label: 'Riko TTS Colab', url: (loadedVersions?.colabs?.riko_tts?.url) || 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414' },
         { label: 'Asset ZIP Intake Colab', url: (loadedVersions?.colabs?.asset_intake?.url) || 'https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414' },
-        { label: 'Blender 2.5D Animation Colab', url: (loadedVersions?.colabs?.blender_animation?.url) || 'https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414' },
+        { label: 'Blender 2.5D Animation Colab', url: (loadedVersions?.colabs?.blender_animation?.url) || 'https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414' },
         { label: 'Main & QF Colab', url: (loadedVersions?.colabs?.quick_facts_and_main_9x16?.url) || 'https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414' },
         { label: '1-Click Backup Colab', url: (loadedVersions?.colabs?.full_backup_tool?.url) || 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
         { label: 'Deploy Hub Colab', url: (loadedVersions?.colabs?.github_pages_publish?.url) || 'https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414' },
@@ -1757,39 +1759,45 @@ Output format:
 
     const SM_ACTIONS = {
       walk: {
-        frames: 6,
+        frames: 4,
         fps: 8,
         motion: 'walk_across',
-        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing a smooth side-profile WALK cycle facing right: Frame 1 contact (right heel forward, left toe back), Frame 2 down/recoil, Frame 3 passing, Frame 4 opposite contact (left heel forward, right toe back), Frame 5 opposite down/recoil, Frame 6 opposite passing`,
+        motion_profile: 'press_lean',
+        layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing a smooth side-profile WALK cycle facing right, contact and passing poses progressing left to right`,
       },
       run: {
-        frames: 6,
+        frames: 4,
         fps: 12,
         motion: 'walk_across',
+        motion_profile: 'press_lean',
         layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses showing the exact same character performing an energetic side-profile RUN cycle facing right, leaning slightly forward with pumping arms`,
       },
       point: {
         frames: 4,
         fps: 3,
         motion: 'in_place',
+        motion_profile: 'idle_breath',
         layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 view explaining an idea to the right: Frame 1 relaxed stance, Frame 2 raising arm slightly, Frame 3 arm extended pointing right clearly, Frame 4 relaxed follow-through gesture`,
       },
       react: {
         frames: 4,
         fps: 6,
         motion: 'in_place',
+        motion_profile: 'recoil_jump',
         layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses reacting dynamically: Frame 1 anticipation crouch, Frame 2 launching upward with arms raised, Frame 3 peak mid-air jump with splayed cartoon hands, Frame 4 landing crouch absorbing impact`,
       },
       idle: {
-        frames: 2,
+        frames: 4,
         fps: 2,
         motion: 'in_place',
+        motion_profile: 'idle_breath',
         layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses in a 3/4 front view standing naturally (Frame 1 relaxed breathing posture, Frame 2 subtle blinking / slight nod)`,
       },
       operate_tool: {
         frames: 4,
         fps: 6,
         motion: 'in_place',
+        motion_profile: 'press_lean',
         layout: (n) => `arranged in ONE horizontal row of ${n} evenly spaced poses operating/inspecting a prop or tool with clear natural cartoon hand movement`,
       },
     };
@@ -1830,6 +1838,7 @@ Output format:
       const layout = actMeta ? actMeta.layout(nFrames) : `arranged in ONE horizontal row of ${nFrames} evenly spaced poses showing the exact same character ${customDesc}, progressing cleanly left to right with clear readable silhouettes`;
       const animFps = actMeta ? actMeta.fps : 6;
       const motion = actMeta ? actMeta.motion : 'in_place';
+      const motionProfile = actMeta ? actMeta.motion_profile : 'idle_breath';
 
       const filename = expr ? `${act}_${expr}.png` : `${act}.png`;
       const flowUploadName = `${rid}__${filename}`;
@@ -1845,7 +1854,7 @@ Output format:
         refs.push('base/references/figure_2d_stickmen_poses.png');
       }
 
-      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders.`;
+      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames, motion_profile ${motionProfile}, Blender output_fps 30. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
       const footer = withFooter
         ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${flowUploadName}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
         : '';
@@ -1874,7 +1883,7 @@ Output format:
         action: act,
         facing: 'right',
         motion,
-        motion_profile: 'idle_breath',
+        motion_profile: motionProfile,
         anim_fps: animFps,
         crossfade_sec: 0.0,
         height_ratio: fmt === '16x9' ? 0.50 : 0.42,
@@ -2008,6 +2017,6 @@ Output format:
       });
     });
   </script>
-  <script src="./hub_shell.js?v=9" defer></script>
+  <script src="./hub_shell.js?v=10" defer></script>
 </body>
 </html>

@@ -36,7 +36,7 @@
     blender_animation: {
       label: 'Blender 2.5D Animation',
       group: 'create',
-      url: 'https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414',
+      url: 'https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414',
       version: '',
     },
     quick_facts_and_main_9x16: {

@@ -391,6 +391,7 @@
   <script>
     const VERSIONS_PATHS = ['./versions.json'];
     const TOPIC_QUEUE_PATH = './topic_queue.json';
+    const STORAGE_KEY = 'wm_topics_v1';
     const ACTIVE_STATUSES = new Set(['LOCKED', 'SCAFFOLDED', 'PARKED', 'IN_PROGRESS']);
     const STREAK_STATUSES = new Set(['LOCKED', 'SCAFFOLDED', 'IN_PROGRESS']);
 
@@ -771,11 +772,32 @@ CHECKS REQUIRED:
         document.querySelectorAll('#fmtPills .flt-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeFmt = btn.getAttribute('data-fmt') || 'all';
+        saveTopicsUi();
         renderTopics();
       });
     });
-    document.getElementById('statusFilter').addEventListener('change', renderTopics);
-    document.getElementById('searchInput').addEventListener('input', renderTopics);
+    function saveTopicsUi() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          status: document.getElementById('statusFilter').value,
+          search: document.getElementById('searchInput').value,
+          fmt: activeFmt,
+        }));
+      } catch (e) {}
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.status) document.getElementById('statusFilter').value = saved.status;
+      if (saved.search) document.getElementById('searchInput').value = saved.search;
+      if (saved.fmt) {
+        activeFmt = saved.fmt;
+        document.querySelectorAll('#fmtPills .flt-btn').forEach((b) => {
+          b.classList.toggle('active', (b.getAttribute('data-fmt') || 'all') === activeFmt);
+        });
+      }
+    } catch (e) {}
+    document.getElementById('statusFilter').addEventListener('change', () => { saveTopicsUi(); renderTopics(); });
+    document.getElementById('searchInput').addEventListener('input', () => { saveTopicsUi(); renderTopics(); });
     ['rpPreset', 'rpTheme', 'rpAvoid', 'spIdea', 'spFmt'].forEach((id) => {
       const node = document.getElementById(id);
       if (node) {
@@ -800,6 +822,6 @@ CHECKS REQUIRED:
     loadVersionsFromJson();
     loadTopicQueue();
   </script>
-  <script src="./hub_shell.js?v=9"></script>
+  <script src="./hub_shell.js?v=10"></script>
 </body>
 </html>

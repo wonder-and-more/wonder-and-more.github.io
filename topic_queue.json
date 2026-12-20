@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "cadence_note": "Mon/Fri Main Story Shorts (2:00-2:50) + Wed Tight Short (35-55s) + optional Sun 16:9 Long-Form. Max 1 public video/day.",
   "buffer_target": 10,
   "next_ids": {
@@ -80,7 +80,7 @@
       "slot_day": "Wed",
       "target_week": "Wk 1",
       "order": 2,
-      "status": "SCAFFOLDED",
+      "status": "PUBLISHED",
       "title": "Leaf Veins on Colonial Bills That Stopped Counterfeiters",
       "core_topic": "Nature-printed leaf veins and mica/fiber money paper on colonial bills (Benjamin Franklin printing network)",
       "blocked_keywords": [
@@ -130,7 +130,7 @@
       "cons_risks": [
         "Shares money_forgery cluster with QF18 & QF19 — keep spaced 2+ weeks apart"
       ],
-      "verdict_note": "Existing approved QF on disk — next Wed slot."
+      "verdict_note": "Published 2026-12-19 as FpAgIZRZRGE."
     },
     {
       "queue_id": "TQ-003",
