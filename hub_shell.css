@@ -783,3 +783,65 @@ a[aria-disabled="true"] {
   cursor: not-allowed !important;
   pointer-events: none;
 }
+
+/* ── Collapsed per-field help ──────────────────────────────────────────── */
+.field-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-bg);
+  color: var(--wm-navy);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.field-help-btn:hover,
+.field-help-btn:focus-visible {
+  border-color: var(--wm-gold);
+  background: var(--wm-gold-soft);
+  outline: none;
+}
+.field-help {
+  margin: 6px 0 10px;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--wm-border);
+  border-radius: 10px;
+  background: #fff;
+}
+.session-grid > * { min-width: 0; }
+.field-help > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wm-navy);
+}
+.field-help > summary::-webkit-details-marker { display: none; }
+.field-help > p,
+.field-help > a {
+  display: block;
+  margin: 0;
+  padding: 0 10px 10px;
+  font-size: 12.5px;
+  color: var(--wm-text);
+  overflow-wrap: anywhere;
+}
+.field-help > a {
+  color: var(--wm-navy);
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .field-help-btn { min-height: 36px; }
+  .field-group,
+  .sm-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

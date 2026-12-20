@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (Seamless Flow v1)</title>
-<link rel="stylesheet" href="./hub_shell.css?v=4">
+<link rel="stylesheet" href="./hub_shell.css?v=6">
 <style>
   :root {
     --navy: #122857;
@@ -76,7 +76,7 @@
   main { max-width: 880px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
   .session-card { background: var(--navy); color: var(--cream); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
   .session-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px; }
-  .session-grid { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px; }
+  .session-grid { display: grid; grid-template-columns: minmax(10rem, 13rem) 1fr 1fr; gap: 10px; }
   @media (max-width: 640px) { .session-grid { grid-template-columns: 1fr; } }
   .session-card label { display: block; font-size: 11px; font-weight: 700; color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase; }
   .session-card input {
@@ -257,9 +257,9 @@
   <section class="session-card">
     <div class="session-title">Active Shorts-Funnel Session (Auto-Syncs Across All Prompts)</div>
     <div class="session-grid">
-      <div><label for="global_lf_id">Source LF ID</label><input type="text" id="global_lf_id" data-sync="lf_id" placeholder="e.g., LF02"></div>
-      <div><label for="global_folder">Source LF Folder</label><input type="text" id="global_folder" data-sync="folder" placeholder="e.g., LF02_Indian_Cotton_Sparked_Global"></div>
-      <div><label for="global_lf_url">Live LF YouTube URL</label><input type="text" id="global_lf_url" data-sync="lf_url" placeholder="https://youtu.be/utOAn8RghKE"></div>
+      <div><label for="global_lf_id">Source LF ID</label><input type="text" id="global_lf_id" data-sync="lf_id" placeholder="e.g., LF02" data-help="shorts-funnel.html.global_lf_id"></div>
+      <div><label for="global_folder">Source LF Folder</label><input type="text" id="global_folder" data-sync="folder" placeholder="e.g., LF02_Indian_Cotton_Sparked_Global" data-help="shorts-funnel.html.global_folder"></div>
+      <div><label for="global_lf_url">Live LF YouTube URL</label><input type="text" id="global_lf_url" data-sync="lf_url" placeholder="https://youtu.be/utOAn8RghKE" data-help="shorts-funnel.html.global_lf_url"></div>
     </div>
   </section>
 
@@ -290,7 +290,7 @@
         <summary><span>Phase 2 &amp; 3 &mdash; beats_plan, Intake, Stickman &amp; Funnel Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text"><strong>Overwrote</strong> each funnel <code>beats_plan.json</code> and <code>funnels.json</code> (non-empty <code>beats</code>; never <code>[]</code>) and generated beat-driven <code>9:16</code> Flow stills (one still per narration scene change).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong>, rendered Method 2 stickman clips when needed, and landed approved files in each funnel <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong>, rendered Method 2 stickman clips when needed, ran still cinema, and wired kept drafts as <code>type: video</code> in each funnel <code>assets/</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Shorts-Funnel Colab Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> directly).</span></label>
         </div>
       </details>
@@ -397,15 +397,15 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><label for="p2a_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p2a_lf_id" data-sync="lf_id" placeholder="LF02"></div>
-            <div class="field-group"><label for="p2a_folder">Source LF Folder <span class="sync-badge">Synced</span></label><input type="text" id="p2a_folder" data-sync="folder" placeholder="LF02_Indian_Cotton_Sparked_Global"></div>
+            <div class="field-group"><label for="p2a_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p2a_lf_id" data-sync="lf_id" placeholder="LF02" data-help="shorts-funnel.html.p2a_lf_id"></div>
+            <div class="field-group"><label for="p2a_folder">Source LF Folder <span class="sync-badge">Synced</span></label><input type="text" id="p2a_folder" data-sync="folder" placeholder="LF02_Indian_Cotton_Sparked_Global" data-help="shorts-funnel.html.p2a_folder"></div>
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (FN01 &amp; FN02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
-            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets one still per narration scene change, dwell comfort ~3.5–4.5s, 9:16 Google Flow prompts inside episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/, and funnels.json..."></textarea>
+            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets one still per narration scene change, dwell comfort ~3.5–4.5s, 9:16 Google Flow prompts inside episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/, and funnels.json..." data-help="shorts-funnel.html.p2a_angles"></textarea>
           </div>
-          <label class="check-item"><input type="checkbox" id="p2a_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
-          <label class="check-item"><input type="checkbox" id="p2a_stickman_sprites" data-field="stickman_sprites_on" checked><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; 9:16 ground_y 0.64)</span></label>
+          <label class="check-item"><input type="checkbox" id="p2a_flow_single" data-field="flow_single_prompt" checked data-help="shorts-funnel.html.p2a_flow_single"><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="p2a_stickman_sprites" data-field="stickman_sprites_on" checked data-help="shorts-funnel.html.p2a_stickman_sprites"><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; 9:16 ground_y 0.64)</span></label>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_p2a"></pre>
@@ -426,7 +426,8 @@
           <strong>&#128230; Before Shorts-Funnel Colab &mdash; 2-ZIP Asset Intake &rarr; Stickman Render</strong>
           1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; nested funnel <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
-          3) Render any animated stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then launch Shorts-Funnel Colab below.
+          3) Render any animated stickman clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then launch Shorts-Funnel Colab below.<br>
+          4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X</code>. Review drafts and wire kept clips as <code>type: video</code> before the funnel Colab. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
         <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
@@ -443,6 +444,7 @@
       <div class="steps-card">
         <h4>Automated 5-Cell Run</h4>
         <ol class="steps-list">
+          <li><strong>Still cinema first:</strong> Locally run <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X</code>, review <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code>, and wire kept clips as <code>type: video</code>. Full steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.</li>
           <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>base/scripts/shared.py</code> + <code>assemble_short.py</code>, and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
           <li><strong>Review Cell 3 (Synced Narration Specs):</strong> Confirm <code>LF_ID</code>, <code>LF_FOLDER</code>, and each funnel's beat-driven spoken shots and proper-noun fixes.</li>
           <li><strong>Before Cells 4 &amp; 5:</strong> Confirm each funnel still has locked <code>script.txt</code>, the approved <code>Narration_vN_APPROVED.wav</code> named in <code>meta.json</code>, and matching <code>audio_duration_sec</code>. If Generate hit an API limit, Import the uploaded WAV, listen, and Approve. Do not rename a random download straight to the approved filename.</li>
@@ -467,26 +469,26 @@
           <div class="inputs-row">
             <div class="field-group">
               <label for="p3b_slot">Funnel Slot</label>
-              <select id="p3b_slot" data-field="p3b_slot">
+              <select id="p3b_slot" data-field="p3b_slot" data-help="shorts-funnel.html.p3b_slot">
                 <option value="FN01">Funnel #1 (FN01)</option>
                 <option value="FN02">Funnel #2 (FN02)</option>
               </select>
             </div>
             <div class="field-group">
               <label for="p3b_stickmen">Supporting Stickmen (Figure 2)</label>
-              <select id="p3b_stickmen" data-field="p3b_stickmen">
+              <select id="p3b_stickmen" data-field="p3b_stickmen" data-help="shorts-funnel.html.p3b_stickmen">
                 <option value="no">No stickmen (Wonder + scene/diagram only)</option>
                 <option value="yes">Include Stickmen (Figure 2 pack: figure_2 + 2b + 2c)</option>
               </select>
             </div>
           </div>
           <div class="inputs-row">
-            <div class="field-group"><label for="p3b_title">Short Title / Topic Hook</label><input type="text" id="p3b_title" data-field="p3b_title" placeholder="e.g., How One Botanist in Disguise Stole China's Tea Secret"></div>
-            <div class="field-group"><label for="p3b_headline">3–4 Word Thumbnail Headline (ALL CAPS)</label><input type="text" id="p3b_headline" data-field="p3b_headline" placeholder="e.g., STOLE CHINA'S TEA SECRET"></div>
+            <div class="field-group"><label for="p3b_title">Short Title / Topic Hook</label><input type="text" id="p3b_title" data-field="p3b_title" placeholder="e.g., How One Botanist in Disguise Stole China's Tea Secret" data-help="shorts-funnel.html.p3b_title"></div>
+            <div class="field-group"><label for="p3b_headline">3–4 Word Thumbnail Headline (ALL CAPS)</label><input type="text" id="p3b_headline" data-field="p3b_headline" placeholder="e.g., STOLE CHINA'S TEA SECRET" data-help="shorts-funnel.html.p3b_headline"></div>
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p3b_scene">Visual Paradox / Scene Contrast Around Wonder</label><button type="button" class="mini-btn" onclick="clearField('p3b_scene')">Clear</button></div>
-            <textarea id="p3b_scene" data-field="p3b_scene" placeholder="Describe the high-CTR visual contrast around Wonder..."></textarea>
+            <textarea id="p3b_scene" data-field="p3b_scene" placeholder="Describe the high-CTR visual contrast around Wonder..." data-help="shorts-funnel.html.p3b_scene"></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -502,8 +504,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><label for="p3a_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p3a_lf_id" data-sync="lf_id" placeholder="LF02"></div>
-            <div class="field-group"><label for="p3a_lf_url">Live LF YouTube URL <span class="sync-badge">Synced</span></label><input type="text" id="p3a_lf_url" data-sync="lf_url" placeholder="https://youtu.be/utOAn8RghKE"></div>
+            <div class="field-group"><label for="p3a_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p3a_lf_id" data-sync="lf_id" placeholder="LF02" data-help="shorts-funnel.html.p3a_lf_id"></div>
+            <div class="field-group"><label for="p3a_lf_url">Live LF YouTube URL <span class="sync-badge">Synced</span></label><input type="text" id="p3a_lf_url" data-sync="lf_url" placeholder="https://youtu.be/utOAn8RghKE" data-help="shorts-funnel.html.p3a_lf_url"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -519,7 +521,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><label for="p3c_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p3c_lf_id" data-sync="lf_id" placeholder="LF02"></div>
+            <div class="field-group"><label for="p3c_lf_id">Source LF ID <span class="sync-badge">Synced</span></label><input type="text" id="p3c_lf_id" data-sync="lf_id" placeholder="LF02" data-help="shorts-funnel.html.p3c_lf_id"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -569,8 +571,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><label for="p4_sf1_url">Funnel #1 Live URL</label><input type="text" id="p4_sf1_url" data-field="p4_sf1_url" placeholder="https://youtube.com/shorts/..."></div>
-            <div class="field-group"><label for="p4_sf2_url">Funnel #2 Live URL</label><input type="text" id="p4_sf2_url" data-field="p4_sf2_url" placeholder="https://youtube.com/shorts/..."></div>
+            <div class="field-group"><label for="p4_sf1_url">Funnel #1 Live URL</label><input type="text" id="p4_sf1_url" data-field="p4_sf1_url" placeholder="https://youtube.com/shorts/..." data-help="shorts-funnel.html.p4_sf1_url"></div>
+            <div class="field-group"><label for="p4_sf2_url">Funnel #2 Live URL</label><input type="text" id="p4_sf2_url" data-field="p4_sf2_url" placeholder="https://youtube.com/shorts/..." data-help="shorts-funnel.html.p4_sf2_url"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -808,7 +810,7 @@ DELIVERABLES REQUIRED:
 0. VERIFY AUDIO LOCK for ${lf.raw}_FN01 and ${lf.raw}_FN02: If a script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 ${DRIVE_ARTIFACT_RULE_RAW}
 1. FILE WRITE LOCK — beats_plan.json (required): For each funnel folder episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/, overwrite the scaffold stub beats_plan.json on Drive. Do not only print JSON in chat — beats must be a non-empty list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. ${flowClauseRaw} After writing each beats_plan.json, re-read the Drive file and confirm beats.length >= 1.
-2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py & config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.${stickmanSpriteDeliverableSf()}`,
+2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py & config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty. STILL CINEMA for each funnel: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X, or base/colab_blender.ipynb with BATCH on. Review assets/<SHOT>_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/<SHOT>_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, and rejected drafts as stills.${stickmanSpriteDeliverableSf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
 
 Source Long-Form ID: ${lf.html}
@@ -823,7 +825,7 @@ DELIVERABLES REQUIRED:
 0. VERIFY AUDIO LOCK for ${lf.html}_FN01 and ${lf.html}_FN02: If a script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at {ID}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
 ${DRIVE_ARTIFACT_RULE_HTML}
 1. FILE WRITE LOCK — beats_plan.json (required): For each funnel folder episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/, overwrite the scaffold stub beats_plan.json on Drive. Do not only print JSON in chat — beats must be a non-empty list (empty beats: [] fails strict Colab preflight). Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need, visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. ${flowClauseHtml} After writing each beats_plan.json, re-read the Drive file and confirm beats.length &gt;= 1.
-2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py &amp; config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty.${escHtml(stickmanSpriteDeliverableSf())}`
+2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py &amp; config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty. STILL CINEMA for each funnel: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X, or base/colab_blender.ipynb with BATCH on. Review assets/&lt;SHOT&gt;_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/&lt;SHOT&gt;_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, and rejected drafts as stills.${escHtml(stickmanSpriteDeliverableSf())}`
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
@@ -1053,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=5" defer></script>
+<script src="./hub_shell.js?v=9" defer></script>
 
 </body>
 </html>

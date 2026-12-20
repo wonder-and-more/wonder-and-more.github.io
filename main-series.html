@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (Seamless Flow v1)</title>
-<link rel="stylesheet" href="./hub_shell.css?v=4">
+<link rel="stylesheet" href="./hub_shell.css?v=6">
 <style>
   :root {
     --navy: #122857;
@@ -86,7 +86,7 @@
   main { max-width: 860px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
   .session-card { background: var(--navy); color: var(--cream); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
   .session-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px; }
-  .session-grid { display: grid; grid-template-columns: 125px 1fr; gap: 10px; }
+  .session-grid { display: grid; grid-template-columns: minmax(12rem, 16rem) 1fr; gap: 10px; }
   @media (max-width: 560px) { .session-grid { grid-template-columns: 1fr; } }
   .session-card label { display: block; font-size: 11px; font-weight: 700; color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase; }
   .session-card input {
@@ -294,11 +294,11 @@
     <div class="session-grid">
       <div>
         <label for="global_ep_id">Episode ID</label>
-        <input type="text" id="global_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01">
+        <input type="text" id="global_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.global_ep_id">
       </div>
       <div>
         <label for="global_topic">Episode Title / Topic</label>
-        <input type="text" id="global_topic" data-sync="topic" placeholder="Paste episode title once — auto-derives folder &amp; fills all prompts">
+        <input type="text" id="global_topic" data-sync="topic" placeholder="Paste episode title once — auto-derives folder &amp; fills all prompts" data-help="main-series.html.global_topic">
       </div>
     </div>
   </section>
@@ -337,7 +337,7 @@
       <details class="chk-group" data-group="gd">
         <summary><span>Gates 8&ndash;9 &mdash; Audio Mix, episode.json &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_gd">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> After 2-ZIP intake and Stickman Colab when Method 2 beats exist, <strong>overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> After 2-ZIP intake, Stickman Colab when Method 2 beats exist, and still cinema with kept drafts wired as <code>type: video</code>, <strong>overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g9" data-grp="gd"><span class="check-text"><strong>Gate 9:</strong> Rendered via <code>base/colab_shorts.ipynb</code> (<code>assemble_short.py</code> + <code>base/scripts/shared.py</code>, OpenCV Telea WM removal, Whisper <code>small.en</code>, <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black) into <code>outputs/</code> &amp; passed Step 7 Video Audit.</span></label>
         </div>
       </details>
@@ -413,7 +413,7 @@
               <label for="g1_brief">13-Item Handover Brief (from Step 0C / @wonder-more-topic-intelligence-audit)</label>
               <div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g1_brief')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g1_brief')">Clear</button></div>
             </div>
-            <textarea id="g1_brief" data-field="g1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..."></textarea>
+            <textarea id="g1_brief" data-field="g1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..." data-help="main-series.html.g1_brief"></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -431,17 +431,17 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g2_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g2_step">Gate 2 Command</label></div>
-              <select id="g2_step" data-field="g2_step">
+              <select id="g2_step" data-field="g2_step" data-help="main-series.html.g2_step">
                 <option value="Run Step 2 (Series Plan &amp; Ep 1 Brief)">Run Step 2 (3-Episode Series Plan &amp; Ep 1 Brief — New Series)</option>
                 <option value="Run Step 2B (Expand Episode Brief)">Run Step 2B (Expand Episode Brief — Ep 2 or Ep 3)</option>
               </select>
             </div>
           </div>
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="g2_costume" placeholder="e.g., Story-adaptive period/field attire in Deep Navy (#122857) &amp; Golden Yellow (#FFBC3D)"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g2_folder">Drive Folder <span class="sync-badge">Auto</span></label><button type="button" class="mini-btn" onclick="clearField('g2_folder')">Auto</button></div><input type="text" id="g2_folder" data-sync="folder" placeholder="Auto-derived from ID + Title"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="g2_costume" placeholder="e.g., Story-adaptive period/field attire in Deep Navy (#122857) &amp; Golden Yellow (#FFBC3D)" data-help="main-series.html.g2_costume"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_folder">Drive Folder <span class="sync-badge">Auto</span></label><button type="button" class="mini-btn" onclick="clearField('g2_folder')">Auto</button></div><input type="text" id="g2_folder" data-sync="folder" placeholder="Auto-derived from ID + Title" data-help="main-series.html.g2_folder"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -466,15 +466,15 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g3_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g3_stage">Gate 3 Step</label></div>
-              <select id="g3_stage" data-field="g3_stage">
+              <select id="g3_stage" data-field="g3_stage" data-help="main-series.html.g3_stage">
                 <option value="Run Step 3A (Write Script)">Run Step 3A (Write Script — 300–400w, Zero-Recap, 3 Re-Hooks)</option>
                 <option value="Run Step 3B (Fact-Check)">Run Step 3B (Fact-Check — Claim-by-Claim Level A/B Verification)</option>
               </select>
             </div>
           </div>
-          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="g3_guardrail" placeholder="Optional: specific dates, numbers, or misconception guardrails from Gate 2"></div>
+          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="g3_guardrail" placeholder="Optional: specific dates, numbers, or misconception guardrails from Gate 2" data-help="main-series.html.g3_guardrail"></div>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g3"></pre>
@@ -489,8 +489,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g4_outro_line">Spoken Outro Line (10&ndash;14w, no &amp;)</label></div><input type="text" id="g4_outro_line" data-field="g4_outro_line" placeholder="Thank you for watching. Like and subscribe to Wonder and More."></div>
+            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g4_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g4_outro_line">Spoken Outro Line (10&ndash;14w, no &amp;)</label></div><input type="text" id="g4_outro_line" data-field="g4_outro_line" placeholder="Thank you for watching. Like and subscribe to Wonder and More." data-help="main-series.html.g4_outro_line"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -540,21 +540,21 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g56_dur">Locked Riko Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_dur" data-sync="dur" placeholder="e.g., 2:24 (or auto-read from .wav)"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g56_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g56_dur">Locked Riko Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_dur" data-sync="dur" placeholder="e.g., 2:24 (or auto-read from .wav)" data-help="main-series.html.g56_dur"></div>
             <div class="field-group"><div class="field-label-row"><label for="g56_stickmen">Supporting Stickmen (Fig 2)</label></div>
-              <select id="g56_stickmen" data-field="g56_stickmen">
+              <select id="g56_stickmen" data-field="g56_stickmen" data-help="main-series.html.g56_stickmen">
                 <option value="YES — include Supporting Stickmen (Figure 2 pack: figure_2 + 2b + 2c)">YES &mdash; Include Stickmen (Fig 2 pack)</option>
                 <option value="Optional — include Supporting Stickmen (Figure 2) where helpful">Optional &mdash; Where Helpful (Attach Fig 2)</option>
                 <option value="NO Stickmen — Wonder + Environments/Diagrams ONLY">NO Stickmen (Wonder + Diagrams ONLY)</option>
               </select>
             </div>
           </div>
-          <label class="check-item"><input type="checkbox" id="g56_flow_single" data-field="flow_single_prompt" checked><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
-          <label class="check-item"><input type="checkbox" id="g56_stickman_sprites" data-field="stickman_sprites_on" checked><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; reuse ready sheets or emit Flow Agent sprite prompt)</span></label>
+          <label class="check-item"><input type="checkbox" id="g56_flow_single" data-field="flow_single_prompt" checked data-help="main-series.html.g56_flow_single"><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="g56_stickman_sprites" data-field="stickman_sprites_on" checked data-help="main-series.html.g56_stickman_sprites"><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default ON &mdash; reuse ready sheets or emit Flow Agent sprite prompt)</span></label>
           <div class="field-group">
             <div class="field-label-row"><label for="g56_script">Gate 4 Locked Script <span class="sync-badge">Synced</span></label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g56_script')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g56_script')">Clear</button></div></div>
-            <textarea id="g56_script" data-sync="script" placeholder="Paste the Gate 4 locked narration script here..."></textarea>
+            <textarea id="g56_script" data-sync="script" placeholder="Paste the Gate 4 locked narration script here..." data-help="main-series.html.g56_script"></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -576,7 +576,8 @@
           <strong>&#128230; Ordered Step 7.5 &mdash; 2-ZIP Asset Intake &rarr; Stickman Render (Before Gate 8)</strong>
           1) Download your Google Flow <strong>Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (build custom actions in <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (strips Flow hash suffixes, checks <code>beats_plan.json</code>, routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
-          3) Render animated clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then run Gate 8 below.
+          3) Render animated clips in <strong>Stickman Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>), then run Gate 8 below.<br>
+          4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --batch --episode episodes/main_series/&lt;FOLDER&gt;</code>. Colab: Blender notebook with <code>BATCH</code> on. Review <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code> and wire kept clips as <code>type: video</code> before Gate 8. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
         <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Stickman Colab</a>
@@ -592,9 +593,9 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g89_dur">Locked Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_dur" data-sync="dur" placeholder="e.g., 2:24"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g89_folder">Drive Folder <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_folder" data-sync="folder" placeholder="Auto-derived"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g89_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_dur">Locked Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_dur" data-sync="dur" placeholder="e.g., 2:24" data-help="main-series.html.g89_dur"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_folder">Drive Folder <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_folder" data-sync="folder" placeholder="Auto-derived" data-help="main-series.html.g89_folder"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -626,8 +627,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S03_EP01_SH05_9x16_Wonder_Scene_APPROVED.png"></div>
-            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands empty"></div>
+            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S03_EP01_SH05_9x16_Wonder_Scene_APPROVED.png" data-help="main-series.html.fix_file"></div>
+            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands empty" data-help="main-series.html.fix_issue"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -651,8 +652,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g10_playlist">Series Playlist Name</label></div><input type="text" id="g10_playlist" data-field="g10_playlist" placeholder="e.g., [Series Title] | Wonder &amp; More"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10_playlist">Series Playlist Name</label></div><input type="text" id="g10_playlist" data-field="g10_playlist" placeholder="e.g., [Series Title] | Wonder &amp; More" data-help="main-series.html.g10_playlist"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -668,8 +669,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g10b_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g10b_topic">Episode Title <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_topic" data-sync="topic" placeholder="Auto-filled"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10b_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10b_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10b_topic">Episode Title <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_topic" data-sync="topic" placeholder="Auto-filled" data-help="main-series.html.g10b_topic"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -719,9 +720,9 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..."></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g12_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..." data-help="main-series.html.g12_url"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date" data-help="main-series.html.g12_date"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -955,7 +956,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
-1. Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
+1. Run \`python base/scripts/log_cli.py check-overlap "<topic>"\` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
 2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -> Cause -> Friction -> Mechanism -> Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`,
       html: `DISCOVER TOPICS
@@ -967,7 +968,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP &amp; QUALITY CHECKS (STAGE 0):
-1. Run `python base/scripts/log_cli.py check-overlap "&lt;topic&gt;"` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
+1. Run \`python base/scripts/log_cli.py check-overlap "&lt;topic&gt;"\` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
 2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -&gt; Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`
     };
@@ -980,13 +981,13 @@ MANDATORY ANTI-REPEAT, ANTI-SLOP &amp; QUALITY CHECKS (STAGE 0):
 
 Target Pillar: ${pillar.raw}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat & Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via `log_cli.py check-overlap` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
+Anti-Repeat & Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via \`log_cli.py check-overlap\` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`,
       html: `AUDIT SERIES: ${idea.html}
 
 Target Pillar: ${pillar.html}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat &amp; Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via `log_cli.py check-overlap` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
+Anti-Repeat &amp; Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via \`log_cli.py check-overlap\` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`
     };
   }
@@ -1148,7 +1149,7 @@ Locked Riko Audio Duration: ${dur.raw}
 ${DRIVE_ARTIFACT_RULE_RAW}
 
 0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.raw}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.raw}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.raw}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length >= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json).
+1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.raw}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.raw}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length >= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json). STILL CINEMA: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/main_series/${folder.raw}, or base/colab_blender.ipynb with BATCH on. Review assets/<SHOT>_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/<SHOT>_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, and rejected drafts as stills.
 2. Enforce verbatim captions ("Wonder & More" proofread). New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Keep crop_watermark: false (OpenCV Telea multi-mask removal ON), BGM at 0.12 or "auto" (History history_bed.mp3, Curiosity/informative qf_curious_bed.mp3, Stories mystery_bed.mp3; shift at 70s to history_shift.mp3 / curiosity_shift.mp3 / stories_shift.mp3 when longer than 75s; mood-library beds are explicit filenames only) + spot SFX, and explicit "ending_mode": "outro_fade", "end_pad_sec": 0.5, "fade_to_black_sec": 0.4 after Riko's final word.
 3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.raw}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`,
       html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
@@ -1161,7 +1162,7 @@ Locked Riko Audio Duration: ${dur.html}
 ${DRIVE_ARTIFACT_RULE_HTML}
 
 0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.html}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.html}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.html}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length &gt;= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json).
+1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.html}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.html}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length &gt;= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json). STILL CINEMA: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/main_series/${folder.html}, or base/colab_blender.ipynb with BATCH on. Review assets/&lt;SHOT&gt;_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/&lt;SHOT&gt;_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, and rejected drafts as stills.
 2. Enforce verbatim captions ("Wonder &amp; More" proofread). New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Keep crop_watermark: false (OpenCV Telea multi-mask removal ON), BGM at 0.12 or "auto" (History history_bed.mp3, Curiosity/informative qf_curious_bed.mp3, Stories mystery_bed.mp3; shift at 70s to history_shift.mp3 / curiosity_shift.mp3 / stories_shift.mp3 when longer than 75s; mood-library beds are explicit filenames only) + spot SFX, and explicit "ending_mode": "outro_fade", "end_pad_sec": 0.5, "fade_to_black_sec": 0.4 after Riko's final word.
 3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.html}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`
     };
@@ -1366,7 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=5" defer></script>
+<script src="./hub_shell.js?v=9" defer></script>
 
 </body>
 </html>

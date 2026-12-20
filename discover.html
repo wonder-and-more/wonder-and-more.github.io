@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Off-Queue Topic Discovery &amp; Audit</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=4">
+  <link rel="stylesheet" href="./hub_shell.css?v=6">
   <style>
     :root {
       --navy: #122857;
@@ -206,7 +206,7 @@
             <div class="inputs-row">
               <div class="field-group">
                 <label for="s0a_pillar">Focus / Approved Content Pillar</label>
-                <select id="s0a_pillar" data-field="s0a_pillar">
+                <select id="s0a_pillar" data-field="s0a_pillar" data-help="discover.html.s0a_pillar">
                   <option value="Balanced mix across History &amp; Hidden Stories and Curiosity, Facts &amp; Mysteries">Balanced Mix (History &amp; Hidden Stories + Curiosity, Facts &amp; Mysteries)</option>
                   <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
                   <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
@@ -215,12 +215,12 @@
               </div>
               <div class="field-group">
                 <label for="s0a_theme">Theme / Angle Direction (Optional)</label>
-                <input type="text" id="s0a_theme" data-field="s0a_theme" placeholder="e.g., Forgotten global engineering marvels">
+                <input type="text" id="s0a_theme" data-field="s0a_theme" placeholder="e.g., Forgotten global engineering marvels" data-help="discover.html.s0a_theme">
               </div>
             </div>
             <div class="field-group">
               <label for="s0a_avoid">Extra Exclusions Beyond Registry &amp; Queue (Optional)</label>
-              <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: log_cli.py check-overlap + production_registry.json &amp; topic_queue.json">
+              <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: log_cli.py check-overlap + production_registry.json &amp; topic_queue.json" data-help="discover.html.s0a_avoid">
             </div>
           </div>
           <div class="preview-wrap">
@@ -238,11 +238,11 @@
             <div class="inputs-row">
               <div class="field-group">
                 <label for="s0b_idea">Your Series Idea / Theme</label>
-                <input type="text" id="s0b_idea" data-field="s0b_idea" placeholder="e.g., Forgotten Ancient Water Systems That Outlasted Empires">
+                <input type="text" id="s0b_idea" data-field="s0b_idea" placeholder="e.g., Forgotten Ancient Water Systems That Outlasted Empires" data-help="discover.html.s0b_idea">
               </div>
               <div class="field-group">
                 <label for="s0b_pillar">Target Pillar</label>
-                <select id="s0b_pillar" data-field="s0b_pillar">
+                <select id="s0b_pillar" data-field="s0b_pillar" data-help="discover.html.s0b_pillar">
                   <option value="Auto-detect best approved pillar (History &amp; Hidden Stories / Curiosity, Facts &amp; Mysteries)">Auto-Detect Approved Pillar</option>
                   <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
                   <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
@@ -265,7 +265,7 @@
           <div class="inputs-panel">
             <div class="field-group">
               <label for="s0c_winner">Approved Winning Series Title</label>
-              <input type="text" id="s0c_winner" data-field="s0c_winner" placeholder="Paste winning series title from Step 0A or 0B…">
+              <input type="text" id="s0c_winner" data-field="s0c_winner" placeholder="Paste winning series title from Step 0A or 0B…" data-help="discover.html.s0c_winner">
             </div>
           </div>
           <div class="preview-wrap">
@@ -295,11 +295,11 @@
             <div class="inputs-row">
               <div class="field-group">
                 <label for="qf_p1a_theme">Theme / Focus (Optional)</label>
-                <input type="text" id="qf_p1a_theme" data-field="qf_p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts">
+                <input type="text" id="qf_p1a_theme" data-field="qf_p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts" data-help="discover.html.qf_p1a_theme">
               </div>
               <div class="field-group">
                 <label for="qf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
-                <input type="text" id="qf_p1a_avoid" data-field="qf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json">
+                <input type="text" id="qf_p1a_avoid" data-field="qf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json" data-help="discover.html.qf_p1a_avoid">
               </div>
             </div>
           </div>
@@ -317,7 +317,7 @@
           <div class="inputs-panel">
             <div class="field-group">
               <label for="qf_p1b_idea">Your Fact / Topic Idea</label>
-              <textarea id="qf_p1b_idea" data-field="qf_p1b_idea" placeholder="Paste or type your fact idea here…"></textarea>
+              <textarea id="qf_p1b_idea" data-field="qf_p1b_idea" placeholder="Paste or type your fact idea here…" data-help="discover.html.qf_p1b_idea"></textarea>
             </div>
           </div>
           <div class="preview-wrap">
@@ -347,7 +347,7 @@
             <div class="inputs-row">
               <div class="field-group">
                 <label for="lf_dur_preset">Target Video Duration</label>
-                <select id="lf_dur_preset" data-field="lf_dur_preset">
+                <select id="lf_dur_preset" data-field="lf_dur_preset" data-help="discover.html.lf_dur_preset">
                   <option value="6_9" selected>6–9 min (Default Weekend Doc, ~900–1,350w)</option>
                   <option value="4_6">4–6 min (Tight Single Case Study, ~600–900w)</option>
                   <option value="9_12">9–12 min (Deep Multi-Act Doc, ~1,350–1,800w)</option>
@@ -355,7 +355,7 @@
               </div>
               <div class="field-group">
                 <label for="lf_pillar">Target Pillar</label>
-                <select id="lf_pillar" data-field="lf_pillar">
+                <select id="lf_pillar" data-field="lf_pillar" data-help="discover.html.lf_pillar">
                   <option value="History &amp; Hidden Stories">History &amp; Hidden Stories</option>
                   <option value="Curiosity, Facts &amp; Mysteries">Curiosity, Facts &amp; Mysteries</option>
                   <option value="Interesting Short Stories" disabled>Interesting Short Stories (HOLD)</option>
@@ -365,11 +365,11 @@
             <div class="inputs-row">
               <div class="field-group">
                 <label for="lf_p1a_theme">Theme / Focus (Optional)</label>
-                <input type="text" id="lf_p1a_theme" data-field="lf_p1a_theme" placeholder="Default: India + Global Ingenuity, Espionage, or Engineering">
+                <input type="text" id="lf_p1a_theme" data-field="lf_p1a_theme" placeholder="Default: India + Global Ingenuity, Espionage, or Engineering" data-help="discover.html.lf_p1a_theme">
               </div>
               <div class="field-group">
                 <label for="lf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
-                <input type="text" id="lf_p1a_avoid" data-field="lf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json">
+                <input type="text" id="lf_p1a_avoid" data-field="lf_p1a_avoid" placeholder="Default: None beyond registry &amp; topic_queue.json" data-help="discover.html.lf_p1a_avoid">
               </div>
             </div>
           </div>
@@ -387,7 +387,7 @@
           <div class="inputs-panel">
             <div class="field-group">
               <label for="lf_p1b_idea">Your Documentary Topic / Hook Idea</label>
-              <textarea id="lf_p1b_idea" data-field="lf_p1b_idea" placeholder="e.g., The Fresnel Lens — How stepped glass rings saved coastal ships"></textarea>
+              <textarea id="lf_p1b_idea" data-field="lf_p1b_idea" placeholder="e.g., The Fresnel Lens — How stepped glass rings saved coastal ships" data-help="discover.html.lf_p1b_idea"></textarea>
             </div>
           </div>
           <div class="preview-wrap">
@@ -600,6 +600,6 @@ Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visua
       });
     });
   </script>
-  <script src="./hub_shell.js?v=5"></script>
+  <script src="./hub_shell.js?v=9"></script>
 </body>
 </html>

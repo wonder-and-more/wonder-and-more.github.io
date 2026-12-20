@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Production Cheat Sheets Hub (Seamless Flow v1)</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=4">
+  <link rel="stylesheet" href="./hub_shell.css?v=6">
   <style>
     :root {
       --navy: #122857;
@@ -627,6 +627,20 @@
         </ul>
         <span class="cta">Open Discover Lab &rarr;</span>
       </a>
+      <a class="card" href="./config.html">
+        <div class="card-top">
+          <span class="pill pill-backup">Shared Defaults</span>
+          <span class="version" id="ver_config">versions.json</span>
+        </div>
+        <h2>Config Guide</h2>
+        <p>Collapsed explanations for every <code>base/config.json</code> key: brand, captions, Riko, publish defaults, Blender, paths, and logging.</p>
+        <ul class="meta-list">
+          <li>Live current values</li>
+          <li>Search and hash links</li>
+          <li>Mobile-friendly groups</li>
+        </ul>
+        <span class="cta">Open Config Guide &rarr;</span>
+      </a>
       <a class="card" href="./main-series.html">
         <div class="card-top">
           <span class="pill pill-main">Main Series 9:16 (Mon &amp; Fri)</span>
@@ -732,6 +746,7 @@
       <nav class="hub-toc" aria-label="Maintenance section jumps">
         <a href="#pipeline-notes">Pipeline</a>
         <a href="#stickman-studio">Stickman Studio</a>
+        <a href="#still-cinema">Still Cinema</a>
         <a href="#publish-colab">Publish Notes</a>
         <a href="#reference-audit">Audit</a>
         <a href="#drift-fix-cleanup">Cleanup</a>
@@ -747,7 +762,7 @@
       <h3>Beat-First Two-Stage JSON Pipeline, Shared Config &amp; Direct Colab Launchers</h3>
       <ol class="guide-steps">
         <li><strong>Narration Scene-Change Shot Sizing (Anti-Slideshow Standard):</strong> Make one still only when the locked narration changes scene: a new subject, place, mechanism step, comparison, or retention pivot. Do not add or drop stills to hit a duration quota. After the beats exist, use dwell only as a comfort check against the locked Riko audio (~145 WPM): Main Series 9:16 about 4.5&ndash;5.5s, Quick Facts and Funnel Shorts about 3.5&ndash;4.5s, and 16:9 Long-Form about 6.5&ndash;8.5s. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell comfort checks only. Split a long scene only when the narration itself introduces a new visual idea. New episodes set a varied motion on each beat: <code>punch_in</code> or <code>crash_zoom</code> on the hook, <code>hold</code> or <code>punch_in</code> on the mechanism, <code>drift_left</code> or <code>drift_right</code> on wide comparisons, and <code>hold</code> on the payoff.</li>
-        <li><strong>Two-Stage JSON Handoff (<code>beats_plan.json</code> &rarr; <code>episode.json</code>):</strong> Stage 1 prompts must <strong>overwrite</strong> the scaffold stub <code>beats_plan.json</code> on Drive (FILE WRITE LOCK — non-empty <code>beats</code> with <code>beat_id</code>, <code>spoken</code>, <code>job</code>, <code>visible_proof</code>, <code>motion</code>, <code>scene_change: true</code>; empty <code>[]</code> fails strict Colab preflight; do not only print JSON in chat). Then Stage 2 overwrites <code>episode.json</code> / <code>episode_16x9.json</code> / <code>funnels.json</code> with a non-empty <code>shots</code> list after validating Stage 1.</li>
+        <li><strong>Two-Stage JSON Handoff (<code>beats_plan.json</code> &rarr; <code>episode.json</code>):</strong> Stage 1 prompts must <strong>overwrite</strong> the scaffold stub <code>beats_plan.json</code> on Drive (FILE WRITE LOCK — non-empty <code>beats</code> with <code>beat_id</code>, <code>spoken</code>, <code>job</code>, <code>visible_proof</code>, <code>motion</code>, <code>scene_change: true</code>; empty <code>[]</code> fails strict Colab preflight; do not only print JSON in chat). Before Stage 2, run <code>python base/blender_lab/blender_runner.py --check</code>, then <code>python base/blender_lab/blender_runner.py --batch --episode &lt;folder&gt;</code>, review <code>assets/&lt;SHOT&gt;_cinema_DRAFT.mp4</code>, and wire kept clips as <code>type: video</code>. Then Stage 2 overwrites <code>episode.json</code> / <code>episode_16x9.json</code> / <code>funnels.json</code> with a non-empty <code>shots</code> list after validating Stage 1.</li>
         <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (<code>log_cli.py check-overlap</code> across <code>production_registry.json</code> + <code>topic_queue.json</code> + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (2-ZIP intake and Blender when a beat uses stickman sprites, assembler render, micro-check, thumbnail and <code>publish_package.json</code>, Publish Colab private upload, then optional <code>log_cli.py sync-doc</code>). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
         <li><strong>Unified Source of Truth:</strong> <code>versions.json</code> (single source of truth for all version numbers), <code>production_registry.json</code> (<code>records</code> + <code>active_workstreams</code>), <code>base/scripts/shared.py</code>, <code>config.json</code>, and static <code>fredoka_bold.ttf</code> (<code>700</code>) keep all Colab runners and HTML portals synchronized.</li>
       </ol>
@@ -763,7 +778,7 @@
       <div class="sm-grid">
         <div class="sm-field">
           <label for="sm_role">Character Role</label>
-          <select id="sm_role">
+          <select id="sm_role" data-help="index.html.sm_role">
             <option value="wonder_trenchcoat">Wonder Host (Trench Coat) &mdash; Main only</option>
             <option value="engineer">Engineer / Inventor</option>
             <option value="scientist">Scientist</option>
@@ -780,7 +795,7 @@
         </div>
         <div class="sm-field">
           <label for="sm_action">Action Template</label>
-          <select id="sm_action">
+          <select id="sm_action" data-help="index.html.sm_action">
             <option value="walk">walk (6 frames &bull; walk_across)</option>
             <option value="run">run (6 frames &bull; walk_across)</option>
             <option value="point">point (4 frames &bull; in_place)</option>
@@ -792,7 +807,7 @@
         </div>
         <div class="sm-field">
           <label for="sm_expression">Expression</label>
-          <select id="sm_expression">
+          <select id="sm_expression" data-help="index.html.sm_expression">
             <option value="">(default / action neutral)</option>
             <option value="neutral">neutral</option>
             <option value="curious">curious</option>
@@ -806,33 +821,33 @@
         </div>
         <div class="sm-field">
           <label for="sm_bg">Background Mode</label>
-          <select id="sm_bg">
+          <select id="sm_bg" data-help="index.html.sm_bg">
             <option value="cream">Warm Cream (#FDF3E7 &bull; flood-fill)</option>
             <option value="green">Chroma Green (#00FF00 &bull; chroma)</option>
           </select>
         </div>
         <div class="sm-field">
           <label for="sm_frames">Frame Count (2&ndash;8)</label>
-          <input type="number" id="sm_frames" min="2" max="8" value="6">
+          <input type="number" id="sm_frames" min="2" max="8" value="6" data-help="index.html.sm_frames">
         </div>
         <div class="sm-field">
           <label for="sm_format">Episode Format</label>
-          <select id="sm_format">
+          <select id="sm_format" data-help="index.html.sm_format">
             <option value="9x16">9:16 Shorts (ground_y 0.64)</option>
             <option value="16x9">16:9 Long-Form (ground_y 0.78)</option>
           </select>
         </div>
         <div class="sm-field">
           <label for="sm_shot_id">Shot ID</label>
-          <input type="text" id="sm_shot_id" value="SH01" placeholder="e.g., SH01">
+          <input type="text" id="sm_shot_id" value="SH01" placeholder="e.g., SH01" data-help="index.html.sm_shot_id">
         </div>
         <div class="sm-field">
           <label for="sm_duration">Duration (sec)</label>
-          <input type="number" id="sm_duration" min="0.5" max="30" step="0.1" value="3.2">
+          <input type="number" id="sm_duration" min="0.5" max="30" step="0.1" value="3.2" data-help="index.html.sm_duration">
         </div>
         <div class="sm-field">
           <label for="sm_output">Clip Output Mode</label>
-          <select id="sm_output">
+          <select id="sm_output" data-help="index.html.sm_output">
             <option value="mp4">MP4 (solid background clip)</option>
             <option value="webm">WebM VP9 (transparent overlay)</option>
           </select>
@@ -842,33 +857,33 @@
       <div class="sm-grid sm-hidden" id="sm_custom_role_row">
         <div class="sm-field">
           <label for="sm_custom_role_id">Custom Role Slug</label>
-          <input type="text" id="sm_custom_role_id" placeholder="e.g., lighthouse_keeper">
+          <input type="text" id="sm_custom_role_id" placeholder="e.g., lighthouse_keeper" data-help="index.html.sm_custom_role_id">
         </div>
         <div class="sm-field" style="grid-column: span 2;">
           <label for="sm_custom_costume">Custom Costume Prompt</label>
-          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, rubber boots">
+          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, rubber boots" data-help="index.html.sm_custom_costume">
         </div>
       </div>
 
       <div class="sm-grid sm-hidden" id="sm_custom_action_row">
         <div class="sm-field">
           <label for="sm_custom_action_slug">Custom Action Slug</label>
-          <input type="text" id="sm_custom_action_slug" placeholder="e.g., crank_lever">
+          <input type="text" id="sm_custom_action_slug" placeholder="e.g., crank_lever" data-help="index.html.sm_custom_action_slug">
         </div>
         <div class="sm-field" style="grid-column: span 2;">
           <label for="sm_custom_action_desc">Action / Motion Progression (Left &rarr; Right)</label>
-          <input type="text" id="sm_custom_action_desc" placeholder="e.g., pulling a brass steam lever from upright to down and leaning back">
+          <input type="text" id="sm_custom_action_desc" placeholder="e.g., pulling a brass steam lever from upright to down and leaning back" data-help="index.html.sm_custom_action_desc">
         </div>
       </div>
 
       <div class="sm-field" style="margin-bottom:8px;">
         <label for="sm_prop">Optional Story Prop Lock (empty if hands are empty)</label>
-        <input type="text" id="sm_prop" placeholder="e.g., brass steam lever, rolled nautical map, telescope">
+        <input type="text" id="sm_prop" placeholder="e.g., brass steam lever, rolled nautical map, telescope" data-help="index.html.sm_prop">
       </div>
 
       <div class="sm-checks">
-        <label><input type="checkbox" id="sm_agent_footer" checked> Include <code>AGENT ORGANIZE ONLY</code> rename footer</label>
-        <label><input type="checkbox" id="sm_show_preview_json"> Show <code>blender_scenes/&lt;SH##&gt;.json</code> starter</label>
+        <label><input type="checkbox" id="sm_agent_footer" checked data-help="index.html.sm_agent_footer"> Include <code>AGENT ORGANIZE ONLY</code> rename footer</label>
+        <label><input type="checkbox" id="sm_show_preview_json" data-help="index.html.sm_show_preview_json"> Show <code>blender_scenes/&lt;SH##&gt;.json</code> starter</label>
       </div>
 
       <div class="sm-refs" id="sm_refs_box"></div>
@@ -893,6 +908,26 @@
         <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.<br>
         <strong>2-ZIP auto-intake:</strong> Upload your Google Flow Images ZIP + Stickman Sprites ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Strips Flow hash suffixes (<code>.png_965e02a8.png</code>), blocks ID mismatches, checks <code>beats_plan.json</code>, and routes multi-role sprite zips via subfolder (<code>engineer/walk.png</code>) or prefix (<code>engineer__walk.png</code>).
       </div>
+    </section>
+    </details>
+
+    <details class="hub-accordion" id="acc-still-cinema">
+      <summary><span class="sum-title">Still Cinema &mdash; Local and Colab Steps for Approved Stills</span></summary>
+    <section class="guide-card" id="still-cinema">
+      <h3>Still cinema for Quick Facts, Main Series, Long-Form, and Funnels</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
+        After stills are approved, this path writes camera-moved drafts. Method 2 sprites stay on the stickman path above. Proof, maps, missing <code>cast</code>, archival <code>contain_blur</code>, and chapter cards stay on OpenCV.
+      </p>
+      <ol class="guide-steps">
+        <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: True engine=numpy</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer. The numpy batch itself does not render through Blender.</li>
+        <li><strong>Intake:</strong> Finish Flow intake so approved stills are in <code>assets/</code> and each beat in <code>beats_plan.json</code> has <code>cast</code>.</li>
+        <li><strong>Local batch:</strong> Quick Facts <code>episodes/quick_facts/&lt;FOLDER&gt;</code>, Main Series <code>episodes/main_series/&lt;FOLDER&gt;</code>, Long-Form <code>episodes/long_form/&lt;FOLDER&gt;</code>, Funnel <code>episodes/long_form/&lt;LF&gt;/funnel_shorts/&lt;FN&gt;</code>. Command: <code>python base/blender_lab/blender_runner.py --batch --episode &lt;episode folder&gt;</code>. Long-Form reads <code>episode_16x9.json</code>.</li>
+        <li><strong>Colab batch:</strong> Open <a href="https://colab.research.google.com/drive/1yz751MmLQduC2gkPBZLNbK6z8QJmHvbV?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
+        <li><strong>Review:</strong> Watch <code>assets/&lt;SH##_cinema_DRAFT.mp4&gt;</code>. Keep a clip only when faces stay intact, proof stays readable, and edges do not tear.</li>
+        <li><strong>Wire:</strong> For each kept clip set <code>"type": "video"</code>, <code>"file": "assets/&lt;SH##_cinema_DRAFT.mp4&gt;"</code>, <code>"motion": "static"</code>, <code>"remove_watermark": false</code>, and <code>"crop_watermark": false</code>. Leave skipped shots as stills, then assemble.</li>
+        <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing OpenCV still motion in place. <code>still_cinema: false</code> skips the cinema batch. A second batch skips clips already in <code>.cinema_cache.json</code>.</li>
+        <li><strong>Publish this hub:</strong> Drive edits appear on the live GitHub Pages site only after <code>base/colab_github_pages_publish.ipynb</code> is run.</li>
+      </ol>
     </section>
     </details>
 
@@ -986,7 +1021,7 @@
 
 Perform a deep, value-level (not just version-number) sync audit across the whole Wonder And More project: Google Drive, active Gemini chat skills, HTML hub prompts, Python helpers, Colab notebooks, config, and every Notebook source.
 
-Read base/versions.json first. It is the version source of truth. Publish the hub with base/colab_github_pages_publish.ipynb, which writes versions.json and topic_queue.json beside the eight hub HTML files in the GitHub repo. Each hub page fetches only ./versions.json.
+Read base/versions.json first. It is the version source of truth. Publish the hub with base/colab_github_pages_publish.ipynb, which writes versions.json, topic_queue.json, and config.json beside the nine hub HTML files in the GitHub repo. Each hub page fetches only ./versions.json.
 
 SCOPE: Audit every active file under My Drive/Wonder And More/ except old episodes and archive/.
 - Include: base/, tests/, Wonder And More/secrets/ presence only, and active_workstreams path checks in base/production_registry.json.
@@ -998,9 +1033,9 @@ SCOPE: Audit every active file under My Drive/Wonder And More/ except old episod
   Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb.
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py, base/scripts/asset_intake.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
-  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
+  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, config.html, hub_shell.css, hub_shell.js, config_guide.json, field_help.json. Drive keeps only base/versions.json. Published hub copies versions.json, topic_queue.json, and config.json beside the HTML.
   Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
-  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
+  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md, base/docs/knowledge_base/config_json.md, base/docs/knowledge_base/field_help.md.
   Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
   Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
   Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
@@ -1027,17 +1062,18 @@ MANDATORY DEEP CHECKS:
    * Display name Wonder & More (not WonderAndMoreOfficial); handle @Wonder-and-More; descriptions 0–3 topic hashtags max (no #india/#british/#Shorts clutter).
    * Publish: Finalize outputs/publish_package.json schema 1.0 from the hub publishing package and base/config.json youtube_publish defaults. The Publish Colab loads every upload field from that JSON and config.json, uploads privately, auto Mark Publishes (meta.json + registry + base/logs/events.jsonl + local exports). Optional: log_cli.py sync-doc updates the read-only Live Tracker Doc. NotebookLM is static canonical docs only. Same for all formats. Use the Publish Colab URL from versions.json. Knowledge base: base/docs/knowledge_base/youtube_publish.md.
    * Blender Method 2: config.json blender_lab.output_fps 30; stickman_spec uses frames: 4 and motion_profile (recoil_jump|press_lean|carve_struggle|idle_breath); anim_fps is an optional sprite-cycle rate, not the video fps. Hub Method 2 toggle is DEFAULT ON, but a beat is marked stickman_sprite only when it benefits. Scene JSON uses format/fps/duration/layers.background/actor.sprite_sheet, not a shots[] stub at 24 fps. Intake is base/colab_asset_intake.ipynb + base/scripts/asset_intake.py; render is base/colab_blender.ipynb. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.
+   * Still cinema: after approved stills, run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode &lt;folder&gt;, or base/colab_blender.ipynb with BATCH on. Review assets/&lt;SHOT&gt;_cinema_DRAFT.mp4 and wire kept clips as type video with motion static and watermark removal off. Proof, maps, missing cast, contain_blur, and chapter cards stay on OpenCV. Hub steps: index.html#still-cinema.
 2. HTML Hub Prompts (base/github_pages/: index.html, schedule.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html):
  - Verify dynamic version loading from ./versions.json, STORAGE_KEYs, beat-first prompts, outputs/ paths (no 05_Final), and Colab URLs (colab_shorts.ipynb / colab_longform.ipynb / colab_shorts_funnel.ipynb / colab_youtube_publish.ipynb / colab_backup.ipynb / colab_asset_intake.ipynb / colab_blender.ipynb). Verify Gate 5 uses base/colab_riko_tts.ipynb, script.txt, approved Narration_v WAV, and meta.json duration. Bind the Riko launcher to colabs.riko_tts.url. Bind Asset Intake and Blender launchers to colabs.asset_intake.url and colabs.blender_animation.url. If Generate hits an API limit, Import an uploaded WAV, listen, and Approve. VERIFY AUDIO LOCK on format hubs must stop when script.txt is missing (do not write script from later hub prompts).
  - Verify Stickman Studio and every format-page Method 2 prompt use output_fps/fps 30, frames: 4, motion_profile, and blender_scenes JSON with layers.background + actor.sprite_sheet. Reject any current hub rule that still writes 24 fps scene starters or a shots[] scene stub.
- - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty).
+ - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty). Stage 2 prompts must also name the still-cinema local command python base/blender_lab/blender_runner.py --batch --episode and the kept-clip wire rule type video / motion static / watermark removal off.
  - Later prompts must stop when script.txt, the approved WAV named in meta.json, or matching audio_duration_sec is missing. For a new Gate 5 take, also confirm the matching DRAFT.txt sidecar. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar.
  - Verify every copy-paste production prompt names helper scripts as base/scripts/shared.py, base/scripts/scaffold_episode.py, and base/scripts/parse_funnel_suggestions.py where those scripts are required.
  - Verify accordions start collapsed, and prompts still use the scene-change shot rule.
  - Cheat sheets intentionally omit hardcoded exclusion lists (anti-repeat runs live via log_cli.py check-overlap against base/production_registry.json + base/topic_queue.json).
 3. Core Configs, Registries, Colabs &amp; Python Helpers in base/:
  - Read versions.json, config.json including youtube_publish, riko_tts, and blender_lab, production_registry.json, base/scripts/shared.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/asset_intake.py, shorts_assembler/assemble_short.py, longform_assembler/assemble_longform.py, base/blender_lab/, and all Colab notebooks including base/colab_riko_tts.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb, and base/colab_github_pages_publish.ipynb.
- - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, blender output_fps 30, and versions match. Render Colabs must mention intake → colab_blender → episode.json type video when stickman clips are used.
+ - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, blender output_fps 30, and versions match. Render Colabs must mention intake → colab_blender → episode.json type video when stickman clips are used. Still-cinema batches use blender_runner.py --batch or colab_blender.ipynb BATCH, write assets/&lt;SHOT&gt;_cinema_DRAFT.mp4, and need the same type video wire before assembly.
 4. SOP, Skills Folder, Handover, README, Quality Checklist, Naming Canon &amp; Master Guide:
  - Read base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, and base/docs/master_guide.docx.
  - Current operating text must use the scene-change rule, base/scripts/ paths, base/docs/skills_and_sop/ paths, outputs/, and publish schema 1.0.
@@ -1075,7 +1111,7 @@ Output format:
             <span class="audit-status-badge" id="cleanupSummaryPill">Pending</span>
           </h4>
           <div class="audit-task-list" id="cleanupChecklist">
-            <label class="audit-item"><input type="checkbox" data-cleanup="c1"><span><strong>1. HTML Single-Source Versions &amp; Paths:</strong> Standardize <code>./versions.json</code> loading, FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>; do not only print JSON in chat), <code>STORAGE_KEY</code> values, Colab URLs including Asset Intake and Blender, <code>base/scripts/</code> paths, collapsed accordions, and <code>outputs/</code> paths across all <strong>8</strong> HTML files (<code>index</code>, <code>schedule</code>, <code>topics</code>, <code>main-series</code>, <code>quick-facts</code>, <code>longform</code>, <code>shorts-funnel</code>, <code>discover</code>). Copy-paste prompts must use the scene-change rule and keep the three formulas as dwell checks. Method 2 prompts and Stickman Studio must use <code>output_fps</code> 30, <code>motion_profile</code>, and <code>blender_scenes</code> JSON with <code>layers.background</code> + <code>actor.sprite_sheet</code>.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c1"><span><strong>1. HTML Single-Source Versions &amp; Paths:</strong> Standardize <code>./versions.json</code> loading, FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>; do not only print JSON in chat), <code>STORAGE_KEY</code> values, Colab URLs including Asset Intake and Blender, <code>base/scripts/</code> paths, collapsed accordions, and <code>outputs/</code> paths across all <strong>9</strong> HTML files (<code>index</code>, <code>schedule</code>, <code>topics</code>, <code>main-series</code>, <code>quick-facts</code>, <code>longform</code>, <code>shorts-funnel</code>, <code>discover</code>, <code>config</code>). Copy-paste prompts must use the scene-change rule and keep the three formulas as dwell checks. Method 2 prompts and Stickman Studio must use <code>output_fps</code> 30, <code>motion_profile</code>, and <code>blender_scenes</code> JSON with <code>layers.background</code> + <code>actor.sprite_sheet</code>.</span></label>
             <label class="audit-item"><input type="checkbox" data-cleanup="c2"><span><strong>2. Single Main Archive Root:</strong> Keep only one top-level <code>archive/</code> directory under <code>Wonder And More/</code> with organized subfolders (<code>github_pages_old/</code>, <code>funnel_colab_old/</code>, <code>root_old_notebooks_and_backups/</code>) and zero per-directory <code>archive/</code> folders.</span></label>
             <label class="audit-item"><input type="checkbox" data-cleanup="c3"><span><strong>3. Archive Old &amp; Superseded Files:</strong> Move superseded <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, and <code>*_backup*</code> scripts/notebooks/HTML files into <code>archive/</code> subfolders out of active folders.</span></label>
             <label class="audit-item"><input type="checkbox" data-cleanup="c4"><span><strong>4. Sync Gemini Skills &amp; Drive Docs 1:1:</strong> Keep active Gemini skills, both skill mirrors, knowledge base, SOP, cheat sheet, naming canon, quality checklist, readme, handover, tests, <code>master_guide.md</code>, <code>master_guide.docx</code>, <code>versions.json</code>, <code>config.json</code>, and <code>base/blender_lab/</code> matched 1:1. Do not rewrite old episodes or <code>archive/</code>. Current body text keeps the scene-change rule and the Blender 30 fps / <code>motion_profile</code> contract. Dated changelog lines may keep an old number only when they name that date and version.</span></label>
@@ -1104,9 +1140,9 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
   Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb.
   Scripts: base/scripts/shared.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py, base/scripts/asset_intake.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
   Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
-  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, hub_shell.css, hub_shell.js. Drive keeps only base/versions.json. Published hub copies versions.json and topic_queue.json beside the HTML.
+  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, config.html, hub_shell.css, hub_shell.js, config_guide.json, field_help.json. Drive keeps only base/versions.json. Published hub copies versions.json, topic_queue.json, and config.json beside the HTML.
   Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
-  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md.
+  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md, base/docs/knowledge_base/config_json.md, base/docs/knowledge_base/field_help.md.
   Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
   Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
   Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
@@ -1125,13 +1161,13 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
 2. Sync HTML Hub Prompts (base/github_pages/):
  - Fix version loader, STORAGE_KEY, Colab URL, beat-first prompt, accordion default, and path drift across index.html, schedule.html, main-series.html, quick-facts.html, longform.html, and shorts-funnel.html. Align Stickman Studio and format Method 2 prompts to config.json blender_lab.output_fps 30, frames: 4, motion_profile, and blender_scenes JSON with layers.background + actor.sprite_sheet. Do not leave 24 fps scene starters.
  - Keep locked publish cadence on schedule.html aligned with base/docs/knowledge_base/publish_schedule.md (Mon/Wed/Fri Head-to-Head Lab + Fri Tier-1 time test + optional weekend 16:9; never stack same-day publics).
- - Enforce FILE WRITE LOCK on every Stage 1/2 prompt: overwrite scaffold stub beats_plan.json (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots.
+ - Enforce FILE WRITE LOCK on every Stage 1/2 prompt: overwrite scaffold stub beats_plan.json (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots. Stage 2 prompts must include the still-cinema run command and the kept-clip type video wire.
  - Publish with base/colab_github_pages_publish.ipynb. That Colab copies base/versions.json into the GitHub repo beside the HTML. Pages fetch only ./versions.json.
  - Production prompts must name base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/shared.py, and base/colab_riko_tts.ipynb for Gate 5. Stickman prompts must name base/colab_asset_intake.ipynb and base/colab_blender.ipynb.
  - Include colab_youtube_publish.ipynb in the publish path. Launch it from the Publish Colab URL in versions.json. Format pages must keep the finalize prompts that write outputs/publish_package.json from base/config.json youtube_publish defaults.
 3. Sync Drive Docs, Notebook Snapshots, Registries &amp; Configs:
  - Update every inventoried active doc, including base/docs/knowledge_base/README.md, channel_spine_90d.md, publish_schedule.md, topic_queue_90d.md, riko_tts.md, youtube_publish.md, studio_cleanup_checklist.md, studio_cleanup_paste.md, every tests/ file that asserts current publish, hub, or Riko TTS behavior, base/docs/skills_and_sop/production_sop.md, base/docs/skills_and_sop/unified_prompts_cheat_sheet.md, base/docs/skills_and_sop/NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, base/docs/master_guide.docx, and every file in base/docs/notebooklm_snapshot/. Historical snapshots may keep old tool names. Current operating files may not.
- - Current operating text must match the scene-change rule, base/scripts/ paths, base/docs/ paths, outputs/, publish_package.json schema 1.0, the knowledge base at base/docs/knowledge_base/, and Blender Method 2 at 30 fps with motion_profile.
+ - Current operating text must match the scene-change rule, base/scripts/ paths, base/docs/ paths, outputs/, publish_package.json schema 1.0, the knowledge base at base/docs/knowledge_base/, Blender Method 2 at 30 fps with motion_profile, and still cinema via blender_runner.py --batch with kept clips wired as type video.
  - Keep dated changelog lines when they name the historical date and old version. Do not leave an old quota in current body text.
  - Update base/versions.json, base/config.json, and base/production_registry.json only when a recorded value is actually wrong. If assembler source headers change, bump the matching pins in versions.json in the same pass (and keep the sync test green).
 4. Enforce Single Main Archive Root:
@@ -1399,6 +1435,10 @@ Output format:
       if (vDiscover && hub['discover.html']) {
         vDiscover.textContent = `v${hub['discover.html']} • ad-hoc`;
       }
+      const vConfig = document.getElementById('ver_config');
+      if (vConfig && hub['config.html']) {
+        vConfig.textContent = `v${hub['config.html']} • glossary`;
+      }
       if (colabs.riko_tts) {
         const el = document.getElementById('lnk_colab_riko');
         if (el) {
@@ -1593,6 +1633,7 @@ Output format:
         { label: 'Long-Form 16:9', url: './longform.html' },
         { label: 'LF-to-Shorts Funnel', url: './shorts-funnel.html' },
         { label: 'Off-Queue Discover Lab', url: './discover.html' },
+        { label: 'Config Guide', url: './config.html' },
         { label: 'Shorts-Funnel Colab', url: (loadedVersions?.colabs?.shorts_funnel?.url) || 'https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414' },
         { label: 'Long-Form Colab', url: (loadedVersions?.colabs?.longform_16x9?.url) || 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
         { label: 'Riko TTS Colab', url: (loadedVersions?.colabs?.riko_tts?.url) || 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414' },
@@ -1949,6 +1990,14 @@ Output format:
       });
       updateAuditUI();
       updateCleanupUI();
+      const openHashAccordion = () => {
+        const id = (location.hash || '').slice(1);
+        const target = id ? document.getElementById(id) : null;
+        const acc = target ? target.closest('details.hub-accordion') : null;
+        if (acc) acc.open = true;
+      };
+      openHashAccordion();
+      window.addEventListener('hashchange', openHashAccordion);
       document.querySelectorAll('.hub-toc a[href^="#"]').forEach(link => {
         link.addEventListener('click', () => {
           const id = (link.getAttribute('href') || '').slice(1);
@@ -1959,6 +2008,6 @@ Output format:
       });
     });
   </script>
-  <script src="./hub_shell.js?v=5" defer></script>
+  <script src="./hub_shell.js?v=9" defer></script>
 </body>
 </html>

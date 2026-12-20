@@ -1,0 +1,1256 @@
+{
+  "schema_version": "1.0",
+  "source": "base/config.json",
+  "groups": [
+    {
+      "id": "identity",
+      "title": "Identity"
+    },
+    {
+      "id": "channel",
+      "title": "Channel"
+    },
+    {
+      "id": "youtube_publish",
+      "title": "Youtube Publish"
+    },
+    {
+      "id": "shot_sizing",
+      "title": "Shot Sizing"
+    },
+    {
+      "id": "brand_palette",
+      "title": "Brand Palette"
+    },
+    {
+      "id": "typography",
+      "title": "Typography"
+    },
+    {
+      "id": "captions",
+      "title": "Captions"
+    },
+    {
+      "id": "safe_zones",
+      "title": "Safe Zones"
+    },
+    {
+      "id": "audio",
+      "title": "Audio"
+    },
+    {
+      "id": "video",
+      "title": "Video"
+    },
+    {
+      "id": "whisper",
+      "title": "Whisper"
+    },
+    {
+      "id": "paths",
+      "title": "Paths"
+    },
+    {
+      "id": "motion",
+      "title": "Motion"
+    },
+    {
+      "id": "quality",
+      "title": "Quality"
+    },
+    {
+      "id": "multi_project",
+      "title": "Multi Project"
+    },
+    {
+      "id": "riko_tts",
+      "title": "Riko Tts"
+    },
+    {
+      "id": "blender_lab",
+      "title": "Blender Lab"
+    },
+    {
+      "id": "logging",
+      "title": "Logging"
+    }
+  ],
+  "keys": {
+    "_comment": {
+      "group": "identity",
+      "label": "_comment",
+      "short": "Operator note that this file is the single-place shared production config.",
+      "detail": "This comment is for humans editing Drive `base/config.json`. Colabs and assemblers ignore it. Keep it accurate: versions still come from `base/versions.json`, not from this file. Do not put secrets in the comment."
+    },
+    "versions_source": {
+      "group": "identity",
+      "label": "versions_source",
+      "short": "Points component version numbers to `base/versions.json`.",
+      "detail": "Read this before any Colab or hub change. `config.json` does not store assembler, Colab, or hub versions. If a version looks stale, edit `versions.json`, not this key. Hub pages load only the published `./versions.json` copy."
+    },
+    "workflow": {
+      "group": "identity",
+      "label": "workflow",
+      "short": "Names the locked pipeline: Seamless Flow v1 plus beat-to-shot JSON.",
+      "detail": "Every format follows Stage 0–4, writes `beats_plan.json`, then compiles `episode.json` / `episode_16x9.json` / `funnels.json`. Changing this string does not switch the pipeline; it documents the live contract used by SOP, hub prompts, and skills."
+    },
+    "channel.name": {
+      "group": "channel",
+      "label": "name",
+      "short": "Public channel display name with an ampersand.",
+      "detail": "Used in titles, playlists, and packaging as `Wonder & More`. Spoken narration and TTS use `channel.spoken_name` instead. Do not swap the two; captions later correct the spoken form back to the branded ampersand."
+    },
+    "channel.spoken_name": {
+      "group": "channel",
+      "label": "spoken_name",
+      "short": "How the channel name is spoken and tagged for TTS.",
+      "detail": "Riko and default YouTube tags use `Wonder and More` so the voice does not pause on `&`. Captions then rewrite it to `Wonder & More` through `captions.spelling_corrections`."
+    },
+    "channel.tagline": {
+      "group": "channel",
+      "label": "tagline",
+      "short": "Brand tagline shown in operator docs and packaging.",
+      "detail": "Locked line is `Discover • Learn • Explore`. Hub header copy should stay consistent with this. It is not burned into every video automatically."
+    },
+    "channel.default_category": {
+      "group": "channel",
+      "label": "default_category",
+      "short": "Human-readable default YouTube category.",
+      "detail": "Matches `youtube_publish.category_name` (`Education`). Publish packaging should load the numeric `category_id` from `youtube_publish`, not invent a new category."
+    },
+    "channel.made_for_kids_default": {
+      "group": "channel",
+      "label": "made_for_kids_default",
+      "short": "Channel-level Made for Kids default.",
+      "detail": "Keep `false`. Publish packages and the Publish Colab also read `youtube_publish.made_for_kids`. Do not mark Wonder & More videos as made for kids."
+    },
+    "youtube_publish.schema_version": {
+      "group": "youtube_publish",
+      "label": "schema_version",
+      "short": "Publish package schema version expected by the Publish Colab.",
+      "detail": "Finalize prompts write `outputs/publish_package.json` as schema `1.0`. The Colab refuses a mismatched package. Bump this only with a matching package writer and notebook change."
+    },
+    "youtube_publish.privacy_status": {
+      "group": "youtube_publish",
+      "label": "privacy_status",
+      "short": "Default upload privacy.",
+      "detail": "Keep `private`. Studio QC happens after the private upload. Public or Unlisted is a manual Studio change after QC, not a Colab default."
+    },
+    "youtube_publish.force_private": {
+      "group": "youtube_publish",
+      "label": "force_private",
+      "short": "Hard lock that keeps uploads private even if a package asks otherwise.",
+      "detail": "Leave `true`. Publish Colab `FORCE_PACKAGE_PRIVACY` must stay off so this lock wins. Turning it off would allow a package to upload Public by accident."
+    },
+    "youtube_publish.category_id": {
+      "group": "youtube_publish",
+      "label": "category_id",
+      "short": "Numeric YouTube category id for Education.",
+      "detail": "`27` is Education. Packages should copy this value. Do not invent a second category in a prompt."
+    },
+    "youtube_publish.category_name": {
+      "group": "youtube_publish",
+      "label": "category_name",
+      "short": "Display name for the YouTube category.",
+      "detail": "Must stay aligned with `category_id` 27. This is operator-facing; the API uses the id."
+    },
+    "youtube_publish.made_for_kids": {
+      "group": "youtube_publish",
+      "label": "made_for_kids",
+      "short": "Made for Kids flag written into publish packages.",
+      "detail": "Keep `false` for every current format. Studio QC still verifies the audience setting after upload."
+    },
+    "youtube_publish.default_language": {
+      "group": "youtube_publish",
+      "label": "default_language",
+      "short": "Default video language code.",
+      "detail": "`en` is copied into packages and upload metadata. Change only if the whole channel language changes."
+    },
+    "youtube_publish.captions_language": {
+      "group": "youtube_publish",
+      "label": "captions_language",
+      "short": "Language code attached to uploaded caption tracks.",
+      "detail": "Keep `en` unless captions themselves change language. Assemblers write `*_SUBTITLES.srt` from Whisper plus spelling corrections."
+    },
+    "youtube_publish.captions_name": {
+      "group": "youtube_publish",
+      "label": "captions_name",
+      "short": "Display name of the caption track.",
+      "detail": "`English` is the track title in Studio. It should match `captions_language`."
+    },
+    "youtube_publish.confirm_upload_default": {
+      "group": "youtube_publish",
+      "label": "confirm_upload_default",
+      "short": "Default for the Publish Colab confirm-upload switch.",
+      "detail": "The Colab form currently defaults `CONFIRM_UPLOAD` on so a deliberate run can upload. This config default stays `false` so package builders do not auto-confirm. Treat a real upload as an explicit operator action."
+    },
+    "youtube_publish.allow_reupload_default": {
+      "group": "youtube_publish",
+      "label": "allow_reupload_default",
+      "short": "Default that blocks accidental re-uploads.",
+      "detail": "Keep `false`. Publish Colab `ALLOW_REUPLOAD` should stay off unless you are intentionally replacing a previous private upload."
+    },
+    "youtube_publish.secrets_dir_name": {
+      "group": "youtube_publish",
+      "label": "secrets_dir_name",
+      "short": "Drive folder name that holds YouTube OAuth files.",
+      "detail": "Folder is `Wonder And More/secrets`. This key names the folder only. Never print or publish the client secret or token contents."
+    },
+    "youtube_publish.client_secret_glob": {
+      "group": "youtube_publish",
+      "label": "client_secret_glob",
+      "short": "Filename pattern used to find the Desktop OAuth client JSON.",
+      "detail": "Publish Colab looks for `client_secret*.json` inside the secrets folder. Do not rename the real file into the hub repo."
+    },
+    "youtube_publish.token_filename": {
+      "group": "youtube_publish",
+      "label": "token_filename",
+      "short": "Saved OAuth token filename.",
+      "detail": "Colab writes/reads `youtube_token.json` in secrets. Filename only; the token itself is never shown on the hub."
+    },
+    "youtube_publish.oauth_scopes": {
+      "group": "youtube_publish",
+      "label": "oauth_scopes",
+      "short": "OAuth scopes requested for upload and playlist work.",
+      "detail": "Needs both `youtube.upload` and `youtube` so the Colab can upload privately and call `ensure_playlist_and_add_video`. Narrowing scopes will break playlist ensure."
+    },
+    "youtube_publish.default_tags": {
+      "group": "youtube_publish",
+      "label": "default_tags",
+      "short": "Baseline tags merged into every publish package.",
+      "detail": "Starts with `Wonder and More` (spoken form). Episode prompts may add topic tags. Do not stuff `#WonderAndMore` as a default tag."
+    },
+    "youtube_publish.playlists.qf": {
+      "group": "youtube_publish",
+      "label": "qf",
+      "short": "Quick Facts playlist title.",
+      "detail": "Quick Facts and lab Shorts use `Interesting Facts | Wonder & More`. Finalize prompts must copy this exact title."
+    },
+    "youtube_publish.playlists.main": {
+      "group": "youtube_publish",
+      "label": "main",
+      "short": "Intentionally empty Main Series playlist slot.",
+      "detail": "Leave blank. Main Series Episode 1 creates `{Series Theme} | Wonder & More`; later episodes reuse that series playlist from the registry. Do not fill this with a channel-wide Main playlist."
+    },
+    "youtube_publish.playlists.lf": {
+      "group": "youtube_publish",
+      "label": "lf",
+      "short": "Intentionally empty Long-Form playlist slot.",
+      "detail": "Leave blank. Long-Form uses the pillar playlist from `youtube_publish.playlists.pillars`."
+    },
+    "youtube_publish.playlists.funnel": {
+      "group": "youtube_publish",
+      "label": "funnel",
+      "short": "Intentionally empty Funnel playlist slot.",
+      "detail": "Leave blank. Funnel Shorts reuse the parent Long-Form pillar playlist."
+    },
+    "youtube_publish.playlists.pillars.history": {
+      "group": "youtube_publish",
+      "label": "history",
+      "short": "History pillar playlist title.",
+      "detail": "Long-Form and Funnel episodes with pillar `history` publish to `History & Hidden Stories | Wonder & More`."
+    },
+    "youtube_publish.playlists.pillars.curiosity": {
+      "group": "youtube_publish",
+      "label": "curiosity",
+      "short": "Curiosity pillar playlist title.",
+      "detail": "Long-Form and Funnel episodes with pillar `curiosity` publish to `Curiosity, Facts & Mysteries | Wonder & More`."
+    },
+    "youtube_publish.playlists.pillars.stories": {
+      "group": "youtube_publish",
+      "label": "stories",
+      "short": "Stories pillar playlist title.",
+      "detail": "Used when a Long-Form/Funnel pillar is `stories`: `Interesting Short Stories | Wonder & More`. Long-Form hub currently disables this pillar for new docs."
+    },
+    "shot_sizing.method": {
+      "group": "shot_sizing",
+      "label": "method",
+      "short": "Shot count rule: one still per narration scene change.",
+      "detail": "New episodes add a still only when the locked narration changes scene. Duration formulas are dwell comfort checks, not image quotas. Never add or drop stills just to hit `round(D/5)`, `round(D/4)`, or `round(D/7.5)`."
+    },
+    "shot_sizing.count_rule": {
+      "group": "shot_sizing",
+      "label": "count_rule",
+      "short": "Human-readable statement of the scene-change rule.",
+      "detail": "Hub prompts, SOP, and skills must keep this meaning. If you edit the sentence, keep dwell formulas as comfort checks only."
+    },
+    "shot_sizing.intermediate_plan_filename": {
+      "group": "shot_sizing",
+      "label": "intermediate_plan_filename",
+      "short": "Stage 1 plan filename.",
+      "detail": "Always `beats_plan.json`. Stage 1 prompts overwrite the scaffold stub. Stage 2 then writes the render manifest. Empty `beats` fails Colab preflight."
+    },
+    "shot_sizing.dwell_targets_sec.main_9x16.min": {
+      "group": "shot_sizing",
+      "label": "min",
+      "short": "shot_sizing: min defaults to 4.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.main_9x16.min` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.main_9x16.max": {
+      "group": "shot_sizing",
+      "label": "max",
+      "short": "shot_sizing: max defaults to 5.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.main_9x16.max` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 5.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.main_9x16.formula": {
+      "group": "shot_sizing",
+      "label": "formula",
+      "short": "shot_sizing: formula defaults to \"round(D / 5)\".",
+      "detail": "`shot_sizing.dwell_targets_sec.main_9x16.formula` is read by Beat prompts, SOP, and dwell comfort checks. Current value: \"round(D / 5)\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.main_9x16.target": {
+      "group": "shot_sizing",
+      "label": "target",
+      "short": "shot_sizing: target defaults to 5.0.",
+      "detail": "`shot_sizing.dwell_targets_sec.main_9x16.target` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 5.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.quick_facts_9x16.min": {
+      "group": "shot_sizing",
+      "label": "min",
+      "short": "shot_sizing: min defaults to 3.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.quick_facts_9x16.min` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 3.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.quick_facts_9x16.max": {
+      "group": "shot_sizing",
+      "label": "max",
+      "short": "shot_sizing: max defaults to 4.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.quick_facts_9x16.max` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.quick_facts_9x16.formula": {
+      "group": "shot_sizing",
+      "label": "formula",
+      "short": "shot_sizing: formula defaults to \"round(D / 4)\".",
+      "detail": "`shot_sizing.dwell_targets_sec.quick_facts_9x16.formula` is read by Beat prompts, SOP, and dwell comfort checks. Current value: \"round(D / 4)\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.quick_facts_9x16.target": {
+      "group": "shot_sizing",
+      "label": "target",
+      "short": "shot_sizing: target defaults to 4.0.",
+      "detail": "`shot_sizing.dwell_targets_sec.quick_facts_9x16.target` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.funnel_9x16.min": {
+      "group": "shot_sizing",
+      "label": "min",
+      "short": "shot_sizing: min defaults to 3.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.funnel_9x16.min` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 3.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.funnel_9x16.max": {
+      "group": "shot_sizing",
+      "label": "max",
+      "short": "shot_sizing: max defaults to 4.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.funnel_9x16.max` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.funnel_9x16.formula": {
+      "group": "shot_sizing",
+      "label": "formula",
+      "short": "shot_sizing: formula defaults to \"round(D / 4)\".",
+      "detail": "`shot_sizing.dwell_targets_sec.funnel_9x16.formula` is read by Beat prompts, SOP, and dwell comfort checks. Current value: \"round(D / 4)\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.funnel_9x16.target": {
+      "group": "shot_sizing",
+      "label": "target",
+      "short": "shot_sizing: target defaults to 4.0.",
+      "detail": "`shot_sizing.dwell_targets_sec.funnel_9x16.target` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.longform_16x9.min": {
+      "group": "shot_sizing",
+      "label": "min",
+      "short": "shot_sizing: min defaults to 6.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.longform_16x9.min` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 6.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.longform_16x9.max": {
+      "group": "shot_sizing",
+      "label": "max",
+      "short": "shot_sizing: max defaults to 8.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.longform_16x9.max` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 8.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.longform_16x9.formula": {
+      "group": "shot_sizing",
+      "label": "formula",
+      "short": "shot_sizing: formula defaults to \"round(D / 7.5)\".",
+      "detail": "`shot_sizing.dwell_targets_sec.longform_16x9.formula` is read by Beat prompts, SOP, and dwell comfort checks. Current value: \"round(D / 7.5)\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.dwell_targets_sec.longform_16x9.target": {
+      "group": "shot_sizing",
+      "label": "target",
+      "short": "shot_sizing: target defaults to 7.5.",
+      "detail": "`shot_sizing.dwell_targets_sec.longform_16x9.target` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 7.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.target_dwell_sec.main_series_short": {
+      "group": "shot_sizing",
+      "label": "main_series_short",
+      "short": "shot_sizing: main series short defaults to 5.0.",
+      "detail": "`shot_sizing.target_dwell_sec.main_series_short` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 5.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.target_dwell_sec.quick_facts_short": {
+      "group": "shot_sizing",
+      "label": "quick_facts_short",
+      "short": "shot_sizing: quick facts short defaults to 4.0.",
+      "detail": "`shot_sizing.target_dwell_sec.quick_facts_short` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.target_dwell_sec.funnel_short": {
+      "group": "shot_sizing",
+      "label": "funnel_short",
+      "short": "shot_sizing: funnel short defaults to 4.0.",
+      "detail": "`shot_sizing.target_dwell_sec.funnel_short` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 4.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "shot_sizing.target_dwell_sec.long_form_16x9": {
+      "group": "shot_sizing",
+      "label": "long_form_16x9",
+      "short": "shot_sizing: long form 16x9 defaults to 7.5.",
+      "detail": "`shot_sizing.target_dwell_sec.long_form_16x9` is read by Beat prompts, SOP, and dwell comfort checks. Current value: 7.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. These numbers are comfort checks after beats exist. They are not a quota for how many stills to generate."
+    },
+    "brand_palette.deep_navy": {
+      "group": "brand_palette",
+      "label": "deep_navy",
+      "short": "brand_palette: deep navy defaults to \"#122857\".",
+      "detail": "`brand_palette.deep_navy` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#122857\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.midnight_navy": {
+      "group": "brand_palette",
+      "label": "midnight_navy",
+      "short": "brand_palette: midnight navy defaults to \"#17345F\".",
+      "detail": "`brand_palette.midnight_navy` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#17345F\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.golden_yellow": {
+      "group": "brand_palette",
+      "label": "golden_yellow",
+      "short": "brand_palette: golden yellow defaults to \"#FFBC3D\".",
+      "detail": "`brand_palette.golden_yellow` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#FFBC3D\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.antique_gold": {
+      "group": "brand_palette",
+      "label": "antique_gold",
+      "short": "brand_palette: antique gold defaults to \"#D4B36A\".",
+      "detail": "`brand_palette.antique_gold` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#D4B36A\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.warm_cream": {
+      "group": "brand_palette",
+      "label": "warm_cream",
+      "short": "brand_palette: warm cream defaults to \"#FDF3E7\".",
+      "detail": "`brand_palette.warm_cream` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#FDF3E7\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.parchment_cream": {
+      "group": "brand_palette",
+      "label": "parchment_cream",
+      "short": "brand_palette: parchment cream defaults to \"#F4E8CE\".",
+      "detail": "`brand_palette.parchment_cream` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#F4E8CE\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.sky_blue": {
+      "group": "brand_palette",
+      "label": "sky_blue",
+      "short": "brand_palette: sky blue defaults to \"#E6F1FF\".",
+      "detail": "`brand_palette.sky_blue` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#E6F1FF\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.slate_blue": {
+      "group": "brand_palette",
+      "label": "slate_blue",
+      "short": "brand_palette: slate blue defaults to \"#6D7890\".",
+      "detail": "`brand_palette.slate_blue` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#6D7890\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.pure_white": {
+      "group": "brand_palette",
+      "label": "pure_white",
+      "short": "brand_palette: pure white defaults to \"#FFFFFF\".",
+      "detail": "`brand_palette.pure_white` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#FFFFFF\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "brand_palette.shadow_navy": {
+      "group": "brand_palette",
+      "label": "shadow_navy",
+      "short": "brand_palette: shadow navy defaults to \"#081229\".",
+      "detail": "`brand_palette.shadow_navy` is read by Captions, thumbnails, Flow prompts, and hub chrome. Current value: \"#081229\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep hex values in sync with hub CSS and caption colors. Changing one color without the others splits the brand."
+    },
+    "typography.font_family": {
+      "group": "typography",
+      "label": "font_family",
+      "short": "typography: font family defaults to \"Fredoka\".",
+      "detail": "`typography.font_family` is read by Caption burn-in and thumbnail type. Current value: \"Fredoka\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.font_weight": {
+      "group": "typography",
+      "label": "font_weight",
+      "short": "typography: font weight defaults to 700.",
+      "detail": "`typography.font_weight` is read by Caption burn-in and thumbnail type. Current value: 700. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.static_font_filename": {
+      "group": "typography",
+      "label": "static_font_filename",
+      "short": "typography: static font filename defaults to \"fredoka_bold.ttf\".",
+      "detail": "`typography.static_font_filename` is read by Caption burn-in and thumbnail type. Current value: \"fredoka_bold.ttf\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.static_font_urls": {
+      "group": "typography",
+      "label": "static_font_urls",
+      "short": "typography: static font urls is a locked list of 3 entries.",
+      "detail": "`typography.static_font_urls` is read by Caption burn-in and thumbnail type. Current value: [\"https://cdn.jsdelivr.net/fontsource/fonts/fredoka@latest/latin-700-normal.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/static/Fredoka-Bold.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.fallback_fonts": {
+      "group": "typography",
+      "label": "fallback_fonts",
+      "short": "typography: fallback fonts is a locked list of 2 entries.",
+      "detail": "`typography.fallback_fonts` is read by Caption burn-in and thumbnail type. Current value: [\"DejaVu Sans\", \"Liberation Sans\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.primary_color": {
+      "group": "captions",
+      "label": "primary_color",
+      "short": "captions: primary color defaults to \"#FDF3E7\".",
+      "detail": "`captions.primary_color` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"#FDF3E7\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.highlight_color": {
+      "group": "captions",
+      "label": "highlight_color",
+      "short": "captions: highlight color defaults to \"#FFBC3D\".",
+      "detail": "`captions.highlight_color` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"#FFBC3D\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.outline_color": {
+      "group": "captions",
+      "label": "outline_color",
+      "short": "captions: outline color defaults to \"#122857\".",
+      "detail": "`captions.outline_color` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"#122857\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shadow_color": {
+      "group": "captions",
+      "label": "shadow_color",
+      "short": "captions: shadow color defaults to \"#081229\".",
+      "detail": "`captions.shadow_color` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"#081229\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.max_words_per_chunk": {
+      "group": "captions",
+      "label": "max_words_per_chunk",
+      "short": "captions: max words per chunk defaults to 4.",
+      "detail": "`captions.max_words_per_chunk` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 4. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.protected_phrases": {
+      "group": "captions",
+      "label": "protected_phrases",
+      "short": "captions: protected phrases is a locked list of 1 entries.",
+      "detail": "`captions.protected_phrases` is read by Shorts/Long-Form assemblers and caption alignment. Current value: [\"Wonder & More\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.auto_align_script": {
+      "group": "captions",
+      "label": "auto_align_script",
+      "short": "captions: auto align script is on by default.",
+      "detail": "`captions.auto_align_script` is read by Shorts/Long-Form assemblers and caption alignment. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.spelling_corrections.wonder and more": {
+      "group": "captions",
+      "label": "wonder and more",
+      "short": "captions: wonder and more defaults to \"Wonder & More\".",
+      "detail": "`captions.spelling_corrections.wonder and more` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"Wonder & More\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Applied after Whisper so branded or historical spellings survive caption burn-in."
+    },
+    "captions.spelling_corrections.wander and more": {
+      "group": "captions",
+      "label": "wander and more",
+      "short": "captions: wander and more defaults to \"Wonder & More\".",
+      "detail": "`captions.spelling_corrections.wander and more` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"Wonder & More\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Applied after Whisper so branded or historical spellings survive caption burn-in."
+    },
+    "captions.spelling_corrections.ceylon": {
+      "group": "captions",
+      "label": "ceylon",
+      "short": "captions: ceylon defaults to \"Ceylon\".",
+      "detail": "`captions.spelling_corrections.ceylon` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"Ceylon\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Applied after Whisper so branded or historical spellings survive caption burn-in."
+    },
+    "captions.spelling_corrections.kew gardens": {
+      "group": "captions",
+      "label": "kew gardens",
+      "short": "captions: kew gardens defaults to \"Kew Gardens\".",
+      "detail": "`captions.spelling_corrections.kew gardens` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"Kew Gardens\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Applied after Whisper so branded or historical spellings survive caption burn-in."
+    },
+    "captions.spelling_corrections.bop pirate": {
+      "group": "captions",
+      "label": "bop pirate",
+      "short": "captions: bop pirate defaults to \"biopirate\".",
+      "detail": "`captions.spelling_corrections.bop pirate` is read by Shorts/Long-Form assemblers and caption alignment. Current value: \"biopirate\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Applied after Whisper so branded or historical spellings survive caption burn-in."
+    },
+    "captions.shorts_9x16.enabled": {
+      "group": "captions",
+      "label": "enabled",
+      "short": "captions: enabled is on by default.",
+      "detail": "`captions.shorts_9x16.enabled` is read by Shorts/Long-Form assemblers and caption alignment. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shorts_9x16.font_size": {
+      "group": "captions",
+      "label": "font_size",
+      "short": "captions: font size defaults to 64.",
+      "detail": "`captions.shorts_9x16.font_size` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 64. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shorts_9x16.margin_v": {
+      "group": "captions",
+      "label": "margin_v",
+      "short": "Shorts caption vertical margin that clears the lower UI.",
+      "detail": "`470` lifts burned-in Shorts captions above the YouTube chrome and aligns with stickman `ground_y` 0.64. Lowering it collides with the bottom safe zone."
+    },
+    "captions.shorts_9x16.margin_lr": {
+      "group": "captions",
+      "label": "margin_lr",
+      "short": "captions: margin lr defaults to 195.",
+      "detail": "`captions.shorts_9x16.margin_lr` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 195. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shorts_9x16.outline": {
+      "group": "captions",
+      "label": "outline",
+      "short": "captions: outline defaults to 6.",
+      "detail": "`captions.shorts_9x16.outline` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 6. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shorts_9x16.shadow": {
+      "group": "captions",
+      "label": "shadow",
+      "short": "captions: shadow defaults to 3.",
+      "detail": "`captions.shorts_9x16.shadow` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 3. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.shorts_9x16.uppercase": {
+      "group": "captions",
+      "label": "uppercase",
+      "short": "captions: uppercase is off by default.",
+      "detail": "`captions.shorts_9x16.uppercase` is read by Shorts/Long-Form assemblers and caption alignment. Current value: false. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.enabled_by_default": {
+      "group": "captions",
+      "label": "enabled_by_default",
+      "short": "Whether Long-Form burns captions by default.",
+      "detail": "Keep `false`. Long-Form Colab `BURN_CAPTIONS` stays off unless an episode explicitly needs burned captions. SRT files are still produced."
+    },
+    "captions.longform_16x9.font_size": {
+      "group": "captions",
+      "label": "font_size",
+      "short": "captions: font size defaults to 56.",
+      "detail": "`captions.longform_16x9.font_size` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 56. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.margin_v": {
+      "group": "captions",
+      "label": "margin_v",
+      "short": "captions: margin v defaults to 75.",
+      "detail": "`captions.longform_16x9.margin_v` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 75. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.margin_lr": {
+      "group": "captions",
+      "label": "margin_lr",
+      "short": "captions: margin lr defaults to 220.",
+      "detail": "`captions.longform_16x9.margin_lr` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 220. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.outline": {
+      "group": "captions",
+      "label": "outline",
+      "short": "captions: outline defaults to 5.",
+      "detail": "`captions.longform_16x9.outline` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.shadow": {
+      "group": "captions",
+      "label": "shadow",
+      "short": "captions: shadow defaults to 3.",
+      "detail": "`captions.longform_16x9.shadow` is read by Shorts/Long-Form assemblers and caption alignment. Current value: 3. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "captions.longform_16x9.uppercase": {
+      "group": "captions",
+      "label": "uppercase",
+      "short": "captions: uppercase is off by default.",
+      "detail": "`captions.longform_16x9.uppercase` is read by Shorts/Long-Form assemblers and caption alignment. Current value: false. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "safe_zones.shorts_top_clear_pct": {
+      "group": "safe_zones",
+      "label": "shorts_top_clear_pct",
+      "short": "safe_zones: shorts top clear pct defaults to 15.",
+      "detail": "`safe_zones.shorts_top_clear_pct` is read by 9:16 composition and thumbnail placement. Current value: 15. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep titles, captions, and stickman action inside the remaining frame after these clear percentages."
+    },
+    "safe_zones.shorts_right_clear_pct": {
+      "group": "safe_zones",
+      "label": "shorts_right_clear_pct",
+      "short": "safe_zones: shorts right clear pct defaults to 18.",
+      "detail": "`safe_zones.shorts_right_clear_pct` is read by 9:16 composition and thumbnail placement. Current value: 18. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep titles, captions, and stickman action inside the remaining frame after these clear percentages."
+    },
+    "safe_zones.shorts_bottom_clear_pct": {
+      "group": "safe_zones",
+      "label": "shorts_bottom_clear_pct",
+      "short": "safe_zones: shorts bottom clear pct defaults to 25.",
+      "detail": "`safe_zones.shorts_bottom_clear_pct` is read by 9:16 composition and thumbnail placement. Current value: 25. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Keep titles, captions, and stickman action inside the remaining frame after these clear percentages."
+    },
+    "audio.target_lufs": {
+      "group": "audio",
+      "label": "target_lufs",
+      "short": "Integrated loudness target for final mixes.",
+      "detail": "Assemblers loudnorm to `-16.0 LUFS`. Changing this retunes every format. Gate checks still listen for this target."
+    },
+    "audio.true_peak": {
+      "group": "audio",
+      "label": "true_peak",
+      "short": "audio: true peak defaults to -1.5.",
+      "detail": "`audio.true_peak` is read by Assemblers, BGM planning, and loudness checks. Current value: -1.5. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "audio.lra": {
+      "group": "audio",
+      "label": "lra",
+      "short": "audio: lra defaults to 11.0.",
+      "detail": "`audio.lra` is read by Assemblers, BGM planning, and loudness checks. Current value: 11.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "audio.sample_rate": {
+      "group": "audio",
+      "label": "sample_rate",
+      "short": "audio: sample rate defaults to 48000.",
+      "detail": "`audio.sample_rate` is read by Assemblers, BGM planning, and loudness checks. Current value: 48000. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "audio.bgm_volume": {
+      "group": "audio",
+      "label": "bgm_volume",
+      "short": "audio: bgm volume defaults to 0.12.",
+      "detail": "`audio.bgm_volume` is read by Assemblers, BGM planning, and loudness checks. Current value: 0.12. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "audio.sfx_volume": {
+      "group": "audio",
+      "label": "sfx_volume",
+      "short": "audio: sfx volume defaults to 0.25.",
+      "detail": "`audio.sfx_volume` is read by Assemblers, BGM planning, and loudness checks. Current value: 0.25. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "audio.bgm_map.shift_at_sec": {
+      "group": "audio",
+      "label": "shift_at_sec",
+      "short": "audio: shift at sec defaults to 70.0.",
+      "detail": "`audio.bgm_map.shift_at_sec` is read by Assemblers, BGM planning, and loudness checks. Current value: 70.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.shift_min_duration_sec": {
+      "group": "audio",
+      "label": "shift_min_duration_sec",
+      "short": "audio: shift min duration sec defaults to 75.0.",
+      "detail": "`audio.bgm_map.shift_min_duration_sec` is read by Assemblers, BGM planning, and loudness checks. Current value: 75.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.fallback": {
+      "group": "audio",
+      "label": "fallback",
+      "short": "audio: fallback defaults to \"qf_curious_bed.mp3\".",
+      "detail": "`audio.bgm_map.fallback` is read by Assemblers, BGM planning, and loudness checks. Current value: \"qf_curious_bed.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.longform": {
+      "group": "audio",
+      "label": "longform",
+      "short": "audio: longform defaults to \"longform_doc_bed.mp3\".",
+      "detail": "`audio.bgm_map.longform` is read by Assemblers, BGM planning, and loudness checks. Current value: \"longform_doc_bed.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_open.history": {
+      "group": "audio",
+      "label": "history",
+      "short": "audio: history defaults to \"history_bed.mp3\".",
+      "detail": "`audio.bgm_map.short_open.history` is read by Assemblers, BGM planning, and loudness checks. Current value: \"history_bed.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_open.curiosity": {
+      "group": "audio",
+      "label": "curiosity",
+      "short": "audio: curiosity defaults to \"qf_curious_bed.mp3\".",
+      "detail": "`audio.bgm_map.short_open.curiosity` is read by Assemblers, BGM planning, and loudness checks. Current value: \"qf_curious_bed.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_open.stories": {
+      "group": "audio",
+      "label": "stories",
+      "short": "audio: stories defaults to \"mystery_bed.mp3\".",
+      "detail": "`audio.bgm_map.short_open.stories` is read by Assemblers, BGM planning, and loudness checks. Current value: \"mystery_bed.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_shift.history": {
+      "group": "audio",
+      "label": "history",
+      "short": "audio: history defaults to \"history_shift.mp3\".",
+      "detail": "`audio.bgm_map.short_shift.history` is read by Assemblers, BGM planning, and loudness checks. Current value: \"history_shift.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_shift.curiosity": {
+      "group": "audio",
+      "label": "curiosity",
+      "short": "audio: curiosity defaults to \"curiosity_shift.mp3\".",
+      "detail": "`audio.bgm_map.short_shift.curiosity` is read by Assemblers, BGM planning, and loudness checks. Current value: \"curiosity_shift.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "audio.bgm_map.short_shift.stories": {
+      "group": "audio",
+      "label": "stories",
+      "short": "audio: stories defaults to \"stories_shift.mp3\".",
+      "detail": "`audio.bgm_map.short_shift.stories` is read by Assemblers, BGM planning, and loudness checks. Current value: \"stories_shift.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
+    },
+    "video.fps": {
+      "group": "video",
+      "label": "fps",
+      "short": "video: fps defaults to 30.",
+      "detail": "`video.fps` is read by FFmpeg encode settings and ending pads. Current value: 30. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.crf": {
+      "group": "video",
+      "label": "crf",
+      "short": "video: crf defaults to 18.",
+      "detail": "`video.crf` is read by FFmpeg encode settings and ending pads. Current value: 18. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.preset": {
+      "group": "video",
+      "label": "preset",
+      "short": "video: preset defaults to \"veryfast\".",
+      "detail": "`video.preset` is read by FFmpeg encode settings and ending pads. Current value: \"veryfast\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.audio_bitrate": {
+      "group": "video",
+      "label": "audio_bitrate",
+      "short": "video: audio bitrate defaults to \"192k\".",
+      "detail": "`video.audio_bitrate` is read by FFmpeg encode settings and ending pads. Current value: \"192k\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.shorts_9x16.width": {
+      "group": "video",
+      "label": "width",
+      "short": "video: width defaults to 1080.",
+      "detail": "`video.shorts_9x16.width` is read by FFmpeg encode settings and ending pads. Current value: 1080. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.shorts_9x16.height": {
+      "group": "video",
+      "label": "height",
+      "short": "video: height defaults to 1920.",
+      "detail": "`video.shorts_9x16.height` is read by FFmpeg encode settings and ending pads. Current value: 1920. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.shorts_9x16.end_pad_sec": {
+      "group": "video",
+      "label": "end_pad_sec",
+      "short": "Hold after the last Shorts word when ending_mode is outro_fade.",
+      "detail": "Default `0.5`. `seamless_loop` requires `end_pad_sec` 0. Lab Shorts may use either ending; Main Series uses outro fade."
+    },
+    "video.shorts_9x16.fade_to_black_sec": {
+      "group": "video",
+      "label": "fade_to_black_sec",
+      "short": "Shorts fade-to-black length for outro_fade.",
+      "detail": "Default `0.4`. `seamless_loop` requires `0`. Do not fade a loop ending."
+    },
+    "video.longform_16x9.width": {
+      "group": "video",
+      "label": "width",
+      "short": "video: width defaults to 1920.",
+      "detail": "`video.longform_16x9.width` is read by FFmpeg encode settings and ending pads. Current value: 1920. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.longform_16x9.height": {
+      "group": "video",
+      "label": "height",
+      "short": "video: height defaults to 1080.",
+      "detail": "`video.longform_16x9.height` is read by FFmpeg encode settings and ending pads. Current value: 1080. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.longform_16x9.end_pad_sec": {
+      "group": "video",
+      "label": "end_pad_sec",
+      "short": "video: end pad sec defaults to 0.6.",
+      "detail": "`video.longform_16x9.end_pad_sec` is read by FFmpeg encode settings and ending pads. Current value: 0.6. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.longform_16x9.fade_to_black_sec": {
+      "group": "video",
+      "label": "fade_to_black_sec",
+      "short": "video: fade to black sec defaults to 0.6.",
+      "detail": "`video.longform_16x9.fade_to_black_sec` is read by FFmpeg encode settings and ending pads. Current value: 0.6. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "video.longform_16x9.chapter_card_duration_sec": {
+      "group": "video",
+      "label": "chapter_card_duration_sec",
+      "short": "video: chapter card duration sec defaults to 3.0.",
+      "detail": "`video.longform_16x9.chapter_card_duration_sec` is read by FFmpeg encode settings and ending pads. Current value: 3.0. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "whisper.model_size": {
+      "group": "whisper",
+      "label": "model_size",
+      "short": "Default Whisper model for word sync.",
+      "detail": "`small.en` is the Colab default (`WHISPER_MODEL`). Larger models are slower on Colab CPU. Device stays CPU / int8."
+    },
+    "whisper.language": {
+      "group": "whisper",
+      "label": "language",
+      "short": "whisper: language defaults to \"en\".",
+      "detail": "`whisper.language` is read by Caption/word-sync cells in the render Colabs. Current value: \"en\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "whisper.device": {
+      "group": "whisper",
+      "label": "device",
+      "short": "whisper: device defaults to \"cpu\".",
+      "detail": "`whisper.device` is read by Caption/word-sync cells in the render Colabs. Current value: \"cpu\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "whisper.compute_type": {
+      "group": "whisper",
+      "label": "compute_type",
+      "short": "whisper: compute type defaults to \"int8\".",
+      "detail": "`whisper.compute_type` is read by Caption/word-sync cells in the render Colabs. Current value: \"int8\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.root_folder_name": {
+      "group": "paths",
+      "label": "root_folder_name",
+      "short": "paths: root folder name defaults to \"Wonder And More\".",
+      "detail": "`paths.root_folder_name` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Wonder And More\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.base_dir": {
+      "group": "paths",
+      "label": "base_dir",
+      "short": "paths: base dir defaults to \"base\".",
+      "detail": "`paths.base_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"base\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.episodes_dir": {
+      "group": "paths",
+      "label": "episodes_dir",
+      "short": "paths: episodes dir defaults to \"episodes\".",
+      "detail": "`paths.episodes_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"episodes\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.archive_root_dir": {
+      "group": "paths",
+      "label": "archive_root_dir",
+      "short": "paths: archive root dir defaults to \"archive\".",
+      "detail": "`paths.archive_root_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"archive\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.shorts_assembler_dir": {
+      "group": "paths",
+      "label": "shorts_assembler_dir",
+      "short": "paths: shorts assembler dir defaults to \"shorts_assembler\".",
+      "detail": "`paths.shorts_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"shorts_assembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.longform_assembler_dir": {
+      "group": "paths",
+      "label": "longform_assembler_dir",
+      "short": "paths: longform assembler dir defaults to \"longform_assembler\".",
+      "detail": "`paths.longform_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"longform_assembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.legacy_shorts_assembler_dir": {
+      "group": "paths",
+      "label": "legacy_shorts_assembler_dir",
+      "short": "paths: legacy shorts assembler dir defaults to \"Wonder_And_More_AutoAssembler\".",
+      "detail": "`paths.legacy_shorts_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Wonder_And_More_AutoAssembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
+    },
+    "paths.legacy_longform_assembler_dir": {
+      "group": "paths",
+      "label": "legacy_longform_assembler_dir",
+      "short": "paths: legacy longform assembler dir defaults to \"Wonder_And_More_LongForm_Assembler\".",
+      "detail": "`paths.legacy_longform_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Wonder_And_More_LongForm_Assembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
+    },
+    "paths.legacy_short_funnels_dir": {
+      "group": "paths",
+      "label": "legacy_short_funnels_dir",
+      "short": "paths: legacy short funnels dir defaults to \"Short_funnels\".",
+      "detail": "`paths.legacy_short_funnels_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Short_funnels\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
+    },
+    "paths.episode_categories.qf": {
+      "group": "paths",
+      "label": "qf",
+      "short": "paths: qf defaults to \"quick_facts\".",
+      "detail": "`paths.episode_categories.qf` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"quick_facts\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.episode_categories.main": {
+      "group": "paths",
+      "label": "main",
+      "short": "paths: main defaults to \"main_series\".",
+      "detail": "`paths.episode_categories.main` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"main_series\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.episode_categories.lf": {
+      "group": "paths",
+      "label": "lf",
+      "short": "paths: lf defaults to \"long_form\".",
+      "detail": "`paths.episode_categories.lf` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"long_form\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.funnel_subdir": {
+      "group": "paths",
+      "label": "funnel_subdir",
+      "short": "paths: funnel subdir defaults to \"funnel_shorts\".",
+      "detail": "`paths.funnel_subdir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"funnel_shorts\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.funnel_manifest_filename": {
+      "group": "paths",
+      "label": "funnel_manifest_filename",
+      "short": "paths: funnel manifest filename defaults to \"funnels.json\".",
+      "detail": "`paths.funnel_manifest_filename` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"funnels.json\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.watermark_mask_dir": {
+      "group": "paths",
+      "label": "watermark_mask_dir",
+      "short": "paths: watermark mask dir defaults to \"watermark_mask\".",
+      "detail": "`paths.watermark_mask_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"watermark_mask\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.shared_audio_dir": {
+      "group": "paths",
+      "label": "shared_audio_dir",
+      "short": "paths: shared audio dir defaults to \"shared_audio\".",
+      "detail": "`paths.shared_audio_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"shared_audio\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.references_dir": {
+      "group": "paths",
+      "label": "references_dir",
+      "short": "paths: references dir defaults to \"references\".",
+      "detail": "`paths.references_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"references\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.github_pages_dir": {
+      "group": "paths",
+      "label": "github_pages_dir",
+      "short": "paths: github pages dir defaults to \"github_pages\".",
+      "detail": "`paths.github_pages_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"github_pages\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.skills_and_sop_dir": {
+      "group": "paths",
+      "label": "skills_and_sop_dir",
+      "short": "paths: skills and sop dir defaults to \"docs/skills_and_sop\".",
+      "detail": "`paths.skills_and_sop_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"docs/skills_and_sop\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.docs_dir": {
+      "group": "paths",
+      "label": "docs_dir",
+      "short": "paths: docs dir defaults to \"docs\".",
+      "detail": "`paths.docs_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"docs\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.scripts_dir": {
+      "group": "paths",
+      "label": "scripts_dir",
+      "short": "paths: scripts dir defaults to \"scripts\".",
+      "detail": "`paths.scripts_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"scripts\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "paths.blender_lab_dir": {
+      "group": "paths",
+      "label": "blender_lab_dir",
+      "short": "paths: blender lab dir defaults to \"blender_lab\".",
+      "detail": "`paths.blender_lab_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"blender_lab\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "motion.profile": {
+      "group": "motion",
+      "label": "profile",
+      "short": "motion: profile defaults to \"legacy\".",
+      "detail": "`motion.profile` is read by Beat prompts and assembler Ken Burns / punch moves. Current value: \"legacy\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "motion.allowed": {
+      "group": "motion",
+      "label": "allowed",
+      "short": "motion: allowed is a locked list of 12 entries.",
+      "detail": "`motion.allowed` is read by Beat prompts and assembler Ken Burns / punch moves. Current value: [\"zoom_in\", \"zoom_out\", \"crash_zoom\", \"pan_left\", \"pan_right\", \"static\", \"hold\", \"punch_in\", \"drift_left\", \"drift_right\", \"push_up\", \"push_down\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "quality.require_beats_plan_for_new_episodes": {
+      "group": "quality",
+      "label": "require_beats_plan_for_new_episodes",
+      "short": "New episodes must have a real beats plan.",
+      "detail": "Keep `true`. Scaffold stubs with empty `beats` must be overwritten before render. Colab preflight fails on `[]`."
+    },
+    "quality.allow_missing_beats_plan_for_existing_manifests": {
+      "group": "quality",
+      "label": "allow_missing_beats_plan_for_existing_manifests",
+      "short": "quality: allow missing beats plan for existing manifests is on by default.",
+      "detail": "`quality.allow_missing_beats_plan_for_existing_manifests` is read by Colab preflight and new-episode gates. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "multi_project.registry_key": {
+      "group": "multi_project",
+      "label": "registry_key",
+      "short": "multi_project: registry key defaults to \"active_workstreams\".",
+      "detail": "`multi_project.registry_key` is read by Registry workstreams and isolated episode folders. Current value: \"active_workstreams\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "multi_project.isolated_episode_folders": {
+      "group": "multi_project",
+      "label": "isolated_episode_folders",
+      "short": "multi_project: isolated episode folders is on by default.",
+      "detail": "`multi_project.isolated_episode_folders` is read by Registry workstreams and isolated episode folders. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "multi_project.single_gate_per_active_project": {
+      "group": "multi_project",
+      "label": "single_gate_per_active_project",
+      "short": "multi_project: single gate per active project is on by default.",
+      "detail": "`multi_project.single_gate_per_active_project` is read by Registry workstreams and isolated episode folders. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "riko_tts.model": {
+      "group": "riko_tts",
+      "label": "model",
+      "short": "Locked Gemini TTS model id.",
+      "detail": "Riko Colab must call `gemini-3.8-flash-tts`. Do not silently fall back to another TTS model."
+    },
+    "riko_tts.api_version": {
+      "group": "riko_tts",
+      "label": "api_version",
+      "short": "riko_tts: api version defaults to \"v1beta\".",
+      "detail": "`riko_tts.api_version` is read by Riko TTS Colab and later audio-lock prompts. Current value: \"v1beta\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "riko_tts.voice": {
+      "group": "riko_tts",
+      "label": "voice",
+      "short": "Locked narrator voice name.",
+      "detail": "Voice is Riko for every format. Temperature may vary inside 0.2–0.4; the voice name does not."
+    },
+    "riko_tts.temperature": {
+      "group": "riko_tts",
+      "label": "temperature",
+      "short": "Default Riko sampling temperature.",
+      "detail": "Default `0.3`, allowed band `0.2–0.4`. Colab `TEMPERATURE` should stay in that band. Higher values make the documentary cadence theatrical."
+    },
+    "riko_tts.style_prompt": {
+      "group": "riko_tts",
+      "label": "style_prompt",
+      "short": "Locked Riko acoustic style prompt.",
+      "detail": "Copied verbatim into Riko generation. Neutral international English, ~145 WPM, documentary cadence, pronounce `Wonder and More` as one phrase. Do not rewrite this for a single episode."
+    },
+    "riko_tts.secrets_dir_name": {
+      "group": "riko_tts",
+      "label": "secrets_dir_name",
+      "short": "riko_tts: secrets dir name defaults to \"secrets\".",
+      "detail": "`riko_tts.secrets_dir_name` is read by Riko TTS Colab and later audio-lock prompts. Current value: \"secrets\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. This key stores a filename or folder name only; never paste secret contents into docs or the hub."
+    },
+    "riko_tts.api_key_filename": {
+      "group": "riko_tts",
+      "label": "api_key_filename",
+      "short": "Filename of the Gemini API key in secrets.",
+      "detail": "Colab reads `secrets/gemini_api_key.txt`. This key names the file only. Never print the key."
+    },
+    "riko_tts.script_filename": {
+      "group": "riko_tts",
+      "label": "script_filename",
+      "short": "riko_tts: script filename defaults to \"script.txt\".",
+      "detail": "`riko_tts.script_filename` is read by Riko TTS Colab and later audio-lock prompts. Current value: \"script.txt\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "riko_tts.draft_suffix": {
+      "group": "riko_tts",
+      "label": "draft_suffix",
+      "short": "riko_tts: draft suffix defaults to \"_DRAFT\".",
+      "detail": "`riko_tts.draft_suffix` is read by Riko TTS Colab and later audio-lock prompts. Current value: \"_DRAFT\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "riko_tts.approved_suffix": {
+      "group": "riko_tts",
+      "label": "approved_suffix",
+      "short": "riko_tts: approved suffix defaults to \"_APPROVED\".",
+      "detail": "`riko_tts.approved_suffix` is read by Riko TTS Colab and later audio-lock prompts. Current value: \"_APPROVED\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.enabled": {
+      "group": "blender_lab",
+      "label": "enabled",
+      "short": "Master switch for Method 2 Blender 2.5D renders.",
+      "detail": "When true, beats marked `stickman_sprite` can render through Blender. Hub Method 2 toggles default ON, but a beat is marked only when motion helps. Lab Shorts still keep `wonder_trenchcoat` out of SH01 and story beats."
+    },
+    "blender_lab.mode": {
+      "group": "blender_lab",
+      "label": "mode",
+      "short": "blender_lab: mode defaults to \"2.5d_4frame\".",
+      "detail": "`blender_lab.mode` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"2.5d_4frame\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.executable_hints": {
+      "group": "blender_lab",
+      "label": "executable_hints",
+      "short": "blender_lab: executable hints is a locked list of 4 entries.",
+      "detail": "`blender_lab.executable_hints` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Production pin is Blender 5.2.6 LTS. Current value: [\"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe\", \"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.3\\\\blender.exe\", \"/Applications/Blender.app/Contents/MacOS/Blender\", \"blender\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.still_cinema": {
+      "group": "blender_lab",
+      "label": "still_cinema",
+      "short": "Still-cinema batch switch for approved stills.",
+      "detail": "When true, `blender_runner.py --batch` writes `assets/<SHOT>_cinema_DRAFT.mp4`. Switching `blender_lab.enabled` off still skips cinema and leaves OpenCV still motion in place."
+    },
+    "blender_lab.still_engine": {
+      "group": "blender_lab",
+      "label": "still_engine",
+      "short": "blender_lab: still engine defaults to \"numpy\".",
+      "detail": "`blender_lab.still_engine` is the still-cinema renderer. Current value: \"numpy\". Method 2 sprites stay in Blender 5.2.6 LTS. Edit Drive `base/config.json`. The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.output_fps": {
+      "group": "blender_lab",
+      "label": "output_fps",
+      "short": "Blender clip frame rate.",
+      "detail": "Locked at `30` to match `video.fps`. Scene JSON must use fps 30, not 24. Sprite `anim_fps` is an optional cycle rate, not the video fps."
+    },
+    "blender_lab.crossfade_sec": {
+      "group": "blender_lab",
+      "label": "crossfade_sec",
+      "short": "Sprite crossfade duration.",
+      "detail": "Keep `0.0`. Alpha-blending black ink frames creates muddy ghosts. Hard cuts between the 4 frames are the Method 2 look."
+    },
+    "blender_lab.shorts_ground_y_ratio": {
+      "group": "blender_lab",
+      "label": "shorts_ground_y_ratio",
+      "short": "Vertical ground line for 9:16 stickman shots.",
+      "detail": "`0.64` keeps feet above Shorts captions (`margin_v` 470). Stickman Studio 9:16 format uses this value."
+    },
+    "blender_lab.longform_ground_y_ratio": {
+      "group": "blender_lab",
+      "label": "longform_ground_y_ratio",
+      "short": "Vertical ground line for 16:9 stickman shots.",
+      "detail": "`0.78` sits the character lower in the documentary frame. Stickman Studio 16:9 format uses this value."
+    },
+    "blender_lab.shorts_safe_x_range": {
+      "group": "blender_lab",
+      "label": "shorts_safe_x_range",
+      "short": "blender_lab: shorts safe x range is a locked list of 2 entries.",
+      "detail": "`blender_lab.shorts_safe_x_range` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: [0.22, 0.74]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.default_role": {
+      "group": "blender_lab",
+      "label": "default_role",
+      "short": "blender_lab: default role defaults to \"wonder_trenchcoat\".",
+      "detail": "`blender_lab.default_role` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"wonder_trenchcoat\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.defringe": {
+      "group": "blender_lab",
+      "label": "defringe",
+      "short": "blender_lab: defringe is on by default.",
+      "detail": "`blender_lab.defringe` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: true. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.paper_grain_default": {
+      "group": "blender_lab",
+      "label": "paper_grain_default",
+      "short": "blender_lab: paper grain default defaults to 0.08.",
+      "detail": "`blender_lab.paper_grain_default` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: 0.08. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.eevee_samples": {
+      "group": "blender_lab",
+      "label": "eevee_samples",
+      "short": "blender_lab: eevee samples defaults to 8.",
+      "detail": "`blender_lab.eevee_samples` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: 8. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "blender_lab.show_hud_default": {
+      "group": "blender_lab",
+      "label": "show_hud_default",
+      "short": "blender_lab: show hud default is off by default.",
+      "detail": "`blender_lab.show_hud_default` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: false. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.schema_version": {
+      "group": "logging",
+      "label": "schema_version",
+      "short": "logging: schema version defaults to \"1.0\".",
+      "detail": "`logging.schema_version` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"1.0\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.logs_dir": {
+      "group": "logging",
+      "label": "logs_dir",
+      "short": "logging: logs dir defaults to \"logs\".",
+      "detail": "`logging.logs_dir` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"logs\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.events_filename": {
+      "group": "logging",
+      "label": "events_filename",
+      "short": "logging: events filename defaults to \"events.jsonl\".",
+      "detail": "`logging.events_filename` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"events.jsonl\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.csv_filename": {
+      "group": "logging",
+      "label": "csv_filename",
+      "short": "logging: csv filename defaults to \"trackers.csv\".",
+      "detail": "`logging.csv_filename` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"trackers.csv\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.dashboard_filename": {
+      "group": "logging",
+      "label": "dashboard_filename",
+      "short": "logging: dashboard filename defaults to \"dashboard.html\".",
+      "detail": "`logging.dashboard_filename` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"dashboard.html\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.live_tracker_doc_md": {
+      "group": "logging",
+      "label": "live_tracker_doc_md",
+      "short": "logging: live tracker doc md defaults to \"docs/notebooklm_snapshot/live_tracker_doc.md\".",
+      "detail": "`logging.live_tracker_doc_md` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"docs/notebooklm_snapshot/live_tracker_doc.md\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.live_tracker_doc.title": {
+      "group": "logging",
+      "label": "title",
+      "short": "logging: title defaults to \"Wonder & More — Live Episode Tracker (Read-Only)\".",
+      "detail": "`logging.live_tracker_doc.title` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"Wonder & More — Live Episode Tracker (Read-Only)\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.live_tracker_doc.doc_id": {
+      "group": "logging",
+      "label": "doc_id",
+      "short": "logging: doc id defaults to \"1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ\".",
+      "detail": "`logging.live_tracker_doc.doc_id` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.live_tracker_doc.url": {
+      "group": "logging",
+      "label": "url",
+      "short": "logging: url defaults to \"https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit\".",
+      "detail": "`logging.live_tracker_doc.url` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.gate12_checkpoints_days": {
+      "group": "logging",
+      "label": "gate12_checkpoints_days",
+      "short": "logging: gate12 checkpoints days is a locked list of 3 entries.",
+      "detail": "`logging.gate12_checkpoints_days` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: [2, 7, 28]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "logging.min_engaged_views_sufficient": {
+      "group": "logging",
+      "label": "min_engaged_views_sufficient",
+      "short": "Gate 12 sample-size floor.",
+      "detail": "Below `200` engaged views, analytics are `insufficient_data`. Do not treat early metrics as a format verdict."
+    }
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Topic Queue Board</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=4">
+  <link rel="stylesheet" href="./hub_shell.css?v=6">
   <style>
     :root {
       --navy: #122857;
@@ -329,7 +329,7 @@
         <div class="rc-grid">
           <div class="rc-field">
             <label for="rpPreset">Batch Preset</label>
-            <select id="rpPreset">
+            <select id="rpPreset" data-help="topics.html.rpPreset">
               <option value="topup">Rolling Top-Up (3–5 new topics to refill buffer to 10)</option>
               <option value="main5">Main Story Batch (5 new Story Shorts, 2:00–2:50)</option>
               <option value="qf5">Quick Facts Batch (5 new Tight Shorts, 35–55s)</option>
@@ -339,11 +339,11 @@
           </div>
           <div class="rc-field">
             <label for="rpTheme">Focus / Theme (Optional)</label>
-            <input type="text" id="rpTheme" placeholder="e.g., Global engineering + 1-in-3 India-rooted">
+            <input type="text" id="rpTheme" placeholder="e.g., Global engineering + 1-in-3 India-rooted" data-help="topics.html.rpTheme">
           </div>
           <div class="rc-field">
             <label for="rpAvoid">Extra Topics / Clusters to Avoid (Optional)</label>
-            <input type="text" id="rpAvoid" placeholder="e.g., Avoid money_forgery, space trivia">
+            <input type="text" id="rpAvoid" placeholder="e.g., Avoid money_forgery, space trivia" data-help="topics.html.rpAvoid">
           </div>
         </div>
 
@@ -355,12 +355,12 @@
         <h3 class="rc-subhead">Audit / Swap a Single Topic Idea</h3>
         <div class="rc-field">
           <label for="spIdea">Candidate Topic Idea</label>
-          <textarea id="spIdea" placeholder="e.g., How Joseph Bazalgette built London's sewers to stop the Great Stink"></textarea>
+          <textarea id="spIdea" placeholder="e.g., How Joseph Bazalgette built London's sewers to stop the Great Stink" data-help="topics.html.spIdea"></textarea>
         </div>
         <div class="rc-grid">
           <div class="rc-field">
             <label for="spFmt">Target Format</label>
-            <select id="spFmt">
+            <select id="spFmt" data-help="topics.html.spFmt">
               <option value="main">Main Story Short (2:00–2:50)</option>
               <option value="qf">Quick Facts Tight Short (35–55s)</option>
               <option value="lf">Long-Form 16:9 (6–9 min)</option>
@@ -800,6 +800,6 @@ CHECKS REQUIRED:
     loadVersionsFromJson();
     loadTopicQueue();
   </script>
-  <script src="./hub_shell.js?v=5"></script>
+  <script src="./hub_shell.js?v=9"></script>
 </body>
 </html>

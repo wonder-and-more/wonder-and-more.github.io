@@ -16,6 +16,7 @@
     { file: 'quick-facts.html', label: 'Quick Facts', href: './quick-facts.html' },
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
     { file: 'shorts-funnel.html', label: 'Funnels', href: './shorts-funnel.html' },
+    { file: 'config.html', label: 'Config', href: './config.html' },
   ];
 
   // Fallback Drive-only Colab URLs synced with base/versions.json (overridden live when ./versions.json loads).
@@ -362,7 +363,7 @@
       }
     });
 
-    document.querySelectorAll('details:not([id]) > summary').forEach((sum, idx) => {
+    document.querySelectorAll('details:not([id]):not(.field-help) > summary').forEach((sum, idx) => {
       const det = sum.parentElement;
       if (!det.id) det.id = `wm-det-${idx + 1}`;
       const label = cleanLabel(sum);
@@ -569,7 +570,7 @@
   function addExpandCollapseToolbar() {
     const main = document.querySelector('main');
     if (!main) return;
-    const detailsList = Array.from(main.querySelectorAll('details'));
+    const detailsList = Array.from(main.querySelectorAll('details:not(.field-help)'));
     if (detailsList.length < 3) return;
     if (document.getElementById('wmAccToolbar')) return;
 
@@ -577,10 +578,10 @@
     const expandBtn = el('button', { type: 'button', class: 'wm-acc-btn', text: 'Expand all sections' });
     const collapseBtn = el('button', { type: 'button', class: 'wm-acc-btn', text: 'Collapse all' });
     expandBtn.addEventListener('click', () => {
-      main.querySelectorAll('details').forEach((d) => { d.open = true; });
+      main.querySelectorAll('details:not(.field-help)').forEach((d) => { d.open = true; });
     });
     collapseBtn.addEventListener('click', () => {
-      main.querySelectorAll('details').forEach((d) => { d.open = false; });
+      main.querySelectorAll('details:not(.field-help)').forEach((d) => { d.open = false; });
     });
     toolbar.appendChild(expandBtn);
     toolbar.appendChild(collapseBtn);
@@ -866,6 +867,53 @@
     }
   }
 
+  function injectFieldHelp(control, entry) {
+    if (!entry || !entry.short) return;
+    const anchor = (control.matches('input[type="checkbox"], input[type="radio"]') && control.closest('label'))
+      ? control.closest('label')
+      : control;
+    if (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains('field-help')) return;
+    const details = document.createElement('details');
+    details.className = 'field-help';
+    const summary = document.createElement('summary');
+    summary.textContent = 'What is this?';
+    details.appendChild(summary);
+    const body = document.createElement('p');
+    body.textContent = entry.short;
+    details.appendChild(body);
+    if (entry.default) {
+      const def = document.createElement('p');
+      def.textContent = 'Default: ' + entry.default;
+      details.appendChild(def);
+    }
+    if (entry.config_key) {
+      const link = document.createElement('a');
+      link.href = './config.html#' + encodeURIComponent(entry.config_key);
+      link.textContent = 'Config: ' + entry.config_key;
+      details.appendChild(link);
+    }
+    anchor.insertAdjacentElement('afterend', details);
+  }
+
+  async function enhanceFieldHelp() {
+    const controls = Array.from(document.querySelectorAll('[data-help]'));
+    if (!controls.length) return;
+    let fields = {};
+    try {
+      const res = await fetch('./field_help.json', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        fields = data.fields || data || {};
+      }
+    } catch (e) {
+      fields = {};
+    }
+    controls.forEach((control) => {
+      const key = control.getAttribute('data-help');
+      injectFieldHelp(control, fields[key]);
+    });
+  }
+
   function init() {
     const file = currentPageFile();
     document.documentElement.classList.add('wm-shell-ready');
@@ -890,6 +938,8 @@
     if (PAGE_FORMAT_MAP[file]) {
       enhanceTopicLoader(file);
     }
+
+    enhanceFieldHelp();
 
     refreshVersions(colabMenu).then((v) => {
       if (file === 'index.html') enhanceIndexPage(v);

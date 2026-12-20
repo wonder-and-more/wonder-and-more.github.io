@@ -1,0 +1,1180 @@
+{
+  "schema_version": "1.0",
+  "fields": {
+    "index.html.sm_role": {
+      "short": "Pick the character folder under base/blender_lab/characters/. Wonder Host is Main Series only; lab Shorts use supporting roles.",
+      "default": "wonder_trenchcoat",
+      "config_key": "blender_lab.default_role"
+    },
+    "index.html.sm_action": {
+      "short": "Choose a reusable action template or Custom Action. Walk/run default to 6 frames; point/react/operate_tool to 4; idle to 2.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_expression": {
+      "short": "Optional facial expression appended to the sprite filename as action_expression.png. Leave default if the action already implies a face.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_bg": {
+      "short": "Cream #FDF3E7 uses flood-fill; chroma green #00FF00 uses chroma key. Match the background you will actually generate.",
+      "default": "cream",
+      "config_key": "brand_palette.warm_cream"
+    },
+    "index.html.sm_frames": {
+      "short": "Sprite frame count from 2 to 8. Method 2 default for most actions is 4.",
+      "default": "6",
+      "config_key": ""
+    },
+    "index.html.sm_format": {
+      "short": "9:16 uses shorts_ground_y_ratio 0.64; 16:9 uses longform_ground_y_ratio 0.78.",
+      "default": "9x16",
+      "config_key": "blender_lab.shorts_ground_y_ratio"
+    },
+    "index.html.sm_shot_id": {
+      "short": "Shot id written into blender_scenes/<SH##>.json and clip names.",
+      "default": "SH01",
+      "config_key": ""
+    },
+    "index.html.sm_duration": {
+      "short": "Clip length in seconds for the scene JSON starter. This is shot dwell, not episode duration.",
+      "default": "3.2",
+      "config_key": ""
+    },
+    "index.html.sm_output": {
+      "short": "MP4 keeps a solid background; WebM keeps transparency for later compositing.",
+      "default": "mp4",
+      "config_key": ""
+    },
+    "index.html.sm_custom_role_id": {
+      "short": "Slug for a new character folder. Copy characters/_template/role.json and register it in registry.json.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_custom_costume": {
+      "short": "Visual costume brief for a custom role. Keep one readable silhouette; no text in the sprite sheet.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_custom_action_slug": {
+      "short": "Filename slug for a new action, for example crank_lever.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_custom_action_desc": {
+      "short": "Left-to-right motion progression the Flow Agent should draw across the frames.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_prop": {
+      "short": "Hand-held prop lock. Leave empty if the hands stay empty.",
+      "default": "",
+      "config_key": ""
+    },
+    "index.html.sm_agent_footer": {
+      "short": "Keep on so Flow Agent mode adds the AGENT ORGANIZE ONLY rename footer instead of painting filenames into the art.",
+      "default": "on",
+      "config_key": ""
+    },
+    "index.html.sm_show_preview_json": {
+      "short": "Optional preview of the blender_scenes JSON starter. Scene fps must stay 30.",
+      "default": "off",
+      "config_key": "blender_lab.output_fps"
+    },
+    "quick-facts.html.global_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.global_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p2a_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p2a_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p2a_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p2a_closer": {
+      "short": "Lab default is Option 5 hard payoff with no spoken CTA. Main Series uses a spoken outro instead.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p2a_notes": {
+      "short": "Optional angle, twist, or source note from Phase 1. Leave blank if the locked topic is enough.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_hero_count": {
+      "short": "How many hero Img2Vid shots, if any. Default 0 keeps the episode on stills plus optional stickman clips.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_stickmen": {
+      "short": "Which supporting stickmen may appear. Lab Shorts: supporting roles only.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_flow_single": {
+      "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
+      "default": "on",
+      "config_key": ""
+    },
+    "quick-facts.html.p3a_stickman_sprites": {
+      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "on",
+      "config_key": "blender_lab.enabled"
+    },
+    "quick-facts.html.p3a_script": {
+      "short": "Paste the Gate/Phase locked script. Beat prompts must follow this text, not a rewritten draft.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3b_motion": {
+      "short": "Optional single motion + camera note for one still, for example a slow push-in. New episodes should still vary motion across beats.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p3b_file": {
+      "short": "Exact approved still filename to repair or animate, including the _APPROVED suffix.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p4a_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p4a_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p4a_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p4a_outro": {
+      "short": "Choose seamless_loop or outro_fade. Lab default is seamless_loop with end_pad_sec 0 and fade_to_black_sec 0. Fade uses end_pad_sec 0.5 and fade_to_black_sec 0.4.",
+      "default": "seamless_loop",
+      "config_key": "video.shorts_9x16.end_pad_sec"
+    },
+    "quick-facts.html.p4a_assets": {
+      "short": "Optional ready-asset summary. Leave blank to sync the Phase 3 still count from beats_plan.json.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_mode": {
+      "short": "Thumbnail mode. Lab Shorts stay paradox-first: one subject plus a short punch headline.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_aspect": {
+      "short": "Thumbnail aspect. Quick Facts and Main use 9:16; do not switch a Short to 16:9 here.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_topic_name": {
+      "short": "Topic context for the thumbnail prompt. Usually synced from the session title.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_thumb_words": {
+      "short": "Punch headline, 4 words or fewer. Keep it distinct from the YouTube title.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_hook": {
+      "short": "One focal object or scene that carries the paradox. Avoid collage thumbnails.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5b_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5b_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5b_related": {
+      "short": "Optional related-video URL or id. Blank auto-picks the best registry / tracker match.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5b_script": {
+      "short": "Final locked script used by packaging prompts. Keep it identical to the approved narration.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5c_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5c_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_qf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_date": {
+      "short": "Publish date to record after Studio QC. This does not schedule the upload.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_mode": {
+      "short": "Visual mode actually used, so Gate 12 analytics can split stills vs stickman vs other.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_title": {
+      "short": "Live YouTube title after publish. Paste the Studio title, do not invent a new one here.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_keywords": {
+      "short": "Core topic and keywords stored with the registry record. Usually synced from the approved topic.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p6_url": {
+      "short": "Live YouTube URL or video id after the private upload is QC'd and made public/unlisted.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.global_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.global_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g1_brief": {
+      "short": "Paste the 13-item Gate 1 handover brief from topic intelligence. Later gates read this as the production lock.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g2_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g2_step": {
+      "short": "Which Gate 2 command to generate: research lock, title lock, or the next Gate 2 sub-step.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g2_costume": {
+      "short": "Episode costume anchor, clothing only. Keep Wonder navy/gold readable; do not restyle the host face.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g2_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g3_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g3_stage": {
+      "short": "Gate 3 sub-step: script, fact-check, or Riko lock.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g3_guardrail": {
+      "short": "Optional myth-bust or fact guardrail: dates, numbers, or misconceptions Gate 2 already locked.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g4_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g4_outro_line": {
+      "short": "Spoken outro, 10–14 words, no ampersand. Default thanks the viewer and names Wonder and More.",
+      "default": "Thank you for watching. Like and subscribe to Wonder and More.",
+      "config_key": "channel.spoken_name"
+    },
+    "main-series.html.g56_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g56_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g56_stickmen": {
+      "short": "Supporting stickmen allowed in this Main Series episode. Host may appear; lab rules do not apply here.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g56_flow_single": {
+      "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
+      "default": "on",
+      "config_key": ""
+    },
+    "main-series.html.g56_stickman_sprites": {
+      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "on",
+      "config_key": "blender_lab.enabled"
+    },
+    "main-series.html.g56_script": {
+      "short": "Paste the Gate 4 locked script. Gates 5–6 write beats from this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g89_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g89_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g89_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.fix_file": {
+      "short": "Approved still filename to repair. Keep the canonical shot name.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.fix_issue": {
+      "short": "Describe the visual defect only: extra object, wrong costume, empty-hand violation, and so on.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g10_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g10_playlist": {
+      "short": "Series playlist name. Episode 1 creates `{Series Theme} | Wonder & More`; later episodes reuse it. Do not use the empty config playlists.main slot.",
+      "default": "",
+      "config_key": "youtube_publish.playlists.main"
+    },
+    "main-series.html.g10b_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g10b_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g12_ep_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g12_url": {
+      "short": "Live YouTube URL or video id used for Gate 12 analytics.",
+      "default": "",
+      "config_key": ""
+    },
+    "main-series.html.g12_date": {
+      "short": "Publish date used to schedule the 2 / 7 / 28 day Gate 12 checkpoints.",
+      "default": "",
+      "config_key": "logging.gate12_checkpoints_days"
+    },
+    "longform.html.global_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.global_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.global_pillar": {
+      "short": "Pillar selects the Long-Form playlist. History, curiosity, or stories map to youtube_publish.playlists.pillars.",
+      "default": "",
+      "config_key": "youtube_publish.playlists.pillars.history"
+    },
+    "longform.html.global_dur_preset": {
+      "short": "Target duration preset. Default documentary window is 6–9 minutes unless you pick custom.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.global_custom_min": {
+      "short": "Custom target minutes when the preset is custom. Keep the arc tight; do not pad to fill time.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.global_custom_arc": {
+      "short": "Optional chapter/structure note for a custom duration, for example one focused story with two twist beats.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p2a_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p2a_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p2a_dur_preset": {
+      "short": "Synced duration preset used by the script prompt.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p2a_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p2a_notes": {
+      "short": "Optional outline beats or fact guardrails to emphasize in the Long-Form script.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3a_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3a_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3a_scope": {
+      "short": "Whether to generate beats for the full documentary or a selected chapter.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3a_flow_single": {
+      "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
+      "default": "on",
+      "config_key": ""
+    },
+    "longform.html.p3a_stickman_sprites": {
+      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats. 16:9 ground_y is 0.78.",
+      "default": "on",
+      "config_key": "blender_lab.longform_ground_y_ratio"
+    },
+    "longform.html.p3a_script": {
+      "short": "Paste the locked Long-Form script or current chapter text.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3b_motion": {
+      "short": "Subtle documentary motion plus camera move for one 16:9 still.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p3b_file": {
+      "short": "Exact 16:9 approved still filename.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p4a_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p4a_dur": {
+      "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p4a_folder": {
+      "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p4a_chapters": {
+      "short": "Optional comma-separated chapter titles. Leave blank for a single-arc 3.5–4 minute piece.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p4a_bgm": {
+      "short": "Optional BGM filename. Blank auto-picks longform_doc_bed.mp3 from audio.bgm_map.",
+      "default": "",
+      "config_key": "audio.bgm_map.longform"
+    },
+    "longform.html.p5a_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5a_mode": {
+      "short": "16:9 thumbnail branding mode. Main/LF may use Full Branded when active.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5a_stickmen": {
+      "short": "Whether the thumbnail includes stickmen.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5a_headline": {
+      "short": "2–4 word oversized punch headline, distinct from the YouTube title.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5b_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5b_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5c_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p5c_topic": {
+      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p6_lf_id": {
+      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p6_date": {
+      "short": "Publish date recorded after Studio QC.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p6_dur": {
+      "short": "Final runtime copied from the rendered documentary.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p6_title": {
+      "short": "Live YouTube title after publish.",
+      "default": "",
+      "config_key": ""
+    },
+    "longform.html.p6_url": {
+      "short": "Live YouTube URL after QC.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.global_lf_id": {
+      "short": "Parent Long-Form id, for example LF02. Funnel folders nest under that documentary.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.global_folder": {
+      "short": "Parent Long-Form Drive folder name.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.global_lf_url": {
+      "short": "Live parent Long-Form YouTube URL. Funnel Shorts point Related Video at this documentary.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p2a_lf_id": {
+      "short": "Parent Long-Form id, synced from the session bar.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p2a_folder": {
+      "short": "Parent Long-Form folder, synced from the session bar.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p2a_angles": {
+      "short": "Paste the two funnel angles/scripts. Each funnel gets one still per narration scene change.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p2a_flow_single": {
+      "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
+      "default": "on",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p2a_stickman_sprites": {
+      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "on",
+      "config_key": "blender_lab.enabled"
+    },
+    "shorts-funnel.html.p3b_slot": {
+      "short": "Which funnel slot the thumbnail prompt is for: FN01 or FN02.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3b_stickmen": {
+      "short": "Supporting stickmen allowed on the funnel thumbnail.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3b_title": {
+      "short": "Funnel Short title / topic hook.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3b_headline": {
+      "short": "3–4 word ALL CAPS thumbnail headline.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3b_scene": {
+      "short": "High-CTR visual contrast around the Wonder figure or paradox object.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3a_lf_id": {
+      "short": "Parent Long-Form id used by packaging prompts.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3a_lf_url": {
+      "short": "Live parent Long-Form URL used in descriptions and related-video notes.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p3c_lf_id": {
+      "short": "Parent Long-Form id used when writing each funnel publish_package.json.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p4_sf1_url": {
+      "short": "Live URL for funnel Short #1 after publish.",
+      "default": "",
+      "config_key": ""
+    },
+    "shorts-funnel.html.p4_sf2_url": {
+      "short": "Live URL for funnel Short #2 after publish.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0a_pillar": {
+      "short": "Main Series discovery pillar. This seeds Step 0A series-theme search.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0a_theme": {
+      "short": "Optional theme constraint for Main Series discovery.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0a_avoid": {
+      "short": "Topics to avoid. Default still runs check-overlap against the registry and topic queue.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0b_idea": {
+      "short": "Optional off-queue Main Series idea to audit instead of generating from scratch.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0b_pillar": {
+      "short": "Pillar for the Step 0B audit of a supplied idea.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.s0c_winner": {
+      "short": "Winning series title carried into Step 0C handover.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.qf_p1a_theme": {
+      "short": "Quick Facts discovery theme. Default is balanced Indian plus global high-retention facts.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.qf_p1a_avoid": {
+      "short": "Quick Facts topics to avoid beyond the registry and queue overlap check.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.qf_p1b_idea": {
+      "short": "Off-queue Quick Facts idea to audit.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_dur_preset": {
+      "short": "Long-Form discovery duration preset.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_pillar": {
+      "short": "Long-Form discovery pillar. Stories may be disabled on the live hub.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_p1a_theme": {
+      "short": "Long-Form discovery theme.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_p1a_avoid": {
+      "short": "Long-Form topics to avoid.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_p1b_idea": {
+      "short": "Off-queue Long-Form idea to audit.",
+      "default": "",
+      "config_key": ""
+    },
+    "topics.html.rpPreset": {
+      "short": "Replenish preset that shapes the next topic-queue search.",
+      "default": "",
+      "config_key": ""
+    },
+    "topics.html.rpTheme": {
+      "short": "Optional theme constraint for queue replenishment.",
+      "default": "",
+      "config_key": ""
+    },
+    "topics.html.rpAvoid": {
+      "short": "Optional avoid list for queue replenishment.",
+      "default": "",
+      "config_key": ""
+    },
+    "topics.html.spIdea": {
+      "short": "Single off-queue idea to turn into a prompt.",
+      "default": "",
+      "config_key": ""
+    },
+    "topics.html.spFmt": {
+      "short": "Format the single-idea prompt should target: Main, Quick Facts, or Long-Form.",
+      "default": "",
+      "config_key": ""
+    },
+    "config.html.configSearch": {
+      "short": "Search config keys, current values, and explanations. Matching groups open while a query is active; clearing search collapses them again.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: qf or main.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: lf.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: lf or funnel.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_riko_tts.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: qf, main, lf, or funnel.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_riko_tts.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: qf, main, lf, or funnel.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.PICK_FORMAT": {
+      "short": "Choose the episode format this Colab should list. Auto-select then picks the latest matching folder. Allowed here: qf, main, lf, or funnel.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.AUTO_SELECT": {
+      "short": "Leave on so the Colab picks the latest episode for the chosen format when EPISODE_ID is blank.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.EPISODE_ID": {
+      "short": "Blank plus AUTO_SELECT uses the latest episode. Otherwise type the locked id.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.EPISODE_FOLDER": {
+      "short": "Blank lets the Colab resolve the Drive folder from the id. Override only if the folder name is nonstandard.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.EPISODE_ID": {
+      "short": "Blank plus AUTO_SELECT uses the latest episode. Otherwise type the locked id.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.EPISODE_FOLDER": {
+      "short": "Blank lets the Colab resolve the Drive folder from the id. Override only if the folder name is nonstandard.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.EPISODE_ID": {
+      "short": "Blank plus AUTO_SELECT uses the latest episode. Otherwise type the locked id.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.EPISODE_FOLDER": {
+      "short": "Blank lets the Colab resolve the Drive folder from the id. Override only if the folder name is nonstandard.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.EPISODE_ID": {
+      "short": "Funnel episode id such as LF02_FN01. Blank uses auto-select.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.LF_ID": {
+      "short": "Parent Long-Form id.",
+      "default": "LF01",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.LF_FOLDER": {
+      "short": "Parent Long-Form Drive folder name.",
+      "default": "LF01_Plant_Heists_Built_Empires",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.WHISPER_MODEL": {
+      "short": "Whisper model for word sync. Default small.en matches config.json.",
+      "default": "small.en",
+      "config_key": "whisper.model_size"
+    },
+    "colab_shorts.ipynb.REMOVE_WATERMARKS": {
+      "short": "Keep on for normal Flow stills so Telea inpaint removes the Flow watermark. Turn off only for clean stickman/video shots.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.WHISPER_SYNC": {
+      "short": "Keep on so captions and cuts follow Whisper word times.",
+      "default": "true",
+      "config_key": "captions.auto_align_script"
+    },
+    "colab_shorts.ipynb.CAPTION_SUPERSAMPLE": {
+      "short": "Shorts caption supersample. Default 2 keeps Fredoka Bold sharp.",
+      "default": "2",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.FLUSH_DRIVE_AFTER": {
+      "short": "Leave off unless Colab Drive cache is stale after a failed write.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.WHISPER_MODEL": {
+      "short": "Whisper model for word sync. Default small.en matches config.json.",
+      "default": "small.en",
+      "config_key": "whisper.model_size"
+    },
+    "colab_longform.ipynb.REMOVE_WATERMARKS": {
+      "short": "Keep on for normal Flow stills so Telea inpaint removes the Flow watermark. Turn off only for clean stickman/video shots.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.WHISPER_SYNC": {
+      "short": "Keep on so captions and cuts follow Whisper word times.",
+      "default": "true",
+      "config_key": "captions.auto_align_script"
+    },
+    "colab_longform.ipynb.CAPTION_SUPERSAMPLE": {
+      "short": "Long-Form caption supersample. Default 1 because 16:9 captions are smaller.",
+      "default": "1",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.FLUSH_DRIVE_AFTER": {
+      "short": "Leave off unless Colab Drive cache is stale after a failed write.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.WHISPER_MODEL": {
+      "short": "Whisper model for word sync. Default small.en matches config.json.",
+      "default": "small.en",
+      "config_key": "whisper.model_size"
+    },
+    "colab_shorts_funnel.ipynb.REMOVE_WATERMARKS": {
+      "short": "Keep on for normal Flow stills so Telea inpaint removes the Flow watermark. Turn off only for clean stickman/video shots.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.WHISPER_SYNC": {
+      "short": "Keep on so captions and cuts follow Whisper word times.",
+      "default": "true",
+      "config_key": "captions.auto_align_script"
+    },
+    "colab_shorts_funnel.ipynb.CAPTION_SUPERSAMPLE": {
+      "short": "Funnel Shorts caption supersample. Default 2.",
+      "default": "2",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.FLUSH_DRIVE_AFTER": {
+      "short": "Leave off unless Colab Drive cache is stale after a failed write.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.SYNC_SHOT_CUTS": {
+      "short": "Keep on so shot cuts snap to Whisper boundaries.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_shorts.ipynb.SAVE_AS_SHARED_DEFAULT": {
+      "short": "Leave off. Turning it on writes these render flags back as shared defaults.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_shorts_funnel.ipynb.SYNC_SHOT_CUTS": {
+      "short": "Keep on so funnel shot cuts snap to Whisper boundaries.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_longform.ipynb.BURN_CAPTIONS": {
+      "short": "Long-Form captions stay off unless this is enabled, matching captions.longform_16x9.enabled_by_default.",
+      "default": "false",
+      "config_key": "captions.longform_16x9.enabled_by_default"
+    },
+    "colab_longform.ipynb.SAVE_AS_SHARED_DEFAULT": {
+      "short": "Leave off unless you intentionally rewrite shared Long-Form render defaults.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_riko_tts.ipynb.EPISODE_ID": {
+      "short": "Episode id whose script.txt will be narrated.",
+      "default": "QF18",
+      "config_key": ""
+    },
+    "colab_riko_tts.ipynb.TEMPERATURE": {
+      "short": "Keep inside 0.2–0.4. Default 0.3 comes from riko_tts.temperature.",
+      "default": "0.3",
+      "config_key": "riko_tts.temperature"
+    },
+    "colab_riko_tts.ipynb.UPLOAD_WAV": {
+      "short": "Fallback path or upload name when Generate hits an API limit. Leave blank on a normal Generate run.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_riko_tts.ipynb.APPROVE_VERSION": {
+      "short": "Draft version number to approve after listening. 0 means the newest draft.",
+      "default": "0",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.FORMAT_HINT": {
+      "short": "Optional format hint if auto-detect from the folder is ambiguous.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.TITLE_OVERRIDE": {
+      "short": "Leave blank to keep the package title. Fill only after an explicit re-approval.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.THUMB_OVERRIDE": {
+      "short": "Leave blank to use the package thumbnail path.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.DESCRIPTION_OVERRIDE": {
+      "short": "Leave blank to keep the package description.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_youtube_publish.ipynb.CONFIRM_UPLOAD": {
+      "short": "Must be on to actually upload. Privacy still stays private.",
+      "default": "true",
+      "config_key": "youtube_publish.privacy_status"
+    },
+    "colab_youtube_publish.ipynb.ALLOW_REUPLOAD": {
+      "short": "Leave off unless you are intentionally replacing a previous upload.",
+      "default": "false",
+      "config_key": "youtube_publish.allow_reupload_default"
+    },
+    "colab_youtube_publish.ipynb.FORCE_PACKAGE_PRIVACY": {
+      "short": "Leave off. force_private in config.json already keeps the upload private.",
+      "default": "false",
+      "config_key": "youtube_publish.force_private"
+    },
+    "colab_asset_intake.ipynb.UPLOAD_MODE": {
+      "short": "browser_upload uses the Colab file picker; drive_paths reads ZIPs already on Drive.",
+      "default": "browser_upload",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.UPLOAD_IMAGES_ZIP": {
+      "short": "On when this run includes the episode stills ZIP.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.UPLOAD_SPRITES_ZIP": {
+      "short": "On when this run includes a stickman sprite ZIP.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.IMAGES_ZIP_DRIVE_PATH": {
+      "short": "Drive path to the images ZIP when upload mode is drive_paths.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.SPRITES_ZIP_DRIVE_PATH": {
+      "short": "Drive path to the sprites ZIP when upload mode is drive_paths.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.EPISODE_ID": {
+      "short": "Episode id the intake must match. Mismatched ZIP names are blocked.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.DEFAULT_SPRITE_ROLE": {
+      "short": "Fallback character role when a sprite filename does not name a role.",
+      "default": "colonial_forger",
+      "config_key": "blender_lab.default_role"
+    },
+    "colab_asset_intake.ipynb.DEFAULT_SPRITE_ROLE_OVERRIDE": {
+      "short": "Optional override slug if the live role picker should not win.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.USE_LIVE_ROLE_PICKER": {
+      "short": "Keep on to use the live role chosen in cell 1b.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.DETECT_ROLE_FROM_NAME": {
+      "short": "Keep on so role__action filenames route to the right character folder.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.FALLBACK_TO_DEFAULT_ROLE": {
+      "short": "Keep on so unnamed sprites still land in the default role instead of failing closed with no folder.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.AUTO_ROUTE_BY_NAME": {
+      "short": "Keep on to strip Flow hash suffixes and route by canonical names.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.OVERWRITE_EXISTING": {
+      "short": "Leave off unless you intend to replace files already in assets/ or characters/.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.CONFIRM_APPLY": {
+      "short": "Dry-run stays preview-only until this is turned on.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_asset_intake.ipynb.CLEANUP_TEMP_ZIPS": {
+      "short": "Keep on to delete temporary extracted ZIPs after a successful apply.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_blender.ipynb.USE_BLENDER": {
+      "short": "Master render switch for this shot. Also gated by blender_lab.enabled.",
+      "default": "true",
+      "config_key": "blender_lab.enabled"
+    },
+    "colab_blender.ipynb.BATCH": {
+      "short": "On to render every eligible still in the selected episode. Off to render one Method 2 shot.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_blender.ipynb.SHOT_ID": {
+      "short": "Shot id whose blender_scenes JSON will be rendered when BATCH is off.",
+      "default": "SH03",
+      "config_key": ""
+    },
+    "colab_blender.ipynb.PREVIEW_ONLY": {
+      "short": "On to preview without writing the final clip into the episode assets.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_github_pages_publish.ipynb.REPO_URL": {
+      "short": "Existing GitHub Pages repo URL. Do not invent a second repo.",
+      "default": "https://github.com/wonder-and-more/wonder-and-more.github.io",
+      "config_key": ""
+    },
+    "colab_github_pages_publish.ipynb.BRANCH": {
+      "short": "Pages branch to push. Default main.",
+      "default": "main",
+      "config_key": ""
+    },
+    "colab_github_pages_publish.ipynb.DRY_RUN": {
+      "short": "Leave on for the first run so you can inspect the staged file list without pushing.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_github_pages_publish.ipynb.CONFIRM_PUSH": {
+      "short": "Turn on only after the staged list is correct and DRY_RUN is off.",
+      "default": "false",
+      "config_key": ""
+    }
+  }
+}

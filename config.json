@@ -1,0 +1,307 @@
+{
+  "_comment": "Wonder & More single-place shared configuration. Versions read from base/versions.json.",
+  "versions_source": "base/versions.json",
+  "workflow": "Seamless Flow v1 + Beat-to-Shot JSON",
+  "channel": {
+    "name": "Wonder & More",
+    "spoken_name": "Wonder and More",
+    "tagline": "Discover • Learn • Explore",
+    "default_category": "Education",
+    "made_for_kids_default": false
+  },
+  "youtube_publish": {
+    "schema_version": "1.0",
+    "privacy_status": "private",
+    "force_private": true,
+    "category_id": "27",
+    "category_name": "Education",
+    "made_for_kids": false,
+    "default_language": "en",
+    "captions_language": "en",
+    "captions_name": "English",
+    "confirm_upload_default": false,
+    "allow_reupload_default": false,
+    "secrets_dir_name": "secrets",
+    "client_secret_glob": "client_secret*.json",
+    "token_filename": "youtube_token.json",
+    "oauth_scopes": [
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtube"
+    ],
+    "default_tags": [
+      "Wonder and More"
+    ],
+    "playlists": {
+      "qf": "Interesting Facts | Wonder & More",
+      "main": "",
+      "lf": "",
+      "funnel": "",
+      "pillars": {
+        "history": "History & Hidden Stories | Wonder & More",
+        "curiosity": "Curiosity, Facts & Mysteries | Wonder & More",
+        "stories": "Interesting Short Stories | Wonder & More"
+      }
+    }
+  },
+  "shot_sizing": {
+    "method": "narration_scene_change",
+    "count_rule": "One still per narration scene change. Duration formulas are dwell comfort checks only, not image quotas.",
+    "intermediate_plan_filename": "beats_plan.json",
+    "dwell_targets_sec": {
+      "main_9x16": {
+        "min": 4.5,
+        "max": 5.5,
+        "formula": "round(D / 5)",
+        "target": 5.0
+      },
+      "quick_facts_9x16": {
+        "min": 3.5,
+        "max": 4.5,
+        "formula": "round(D / 4)",
+        "target": 4.0
+      },
+      "funnel_9x16": {
+        "min": 3.5,
+        "max": 4.5,
+        "formula": "round(D / 4)",
+        "target": 4.0
+      },
+      "longform_16x9": {
+        "min": 6.5,
+        "max": 8.5,
+        "formula": "round(D / 7.5)",
+        "target": 7.5
+      }
+    },
+    "target_dwell_sec": {
+      "main_series_short": 5.0,
+      "quick_facts_short": 4.0,
+      "funnel_short": 4.0,
+      "long_form_16x9": 7.5
+    }
+  },
+  "brand_palette": {
+    "deep_navy": "#122857",
+    "midnight_navy": "#17345F",
+    "golden_yellow": "#FFBC3D",
+    "antique_gold": "#D4B36A",
+    "warm_cream": "#FDF3E7",
+    "parchment_cream": "#F4E8CE",
+    "sky_blue": "#E6F1FF",
+    "slate_blue": "#6D7890",
+    "pure_white": "#FFFFFF",
+    "shadow_navy": "#081229"
+  },
+  "typography": {
+    "font_family": "Fredoka",
+    "font_weight": 700,
+    "static_font_filename": "fredoka_bold.ttf",
+    "static_font_urls": [
+      "https://cdn.jsdelivr.net/fontsource/fonts/fredoka@latest/latin-700-normal.ttf",
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/static/Fredoka-Bold.ttf",
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
+    ],
+    "fallback_fonts": [
+      "DejaVu Sans",
+      "Liberation Sans"
+    ]
+  },
+  "captions": {
+    "primary_color": "#FDF3E7",
+    "highlight_color": "#FFBC3D",
+    "outline_color": "#122857",
+    "shadow_color": "#081229",
+    "max_words_per_chunk": 4,
+    "protected_phrases": [
+      "Wonder & More"
+    ],
+    "auto_align_script": true,
+    "spelling_corrections": {
+      "wonder and more": "Wonder & More",
+      "wander and more": "Wonder & More",
+      "ceylon": "Ceylon",
+      "kew gardens": "Kew Gardens",
+      "bop pirate": "biopirate"
+    },
+    "shorts_9x16": {
+      "enabled": true,
+      "font_size": 64,
+      "margin_v": 470,
+      "margin_lr": 195,
+      "outline": 6,
+      "shadow": 3,
+      "uppercase": false
+    },
+    "longform_16x9": {
+      "enabled_by_default": false,
+      "font_size": 56,
+      "margin_v": 75,
+      "margin_lr": 220,
+      "outline": 5,
+      "shadow": 3,
+      "uppercase": false
+    }
+  },
+  "safe_zones": {
+    "shorts_top_clear_pct": 15,
+    "shorts_right_clear_pct": 18,
+    "shorts_bottom_clear_pct": 25
+  },
+  "audio": {
+    "target_lufs": -16.0,
+    "true_peak": -1.5,
+    "lra": 11.0,
+    "sample_rate": 48000,
+    "bgm_volume": 0.12,
+    "sfx_volume": 0.25,
+    "bgm_map": {
+      "shift_at_sec": 70.0,
+      "shift_min_duration_sec": 75.0,
+      "fallback": "qf_curious_bed.mp3",
+      "longform": "longform_doc_bed.mp3",
+      "short_open": {
+        "history": "history_bed.mp3",
+        "curiosity": "qf_curious_bed.mp3",
+        "stories": "mystery_bed.mp3"
+      },
+      "short_shift": {
+        "history": "history_shift.mp3",
+        "curiosity": "curiosity_shift.mp3",
+        "stories": "stories_shift.mp3"
+      }
+    }
+  },
+  "video": {
+    "fps": 30,
+    "crf": 18,
+    "preset": "veryfast",
+    "audio_bitrate": "192k",
+    "shorts_9x16": {
+      "width": 1080,
+      "height": 1920,
+      "end_pad_sec": 0.5,
+      "fade_to_black_sec": 0.4
+    },
+    "longform_16x9": {
+      "width": 1920,
+      "height": 1080,
+      "end_pad_sec": 0.6,
+      "fade_to_black_sec": 0.6,
+      "chapter_card_duration_sec": 3.0
+    }
+  },
+  "whisper": {
+    "model_size": "small.en",
+    "language": "en",
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "paths": {
+    "root_folder_name": "Wonder And More",
+    "base_dir": "base",
+    "episodes_dir": "episodes",
+    "archive_root_dir": "archive",
+    "shorts_assembler_dir": "shorts_assembler",
+    "longform_assembler_dir": "longform_assembler",
+    "legacy_shorts_assembler_dir": "Wonder_And_More_AutoAssembler",
+    "legacy_longform_assembler_dir": "Wonder_And_More_LongForm_Assembler",
+    "legacy_short_funnels_dir": "Short_funnels",
+    "episode_categories": {
+      "qf": "quick_facts",
+      "main": "main_series",
+      "lf": "long_form"
+    },
+    "funnel_subdir": "funnel_shorts",
+    "funnel_manifest_filename": "funnels.json",
+    "watermark_mask_dir": "watermark_mask",
+    "shared_audio_dir": "shared_audio",
+    "references_dir": "references",
+    "github_pages_dir": "github_pages",
+    "skills_and_sop_dir": "docs/skills_and_sop",
+    "docs_dir": "docs",
+    "scripts_dir": "scripts",
+    "blender_lab_dir": "blender_lab"
+  },
+  "motion": {
+    "profile": "legacy",
+    "allowed": [
+      "zoom_in",
+      "zoom_out",
+      "crash_zoom",
+      "pan_left",
+      "pan_right",
+      "static",
+      "hold",
+      "punch_in",
+      "drift_left",
+      "drift_right",
+      "push_up",
+      "push_down"
+    ]
+  },
+  "quality": {
+    "require_beats_plan_for_new_episodes": true,
+    "allow_missing_beats_plan_for_existing_manifests": true
+  },
+  "multi_project": {
+    "registry_key": "active_workstreams",
+    "isolated_episode_folders": true,
+    "single_gate_per_active_project": true
+  },
+  "riko_tts": {
+    "model": "gemini-3.8-flash-tts",
+    "api_version": "v1beta",
+    "voice": "Riko",
+    "temperature": 0.3,
+    "style_prompt": "Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.",
+    "secrets_dir_name": "secrets",
+    "api_key_filename": "gemini_api_key.txt",
+    "script_filename": "script.txt",
+    "draft_suffix": "_DRAFT",
+    "approved_suffix": "_APPROVED"
+  },
+  "blender_lab": {
+    "enabled": true,
+    "mode": "2.5d_4frame",
+    "executable_hints": [
+      "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+      "/Applications/Blender.app/Contents/MacOS/Blender",
+      "blender"
+    ],
+    "still_cinema": true,
+    "still_engine": "numpy",
+    "output_fps": 30,
+    "crossfade_sec": 0.0,
+    "shorts_ground_y_ratio": 0.64,
+    "longform_ground_y_ratio": 0.78,
+    "shorts_safe_x_range": [
+      0.22,
+      0.74
+    ],
+    "default_role": "wonder_trenchcoat",
+    "defringe": true,
+    "paper_grain_default": 0.08,
+    "eevee_samples": 8,
+    "show_hud_default": false
+  },
+  "logging": {
+    "schema_version": "1.0",
+    "logs_dir": "logs",
+    "events_filename": "events.jsonl",
+    "csv_filename": "trackers.csv",
+    "dashboard_filename": "dashboard.html",
+    "live_tracker_doc_md": "docs/notebooklm_snapshot/live_tracker_doc.md",
+    "live_tracker_doc": {
+      "title": "Wonder & More — Live Episode Tracker (Read-Only)",
+      "doc_id": "1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ",
+      "url": "https://docs.google.com/document/d/1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ/edit"
+    },
+    "gate12_checkpoints_days": [
+      2,
+      7,
+      28
+    ],
+    "min_engaged_views_sufficient": 200
+  }
+}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Config Guide</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=6">
+  <style>
+    :root {
+      --navy: #122857;
+      --navy-dark: #0b1938;
+      --navy-light: #1e3d7b;
+      --gold: #FFBC3D;
+      --gold-soft: #fff4d9;
+      --cream: #FDF3E7;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657a;
+      --border: #e2dcd0;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream);
+      padding: 28px 16px 24px;
+      box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+    }
+    .header-inner { max-width: 980px; margin: 0 auto; }
+    .brand-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; color: rgba(253, 243, 231, 0.82); }
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .guide-note, .search-card, details.config-group {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .guide-note, .search-card { padding: 14px 16px; }
+    .guide-note { font-size: 13.5px; color: var(--muted); }
+    .search-card label { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .search-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .group-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .group-chips a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .group-chips a:hover, .group-chips a:focus-visible {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      outline: none;
+    }
+    details.config-group > summary,
+    details.config-row > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    details.config-group > summary::-webkit-details-marker,
+    details.config-row > summary::-webkit-details-marker { display: none; }
+    details.config-group > summary {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    details.config-group > summary::after,
+    details.config-row > summary::after {
+      content: "Show ▾";
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      flex-shrink: 0;
+    }
+    details.config-group[open] > summary::after,
+    details.config-row[open] > summary::after {
+      content: "Hide ▴";
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--navy-dark);
+    }
+    .group-body { padding: 0 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    details.config-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    details.config-row > summary { padding: 10px 12px; }
+    .row-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .row-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+    .row-value, .row-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .row-body { padding: 0 12px 12px; font-size: 13.5px; }
+    .row-body p { margin: 0 0 8px; }
+    .status { font-size: 12.5px; color: var(--muted); }
+    footer { text-align: center; padding: 18px 16px 28px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 640px) {
+      h1 { font-size: 22px; }
+      details.config-group > summary,
+      details.config-row > summary {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand-badge" id="hdrBadge">Wonder &amp; More • Config Guide</div>
+      <h1>Config Guide</h1>
+      <p class="tagline">Every <code>base/config.json</code> setting, collapsed until you open it.</p>
+    </div>
+  </header>
+  <main id="main">
+    <p class="guide-note">Edit Drive <code>base/config.json</code> (or Colab Cell 2). The published <code>./config.json</code> copy is a read-only snapshot. Groups and settings start closed so the daily cheat sheets stay uncluttered.</p>
+    <div class="search-card">
+      <label for="configSearch">Search keys, values, and explanations</label>
+      <input type="search" id="configSearch" data-help="config.html.configSearch" placeholder="e.g. margin_v, riko_tts, playlists.main">
+    </div>
+    <nav class="group-chips" id="groupChips" aria-label="Config groups"></nav>
+    <p class="status" id="configStatus">Loading config guide…</p>
+    <div id="configRoot"></div>
+  </main>
+  <footer id="pageFooter">Wonder &amp; More • Config Guide</footer>
+  <script>
+    const VERSIONS_PATHS = ['./versions.json'];
+    const root = document.getElementById('configRoot');
+    const statusEl = document.getElementById('configStatus');
+    const chips = document.getElementById('groupChips');
+    const search = document.getElementById('configSearch');
+
+    function flattenLeaves(obj, prefix, out) {
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        const keys = Object.keys(obj);
+        if (!keys.length && prefix) {
+          out[prefix] = obj;
+          return out;
+        }
+        keys.forEach((key) => flattenLeaves(obj[key], prefix ? prefix + '.' + key : key, out));
+        return out;
+      }
+      if (prefix) out[prefix] = obj;
+      return out;
+    }
+
+    function formatValue(value) {
+      try { return JSON.stringify(value); } catch (e) { return String(value); }
+    }
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => {
+        if (k === 'text') node.textContent = v;
+        else if (v != null) node.setAttribute(k, v);
+      });
+      (children || []).forEach((child) => node.appendChild(child));
+      return node;
+    }
+
+    function rowMatches(row, query) {
+      if (!query) return true;
+      return (row.dataset.search || '').includes(query);
+    }
+
+    function applySearch() {
+      const query = (search.value || '').trim().toLowerCase();
+      document.querySelectorAll('details.config-group').forEach((group) => {
+        let any = false;
+        group.querySelectorAll('details.config-row').forEach((row) => {
+          const match = rowMatches(row, query);
+          row.hidden = Boolean(query) && !match;
+          if (query && match) row.open = true;
+          if (!query) row.open = false;
+          if (match) any = true;
+        });
+        group.hidden = Boolean(query) && !any;
+        if (query) group.open = any;
+        if (!query) group.open = false;
+      });
+    }
+
+    function openHash() {
+      const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (!hash) return;
+      const row = Array.from(document.querySelectorAll('details.config-row')).find((item) => item.getAttribute('data-key') === hash);
+      if (row) {
+        const group = row.closest('details.config-group');
+        if (group) group.open = true;
+        row.open = true;
+        row.scrollIntoView({ block: 'start' });
+        return;
+      }
+      const group = document.getElementById(hash);
+      if (group && group.classList.contains('config-group')) {
+        group.open = true;
+        group.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    async function loadJson(path) {
+      const res = await fetch(path, { cache: 'no-store' });
+      if (!res.ok) throw new Error(path + ' ' + res.status);
+      return res.json();
+    }
+
+    async function loadVersionsFromJson() {
+      for (const p of VERSIONS_PATHS) {
+        try {
+          const v = await loadJson(p);
+          const ver = (v.github_pages_hub || {})['config.html'] || '';
+          if (!ver) continue;
+          const badge = document.getElementById('hdrBadge');
+          if (badge) badge.textContent = 'Wonder & More • Config Guide v' + ver;
+          document.title = 'Wonder & More — Config Guide (v' + ver + ')';
+          const ft = document.getElementById('pageFooter');
+          if (ft) ft.textContent = 'Wonder & More • Config Guide (v' + ver + ')';
+          return;
+        } catch (e) {}
+      }
+    }
+
+    async function render() {
+      try {
+        const [guide, cfg] = await Promise.all([
+          loadJson('./config_guide.json'),
+          loadJson('./config.json').catch(() => ({})),
+        ]);
+        const values = flattenLeaves(cfg, '', {});
+        const keys = guide.keys || {};
+        const groups = guide.groups || [];
+        chips.innerHTML = '';
+        root.innerHTML = '';
+        groups.forEach((group) => {
+          const chip = el('a', { href: '#group-' + group.id, text: group.title });
+          chips.appendChild(chip);
+          const details = el('details', { class: 'config-group', id: 'group-' + group.id });
+          details.appendChild(el('summary', { text: group.title }));
+          const body = el('div', { class: 'group-body' });
+          Object.keys(keys).forEach((path) => {
+            const entry = keys[path];
+            if (!entry || entry.group !== group.id) return;
+            const row = el('details', { class: 'config-row', 'data-key': path });
+            const current = Object.prototype.hasOwnProperty.call(values, path) ? formatValue(values[path]) : 'not in published config.json';
+            const summary = el('summary');
+            const main = el('div', { class: 'row-main' });
+            main.appendChild(el('div', { class: 'row-key', text: path }));
+            main.appendChild(el('div', { class: 'row-label', text: entry.label || path }));
+            main.appendChild(el('div', { class: 'row-value', text: current }));
+            summary.appendChild(main);
+            row.appendChild(summary);
+            const rb = el('div', { class: 'row-body' });
+            rb.appendChild(el('p', { text: entry.short || '' }));
+            rb.appendChild(el('p', { text: entry.detail || '' }));
+            row.appendChild(rb);
+            row.dataset.search = [path, current, entry.short, entry.detail, entry.label].join(' ').toLowerCase();
+            body.appendChild(row);
+          });
+          details.appendChild(body);
+          root.appendChild(details);
+        });
+        statusEl.textContent = Object.keys(keys).length + ' settings. Open a group, then a key, to read what it does.';
+        applySearch();
+        openHash();
+      } catch (err) {
+        statusEl.textContent = 'Could not load ./config_guide.json. Edit base/config.json on Drive and republish the hub.';
+      }
+    }
+
+    search.addEventListener('input', applySearch);
+    window.addEventListener('hashchange', openHash);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadVersionsFromJson();
+      render();
+    });
+  </script>
+  <script src="./hub_shell.js?v=9" defer></script>
+</body>
+</html>
