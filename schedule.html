@@ -316,10 +316,10 @@
     <section class="card" id="formats">
       <h2>How formats fit</h2>
       <ul>
-        <li><a class="inline-fmt" href="./quick-facts.html"><span class="pill pill-qf">Tight Shorts / QF</span></a> &mdash; Wed hook/topic feeder (35&ndash;55s, <code>seamless_loop</code>, pinned comment only).</li>
         <li><a class="inline-fmt" href="./main-series.html"><span class="pill pill-main">Main Series</span></a> &mdash; <strong>Active Mon &amp; Fri</strong> flagship subscriber engine (2:00&ndash;2:50, <code>outro_fade</code>).</li>
-        <li><a class="inline-fmt" href="./shorts-funnel.html"><span class="pill pill-funnel">Funnel Shorts</span></a> &mdash; Optional only when paired with a weekend 16:9 graduation.</li>
+        <li><a class="inline-fmt" href="./quick-facts.html"><span class="pill pill-qf">Tight Shorts / QF</span></a> &mdash; Wed hook/topic feeder (35&ndash;55s, <code>seamless_loop</code>, pinned comment only).</li>
         <li><a class="inline-fmt" href="./longform.html"><span class="pill pill-lf">Long-form / COMP</span></a> &mdash; Quiet <strong>weekend 16:9 slot</strong>: <code>S01_COMP</code> test first; new <code>LF03+</code> (6&ndash;9 min) after 300&ndash;500 subs or a top-quartile Story Short winner.</li>
+        <li><a class="inline-fmt" href="./shorts-funnel.html"><span class="pill pill-funnel">Funnel Shorts</span></a> &mdash; Optional only when paired with a weekend 16:9 graduation.</li>
       </ul>
     </section>
 
@@ -433,13 +433,13 @@
     const WT_STORE_KEY = 'wm_weekly_tracker_v1';
     const WT_SLOTS = [
       { key: 'mon', day: 'Mon', pill: 'pill-main', badge: 'Story Short', time: '18:00 IST', href: './main-series.html', guide: 'Main Series', optional: false,
-        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Publish Colab' }, { id: 'gate12', label: 'Gate 12' }] },
       { key: 'wed', day: 'Wed', pill: 'pill-qf', badge: 'Tight Short', time: '18:00 IST', href: './quick-facts.html', guide: 'Quick Facts', optional: false,
-        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Publish Colab' }, { id: 'gate12', label: 'Gate 12' }] },
       { key: 'fri', day: 'Fri', pill: 'pill-main', badge: 'Story Short', time: '18:00 / 20:30 IST', href: './main-series.html', guide: 'Main Series', optional: false,
-        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+        steps: [{ id: 'script', label: 'Script & Riko' }, { id: 'render', label: 'Visuals & Render' }, { id: 'upload', label: 'Publish Colab' }, { id: 'gate12', label: 'Gate 12' }] },
       { key: 'wknd', day: 'Sat/Sun', pill: 'pill-lf', badge: '16:9 Optional', time: 'Quiet slot', href: './longform.html', guide: 'Long-Form', optional: true,
-        steps: [{ id: 'prep', label: 'Prepped' }, { id: 'render', label: 'Rendered' }, { id: 'upload', label: 'Uploaded' }, { id: 'gate12', label: 'Gate 12' }] },
+        steps: [{ id: 'prep', label: 'Prepped' }, { id: 'render', label: 'Rendered' }, { id: 'upload', label: 'Publish Colab' }, { id: 'gate12', label: 'Gate 12' }] },
     ];
     const WT_HYGIENE = [
       { id: 'h_pin', label: 'Pinned comment & Studio QC checked' },
@@ -644,6 +644,6 @@
 
     renderWeeklyTracker();
   </script>
-  <script src="./hub_shell.js?v=4" defer></script>
+  <script src="./hub_shell.js?v=5" defer></script>
 </body>
 </html>

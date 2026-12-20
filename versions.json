@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-20",
   "sop_version": "5.17",
-  "cheat_sheet_version": "9.11",
+  "cheat_sheet_version": "9.13",
   "master_guide_version": "5.7",
   "naming_canon": "1.8",
   "skills": {
@@ -63,7 +63,8 @@
     "version": "1.0",
     "blender_runner.py": "1.0",
     "scene_builder.py": "1.0",
-    "sprite_slicer.py": "1.0"
+    "sprite_slicer.py": "1.0",
+    "add_still_atmosphere.py": "1.0"
   },
   "colabs": {
     "quick_facts_and_main_9x16": {
@@ -118,13 +119,13 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.24",
-    "schedule.html": "1.4",
+    "index.html": "1.26",
+    "schedule.html": "1.5",
     "topics.html": "1.0",
-    "main-series.html": "1.23",
-    "quick-facts.html": "6.28",
-    "longform.html": "1.33",
-    "shorts-funnel.html": "1.26",
+    "main-series.html": "1.25",
+    "quick-facts.html": "6.30",
+    "longform.html": "1.35",
+    "shorts-funnel.html": "1.28",
     "discover.html": "1.0"
   },
   "paths": {
@@ -145,11 +146,11 @@
   "colab_lf": "1.13",
   "colab_funnel": "1.8",
   "colab_publish": "1.5",
-  "hub_qf": "6.28",
-  "hub_lf": "1.33",
-  "hub_funnel": "1.26",
+  "hub_qf": "6.30",
+  "hub_lf": "1.35",
+  "hub_funnel": "1.28",
   "sop": "5.17",
-  "cheat_sheet": "9.12",
-  "updated": "2026-12-19",
-  "hub_main": "1.23"
+  "cheat_sheet": "9.13",
+  "updated": "2026-12-20",
+  "hub_main": "1.25"
 }

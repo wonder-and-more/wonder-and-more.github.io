@@ -11,11 +11,11 @@
     { file: 'index.html', label: 'Hub', href: './index.html' },
     { file: 'schedule.html', label: 'Schedule', href: './schedule.html' },
     { file: 'topics.html', label: 'Topics', href: './topics.html' },
+    { file: 'discover.html', label: 'Discover', href: './discover.html' },
     { file: 'main-series.html', label: 'Main Series', href: './main-series.html' },
     { file: 'quick-facts.html', label: 'Quick Facts', href: './quick-facts.html' },
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
     { file: 'shorts-funnel.html', label: 'Funnels', href: './shorts-funnel.html' },
-    { file: 'discover.html', label: 'Discover', href: './discover.html' },
   ];
 
   // Fallback Drive-only Colab URLs synced with base/versions.json (overridden live when ./versions.json loads).

@@ -279,9 +279,10 @@
       <a class="nav-pill" href="#gates34">Gates 3&ndash;4: Script &amp; TTS</a>
       <a class="nav-pill" href="#gates57">Gates 5&ndash;7: Riko, Beats &amp; Flow</a>
       <a class="nav-pill" href="#gates89">Gates 8&ndash;9: JSON &amp; Colab</a>
-      <a class="nav-pill" href="#gates1012">Gates 10&ndash;12: Publish, Track &amp; Compile</a>
       <a class="nav-pill" href="#repairs">On-Demand Repairs</a>
+      <a class="nav-pill" href="#gates1012">Gate 10: Thumb &amp; Package</a>
       <a class="nav-pill" href="#publish-workflow">Publish</a>
+      <a class="nav-pill" href="#gates1112">Gates 11&ndash;12: QC &amp; Track</a>
     </nav>
   </div>
 </header>
@@ -329,24 +330,24 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="g5" data-grp="gc"><span class="check-text"><strong>Gate 5:</strong> Ran <code>base/colab_riko_tts.ipynb</code> on locked <code>script.txt</code>, listened, Approved <code>assets/&lt;EP_ID&gt;_Narration_vN_APPROVED.wav</code>, and locked exact duration <code>D</code> in <code>meta.json</code>. Assemblers normalize to <code>-16.0 LUFS</code> at mix time.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g6" data-grp="gc"><span class="check-text"><strong>Gate 6:</strong> <strong>Overwrote</strong> Stage 1 scaffold stub <code>beats_plan.json</code> on Drive from narration scene changes (non-empty <code>beats</code> with validator fields; never <code>[]</code>; dwell comfort ~4.5&ndash;5.5s; never a fixed shot quota, Shorts UI safe zones top 15%, right 18%, bottom 25% clear).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g7" data-grp="gc"><span class="check-text"><strong>Gate 7:</strong> Generated all cast-driven 9:16 2D stills in narration story order (<code>cast_continuity_v1</code> beats + Figure 2 pack attachments) + Full Branded Outro into <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g7" data-grp="gc"><span class="check-text"><strong>Gate 7:</strong> Generated all cast-driven 9:16 2D stills in narration story order (<code>cast_continuity_v1</code> beats + Figure 2 pack attachments) + Full Branded Outro, plus Method 2 sprite sheets for stickman beats that benefit.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="gd">
         <summary><span>Gates 8&ndash;9 &mdash; Audio Mix, episode.json &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_gd">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> <strong>Overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) with BGM (10&ndash;15% / -22 dB + 1:00&ndash;1:15 mood shift), spot SFX cues, and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> After 2-ZIP intake and Stickman Colab when Method 2 beats exist, <strong>overwrote</strong> Stage 2 scaffold stub <code>episode.json</code> on Drive (non-empty <code>shots</code>) and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g9" data-grp="gd"><span class="check-text"><strong>Gate 9:</strong> Rendered via <code>base/colab_shorts.ipynb</code> (<code>assemble_short.py</code> + <code>base/scripts/shared.py</code>, OpenCV Telea WM removal, Whisper <code>small.en</code>, <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black) into <code>outputs/</code> &amp; passed Step 7 Video Audit.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="ge">
-        <summary><span>Gates 10&ndash;12 &mdash; Branded Thumbnail, YouTube Publish, Tracker &amp; Series Compilation</span><span class="grp-count" id="cnt_ge">0/3</span></summary>
+        <summary><span>Gate 10, Publish, then Gates 11&ndash;12 &mdash; Package, Publish Colab, Tracker</span><span class="grp-count" id="cnt_ge">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; 3-Tier SEO Publishing Package (Step 8).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Published on YouTube Studio (Playlist = Series Playlist, Category = Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment set).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Logged via <code>log_cli.py</code> (<code>base/production_registry.json</code>, <code>meta.json</code>, <code>events.jsonl</code>, local exports + optional <code>sync-doc</code>; 48h/7d/28d analytics &amp; Step 10 16:9 Compilation after Ep 3).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; 3-Tier SEO Publishing Package (Step 8), then Prompt 8B wrote <code>outputs/publish_package.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Ran <strong>Publish Colab</strong> private upload, then finished Studio QC (Playlist, Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Confirmed registry / <code>meta.json</code> / <code>events.jsonl</code> after Mark Published (optional <code>sync-doc</code>); 48h/7d/28d analytics and Step 10 16:9 Compilation after Ep 3.</span></label>
         </div>
       </details>
     </div>
@@ -612,10 +613,35 @@
     </div>
   </section>
 
+  <section class="phase-card" id="repairs">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">REPAIRS</span><h2>On-Demand Character Fix &amp; Review Triggers</h2></div>
+      <span class="phase-meta">Preserves Approved Gates</span>
+    </div>
+    <div class="phase-body">
+      <div class="prompt-box" id="box_fix">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">REPAIR</span> Fix Character Visual (Facial Hair, Costume &amp; Prop Lock)</div>
+          <span class="prompt-where">Attach generated frame + figure_1a + figure_1b in Flow</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S03_EP01_SH05_9x16_Wonder_Scene_APPROVED.png"></div>
+            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands empty"></div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_fix"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('fix', this)">&#128203; Copy Fix Character Visual Prompt</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="phase-card" id="gates1012">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">GATES 10&ndash;12</span><h2>Branded Thumbnail, Publishing, Tracker &amp; Series Compilation</h2></div>
-      <span class="phase-meta">Step 8 &rarr; Step 9 &rarr; Tracker &rarr; Step 10 (16:9)</span>
+      <div class="phase-title-wrap"><span class="phase-num">GATE 10</span><h2>Branded Thumbnail &amp; Publishing Package</h2></div>
+      <span class="phase-meta">Step 8 thumbnail &bull; Prompt 8B package</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_g10">
@@ -652,48 +678,6 @@
         </div>
       </div>
 
-      <div class="prompt-box" id="box_g12">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">GATES 11&ndash;12</span> Update Tracker &amp; Optional Step 10 (16:9 Series Compilation)</div>
-          <span class="prompt-where">After YouTube Publish</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..."></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date"></div>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_g12"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g12', this)">&#128203; Copy log_cli.py Publish Command</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="phase-card" id="repairs">
-    <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">REPAIRS</span><h2>On-Demand Character Fix &amp; Review Triggers</h2></div>
-      <span class="phase-meta">Preserves Approved Gates</span>
-    </div>
-    <div class="phase-body">
-      <div class="prompt-box" id="box_fix">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">REPAIR</span> Fix Character Visual (Facial Hair, Costume &amp; Prop Lock)</div>
-          <span class="prompt-where">Attach generated frame + figure_1a + figure_1b in Flow</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S03_EP01_SH05_9x16_Wonder_Scene_APPROVED.png"></div>
-            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands empty"></div>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_fix"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('fix', this)">&#128203; Copy Fix Character Visual Prompt</button></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -712,7 +696,7 @@
       </div>
       <ol>
         <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
-        <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
+        <li>Confirm Gate 10 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
         <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
@@ -721,6 +705,33 @@
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
     </div>
   </section>
+
+  <section class="phase-card" id="gates1112">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">GATES 11&ndash;12</span><h2>Studio QC, Tracker Confirm &amp; Series Compilation</h2></div>
+      <span class="phase-meta">After Publish Colab &bull; Gate 12 &bull; Step 10 after Ep 3</span>
+    </div>
+    <div class="phase-body">
+      <div class="prompt-box" id="box_g12">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">GATES 11&ndash;12</span> Confirm Tracker After Publish Colab &amp; Optional Step 10</div>
+          <span class="prompt-where">After Publish Colab + Studio QC</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..."></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date"></div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_g12"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g12', this)">&#128203; Copy log_cli.py Publish Command</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
@@ -893,7 +904,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableMain() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/blender_lab/characters/ (wonder_trenchcoat: walk, point_smirk, react_surprise). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/main_series/<FOLDER>/blender_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
+  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 4, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse ready sheets in base/blender_lab/characters/ (wonder_trenchcoat: walk, point_smirk, react_surprise). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/main_series/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills). Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1355,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=4" defer></script>
+<script src="./hub_shell.js?v=5" defer></script>
 
 </body>
 </html>

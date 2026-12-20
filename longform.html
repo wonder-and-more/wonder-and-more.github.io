@@ -266,8 +266,8 @@
       <a class="nav-pill" href="#phase3">3. beats_plan &amp; 16:9 Visuals</a>
       <a class="nav-pill" href="#phase4">4. episode_16x9 &amp; Colab</a>
       <a class="nav-pill" href="#phase5">5. Thumb &amp; SEO</a>
-      <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
       <a class="nav-pill" href="#publish-workflow">Publish</a>
+      <a class="nav-pill" href="#phase6">6. Confirm Registry</a>
     </nav>
   </div>
 </header>
@@ -311,6 +311,15 @@
       <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="hub-body">
+      <details class="chk-group" data-group="g0">
+        <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/longform_assembler/shared_audio/bgm/</code>.</span></label>
+        </div>
+      </details>
       <details class="chk-group" data-group="g1">
         <summary><span>Phase 1 &mdash; Topic Audit &amp; Duration-Matched Blueprint</span><span class="grp-count" id="cnt_g1">0/2</span></summary>
         <div class="chk-group-list">
@@ -332,46 +341,37 @@
         <summary><span>Phase 3 &mdash; Beat-First <code>beats_plan.json</code>, Cast-Continuity Flow Stills &amp; Hero Clips</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text" id="chk_p3_1_txt">Mapped one still per narration scene change (dwell comfort ~6.5&ndash;8.5s), <strong>overwrote</strong> scaffold stub <code>beats_plan.json</code> on Drive (<code>cast_continuity_v1</code>; non-empty <code>beats</code>; never <code>[]</code>) + generated clean <strong>16:9</strong> 2D stills (keyframes first, then fills).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text" id="chk_p3_2_txt">Hero Img2Vid stays OFF unless explicitly requested.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Uploaded all 16:9 stills/clips into <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text" id="chk_p3_2_txt">Generated 16:9 stills in story order. Hero Img2Vid stays OFF unless explicitly requested.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Saved sprite sheets for stickman beats that benefit from Method 2, ready for intake.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g4">
         <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; LongForm Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed Gemini <strong>overwrote</strong> <code>episode_16x9.json</code> on Drive from a non-empty <code>beats_plan.json</code> (with <code>narration</code> anchors; non-empty shots; do not only print JSON in chat).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) to verify 0 missing files &amp; narration anchors before rendering.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and Stickman Colab when Method 2 beats exist, landing approved files in <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> so Gemini <strong>overwrote</strong> <code>episode_16x9.json</code>, then ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) with 0 missing files before render.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> &rarr; exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified -16 LUFS audio balance, clean corners, and smooth 0.4&ndash;0.6s Fade to Black.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g5">
-        <summary><span>Phase 5 &mdash; 16:9 CTR Thumbnail, SEO &amp; Funnel Save</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
+        <summary><span>Phase 5 &mdash; 16:9 CTR Thumbnail, SEO, Funnel Save &amp; Package</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR 16:9 Thumbnail (1280&times;720, bottom-right clear, Wonder Fig 1A+1B Facial Hair Lock, Costume Override &amp; Prop Lock).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Generated &amp; saved Funnel suggestions to <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code> &amp; uploaded to YouTube Studio (Education/None, Made for Kids = No).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B / 5C:</strong> Saved Funnel suggestions to <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code> and finalized <code>outputs/publish_package.json</code> schema 1.0.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g6">
-        <summary><span>Phase 6 &mdash; Registry Logging &amp; Maintenance</span><span class="grp-count" id="cnt_g6">0/2</span></summary>
+        <summary><span>Publish, then Phase 6 &mdash; Confirm Registry</span><span class="grp-count" id="cnt_g6">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p6_1" data-grp="g6"><span class="check-text">Ran <strong>YouTube Publish Colab</strong> (private upload auto Mark Published + <code>events.jsonl</code> + local exports).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_1" data-grp="g6"><span class="check-text">Ran <strong>YouTube Publish Colab</strong> (private upload auto Mark Published + <code>events.jsonl</code> + local exports), then finished Studio QC.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p6_2" data-grp="g6"><span class="check-text">Optional: ran <code>log_cli.py sync-doc</code> to refresh the read-only Live Episode Tracker Doc; review Gate 12 in <code>base/logs/dashboard.html</code>.</span></label>
         </div>
       </details>
 
-      <details class="chk-group" data-group="g0">
-        <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>fredoka_bold.ttf</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/longform_assembler/shared_audio/bgm/</code>.</span></label>
-        </div>
-      </details>
     </div>
   </details>
 
@@ -615,11 +615,36 @@
     </div>
   </section>
 
+  <section class="phase-card" id="publish-workflow">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PUBLISH</span><h2>Publish package, private upload, and Mark Published</h2></div>
+      <span class="phase-meta">outputs/publish_package.json &bull; schema 1.0</span>
+    </div>
+    <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong id="publishColabTitle">YouTube Publish Colab</strong>
+          Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
+        </div>
+        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+      </div>
+      <ol>
+        <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
+        <li>Confirm Phase 5 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
+      </ol>
+      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Unknown names fall back to the alternating zoom.</p>
+      <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
+    </div>
+  </section>
+
   <section class="phase-card" id="phase6">
-    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Registry, Event Log &amp; Live Doc Sync</h2></div><span class="phase-meta">log_cli.py + events.jsonl + dashboard.html</span></div>
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Confirm Registry After Publish Colab</h2></div><span class="phase-meta">After private upload &bull; optional sync-doc</span></div>
     <div class="phase-body">
       <div class="prompt-box" id="box_p6">
-        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Long-Form Video via log_cli.py</div><span class="prompt-where">Local terminal / Antigravity</span></div>
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Confirm Published Long-Form, or fallback-log if the URL is missing</div><span class="prompt-where">After Publish Colab</span></div>
         <div class="inputs-panel">
           <div class="inputs-row">
             <div class="field-group"><label for="p6_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p6_lf_id" data-sync="lf_id" placeholder="LF03"></div>
@@ -636,30 +661,6 @@
     </div>
   </section>
 
-  <section class="phase-card" id="publish-workflow">
-    <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PUBLISH</span><h2>Publish package, private upload, and Mark Published</h2></div>
-      <span class="phase-meta">outputs/publish_package.json &bull; schema 1.0</span>
-    </div>
-    <div class="phase-body">
-      <div class="colab-banner">
-        <div class="colab-banner-text">
-          <strong id="publishColabTitle">YouTube Publish Colab</strong>
-          Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
-        </div>
-        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
-      </div>
-      <ol>
-        <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
-        <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
-
-        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
-      </ol>
-      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Unknown names fall back to the alternating zoom.</p>
-      <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
-    </div>
-  </section>
 </main>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
@@ -961,7 +962,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableLf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n5. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a 16:9 beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/blender_lab/characters/ (wonder_trenchcoat: walk, point_smirk, react_surprise) or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/long_form/<FOLDER>/blender_scenes/<SH##>.json (format: "16x9", 24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.78, show_hud: false) and the matching episode_16x9.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
+  return '\n5. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a 16:9 beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 4, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse ready sheets in base/blender_lab/characters/ (wonder_trenchcoat: walk, point_smirk, react_surprise) or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/long_form/<FOLDER>/blender_scenes/<SH##>.json (format: "16x9", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.78, show_hud: false) and the matching episode_16x9.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills). Render clips in base/colab_blender.ipynb before assemble_longform.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1509,7 +1510,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=4" defer></script>
+<script src="./hub_shell.js?v=5" defer></script>
 
 </body>
 </html>

@@ -289,9 +289,9 @@
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase3">3. beats_plan &amp; Visuals</a>
       <a class="nav-pill" href="#phase4">4. episode.json &amp; Colab</a>
-      <a class="nav-pill" href="#phase5">5. Thumb &amp; Publish</a>
-      <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
+      <a class="nav-pill" href="#phase5">5. Thumb &amp; Package</a>
       <a class="nav-pill" href="#publish-workflow">Publish</a>
+      <a class="nav-pill" href="#phase6">6. Confirm Registry</a>
     </nav>
   </div>
 </header>
@@ -317,56 +317,6 @@
       <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="hub-body">
-      <details class="chk-group" data-group="g1">
-        <summary><span>Phase 1 &mdash; Topic Discovery &amp; Audit</span><span class="grp-count" id="cnt_g1">0/1</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_done" data-grp="g1"><span class="check-text">Picked 1 <strong>APPROVE</strong> topic (Level A/B, instant 0:00&ndash;0:03 hook, zero repeat via <code>log_cli.py check-overlap</code>) &amp; pasted into Session Bar.</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g2">
-        <summary><span>Phase 2 &mdash; Hook-First Script, Scaffolded Folder &amp; Riko Voice</span><span class="grp-count" id="cnt_g2">0/2</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated verified script (~25&ndash;45s QF or 2:00&ndash;2:50 Main 9:16) &amp; scaffolded <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/{assets,outputs}/</code> + <code>meta.json</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Wrote locked <code>script.txt</code>, ran <code>base/colab_riko_tts.ipynb</code>, listened, and Approved <code>{ID}_Narration_vN_APPROVED.wav</code> with matching <code>meta.json</code> duration.</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g3">
-        <summary><span>Phase 3 &mdash; Beat-First <code>beats_plan.json</code>, Flow Stills &amp; Hero Clips</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Mapped one still per narration scene change, <strong>overwrote</strong> scaffold stub <code>beats_plan.json</code> on Drive (non-empty <code>beats</code> with validator fields; never <code>[]</code>) + text-free 9:16 2D stills (Shorts safe zones), &amp; uploaded to Drive <code>assets/</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Animated selected Hero Clips via <strong>Video &rarr; Frames</strong> (or 0 Hero Clips pure 2D stills default).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>&#9889; Visual Hook Check (0:00&ndash;0:03):</strong> Hero #1 (or SH01 brisk zoom) has <strong>immediate movement on Frame 1</strong>.</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g4">
-        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> was <strong>overwritten</strong> on Drive (non-empty <code>shots</code>, compiled from a non-empty <code>beats_plan.json</code>) inside <code>episodes/&lt;quick_facts|main_series&gt;/&lt;EPISODE_FOLDER&gt;/</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Confirmed all visual filenames in <code>assets/</code> match <code>episode.json</code> (auto-matched even with Flow hash suffix).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_5" data-grp="g4"><span class="check-text">Saved <code>*_FINAL.mp4</code> from Drive (<code>outputs/</code>) to device &amp; verified <code>production_registry.json</code> upsert.</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g5">
-        <summary><span>Phase 5 &mdash; CTR Thumbnail &amp; YouTube Upload</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated paradox-first 9:16 CTR thumbnail (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Uploaded to YouTube Studio (Education / None, Made for Kids = No, Related Video &amp; Pinned Comment).</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g6">
-        <summary><span>Phase 6 &mdash; Registry, Event Log &amp; Live Doc Sync</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Confirmed live YouTube URL is logged in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <code>base/logs/events.jsonl</code> (optional: <code>log_cli.py sync-doc</code>).</span></label>
-        </div>
-      </details>
-
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/5</span></summary>
         <div class="chk-group-list">
@@ -377,6 +327,56 @@
           <label class="check-item"><input type="checkbox" data-check="p0_5" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Riko TTS Colab</strong> (<code>colab_riko_tts.ipynb</code>) and confirmed <code>secrets/gemini_api_key.txt</code> exists without reading it.</span></label>
         </div>
       </details>
+      <details class="chk-group" data-group="g1">
+        <summary><span>Phase 1 &mdash; Topic Discovery &amp; Audit</span><span class="grp-count" id="cnt_g1">0/1</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p1_done" data-grp="g1"><span class="check-text">Picked 1 <strong>APPROVE</strong> topic (Level A/B, instant 0:00&ndash;0:03 hook, zero repeat via <code>log_cli.py check-overlap</code>) &amp; pasted into Session Bar.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g2">
+        <summary><span>Phase 2 &mdash; Hook-First Script, Scaffolded Folder &amp; Riko Voice</span><span class="grp-count" id="cnt_g2">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated verified script (~35&ndash;55s QF or 2:00&ndash;2:50 Main 9:16) &amp; scaffolded <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/{assets,outputs}/</code> + <code>meta.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Wrote locked <code>script.txt</code>, ran <code>base/colab_riko_tts.ipynb</code>, listened, and Approved <code>{ID}_Narration_vN_APPROVED.wav</code> with matching <code>meta.json</code> duration.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g3">
+        <summary><span>Phase 3 &mdash; Beat-First <code>beats_plan.json</code>, Flow Stills &amp; Stickman Sprites</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Mapped one still per narration scene change, <strong>overwrote</strong> scaffold stub <code>beats_plan.json</code> on Drive (non-empty <code>beats</code> with validator fields; never <code>[]</code>) + text-free 9:16 2D stills (Shorts safe zones), &amp; uploaded to Drive <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Generated Flow stills in story order, then sprite sheets only for stickman beats that benefit from Method 2 (default ON). Pure 2D stills stay the fallback.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>&#9889; Visual Hook Check (0:00&ndash;0:03):</strong> Hero #1 (or SH01 brisk zoom) has <strong>immediate movement on Frame 1</strong>.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g4">
+        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and, for Method 2 beats, rendered stickman clips in <strong>Stickman Colab</strong> into <code>assets/</code> before compiling the manifest.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> was <strong>overwritten</strong> on Drive (non-empty <code>shots</code>, compiled from a non-empty <code>beats_plan.json</code>) and visual filenames in <code>assets/</code> match.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_5" data-grp="g4"><span class="check-text">Saved <code>*_FINAL.mp4</code> from Drive (<code>outputs/</code>) to device &amp; verified <code>production_registry.json</code> upsert.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g5">
+        <summary><span>Phase 5 &mdash; CTR Thumbnail, SEO &amp; Publish Package</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated paradox-first 9:16 CTR thumbnail (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B / 5C:</strong> Wrote the publishing package, then finalized <code>outputs/publish_package.json</code> schema 1.0.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g6">
+        <summary><span>Publish, then Phase 6 &mdash; Confirm Registry</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Ran <strong>Publish Colab</strong> private upload (auto Mark Published), finished Studio QC (Related Video + pinned comment), then confirmed the live URL in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <code>base/logs/events.jsonl</code> (optional: <code>log_cli.py sync-doc</code>).</span></label>
+        </div>
+      </details>
+
     </div>
   </details>
 
@@ -434,7 +434,7 @@
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 2</span><h2>Hook-First Script, Scaffold Drive Folder &amp; Riko Voice</h2></div>
       <p class="hook-check-line" style="margin:10px 16px 0">FOLDER WRITE LOCK: Prompt 2A must create <code>episodes/&lt;qf|main_series&gt;/&lt;FOLDER&gt;/</code> via <code>base/scripts/scaffold_episode.py</code> and write <code>script.txt</code> on Drive. Chat-only scripts/JSON are incomplete.</p>
-      <span class="phase-meta">~25&ndash;45s QF (or 2:00&ndash;2:50 Main 9:16) &bull; Single-Pass Riko</span>
+      <span class="phase-meta">~35&ndash;55s QF (or 2:00&ndash;2:50 Main 9:16) &bull; Single-Pass Riko</span>
     </div>
     <div class="phase-body">
       <details class="mini-ref">
@@ -603,10 +603,10 @@
       <div class="steps-card">
         <h4>Step-by-Step: Two-Stage JSON &amp; Colab AutoAssembler Render</h4>
         <ol class="steps-list">
-          <li><strong>Stage A (<code>beats_plan.json</code> + Flow):</strong> Run <strong>Prompt 3A</strong> after the approved WAV and <code>meta.json</code> duration are on Drive so your AI <strong>overwrites</strong> the scaffold stub <code>beats_plan.json</code> (non-empty <code>beats</code> with validator fields) and generates Flow still + stickman sprite prompts.</li>
-          <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> Upload both Flow ZIPs in <code>base/colab_asset_intake.ipynb</code> (auto-validates &amp; routes to <code>assets/</code> and <code>base/blender_lab/characters/&lt;role&gt;/</code>), then render any animated stickman shots in <code>base/colab_blender.ipynb</code>.</li>
+          <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> After Phase 3 Flow stills and sprite sheets, upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (auto-validates &amp; routes to <code>assets/</code> and <code>base/blender_lab/characters/&lt;role&gt;/</code>), then render any animated stickman shots in <code>base/colab_blender.ipynb</code>.</li>
           <li><strong>Stage B (<code>episode.json</code>):</strong> Run <strong>Prompt 4A</strong> to <strong>overwrite</strong> scaffold stub <code>episode.json</code> on Drive from a non-empty <code>beats_plan.json</code> + approved assets (non-empty <code>shots</code>; do not only print JSON in chat).</li>
           <li><strong>Launch Shorts Colab:</strong> Only after Prompt 4A leaves a non-empty <code>shots</code> list — open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_9x16_FINAL.mp4</code>.</li>
+          <li><strong>Micro-check, then thumbnail:</strong> Confirm the render, then continue to Phase 5 for the CTR thumbnail and publish package.</li>
         </ol>
       </div>
 
@@ -770,16 +770,41 @@
     </div>
   </section>
 
+  <section class="phase-card" id="publish-workflow">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PUBLISH</span><h2>Publish package, private upload, and Mark Published</h2></div>
+      <span class="phase-meta">outputs/publish_package.json &bull; schema 1.0</span>
+    </div>
+    <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong id="publishColabTitle">YouTube Publish Colab</strong>
+          Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
+        </div>
+        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+      </div>
+      <ol>
+        <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</li>
+        <li>Confirm Phase 5 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
+        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports (<code>trackers.csv</code>, <code>dashboard.html</code>, <code>live_tracker_doc.md</code>). Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
+
+        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
+      </ol>
+      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
+      <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
+    </div>
+  </section>
+
   <section class="phase-card" id="phase6">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Registry &amp; Anti-Repeat Tracker Sync</h2></div>
-      <span class="phase-meta">~1 min &bull; log_cli.py + events.jsonl + Live Tracker Doc</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Confirm Registry After Publish Colab</h2></div>
+      <span class="phase-meta">After private upload &bull; optional sync-doc &bull; Gate 12 later</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box" id="box_p6">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Published Short via log_cli.py (Events + Exports + Live Doc)</div>
-          <span class="prompt-where">Local terminal / Antigravity</span>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Confirm Published Short, or fallback-log if the URL is missing</div>
+          <span class="prompt-where">After Publish Colab &bull; local terminal if needed</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
@@ -813,30 +838,6 @@
     </div>
   </section>
 
-  <section class="phase-card" id="publish-workflow">
-    <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PUBLISH</span><h2>Publish package, private upload, and Mark Published</h2></div>
-      <span class="phase-meta">outputs/publish_package.json &bull; schema 1.0</span>
-    </div>
-    <div class="phase-body">
-      <div class="colab-banner">
-        <div class="colab-banner-text">
-          <strong id="publishColabTitle">YouTube Publish Colab</strong>
-          Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
-        </div>
-        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
-      </div>
-      <ol>
-        <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</li>
-        <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
-        <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports (<code>trackers.csv</code>, <code>dashboard.html</code>, <code>live_tracker_doc.md</code>). Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
-
-        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
-      </ol>
-      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
-      <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
-    </div>
-  </section>
 </main>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
@@ -1028,7 +1029,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableQf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion (Lab Shorts lock: NO wonder_trenchcoat in SH01 or story beats — supporting roles only: engineer, scientist, detective, king, medieval_peasant, explorer, astronaut, or a new role), mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/<catDir>/<FOLDER>/blender_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
+  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion (Lab Shorts lock: NO wonder_trenchcoat in SH01 or story beats — supporting roles only: engineer, scientist, detective, king, medieval_peasant, explorer, astronaut, or a new role), mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 4, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/<catDir>/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills). Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1609,7 +1610,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=4" defer></script>
+<script src="./hub_shell.js?v=5" defer></script>
 
 </body>
 </html>

@@ -246,8 +246,9 @@
       <a class="nav-pill" href="#phase1">1. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase2">2. beats_plan &amp; 9:16 Visuals</a>
       <a class="nav-pill" href="#phase3">3. Colab Render</a>
-      <a class="nav-pill" href="#phase4">4. Thumbnails, SEO &amp; Log</a>
+      <a class="nav-pill" href="#phase4">4. Thumb, SEO &amp; Package</a>
       <a class="nav-pill" href="#publish-workflow">Publish</a>
+      <a class="nav-pill" href="#phase5">5. Confirm Registry</a>
     </nav>
   </div>
 </header>
@@ -268,35 +269,6 @@
       <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="hub-body">
-      <details class="chk-group" data-group="g1">
-        <summary><span>Phase 1 &mdash; Scripts, funnels.json &amp; Riko TTS Audio</span><span class="grp-count" id="cnt_g1">0/3</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) &amp; <strong>wrote</strong> <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code> on Drive (do not only print JSON in chat).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Wrote locked <code>script.txt</code> in each funnel folder, ran <code>base/colab_riko_tts.ipynb</code>, listened, and Approved <code>{ID}_Narration_vN_APPROVED.wav</code> with matching <code>meta.json</code> duration.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Verified approved WAVs under <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) &amp; <strong>overwrote</strong> each funnel <code>beats_plan.json</code> (non-empty <code>beats</code> with validator fields; never <code>[]</code>) with one still per narration scene change.</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g2">
-        <summary><span>Phase 2 &amp; 3 &mdash; Beat-First 9:16 Visuals &amp; Shared Auto-Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated beat-driven <code>9:16</code> vertical stills in Google Flow (one still per narration scene change, dwell comfort ~3.5&ndash;4.5s, <code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/</code> folder.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Shorts-Funnel Colab Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> directly).</span></label>
-        </div>
-      </details>
-
-      <details class="chk-group" data-group="g3">
-        <summary><span>Phase 4 &mdash; 9:16 Thumbnails, YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/5</span></summary>
-        <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code> + Facial Hair Lock, Costume Override &amp; Prop Lock; plus Figure 2 pack if stickmen appear) and saved to <code>outputs/</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>outputs/</code> to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs via <code>log_cli.py</code> (<code>production_registry.json</code>, <code>meta.json</code>, <code>events.jsonl</code> + optional <code>sync-doc</code>).</span></label>
-        </div>
-      </details>
-
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/3</span></summary>
         <div class="chk-group-list">
@@ -305,6 +277,35 @@
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Riko TTS Colab</strong> (<code>colab_riko_tts.ipynb</code>) and confirmed <code>secrets/gemini_api_key.txt</code> exists without reading it.</span></label>
         </div>
       </details>
+      <details class="chk-group" data-group="g1">
+        <summary><span>Phase 1 &mdash; Scripts &amp; Riko TTS Audio</span><span class="grp-count" id="cnt_g1">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) and locked each funnel <code>script.txt</code> before Riko.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Wrote locked <code>script.txt</code> in each funnel folder, ran <code>base/colab_riko_tts.ipynb</code>, listened, and Approved <code>{ID}_Narration_vN_APPROVED.wav</code> with matching <code>meta.json</code> duration.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Verified approved WAVs and matching <code>meta.json</code> duration under <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>).</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g2">
+        <summary><span>Phase 2 &amp; 3 &mdash; beats_plan, Intake, Stickman &amp; Funnel Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text"><strong>Overwrote</strong> each funnel <code>beats_plan.json</code> and <code>funnels.json</code> (non-empty <code>beats</code>; never <code>[]</code>) and generated beat-driven <code>9:16</code> Flow stills (one still per narration scene change).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong>, rendered Method 2 stickman clips when needed, and landed approved files in each funnel <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Shorts-Funnel Colab Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> directly).</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g3">
+        <summary><span>Phase 4, Publish &amp; Phase 5 &mdash; Thumbnail, Package, Publish Colab, Registry</span><span class="grp-count" id="cnt_g3">0/5</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> and saved them to <code>outputs/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Ran <strong>Prompt 3A</strong> for titles, descriptions, and pinned comments, then <strong>Prompt 3C</strong> to write each <code>outputs/publish_package.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Ran <strong>Publish Colab</strong> private upload for both funnel Shorts (auto Mark Published).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>Studio QC:</strong> Attached the parent <strong>Long-Form</strong> in each Short's <strong>Related Video</strong> slot and pinned the documentary comment.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Confirmed live URLs in <code>production_registry.json</code>, <code>meta.json</code>, and <code>events.jsonl</code> (optional <code>sync-doc</code>).</span></label>
+        </div>
+      </details>
+
     </div>
   </details>
 
@@ -453,8 +454,8 @@
 
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Thumbnails, YouTube Studio SEO &amp; log_cli.py Publish Log</h2></div>
-      <span class="phase-meta">9:16 CTR Cover &bull; Education / None</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Thumbnails, SEO &amp; Publish Package</h2></div>
+      <span class="phase-meta">Prompt 3B thumbnail &bull; Prompt 3A SEO &bull; Prompt 3C package</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p3b">
@@ -527,22 +528,6 @@
         </div>
       </div>
 
-      <div class="prompt-box" id="box_p4">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Log Published Funnel Shorts to Registry &amp; Tracker</div>
-          <span class="prompt-where">Local terminal / Antigravity</span>
-        </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group"><label for="p4_sf1_url">Funnel #1 Live URL</label><input type="text" id="p4_sf1_url" data-field="p4_sf1_url" placeholder="https://youtube.com/shorts/..."></div>
-            <div class="field-group"><label for="p4_sf2_url">Funnel #2 Live URL</label><input type="text" id="p4_sf2_url" data-field="p4_sf2_url" placeholder="https://youtube.com/shorts/..."></div>
-          </div>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_p4"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p4', this)">&#128203; Copy Full Prompt 4</button></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -561,7 +546,7 @@
       </div>
       <ol>
         <li>Confirm the thumbnail is <strong>Full Branded</strong> only (Fig 1A + Fig 1B + Fig 3; + Fig 2 if stickmen).</li>
-        <li>Run the finalize prompt and write <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
+        <li>Confirm Phase 4 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
         <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
@@ -570,6 +555,33 @@
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
     </div>
   </section>
+
+  <section class="phase-card" id="phase5">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 5</span><h2>Confirm Registry After Publish Colab</h2></div>
+      <span class="phase-meta">After private upload &bull; Studio Related Video</span>
+    </div>
+    <div class="phase-body">
+      <div class="prompt-box" id="box_p4">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Confirm Published Funnel Shorts, or fallback-log if a URL is missing</div>
+          <span class="prompt-where">After Publish Colab</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group"><label for="p4_sf1_url">Funnel #1 Live URL</label><input type="text" id="p4_sf1_url" data-field="p4_sf1_url" placeholder="https://youtube.com/shorts/..."></div>
+            <div class="field-group"><label for="p4_sf2_url">Funnel #2 Live URL</label><input type="text" id="p4_sf2_url" data-field="p4_sf2_url" placeholder="https://youtube.com/shorts/..."></div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p4"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p4', this)">&#128203; Copy Full Prompt 4</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
 </main>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
@@ -689,7 +701,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableSf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames, bg: "cream"|"green", facing, motion, anim_fps in [2,3,4,6,8,12], output_mode: "mp4"|"webm", sheet_status: "ready"|"generate_in_flow"}). Reuse ready sheets in base/blender_lab/characters/ or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Output starter blender_scenes/<SH##>.json (24 fps, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false (keep watermark removal ON for normal Flow stills).';
+  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 4, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse ready sheets in base/blender_lab/characters/ or emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Output starter blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills). Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1041,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=4" defer></script>
+<script src="./hub_shell.js?v=5" defer></script>
 
 </body>
 </html>
