@@ -1117,8 +1117,8 @@
     "blender_lab.still_cinema": {
       "group": "blender_lab",
       "label": "still_cinema",
-      "short": "Still-cinema batch switch for approved stills.",
-      "detail": "When true, `blender_runner.py --batch` writes `assets/<SHOT>_cinema_DRAFT.mp4`. Switching `blender_lab.enabled` off still skips cinema and leaves OpenCV still motion in place."
+      "short": "Optional still-cinema switch. Off by default.",
+      "detail": "Off by default. When true, `blender_runner.py --batch` may also write optional cinema drafts after Method 2. Production assembly keeps approved stills, Telea watermark removal, Whisper, and ffmpeg/OpenCV motion. Do not wire cinema drafts."
     },
     "blender_lab.still_engine": {
       "group": "blender_lab",

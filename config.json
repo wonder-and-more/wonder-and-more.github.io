@@ -269,7 +269,7 @@
       "/Applications/Blender.app/Contents/MacOS/Blender",
       "blender"
     ],
-    "still_cinema": true,
+    "still_cinema": false,
     "still_engine": "numpy",
     "output_fps": 30,
     "crossfade_sec": 0.0,

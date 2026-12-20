@@ -349,7 +349,7 @@
       <details class="chk-group" data-group="g4">
         <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; LongForm Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and Blender Colab when Method 2 beats exist, then ran still cinema and wired kept drafts as <code>type: video</code>, landing approved files in <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>2-ZIP Asset Intake</strong> and Blender Colab when Method 2 beats exist, then kept approved stills on the assembler path, landing approved files in <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> so Gemini <strong>overwrote</strong> <code>episode_16x9.json</code>, then ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) with 0 missing files before render.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> &rarr; exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified -16 LUFS audio balance, clean corners, and smooth 0.4&ndash;0.6s Fade to Black.</span></label>
@@ -518,7 +518,7 @@
           1) Download your Google Flow <strong>16:9 Images ZIP</strong> + <strong>Stickman Sprites ZIP</strong> (custom actions: <a href="./index.html#stickman-studio" style="color:inherit;text-decoration:underline;">Stickman Studio</a>).
           2) Upload both ZIPs in <code>base/colab_asset_intake.ipynb</code> (routes stills &rarr; <code>assets/</code> &amp; sprites &rarr; <code>base/blender_lab/characters/&lt;role&gt;/</code>).
           3) Render any animated stickman shots in <strong>Blender Colab</strong> (<code>_APPROVED.mp4</code>/<code>.webm</code> into <code>assets/</code>).<br>
-          4) Still cinema, local: <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;FOLDER&gt;</code>. Chapter cards are skipped. Review drafts and wire kept clips as <code>type: video</code> before Prompt 4A. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.
+          4) Keep approved stills on the assembler path. Chapter cards stay stills. If Method 2 beats exist, run <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;FOLDER&gt;</code> and wire approved Blender clips before Prompt 4A. Do not wire cinema draft clips.
         </div>
         <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
         <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender Colab</a>
@@ -528,7 +528,7 @@
         <h4>Step-by-Step: Two-Stage JSON &amp; Long-Form Colab Render</h4>
         <ol class="steps-list">
           <li><strong>2-ZIP Intake &amp; Stickman Render:</strong> Upload your Google Flow Images ZIP + Sprites ZIP in <code>base/colab_asset_intake.ipynb</code>, then render any animated stickman clips in <code>base/colab_blender.ipynb</code> into <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>.</li>
-          <li><strong>Still cinema:</strong> Locally run <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;FOLDER&gt;</code>. Chapter cards are skipped. Review drafts and wire kept clips as <code>type: video</code> before Prompt 4A. Steps: <a href="./index.html#still-cinema">index.html#still-cinema</a>.</li>
+          <li><strong>Still assembly:</strong> Keep approved stills as <code>type: still</code> with watermark removal ON. Chapter cards stay stills. If Method 2 beats exist, run <code>python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/&lt;FOLDER&gt;</code> and wire approved Blender clips as <code>type: video</code>. Do not wire cinema draft clips.</li>
           <li><strong>Verify Assets &amp; Compile JSON:</strong> Verify <code>script.txt</code>, the approved WAV, and matching <code>meta.json</code> duration, confirm all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero/stickman <code>.mp4</code> clips) are inside <code>assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
           <li><strong>Preflight Audit (Cell 3):</strong> Only after Prompt 4A — open <strong>Long-Form Colab</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
           <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>.</li>
@@ -1218,7 +1218,7 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 3. Chapter Cards: ${dp.chapterCardRule}
 4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
 5. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Use exact filenames matching Phase 3 approved assets.
-6. STILL CINEMA: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/${folder.raw}, or base/colab_blender.ipynb with BATCH on. Chapter cards are skipped. Review assets/<SHOT>_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/<SHOT>_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, chapter cards, and rejected drafts as stills.`,
+6. Keep approved stills as type still with watermark removal ON and the beat motion. AutoAssembler Telea, Whisper, and OpenCV/ffmpeg motion stay on. Method 2 only: render blender_scenes and wire approved Blender MP4s as type video with watermark removal off. Do not wire cinema draft clips.`,
       html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE_16X9.JSON FOR LONG-FORM COLAB (Phase 4)
 
 Long-Form ID: ${lf.html}
@@ -1238,7 +1238,7 @@ ${DRIVE_ARTIFACT_RULE_HTML}
 3. Chapter Cards: ${escHtml(dp.chapterCardRule)}
 4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
 5. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion. Use exact filenames matching Phase 3 approved assets.
-6. STILL CINEMA: run python base/blender_lab/blender_runner.py --check, then python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/${folder.html}, or base/colab_blender.ipynb with BATCH on. Chapter cards are skipped. Review assets/&lt;SHOT&gt;_cinema_DRAFT.mp4. Wire each kept clip as "type": "video", "file": "assets/&lt;SHOT&gt;_cinema_DRAFT.mp4", "motion": "static", "remove_watermark": false, "crop_watermark": false. Leave proof, maps, missing cast, archival contain_blur, chapter cards, and rejected drafts as stills.`
+6. Keep approved stills as type still with watermark removal ON and the beat motion. AutoAssembler Telea, Whisper, and OpenCV/ffmpeg motion stay on. Method 2 only: render blender_scenes and wire approved Blender MP4s as type video with watermark removal off. Do not wire cinema draft clips.`
     };
   }
   if (id === 'p5a') {
