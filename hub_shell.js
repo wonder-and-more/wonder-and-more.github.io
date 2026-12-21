@@ -942,42 +942,98 @@
     });
   }
 
+  let loadedHubConfig = null;
+  let localCmdRefresh = null;
+
+  function hubCfg(path, fallback) {
+    let cur = loadedHubConfig;
+    String(path || '').split('.').forEach((part) => {
+      if (cur && typeof cur === 'object' && Object.prototype.hasOwnProperty.call(cur, part)) cur = cur[part];
+      else cur = undefined;
+    });
+    return (cur === undefined || cur === null || cur === '') ? fallback : cur;
+  }
+
+  function hubBaseDir() {
+    return String(hubCfg('paths.base_dir', 'base')).replace(/\/+$/, '') || 'base';
+  }
+
+  function hubEpisodesDir() {
+    return String(hubCfg('paths.episodes_dir', 'episodes')).replace(/\/+$/, '') || 'episodes';
+  }
+
+  function hubCategory(fmt) {
+    const fallback = { qf: 'quick_facts', main: 'main_series', lf: 'long_form' }[fmt] || fmt;
+    return String(hubCfg(`paths.episode_categories.${fmt}`, fallback));
+  }
+
+  function hubWhisperModel() {
+    return String(hubCfg('whisper.model_size', 'small.en'));
+  }
+
+  function hubDefaultRole() {
+    return String(hubCfg('blender_lab.default_role', 'wonder_trenchcoat'));
+  }
+
+  async function loadHubConfig() {
+    try {
+      const res = await fetch('./config.json', { cache: 'no-store' });
+      if (res.ok) loadedHubConfig = await res.json();
+    } catch (e) {
+      loadedHubConfig = null;
+    }
+    if (typeof localCmdRefresh === 'function') localCmdRefresh();
+    return loadedHubConfig;
+  }
+
   const LOCAL_CMD_META = {
     'quick-facts.html': {
-      dirPrefix: 'episodes/quick_facts/',
+      fmt: 'qf',
       idSync: 'qf_id',
       folderPlaceholder: '<FOLDER>',
       idPlaceholder: '<QF_ID>',
-      renderCmd: (epDir) =>
-        `python base/shorts_assembler/assemble_short.py --base_dir base/shorts_assembler --episode "${epDir}" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderCmd: (epDir) => {
+        const base = hubBaseDir();
+        const asm = String(hubCfg('paths.shorts_assembler_dir', 'shorts_assembler'));
+        return `python ${base}/${asm}/assemble_short.py --base_dir ${base}/${asm} --episode "${epDir}" --whisper_model ${hubWhisperModel()} --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`;
+      },
       renderTag: 'Shorts CLI',
     },
     'main-series.html': {
-      dirPrefix: 'episodes/main_series/',
+      fmt: 'main',
       idSync: 'ep_id',
       folderPlaceholder: '<FOLDER>',
       idPlaceholder: '<EP_ID>',
-      renderCmd: (epDir) =>
-        `python base/shorts_assembler/assemble_short.py --base_dir base/shorts_assembler --episode "${epDir}" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderCmd: (epDir) => {
+        const base = hubBaseDir();
+        const asm = String(hubCfg('paths.shorts_assembler_dir', 'shorts_assembler'));
+        return `python ${base}/${asm}/assemble_short.py --base_dir ${base}/${asm} --episode "${epDir}" --whisper_model ${hubWhisperModel()} --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`;
+      },
       renderTag: 'Shorts CLI',
     },
     'longform.html': {
-      dirPrefix: 'episodes/long_form/',
+      fmt: 'lf',
       idSync: 'lf_id',
       folderPlaceholder: '<LF_FOLDER>',
       idPlaceholder: '<LF_ID>',
-      renderCmd: (epDir) =>
-        `python base/longform_assembler/assemble_longform.py --base_dir base/longform_assembler --episode "${epDir}" --remove_wm --whisper --caption_supersample 2`,
+      renderCmd: (epDir) => {
+        const base = hubBaseDir();
+        const asm = String(hubCfg('paths.longform_assembler_dir', 'longform_assembler'));
+        return `python ${base}/${asm}/assemble_longform.py --base_dir ${base}/${asm} --episode "${epDir}" --whisper_model ${hubWhisperModel()} --remove_wm --whisper --caption_supersample 1`;
+      },
       renderTag: 'Long-Form CLI',
     },
     'shorts-funnel.html': {
-      dirPrefix: 'episodes/long_form/',
+      fmt: 'lf',
       idSync: 'lf_id',
       folderPlaceholder: '<LF_FOLDER>',
       idPlaceholder: '<LF_ID>',
       isFunnel: true,
-      renderCmd: (epDir) =>
-        `python base/shorts_assembler/assemble_short.py "${epDir}/episode.json" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderCmd: (epDir) => {
+        const base = hubBaseDir();
+        const asm = String(hubCfg('paths.shorts_assembler_dir', 'shorts_assembler'));
+        return `python ${base}/${asm}/assemble_short.py "${epDir}/episode.json" --whisper_model ${hubWhisperModel()} --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`;
+      },
       renderTag: 'Funnel CLI',
     },
   };
@@ -1026,14 +1082,17 @@
   function resolveLocalTokens(meta) {
     const rawId = readSyncedVal(meta.idSync) || meta.idPlaceholder;
     const rawFolder = readSyncedVal('folder');
+    const episodesDir = hubEpisodesDir();
+    const dirPrefix = `${episodesDir}/${hubCategory(meta.fmt)}/`;
+    const funnelSub = String(hubCfg('paths.funnel_subdir', 'funnel_shorts'));
     let epDir;
     if (meta.isFunnel) {
       const lfFolder = rawFolder || meta.folderPlaceholder;
-      const lfBase = lfFolder.startsWith('episodes/') ? lfFolder.replace(/\/+$/, '') : `${meta.dirPrefix}${lfFolder}`;
-      epDir = `${lfBase}/funnel_shorts/${rawId}_FN0X`;
+      const lfBase = lfFolder.startsWith(`${episodesDir}/`) ? lfFolder.replace(/\/+$/, '') : `${dirPrefix}${lfFolder}`;
+      epDir = `${lfBase}/${funnelSub}/${rawId}_FN0X`;
     } else {
       const folder = rawFolder || meta.folderPlaceholder;
-      epDir = folder.startsWith('episodes/') ? folder.replace(/\/+$/, '') : `${meta.dirPrefix}${folder}`;
+      epDir = folder.startsWith(`${episodesDir}/`) ? folder.replace(/\/+$/, '') : `${dirPrefix}${folder}`;
     }
     return {
       epDir,
@@ -1049,7 +1108,7 @@
       {
         btnId: 'rikoColabBtn',
         title: 'Run Riko TTS locally',
-        rows: () => [{ tag: 'Jupyter', cmd: 'jupyter lab base/colab_riko_tts.ipynb' }],
+        rows: () => [{ tag: 'Jupyter', cmd: `jupyter lab ${hubBaseDir()}/colab_riko_tts.ipynb` }],
       },
       {
         btnId: 'assetIntakeColabBtn',
@@ -1057,11 +1116,11 @@
         rows: (t) => [
           {
             tag: 'Intake CLI',
-            cmd: `python base/scripts/asset_intake.py --episode-dir "${t.epDir}" --episode-id "${t.epId}" --images-zip "<FLOW_ZIP>"`,
+            cmd: `python ${hubBaseDir()}/${hubCfg('paths.scripts_dir', 'scripts')}/asset_intake.py --episode-dir "${t.epDir}" --episode-id "${t.epId}" --images-zip "<FLOW_ZIP>" --default-role ${hubDefaultRole()}`,
           },
           {
             tag: 'Blender CLI',
-            cmd: `python base/blender_lab/blender_runner.py --batch --episode "${t.epDir}"`,
+            cmd: `python ${hubBaseDir()}/${hubCfg('paths.blender_lab_dir', 'blender_lab')}/blender_runner.py --batch --episode "${t.epDir}"`,
           },
         ],
       },
@@ -1073,7 +1132,7 @@
       {
         btnId: 'publishColabBtn',
         title: 'Run YouTube Publish locally',
-        rows: () => [{ tag: 'Jupyter', cmd: 'jupyter lab base/colab_youtube_publish.ipynb' }],
+        rows: () => [{ tag: 'Jupyter', cmd: `jupyter lab ${hubBaseDir()}/colab_youtube_publish.ipynb` }],
       },
     ];
 
@@ -1119,6 +1178,7 @@
 
     if (updaters.length) {
       const syncAll = () => updaters.forEach((fn) => fn());
+      localCmdRefresh = syncAll;
       document.querySelectorAll(`[data-sync="folder"], [data-sync="${meta.idSync}"]`).forEach((inp) => {
         inp.addEventListener('input', syncAll);
         inp.addEventListener('change', syncAll);
@@ -1154,6 +1214,7 @@
     enhanceLocalCommands(file);
     ensurePageFooter(file);
     enhanceFieldHelp();
+    loadHubConfig();
 
     refreshVersions(colabMenu).then((v) => {
       if (file === 'index.html') enhanceIndexPage(v);
