@@ -897,7 +897,7 @@ Target Related Video URL: ${lfUrl.raw}
 
 For BOTH Funnel Shorts (${lf.raw}_FN01 and ${lf.raw}_FN02), provide:
 1. 5 standalone curiosity-gap Shorts titles (under 60 chars, no "Part 1" clutter) + #1 Pick.
-2. 2-3 line Shorts description pointing to the full documentary (${lfUrl.raw}). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india; titles stay hashtag-free). Separately list Studio Tags (3-Tier formula).
+2. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description pointing to the full documentary (${lfUrl.raw}): sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. #wonderandmore may appear only in Slot 5. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules.
 3. 1 Specific Pinned Comment Question per Short rooted in the mechanism/trade-off (NO generic "What do you think?"). Pin only — NO spoken Share/Save/Subscribe bait; funnel viewers via Related Video + playlist, not spoken CTAs.
 4. Confirm Studio settings: Category = Education (sub-fields None) | Made for Kids = No | Related Video = ${lf.raw}.`,
       html: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 &amp; FN02)
@@ -907,7 +907,7 @@ Target Related Video URL: ${lfUrl.html}
 
 For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
 1. 5 standalone curiosity-gap Shorts titles (under 60 chars, no "Part 1" clutter) + #1 Pick.
-2. 2-3 line Shorts description pointing to the full documentary (${lfUrl.html}). Description hashtags only: #WonderAndMore + at most 0–3 topic hashtags (NO #india; titles stay hashtag-free). Separately list Studio Tags (3-Tier formula).
+2. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description pointing to the full documentary (${lfUrl.html}): sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. #wonderandmore may appear only in Slot 5. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules.
 3. 1 Specific Pinned Comment Question per Short rooted in the mechanism/trade-off (NO generic "What do you think?"). Pin only — NO spoken Share/Save/Subscribe bait; funnel viewers via Related Video + playlist, not spoken CTAs.
 4. Confirm Studio settings: Category = Education (sub-fields None) | Made for Kids = No | Related Video = ${lf.html}.`
     };
@@ -921,7 +921,7 @@ Drive root: episodes/long_form/${folder.raw}/funnel_shorts/
 Read first: base/config.json and base/versions.json.
 For each existing folder ${lf.raw}_FN01 and ${lf.raw}_FN02:
 Read that funnel folder's meta.json and default "title" to the early-locked meta.json title (Prompt 3A alternates only after explicit creator re-approval).
-Use Prompt 3A description, tags, pinned comment, Related Video = parent Long-Form.
+Use Prompt 3A description, researched supporting-keyword Studio tags, pinned comment, Related Video = parent Long-Form, and the Prompt 3A research note. Confirm each saved description follows Policy v2 and config.json youtube_publish.hashtag_rules.
 
 Write <folder>/outputs/publish_package.json schema 1.0 with format "funnel".
 Set "playlist" to the same pillar playlist as parent Long-Form episodes/long_form/${folder.raw}/meta.json → config.youtube_publish.playlists.pillars (history / curiosity / stories: History & Hidden Stories | Wonder & More / Curiosity, Facts & Mysteries | Wonder & More / Interesting Short Stories | Wonder & More).
@@ -935,7 +935,7 @@ Source Long-Form ID: ${lf.html}
 Drive root: episodes/long_form/${folder.html}/funnel_shorts/
 Read first: base/config.json and base/versions.json.
 For each funnel folder ${lf.html}_FN01 and ${lf.html}_FN02: default title from that folder's meta.json; Prompt 3A alternates only with explicit re-approval.
-Use Prompt 3A description, tags, pinned comment; Related Video = parent Long-Form.
+Use Prompt 3A description, researched supporting-keyword Studio tags, pinned comment; Related Video = parent Long-Form, and the Prompt 3A research note. Confirm each saved description follows Policy v2 and config.json youtube_publish.hashtag_rules.
 
 Write &lt;folder&gt;/outputs/publish_package.json schema 1.0 with format "funnel".
 Set playlist from parent LF pillar via config.youtube_publish.playlists.pillars (same as Long-Form Prompt 5C).

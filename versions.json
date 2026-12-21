@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
-  "updated_at": "2026-12-20",
-    "sop_version": "5.24",
-  "cheat_sheet_version": "9.19",
-  "master_guide_version": "5.10",
+  "updated_at": "2026-12-21",
+    "sop_version": "5.25",
+  "cheat_sheet_version": "9.20",
+  "master_guide_version": "5.11",
   "naming_canon": "1.9",
   "skills": {
-    "production_assistant_skill": "5.24",
-    "topic_intelligence_audit_skill": "5.5"
+    "production_assistant_skill": "5.25",
+    "topic_intelligence_audit_skill": "5.6"
   },
   "shot_sizing_standard": {
     "mode": "narration_scene_change",
@@ -49,11 +49,11 @@
     "riko_tts.py": "1.1",
     "parse_funnel_suggestions.py": "1.1",
     "export_portable_backup.py": "1.1",
-    "youtube_publish.py": "1.7",
+    "youtube_publish.py": "1.8",
     "check_tool_path_convention.py": "1.0",
     "fetch_archival_media.py": "1.0",
     "export_trackers_from_registry.py": "1.1",
-    "log_cli.py": "1.0",
+    "log_cli.py": "1.1",
     "verify_registry_vs_disk.py": "1.0",
     "export_skills_bundle.py": "1.0",
     "export_episode_assets_backup.py": "1.0",
@@ -85,7 +85,7 @@
       "url": "https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414"
     },
     "youtube_publish": {
-      "version": "1.6",
+      "version": "1.7",
       "notebook": "colab_youtube_publish.ipynb",
       "url": "https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414"
     },
@@ -121,13 +121,13 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.33",
+    "index.html": "1.34",
     "schedule.html": "1.7",
     "topics.html": "1.2",
-    "main-series.html": "1.31",
-    "quick-facts.html": "6.36",
-    "longform.html": "1.40",
-    "shorts-funnel.html": "1.33",
+    "main-series.html": "1.32",
+    "quick-facts.html": "6.37",
+    "longform.html": "1.41",
+    "shorts-funnel.html": "1.34",
     "discover.html": "1.1",
     "config.html": "1.1"
   },
@@ -148,12 +148,12 @@
   "colab_qf": "3.13",
   "colab_lf": "1.15",
   "colab_funnel": "1.10",
-  "colab_publish": "1.6",
-  "hub_qf": "6.36",
-  "hub_lf": "1.40",
-  "hub_funnel": "1.33",
-  "sop": "5.24",
-  "cheat_sheet": "9.19",
-  "updated": "2026-12-20",
-  "hub_main": "1.31"
+  "colab_publish": "1.7",
+  "hub_qf": "6.37",
+  "hub_lf": "1.41",
+  "hub_funnel": "1.34",
+  "sop": "5.25",
+  "cheat_sheet": "9.20",
+  "updated": "2026-12-21",
+  "hub_main": "1.32"
 }

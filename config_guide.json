@@ -220,6 +220,72 @@
       "short": "Baseline tags merged into every publish package.",
       "detail": "Starts with `Wonder and More` (spoken form). Episode prompts may add topic tags. Do not stuff `#WonderAndMore` as a default tag."
     },
+    "youtube_publish.hashtag_rules.min_count": {
+      "group": "youtube_publish",
+      "label": "min_count",
+      "short": "Minimum description hashtags on a publish package.",
+      "detail": "Keep `3`. Publish preflight rejects packages with fewer description hashtags."
+    },
+    "youtube_publish.hashtag_rules.default_count": {
+      "group": "youtube_publish",
+      "label": "default_count",
+      "short": "Default description hashtag count for packaging prompts.",
+      "detail": "Keep `4`. Slot 5 stays optional."
+    },
+    "youtube_publish.hashtag_rules.max_count": {
+      "group": "youtube_publish",
+      "label": "max_count",
+      "short": "Hard cap for description hashtags.",
+      "detail": "Keep `5`. Extra hashtags fail publish preflight."
+    },
+    "youtube_publish.hashtag_rules.allow_in_title": {
+      "group": "youtube_publish",
+      "label": "allow_in_title",
+      "short": "Whether titles may contain hashtags.",
+      "detail": "Keep `false`. Titles stay hashtag-free."
+    },
+    "youtube_publish.hashtag_rules.require_lowercase": {
+      "group": "youtube_publish",
+      "label": "require_lowercase",
+      "short": "Whether description hashtags must be lowercase ASCII.",
+      "detail": "Keep `true`. Use `#operationbernhard`, not `#OperationBernhard`."
+    },
+    "youtube_publish.hashtag_rules.allow_brand_tag_in_qf": {
+      "group": "youtube_publish",
+      "label": "allow_brand_tag_in_qf",
+      "short": "Whether Tight Shorts may use the brand hashtag.",
+      "detail": "Keep `false`. QF packages cannot include `#wonderandmore`."
+    },
+    "youtube_publish.hashtag_rules.brand_tag": {
+      "group": "youtube_publish",
+      "label": "brand_tag",
+      "short": "Brand hashtag checked by publish preflight.",
+      "detail": "Keep `#wonderandmore`. Other formats may use it only in Slot 5."
+    },
+    "youtube_publish.hashtag_rules.brand_tag_max_slot": {
+      "group": "youtube_publish",
+      "label": "brand_tag_max_slot",
+      "short": "Last allowed slot for the brand hashtag.",
+      "detail": "Keep `5`. `#wonderandmore` cannot occupy visible Slots 1–3."
+    },
+    "youtube_publish.hashtag_rules.hidden_tags_min": {
+      "group": "youtube_publish",
+      "label": "hidden_tags_min",
+      "short": "Minimum researched hidden Studio tags.",
+      "detail": "Keep `6`. These are comma-separated supporting keywords, not `#` hashtags."
+    },
+    "youtube_publish.hashtag_rules.hidden_tags_max": {
+      "group": "youtube_publish",
+      "label": "hidden_tags_max",
+      "short": "Maximum researched hidden Studio tags.",
+      "detail": "Keep `10`, and stay well under YouTube's 500-character tag limit."
+    },
+    "youtube_publish.hashtag_rules.deny_exact": {
+      "group": "youtube_publish",
+      "label": "deny_exact",
+      "short": "Exact description hashtags blocked by publish preflight.",
+      "detail": "Includes dead-weight tags (`#shorts`, `#viral`, `#fyp`, `#facts`) and geo-spam (`#india`, `#british`, `#usa`, `#uk`). Stored lowercase."
+    },
     "youtube_publish.playlists.qf": {
       "group": "youtube_publish",
       "label": "qf",

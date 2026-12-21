@@ -31,6 +31,38 @@
     "default_tags": [
       "Wonder and More"
     ],
+    "hashtag_rules": {
+      "min_count": 3,
+      "default_count": 4,
+      "max_count": 5,
+      "allow_in_title": false,
+      "require_lowercase": true,
+      "allow_brand_tag_in_qf": false,
+      "brand_tag": "#wonderandmore",
+      "brand_tag_max_slot": 5,
+      "hidden_tags_min": 6,
+      "hidden_tags_max": 10,
+      "deny_exact": [
+        "#shorts",
+        "#ytshorts",
+        "#youtubeshorts",
+        "#shortsfeed",
+        "#viral",
+        "#trending",
+        "#fyp",
+        "#foryou",
+        "#explore",
+        "#didyouknow",
+        "#mustwatch",
+        "#facts",
+        "#india",
+        "#indianhistory",
+        "#british",
+        "#usa",
+        "#uk",
+        "#desi"
+      ]
+    },
     "playlists": {
       "qf": "Interesting Facts | Wonder & More",
       "main": "",
