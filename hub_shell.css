@@ -858,6 +858,90 @@ footer,
   color: var(--wm-muted);
 }
 
+/* ── Copy-pastable local command strip below Colab banners ─────────────── */
+.wm-local-cmd-bar {
+  margin: -6px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--wm-border);
+  border-top: 2px dashed var(--wm-gold);
+  border-radius: 10px;
+  background: #fffdf7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wm-local-cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--wm-navy);
+  letter-spacing: 0.02em;
+}
+
+.wm-local-cmd-head a {
+  color: var(--wm-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.wm-local-cmd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+
+.wm-local-cmd-tag {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(255, 188, 61, 0.18);
+  color: #ffbc3d;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wm-local-cmd-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 1px;
+}
+
+.wm-local-copy-btn {
+  flex: 0 0 auto;
+  background: var(--wm-gold);
+  color: var(--wm-navy-dark);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wm-local-copy-btn:hover { background: #ffc85c; }
+.wm-local-copy-btn.copied { background: #16a34a; color: #fff; }
+
 /* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
 input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
 textarea,

@@ -942,6 +942,190 @@
     });
   }
 
+  const LOCAL_CMD_META = {
+    'quick-facts.html': {
+      dirPrefix: 'episodes/quick_facts/',
+      idSync: 'qf_id',
+      folderPlaceholder: '<FOLDER>',
+      idPlaceholder: '<QF_ID>',
+      renderCmd: (epDir) =>
+        `python base/shorts_assembler/assemble_short.py --base_dir base/shorts_assembler --episode "${epDir}" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderTag: 'Shorts CLI',
+    },
+    'main-series.html': {
+      dirPrefix: 'episodes/main_series/',
+      idSync: 'ep_id',
+      folderPlaceholder: '<FOLDER>',
+      idPlaceholder: '<EP_ID>',
+      renderCmd: (epDir) =>
+        `python base/shorts_assembler/assemble_short.py --base_dir base/shorts_assembler --episode "${epDir}" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderTag: 'Shorts CLI',
+    },
+    'longform.html': {
+      dirPrefix: 'episodes/long_form/',
+      idSync: 'lf_id',
+      folderPlaceholder: '<LF_FOLDER>',
+      idPlaceholder: '<LF_ID>',
+      renderCmd: (epDir) =>
+        `python base/longform_assembler/assemble_longform.py --base_dir base/longform_assembler --episode "${epDir}" --remove_wm --whisper --caption_supersample 2`,
+      renderTag: 'Long-Form CLI',
+    },
+    'shorts-funnel.html': {
+      dirPrefix: 'episodes/long_form/',
+      idSync: 'lf_id',
+      folderPlaceholder: '<LF_FOLDER>',
+      idPlaceholder: '<LF_ID>',
+      isFunnel: true,
+      renderCmd: (epDir) =>
+        `python base/shorts_assembler/assemble_short.py "${epDir}/episode.json" --remove_wm --whisper --sync_shot_cuts --caption_supersample 2`,
+      renderTag: 'Funnel CLI',
+    },
+  };
+
+  function copyPlainText(text, btn, idleLabel) {
+    const ok = () => {
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = idleLabel;
+        btn.classList.remove('copied');
+      }, 1500);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        ok();
+      } catch (e) {
+        btn.textContent = 'Copy blocked';
+      }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function readSyncedVal(key) {
+    const inputs = Array.from(document.querySelectorAll(`[data-sync="${key}"]`));
+    for (const inp of inputs) {
+      const v = String(inp.value || '').trim();
+      if (v) return v;
+    }
+    return '';
+  }
+
+  function resolveLocalTokens(meta) {
+    const rawId = readSyncedVal(meta.idSync) || meta.idPlaceholder;
+    const rawFolder = readSyncedVal('folder');
+    let epDir;
+    if (meta.isFunnel) {
+      const lfFolder = rawFolder || meta.folderPlaceholder;
+      const lfBase = lfFolder.startsWith('episodes/') ? lfFolder.replace(/\/+$/, '') : `${meta.dirPrefix}${lfFolder}`;
+      epDir = `${lfBase}/funnel_shorts/${rawId}_FN0X`;
+    } else {
+      const folder = rawFolder || meta.folderPlaceholder;
+      epDir = folder.startsWith('episodes/') ? folder.replace(/\/+$/, '') : `${meta.dirPrefix}${folder}`;
+    }
+    return {
+      epDir,
+      epId: meta.isFunnel ? `${rawId}_FN0X` : rawId,
+    };
+  }
+
+  function enhanceLocalCommands(file) {
+    const meta = LOCAL_CMD_META[file];
+    if (!meta) return;
+
+    const specs = [
+      {
+        btnId: 'rikoColabBtn',
+        title: 'Run Riko TTS locally',
+        rows: () => [{ tag: 'Jupyter', cmd: 'jupyter lab base/colab_riko_tts.ipynb' }],
+      },
+      {
+        btnId: 'assetIntakeColabBtn',
+        title: 'Run Asset Intake & Blender locally (dry-run; add --apply to intake)',
+        rows: (t) => [
+          {
+            tag: 'Intake CLI',
+            cmd: `python base/scripts/asset_intake.py --episode-dir "${t.epDir}" --episode-id "${t.epId}" --images-zip "<FLOW_ZIP>"`,
+          },
+          {
+            tag: 'Blender CLI',
+            cmd: `python base/blender_lab/blender_runner.py --batch --episode "${t.epDir}"`,
+          },
+        ],
+      },
+      {
+        btnId: 'colabBannerBtn',
+        title: 'Run renderer locally (exact same script & flags)',
+        rows: (t) => [{ tag: meta.renderTag, cmd: meta.renderCmd(t.epDir) }],
+      },
+      {
+        btnId: 'publishColabBtn',
+        title: 'Run YouTube Publish locally',
+        rows: () => [{ tag: 'Jupyter', cmd: 'jupyter lab base/colab_youtube_publish.ipynb' }],
+      },
+    ];
+
+    const updaters = [];
+    specs.forEach((spec) => {
+      const btn = document.getElementById(spec.btnId);
+      const banner = btn ? btn.closest('.colab-banner') : null;
+      if (!banner || banner.nextElementSibling?.classList.contains('wm-local-cmd-bar')) return;
+
+      const bar = el('div', { class: 'wm-local-cmd-bar', 'data-local-for': spec.btnId });
+      const head = el('div', { class: 'wm-local-cmd-head' }, [
+        el('span', { text: `⌘ ${spec.title}` }),
+        el('a', { href: './index.html#run-locally', text: 'Local setup guide →' }),
+      ]);
+      bar.appendChild(head);
+
+      const codeNodes = [];
+      const initTokens = resolveLocalTokens(meta);
+      spec.rows(initTokens).forEach((r) => {
+        const codeEl = el('code', { class: 'wm-local-cmd-code', text: r.cmd });
+        const copyBtn = el('button', { type: 'button', class: 'wm-local-copy-btn', text: 'Copy' });
+        copyBtn.addEventListener('click', () => copyPlainText(codeEl.textContent || '', copyBtn, 'Copy'));
+        codeNodes.push(codeEl);
+        bar.appendChild(
+          el('div', { class: 'wm-local-cmd-row' }, [
+            el('span', { class: 'wm-local-cmd-tag', text: r.tag }),
+            codeEl,
+            copyBtn,
+          ])
+        );
+      });
+
+      updaters.push(() => {
+        const t = resolveLocalTokens(meta);
+        const nextRows = spec.rows(t);
+        nextRows.forEach((r, idx) => {
+          if (codeNodes[idx]) codeNodes[idx].textContent = r.cmd;
+        });
+      });
+
+      banner.insertAdjacentElement('afterend', bar);
+    });
+
+    if (updaters.length) {
+      const syncAll = () => updaters.forEach((fn) => fn());
+      document.querySelectorAll(`[data-sync="folder"], [data-sync="${meta.idSync}"]`).forEach((inp) => {
+        inp.addEventListener('input', syncAll);
+        inp.addEventListener('change', syncAll);
+      });
+    }
+  }
+
   function init() {
     const file = currentPageFile();
     document.documentElement.classList.add('wm-shell-ready');
@@ -967,6 +1151,7 @@
       enhanceTopicLoader(file);
     }
 
+    enhanceLocalCommands(file);
     ensurePageFooter(file);
     enhanceFieldHelp();
 
