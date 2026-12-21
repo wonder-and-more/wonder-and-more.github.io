@@ -659,6 +659,7 @@
       if (!res.ok) return null;
       const v = await res.json();
       if (v && v.colabs) buildColabMenuItems(colabMenu, v.colabs);
+      syncPageFooter(currentPageFile(), v);
       return v;
     } catch (e) {
       return null;
@@ -670,6 +671,33 @@
     'main-series.html': 'main',
     'longform.html': 'lf',
   };
+
+  const FOOTER_LABELS = {
+    'quick-facts.html': 'Quick Facts & 9:16 Shorts Cheat Sheet',
+    'main-series.html': 'Main Series 9:16 Shorts Cheat Sheet',
+    'longform.html': 'Long-Form 16:9 Cheat Sheet',
+    'shorts-funnel.html': 'Long-Form to Shorts Funnel Cheat Sheet',
+  };
+
+  function ensurePageFooter(file) {
+    if (!FOOTER_LABELS[file]) return;
+    if (document.getElementById('pageFooter') || document.getElementById('hubFooter') || document.querySelector('body > footer')) return;
+    const footer = el('footer', { id: 'pageFooter' });
+    footer.textContent = `Wonder & More • ${FOOTER_LABELS[file]}`;
+    const main = document.querySelector('main');
+    if (main && main.parentNode) main.parentNode.insertBefore(footer, main.nextSibling);
+    else document.body.appendChild(footer);
+  }
+
+  function syncPageFooter(file, versionsData) {
+    const footer = document.getElementById('pageFooter');
+    const label = FOOTER_LABELS[file];
+    if (!footer || !label) return;
+    const ver = versionsData && versionsData.github_pages_hub && versionsData.github_pages_hub[file];
+    footer.textContent = ver
+      ? `Wonder & More • ${label} (v${ver})`
+      : `Wonder & More • ${label}`;
+  }
 
   function setFieldAndEmit(id, value) {
     if (value === undefined || value === null || value === '') return false;
@@ -939,6 +967,7 @@
       enhanceTopicLoader(file);
     }
 
+    ensurePageFooter(file);
     enhanceFieldHelp();
 
     refreshVersions(colabMenu).then((v) => {

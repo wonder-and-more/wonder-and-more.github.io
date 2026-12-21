@@ -806,6 +806,8 @@ a[aria-disabled="true"] {
   outline: none;
 }
 .field-help {
+  display: block;
+  width: 100%;
   margin: 6px 0 10px;
   max-width: 100%;
   min-width: 0;
@@ -844,4 +846,23 @@ a[aria-disabled="true"] {
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* Shared page chrome so every hub HTML ends the same way */
+footer,
+#pageFooter,
+#hubFooter {
+  text-align: center;
+  padding: 18px 16px 28px;
+  font-size: 12px;
+  color: var(--wm-muted);
+}
+
+/* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
+textarea,
+select {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }

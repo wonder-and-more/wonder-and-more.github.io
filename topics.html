@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Topic Queue Board</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=6">
+  <link rel="stylesheet" href="./hub_shell.css?v=7">
   <style>
     :root {
       --navy: #122857;
@@ -230,7 +230,15 @@
     }
     .rc-btn-primary:hover { background: #ffc85c; }
     .rc-subhead { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; }
-    footer { text-align: center; padding: 8px 16px 28px; font-size: 12px; color: var(--muted); }
+    footer { text-align: center; padding: 18px 16px 28px; font-size: 12px; color: var(--muted); }
+    /* iOS Safari: keep text fields at 16px so focus does not auto-zoom */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="image"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     #toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
       background: var(--navy-dark); color: #fff; padding: 10px 16px; border-radius: 999px;
@@ -241,7 +249,7 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header>
     <div class="header-inner">
@@ -259,7 +267,7 @@
     </div>
   </header>
 
-  <main id="mainContent">
+  <main id="main">
     <section class="stats-grid" aria-label="Queue summary">
       <div class="stat-card">
         <span class="stat-label">Active Buffer</span>
@@ -822,6 +830,6 @@ CHECKS REQUIRED:
     loadVersionsFromJson();
     loadTopicQueue();
   </script>
-  <script src="./hub_shell.js?v=10"></script>
+  <script src="./hub_shell.js?v=11"></script>
 </body>
 </html>
