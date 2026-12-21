@@ -1166,7 +1166,7 @@
       "group": "blender_lab",
       "label": "still_cinema",
       "short": "Optional still-cinema switch. Off by default.",
-      "detail": "Off by default. When true, `blender_runner.py --batch` may also write optional cinema drafts after Method 2. Production assembly keeps approved cover stills as type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema drafts."
+      "detail": "Off by default. When true, `blender_runner.py --batch` may also write optional cinema drafts after Method 2. Production assembly keeps approved cover stills as type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Only painted lights animate; generic dust, ray, or overlay plates stay off. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema drafts."
     },
     "blender_lab.still_engine": {
       "group": "blender_lab",

@@ -152,7 +152,7 @@
       "config_key": ""
     },
     "quick-facts.html.p3b_motion": {
-      "short": "Optional single motion + camera note for one still. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static.",
+      "short": "Optional single motion + camera note for one still. Matching effects already painted in the still animate with that still. Only painted lights animate; generic dust, ray, or overlay plates stay off. Every cover still keeps living camera motion for the beat, including hold and static.",
       "default": "",
       "config_key": ""
     },
@@ -512,7 +512,7 @@
       "config_key": ""
     },
     "longform.html.p3b_motion": {
-      "short": "Subtle documentary motion plus camera move for one 16:9 still. Matching effects already painted in the still animate with that still. Every cover still keeps living camera motion for the beat, including hold and static.",
+      "short": "Subtle documentary motion plus camera move for one 16:9 still. Matching effects already painted in the still animate with that still. Only painted lights animate; generic dust, ray, or overlay plates stay off. Every cover still keeps living camera motion for the beat, including hold and static.",
       "default": "",
       "config_key": ""
     },
