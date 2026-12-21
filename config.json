@@ -235,9 +235,6 @@
     "archive_root_dir": "archive",
     "shorts_assembler_dir": "shorts_assembler",
     "longform_assembler_dir": "longform_assembler",
-    "legacy_shorts_assembler_dir": "Wonder_And_More_AutoAssembler",
-    "legacy_longform_assembler_dir": "Wonder_And_More_LongForm_Assembler",
-    "legacy_short_funnels_dir": "Short_funnels",
     "episode_categories": {
       "qf": "quick_facts",
       "main": "main_series",
@@ -255,7 +252,6 @@
     "blender_lab_dir": "blender_lab"
   },
   "motion": {
-    "profile": "legacy",
     "allowed": [
       "zoom_in",
       "zoom_out",

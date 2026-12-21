@@ -964,24 +964,6 @@
       "short": "paths: longform assembler dir defaults to \"longform_assembler\".",
       "detail": "`paths.longform_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"longform_assembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
-    "paths.legacy_shorts_assembler_dir": {
-      "group": "paths",
-      "label": "legacy_shorts_assembler_dir",
-      "short": "paths: legacy shorts assembler dir defaults to \"Wonder_And_More_AutoAssembler\".",
-      "detail": "`paths.legacy_shorts_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Wonder_And_More_AutoAssembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
-    },
-    "paths.legacy_longform_assembler_dir": {
-      "group": "paths",
-      "label": "legacy_longform_assembler_dir",
-      "short": "paths: legacy longform assembler dir defaults to \"Wonder_And_More_LongForm_Assembler\".",
-      "detail": "`paths.legacy_longform_assembler_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Wonder_And_More_LongForm_Assembler\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
-    },
-    "paths.legacy_short_funnels_dir": {
-      "group": "paths",
-      "label": "legacy_short_funnels_dir",
-      "short": "paths: legacy short funnels dir defaults to \"Short_funnels\".",
-      "detail": "`paths.legacy_short_funnels_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"Short_funnels\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Legacy folder names are for migration/path checks only. New work uses the canonical dirs."
-    },
     "paths.episode_categories.qf": {
       "group": "paths",
       "label": "qf",
@@ -1059,12 +1041,6 @@
       "label": "blender_lab_dir",
       "short": "paths: blender lab dir defaults to \"blender_lab\".",
       "detail": "`paths.blender_lab_dir` is read by Scaffold, intake, assemblers, and path-convention checks. Current value: \"blender_lab\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
-    },
-    "motion.profile": {
-      "group": "motion",
-      "label": "profile",
-      "short": "motion: profile defaults to \"legacy\".",
-      "detail": "`motion.profile` is read by Beat prompts and assembler Ken Burns / punch moves. Current value: \"legacy\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "motion.allowed": {
       "group": "motion",

@@ -553,7 +553,7 @@
 
         <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc. (NotebookLM is retired for live episode tracking.)</li>
       </ol>
-      <p><strong>Motion vocabulary:</strong> legacy names stay <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>. New names are <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. Default <code>motion.profile</code> is <code>legacy</code>, so older manifests that omit motion keep the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
+      <p><strong>Motion vocabulary:</strong> <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>, <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. If a shot omits motion, the assembler keeps the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
     </div>
   </section>
@@ -802,7 +802,7 @@ Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
 Target Nested Path: episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/assets/
 Manifest Path: episodes/long_form/${folder.raw}/funnel_shorts/funnels.json
-Shot Sizing Rule: One still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/4). That formula is a dwell check only. Dwell comfort is ~3.5–4.5s; cut faster only when the opening narration itself changes scene. Zero slideshow filler. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion.
+Shot Sizing Rule: One still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/4). That formula is a dwell check only. Dwell comfort is ~3.5–4.5s; cut faster only when the opening narration itself changes scene. Zero slideshow filler. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom.
 Funnel Scripts & Angles:
 ${angles.raw}
 
@@ -817,7 +817,7 @@ Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
 Target Nested Path: episodes/long_form/${folder.html}/funnel_shorts/${lf.html}_FN0X/assets/
 Manifest Path: episodes/long_form/${folder.html}/funnel_shorts/funnels.json
-Shot Sizing Rule: <span class="filled-val">One still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/4). That formula is a dwell check only. Dwell comfort is ~3.5–4.5s; cut faster only when the opening narration itself changes scene. Zero slideshow filler. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. Default motion.profile stays legacy when a beat omits motion.</span>.
+Shot Sizing Rule: <span class="filled-val">One still per narration scene change. Do not force a fixed shot count from duration. Do not add or drop stills to match round(D/4). That formula is a dwell check only. Dwell comfort is ~3.5–4.5s; cut faster only when the opening narration itself changes scene. Zero slideshow filler. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom.</span>.
 Funnel Scripts &amp; Angles:
 ${angles.html}
 
