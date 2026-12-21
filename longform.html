@@ -317,7 +317,7 @@
           <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>fredoka_bold.ttf</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/longform_assembler/shared_audio/bgm/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/shared_audio/bgm/</code>.</span></label>
         </div>
       </details>
       <details class="chk-group" data-group="g1">
@@ -406,11 +406,12 @@
 │   ├── references/
 │   │   ├── figure_1a, figure_1b, figure_2 pack (2/2b/2c/2d), figure_3
 │   │   └── <span class="hl">fredoka_bold.ttf</span> &larr; Auto-cached static 700-weight font (Chapter Cards + Captions)
-│   └── longform_assembler/
-│       ├── <span class="hl">assemble_longform.py</span> &larr; 16:9 engine (1920&times;1080 @ 30fps — seamless chapter splits + registry)
-│       ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
-│       ├── shared_audio/bgm/ &larr; Copyright-safe documentary BGM tracks
-│       └── logs/ &larr; longform_production_log.csv &amp; longform_registry.json
+│   ├── longform_assembler/
+│   │   ├── <span class="hl">assemble_longform.py</span> &larr; 16:9 engine (1920&times;1080 @ 30fps — seamless chapter splits + registry)
+│   │   ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
+│   │   └── logs/ &larr; longform_production_log.csv &amp; longform_registry.json (created on render)
+│   ├── <span class="hl">shared_audio/bgm/</span> &larr; Copyright-safe documentary BGM tracks under base/shared_audio/bgm/
+│   └── <span class="hl">logs/</span> &larr; events.jsonl, trackers.csv, dashboard.html
 ├── <span class="hl">episodes/long_form/</span>
 │   └── <span class="hl">&lt;LF_FOLDER&gt;/</span>
 │       ├── beats_plan.json + episode_16x9.json + assets/ &rarr; outputs/*_16x9_FINAL.mp4, .srt, _CHAPTERS.txt
@@ -532,7 +533,7 @@
           <li><strong>Verify Assets &amp; Compile JSON:</strong> Verify <code>script.txt</code>, the approved WAV, and matching <code>meta.json</code> duration, confirm all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero/stickman <code>.mp4</code> clips) are inside <code>assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
           <li><strong>Preflight Audit (Cell 3):</strong> Only after Prompt 4A — open <strong>Long-Form Colab</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
           <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>.</li>
-          <li><strong>Collect Outputs:</strong> Colab exports <code>outputs/&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>outputs/&lt;LF_ID&gt;_SUBTITLES.srt</code>, <code>outputs/&lt;LF_ID&gt;_CHAPTERS.txt</code>, and <code>outputs/&lt;LF_ID&gt;_meta.json</code>, and upserts root <code>production_registry.json</code> + <code>logs/</code>.</li>
+          <li><strong>Collect Outputs:</strong> Colab exports <code>outputs/&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>outputs/&lt;LF_ID&gt;_SUBTITLES.srt</code>, <code>outputs/&lt;LF_ID&gt;_CHAPTERS.txt</code>, and <code>outputs/&lt;LF_ID&gt;_meta.json</code>, and upserts <code>base/production_registry.json</code> plus <code>base/longform_assembler/logs/</code>.</li>
         </ol>
       </div>
 
@@ -558,7 +559,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Long-Form Colab (Shared Config + Seamless Chapter Splits + Registry)</strong>
-          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions, &amp; root <code>production_registry.json</code> upsert.
+          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions, &amp; <code>base/production_registry.json</code> upsert.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
       </div>
