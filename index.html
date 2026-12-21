@@ -554,7 +554,7 @@
     <section class="launch-strip" id="quick-launch" aria-label="Quick Colab and Hub Launchers">
       <div class="launch-strip-head">
         <h2>&#9889; Quick Launch — Colabs &amp; Links</h2>
-        <span>1 click from any page via the top <strong>Colabs &#9662;</strong> menu</span>
+        <span>1 click from any page via the top <strong>Colabs &#9662;</strong> menu &middot; <a href="#run-locally" onclick="const a=document.getElementById('acc-local-run');if(a)a.open=true;" style="color:inherit;text-decoration:underline;font-weight:700;">Run locally &darr;</a></span>
       </div>
       <div class="quick-links">
         <div class="ql-group" aria-label="Create and render Colabs">
@@ -745,6 +745,7 @@
       <h2>Maintenance, Audit &amp; Backup Tools</h2>
       <nav class="hub-toc" aria-label="Maintenance section jumps">
         <a href="#pipeline-notes">Pipeline</a>
+        <a href="#run-locally">Run Locally</a>
         <a href="#stickman-studio">Stickman Studio</a>
         <a href="#still-cinema">Still Cinema</a>
         <a href="#publish-colab">Publish Notes</a>
@@ -766,6 +767,157 @@
         <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (<code>log_cli.py check-overlap</code> across <code>production_registry.json</code> + <code>topic_queue.json</code> + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (mixed-ZIP intake and Blender when a beat uses stickman sprites, assembler render, micro-check, thumbnail and <code>publish_package.json</code>, Publish Colab private upload, then optional <code>log_cli.py sync-doc</code>). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
         <li><strong>Unified Source of Truth:</strong> <code>versions.json</code> (single source of truth for all version numbers), <code>production_registry.json</code> (<code>records</code> + <code>active_workstreams</code>), <code>base/scripts/shared.py</code>, <code>config.json</code>, and static <code>fredoka_bold.ttf</code> (<code>700</code>) keep all Colab runners and HTML portals synchronized.</li>
       </ol>
+    </section>
+    </details>
+    <details class="hub-accordion" id="acc-local-run">
+      <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 10 Notebooks</span></span></summary>
+    <section class="guide-card navy-accent" id="run-locally">
+      <div class="guide-header">
+        <h3>Run All 10 Colabs Locally (Single Reference)</h3>
+        <span class="pill pill-backup">Same Quality &bull; Zero Notebook Forks</span>
+      </div>
+      <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">Every <code>base/colab_*.ipynb</code> notebook auto-detects Colab vs. local execution (<code>IN_COLAB</code>). On your computer it skips Google Drive mounting, auto-finds your <strong>Wonder And More</strong> folder, avoids silently mutating Python packages, and uses your exact same <code>base/config.json</code>, <code>base/versions.json</code>, scripts, and <code>fredoka_bold.ttf</code> so output quality matches or beats Colab.</p>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>1. One-Time Prerequisites &amp; Venv (Outside Google Drive)</h4>
+          <p>Keep the virtual environment <strong>outside</strong> Google Drive so Drive does not sync thousands of package files.</p>
+          <ol class="guide-steps">
+            <li><strong>System tools:</strong> Python <strong>3.10&ndash;3.12</strong>, <strong>FFmpeg + FFprobe</strong> (with <code>libx264</code>, <code>libass</code>, <code>libfreetype</code>), <strong>Git</strong> (required for local hub deploy), and <strong>Blender 5.2 LTS</strong> (optional, required only for Method 2 <code>colab_blender.ipynb</code>).</li>
+            <li><strong>Create venv &amp; install <code>base/requirements-local.txt</code> (Windows PowerShell):</strong>
+              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Windows PowerShell</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>winget install Gyan.FFmpeg Git.Git
+py -3.12 -m venv "$env:USERPROFILE\.venvs\wonder-and-more"
+&amp; "$env:USERPROFILE\.venvs\wonder-and-more\Scripts\python.exe" -m pip install --upgrade pip
+&amp; "$env:USERPROFILE\.venvs\wonder-and-more\Scripts\python.exe" -m pip install -r "base\requirements-local.txt"</code></div>
+            </li>
+            <li><strong>macOS / Linux venv setup:</strong>
+              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">macOS / Linux</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>python3 -m venv ~/.venvs/wonder-and-more
+~/.venvs/wonder-and-more/bin/python -m pip install --upgrade pip
+~/.venvs/wonder-and-more/bin/python -m pip install -r base/requirements-local.txt</code></div>
+            </li>
+            <li><strong>Workspace root &amp; secrets:</strong> Notebooks auto-detect <code>Wonder And More</code> by walking up from <code>cwd</code> (requiring both <code>base/config.json</code> and <code>base/scripts/shared.py</code>), falling back to <code>G:\My Drive\Wonder And More</code> on Windows. Set <code>WM_WORKSPACE_ROOT</code> if stored elsewhere. Keep <code>secrets/</code> (<code>gemini_api_key.txt</code>, <code>client_secret*.json</code>, <code>youtube_token.json</code>) local only&mdash;never commit or print them.</li>
+          </ol>
+        </div>
+
+        <div class="sub-panel">
+          <h4>2. Two Ways to Run Locally</h4>
+          <ol class="guide-steps">
+            <li><strong>Option A &mdash; Run the exact <code>.ipynb</code> notebooks:</strong> Open any <code>base/colab_*.ipynb</code> in <strong>VS Code</strong> (select the <code>wonder-and-more</code> venv kernel) or launch JupyterLab from the workspace root:
+              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Launch JupyterLab (Windows)</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>cd "G:\My Drive\Wonder And More"
+&amp; "$env:USERPROFILE\.venvs\wonder-and-more\Scripts\jupyter.exe" lab</code></div>
+              Edit variables at the top of each cell (where Colab shows form widgets), then run cells top-to-bottom. Episode dropdowns (<code>WM_EPISODE_PICK</code>) work via <code>ipywidgets</code>; if widgets are disabled, type <code>EPISODE_ID</code> directly.
+            </li>
+            <li><strong>Option B &mdash; Existing Direct CLI scripts (no Jupyter needed):</strong> Use the same underlying CLIs directly from your venv Python:
+              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Direct CLI Reference</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>python base/scripts/scaffold_episode.py --format qf
+python base/scripts/asset_intake.py --help
+python base/blender_lab/blender_runner.py --batch --episode "episodes/quick_facts/&lt;FOLDER&gt;"
+python base/shorts_assembler/assemble_short.py --help
+python base/longform_assembler/assemble_longform.py --help
+python base/scripts/export_portable_backup.py
+python base/scripts/log_cli.py status</code></div>
+              <em>Riko TTS and YouTube Publish stay notebook-only as a single reference (no duplicate CLI wrappers).</em>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <h4 style="margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy);">All 10 Notebooks &mdash; Local Matrix</h4>
+      <div style="overflow-x:auto;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">Notebook</th>
+              <th style="width:30%;">Local Jupyter Behavior</th>
+              <th style="width:24%;">Direct CLI</th>
+              <th style="width:22%;">Extras / Secrets / GPU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>colab_shorts.ipynb</code></td>
+              <td>Skips Drive mount &amp; flush; checks packages + FFmpeg; uses <code>sys.executable</code>.</td>
+              <td><code>base/shorts_assembler/assemble_short.py</code></td>
+              <td>FFmpeg (<code>libass</code>), Whisper CPU <code>int8</code>.</td>
+            </tr>
+            <tr>
+              <td><code>colab_longform.ipynb</code></td>
+              <td>Same dual bootstrap; checks packages + FFmpeg.</td>
+              <td><code>base/longform_assembler/assemble_longform.py</code></td>
+              <td>FFmpeg (<code>libass</code>), Whisper CPU <code>int8</code>.</td>
+            </tr>
+            <tr>
+              <td><code>colab_shorts_funnel.ipynb</code></td>
+              <td>Same dual bootstrap; scaffolds &amp; renders synced funnels.</td>
+              <td><code>assemble_short.py</code> (after scaffold)</td>
+              <td>FFmpeg (<code>libass</code>), Whisper CPU <code>int8</code>.</td>
+            </tr>
+            <tr>
+              <td><code>colab_riko_tts.ipynb</code></td>
+              <td>Prompts for local WAV path in Cell 2b if <code>UPLOAD_WAV</code> blank; inline audio playback with path fallback.</td>
+              <td>Notebook only (single reference)</td>
+              <td><code>secrets/gemini_api_key.txt</code> + <code>google-genai</code>.</td>
+            </tr>
+            <tr>
+              <td><code>colab_asset_intake.ipynb</code></td>
+              <td>Uses temp dir under OS temp; prompts for local ZIP path(s) instead of browser upload.</td>
+              <td><code>base/scripts/asset_intake.py</code></td>
+              <td>Pillow / stdlib only.</td>
+            </tr>
+            <tr>
+              <td><code>colab_blender.ipynb</code></td>
+              <td>Uses local Blender 5.2 via <code>find_blender_executable()</code> + OpenGL GPU probe; refuses software GL; runs with <code>sys.executable</code>.</td>
+              <td><code>base/blender_lab/blender_runner.py</code></td>
+              <td>Blender 5.2 LTS + hardware GPU + FFmpeg.</td>
+            </tr>
+            <tr>
+              <td><code>colab_youtube_publish.ipynb</code></td>
+              <td>Checks Google API packages; OAuth opens local browser via <code>run_local_server(port=0)</code> (paste fallback).</td>
+              <td>Notebook only (single reference)</td>
+              <td><code>secrets/client_secret*.json</code> &amp; <code>youtube_token.json</code>.</td>
+            </tr>
+            <tr>
+              <td><code>colab_github_pages_publish.ipynb</code></td>
+              <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
+              <td>Notebook only (keeps 16-file check)</td>
+              <td>Git on PATH; <code>DRY_RUN=True</code> default.</td>
+            </tr>
+            <tr>
+              <td><code>colab_backup.ipynb</code></td>
+              <td>Delegates to <code>export_portable_backup.py</code> locally (no Colab auth/download).</td>
+              <td><code>base/scripts/export_portable_backup.py</code></td>
+              <td>Live Google Doc export needs <code>gdrive</code>/<code>gdocs</code> CLI or Colab.</td>
+            </tr>
+            <tr>
+              <td><code>colab_playground.ipynb</code></td>
+              <td>Auto-detects root in Cell 1 &amp; Cell 3; skips Drive mount locally.</td>
+              <td><code>base/scripts/log_cli.py</code></td>
+              <td>Sandbox / Gate 12 Studio CSV import.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid" style="margin-top:14px;">
+        <div class="sub-panel">
+          <h4>3. Quality Parity Checklist</h4>
+          <ol class="guide-steps">
+            <li><strong>Same config &amp; font:</strong> Verify Cell 1 prints your expected <code>WORKSPACE_ROOT</code> and <code>python</code> inside the <code>wonder-and-more</code> venv. Captions use <code>base/references/fredoka_bold.ttf</code> (700) identically.</li>
+            <li><strong>FFmpeg codec/caption check:</strong> Confirm <code>ffmpeg -filters</code> includes <code>ass</code> / <code>subtitles</code> (standard in <code>Gyan.FFmpeg</code> full build) and <code>libx264</code>.</li>
+            <li><strong>Blender GPU enforcement:</strong> Local probe passes <code>--gpu-backend opengl</code> on Windows and refuses <code>llvmpipe</code>/<code>softpipe</code> so renders never silently downgrade.</li>
+            <li><strong>Whisper consistency:</strong> <code>config.json</code> defaults to <code>small.en</code> (<code>cpu</code>, <code>int8</code>) for identical alignment on Colab and local.</li>
+          </ol>
+        </div>
+        <div class="sub-panel">
+          <h4>4. Common Troubleshooting</h4>
+          <ol class="guide-steps">
+            <li><strong><code>python3</code> opens Microsoft Store (Windows):</strong> Use <code>py -3.12</code> or the venv's full <code>python.exe</code> path. Notebooks already call <code>sys.executable</code>.</li>
+            <li><strong>OpenCV conflict:</strong> Install <code>opencv-python-headless</code> (as in <code>requirements-local.txt</code>). If an env already has <code>opencv-python</code>, uninstall it first.</li>
+            <li><strong>Git not found on publish:</strong> Run <code>winget install Git.Git</code>, restart your terminal/VS Code, and leave the token prompt blank if using Git Credential Manager.</li>
+            <li><strong>Blender not detected:</strong> Set env var <code>BLENDER_BIN</code> to the full <code>blender.exe</code> path (or update <code>blender_lab.executable_hints</code> in <code>base/config.json</code>).</li>
+            <li><strong>Live Hub note:</strong> Changes to <code>base/github_pages/</code> appear on <code>wonder-and-more.github.io</code> only after running <code>colab_github_pages_publish.ipynb</code> (Colab or local).</li>
+          </ol>
+        </div>
+      </div>
     </section>
     </details>
     <details class="hub-accordion" id="acc-stickman">
@@ -1304,9 +1456,7 @@ Output format:
           <h4>2. Set Up on a New Laptop, Mobile, or AI Agent</h4>
           <ol class="guide-steps">
             <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>base/</code> folder into <code>My Drive/Wonder And More/</code> (alongside <code>episodes/</code> and <code>archive/</code>), open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong>.</li>
-            <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Install <strong>Python 3.10+</strong> and <strong>FFmpeg</strong> (with <code>libass</code>/<code>libfreetype</code>), then install dependencies:
-              <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Install command</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>pip install faster-whisper opencv-python-headless numpy Pillow fonttools</code></div>
-            </li>
+            <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Follow the single canonical setup &amp; venv instructions in <a href="#run-locally" onclick="const a=document.getElementById('acc-local-run');if(a)a.open=true;">Run Colabs Locally &uarr;</a> (uses <code>base/requirements-local.txt</code> outside Google Drive).</li>
             <li><strong>Handover to Any AI Agent:</strong> Share <code>base/docs/ai_agent_handover.md</code> + <code>versions.json</code> + <code>config.json</code> + <code>production_assistant_skill.md</code> &amp; <code>topic_intelligence_audit_skill.md</code> from <code>base/docs/skills_and_sop/</code> + <code>unified_prompts_cheat_sheet.md</code> + <code>base/docs/knowledge_base/channel_spine_90d.md</code> + <code>base/docs/master_guide.md</code> and <code>base/docs/master_guide.docx</code>. Copy <code>tests/</code> beside <code>base/</code> when setting up a local checkout.</li>
           </ol>
         </div>

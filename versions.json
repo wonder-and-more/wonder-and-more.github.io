@@ -121,13 +121,13 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.37",
+    "index.html": "1.38",
     "schedule.html": "1.7",
     "topics.html": "1.2",
-    "main-series.html": "1.34",
-    "quick-facts.html": "6.40",
-    "longform.html": "1.44",
-    "shorts-funnel.html": "1.36",
+    "main-series.html": "1.35",
+    "quick-facts.html": "6.41",
+    "longform.html": "1.45",
+    "shorts-funnel.html": "1.37",
     "discover.html": "1.1",
     "config.html": "1.1"
   },
@@ -149,11 +149,11 @@
   "colab_lf": "1.16",
   "colab_funnel": "1.12",
   "colab_publish": "1.8",
-  "hub_qf": "6.40",
-  "hub_lf": "1.44",
-  "hub_funnel": "1.36",
+  "hub_qf": "6.41",
+  "hub_lf": "1.45",
+  "hub_funnel": "1.37",
   "sop": "5.26",
   "cheat_sheet": "9.21",
   "updated": "2026-12-21",
-  "hub_main": "1.34"
+  "hub_main": "1.35"
 }
