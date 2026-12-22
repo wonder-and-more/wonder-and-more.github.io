@@ -320,7 +320,7 @@
     "events_filename": "events.jsonl",
     "csv_filename": "trackers.csv",
     "dashboard_filename": "dashboard.html",
-    "live_tracker_doc_md": "docs/notebooklm_snapshot/live_tracker_doc.md",
+    "live_tracker_doc_md": "docs/tracker_exports/live_tracker_doc.md",
     "live_tracker_doc": {
       "title": "Wonder & More — Live Episode Tracker (Read-Only)",
       "doc_id": "1Jn2DGRdj691VdXpeP0SxTqiMAY4MjXvAwyCu-rBIGrQ",

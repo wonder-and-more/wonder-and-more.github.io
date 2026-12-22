@@ -1267,8 +1267,8 @@
     "logging.live_tracker_doc_md": {
       "group": "logging",
       "label": "live_tracker_doc_md",
-      "short": "logging: live tracker doc md defaults to \"docs/notebooklm_snapshot/live_tracker_doc.md\".",
-      "detail": "`logging.live_tracker_doc_md` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"docs/notebooklm_snapshot/live_tracker_doc.md\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "short": "logging: live tracker doc md defaults to \"docs/tracker_exports/live_tracker_doc.md\".",
+      "detail": "`logging.live_tracker_doc_md` is read by log_cli, dashboard exports, and Gate 12 analytics. Current value: \"docs/tracker_exports/live_tracker_doc.md\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "logging.live_tracker_doc.title": {
       "group": "logging",
