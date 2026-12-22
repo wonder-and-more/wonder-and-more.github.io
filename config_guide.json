@@ -763,8 +763,8 @@
     "audio.sfx_volume": {
       "group": "audio",
       "label": "sfx_volume",
-      "short": "audio: sfx volume defaults to 0.25.",
-      "detail": "`audio.sfx_volume` is read by Assemblers, BGM planning, and loudness checks. Current value: 0.25. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "short": "audio: sfx volume defaults to 0.22.",
+      "detail": "`audio.sfx_volume` is read by Assemblers, BGM planning, and loudness checks. Current value: 0.22. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "audio.bgm_map.shift_at_sec": {
       "group": "audio",
