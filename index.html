@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Production Cheat Sheets Hub (Seamless Flow v1)</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=8">
+  <link rel="stylesheet" href="./hub_shell.css?v=9">
   <style>
     :root {
       --navy: #122857;
@@ -549,7 +549,7 @@
   </header>
 
   <main id="main">
-    <p class="hub-orient">Jump straight to any active Colab or format cheat sheet below. Maintenance prompts and audits are tucked neatly under the divider so daily work stays clutter-free.</p>
+    <p class="hub-orient">Jump straight to any active Colab or format cheat sheet below. Production references stay under the divider. Audit, cleanup, and backup live on the Tools page.</p>
 
     <section class="launch-strip" id="quick-launch" aria-label="Quick Colab and Hub Launchers">
       <div class="launch-strip-head">
@@ -742,18 +742,14 @@
     </div>
 
     <div class="hub-section-heading">
-      <h2>Maintenance, Audit &amp; Backup Tools</h2>
-      <nav class="hub-toc" aria-label="Maintenance section jumps">
+      <h2>Production References</h2>
+      <nav class="hub-toc" aria-label="Production reference jumps">
         <a href="#pipeline-notes">Pipeline</a>
         <a href="#run-locally">Run Locally</a>
         <a href="#stickman-studio">Stickman Studio</a>
         <a href="#still-cinema">Still Cinema</a>
         <a href="#publish-colab">Publish Notes</a>
-        <a href="#reference-audit">Audit</a>
-        <a href="#drift-fix-cleanup">Cleanup</a>
-        <a href="#legacy-duplicate-sweep">Dedupe</a>
-        <a href="#skills-notebook-sync">Skills Sync</a>
-        <a href="#backup-setup">Backup</a>
+        <a href="./tools.html">Tools</a>
       </nav>
     </div>
 
@@ -1071,7 +1067,7 @@ python base/scripts/log_cli.py status</code></div>
     <section class="guide-card" id="still-cinema">
       <h3>Still assembly for Quick Facts, Main Series, Long-Form, and Funnels</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold.
+        Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold.
       </p>
       <ol class="guide-steps">
         <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: False</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer.</li>
@@ -1079,7 +1075,7 @@ python base/scripts/log_cli.py status</code></div>
         <li><strong>Method 2 batch:</strong> Only when sprite beats exist. Quick Facts <code>episodes/quick_facts/&lt;FOLDER&gt;</code>, Main Series <code>episodes/main_series/&lt;FOLDER&gt;</code>, Long-Form <code>episodes/long_form/&lt;FOLDER&gt;</code>, Funnel <code>episodes/long_form/&lt;LF&gt;/funnel_shorts/&lt;FN&gt;</code>. Write <code>blender_scenes/&lt;SH##&gt;.json</code>, then run <code>python base/blender_lab/blender_runner.py --batch --episode &lt;episode folder&gt;</code>. Missing scenes fail the batch.</li>
         <li><strong>Colab batch:</strong> Open <a id="lnk_still_cinema_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
         <li><strong>Review:</strong> Watch Method 2 drafts in <code>assets/</code>. Keep a Blender clip only when the character motion reads cleanly. Approved stills stay stills.</li>
-        <li><strong>Assemble stills:</strong> Approved cover stills stay <code>type: still</code>. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path: render <code>blender_scenes</code> and wire approved Blender MP4s as <code>type: video</code> with watermark removal off. Do not wire cinema draft clips.</li>
+        <li><strong>Assemble stills:</strong> Approved cover stills stay <code>type: still</code>. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path: render <code>blender_scenes</code> and wire approved Blender MP4s as <code>type: video</code> with watermark removal off. Do not wire cinema draft clips.</li>
         <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing still-effect assembly and living camera motion in place.</li>
         <li><strong>Publish this hub:</strong> Drive edits appear on the live GitHub Pages site only after <code>base/colab_github_pages_publish.ipynb</code> is run.</li>
       </ol>
@@ -1103,373 +1099,6 @@ python base/scripts/log_cli.py status</code></div>
     </section>
     </details>
 
-    <details class="hub-accordion" id="acc-audit">
-      <summary><span class="sum-title">Deep Cross-Asset &amp; Gemini Skill Parity Audit <span class="pill pill-audit">Sync Tasks</span></span></summary>
-    <section class="guide-card audit-accent" id="reference-audit">
-      <div class="guide-header">
-        <h3>Dedicated Task: Deep Cross-Asset &amp; Gemini Skill Parity Audit</h3>
-        <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
-      </div>
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Verify value-level 1:1 parity across every active project file except old episodes and <code>archive/</code>: Gemini skills, knowledge base, hub prompts, Colabs, scripts, tests, references, shared audio, configs, docs, <code>base/docs/gdoc_mirrors/master_guide.gdoc</code>, and Notebook snapshots. Old episode media stays out of the content rewrite. Archive policy is checked; archive contents are not rewritten.
-      </p>
-
-      <div class="audit-table-wrap">
-        <table class="audit-table">
-          <thead>
-            <tr>
-              <th>Project Component</th>
-              <th>Expected Baseline / Target (Seamless Flow v1 + Beat-to-Shot JSON)</th>
-              <th>Sync Risk to Watch</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Active Gemini Skills &lt;-&gt; Drive Mirrors</strong><br><code>wonder-more-production-assistant</code> &amp; <code>wonder-more-topic-intelligence-audit</code> vs. <code>base/docs/skills_and_sop/</code></td>
-              <td>Full 1:1 content &amp; value parity (with <code>base/versions.json</code> as single version source): Main 9:16 <code>2:00–2:50 | 300–400w | one still per narration scene change</code>; Quick Facts <code>35–55s | ~85–135w | one still per narration scene change</code>; Long-Form <code>one still per narration scene change</code>; Funnels <code>35–45s | one still per narration scene change</code></td>
-              <td>Summarized Drive skill files diverging from active Gemini skill instructions or retaining stale Quick Facts specs</td>
-            </tr>
-            <tr>
-              <td><strong>Hub &amp; Cheat Sheets</strong><br><code>index.html</code>, <code>schedule.html</code>, <code>topics.html</code>, <code>main-series.html</code>, <code>quick-facts.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, <code>discover.html</code>, <code>config.html</code></td>
-              <td>All 9 portals fetch versions only from <code>./versions.json</code> in the same GitHub folder as the HTML, and use <code>beats_plan.json</code> &rarr; <code>episode.json</code> + <code>outputs/</code> standard (no hardcoded exclusion lists)</td>
-              <td>Missing <code>versions.json</code> copy in GitHub, broken <code>./main-series.html</code> link, legacy <code>05_Final/</code> refs, or outdated Colab URLs</td>
-            </tr>
-            <tr>
-              <td><strong>Python Helpers &amp; Registries</strong><br><code>base/scripts/shared.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code>, <code>base/scripts/scaffold_episode.py</code>, <code>base/scripts/parse_funnel_suggestions.py</code></td>
-              <td><code>base/scripts/</code> helpers including <code>still_effects.py</code>, <code>image_shot_contract.py</code>, and <code>riko_tts.py</code>; <code>base/blender_lab/</code> including <code>sprite_timing.py</code>; Colabs including <code>colab_riko_tts.ipynb</code>, <code>colab_youtube_publish.ipynb</code>, <code>colab_github_pages_publish.ipynb</code>, and <code>colab_playground.ipynb</code>; <code>versions.json</code>, <code>config.json</code> &amp; <code>production_registry.json</code> in <code>base/</code>; dwell targets stay comfort checks; static <code>fredoka_bold.ttf</code> (700); auto-upsert &amp; sidecar <code>outputs/&lt;id&gt;_meta.json</code></td>
-              <td>Missing helper scripts in <code>base/scripts/</code> or <code>base/blender_lab/</code>, formulas used as shot quotas, or a Publish / Deploy Hub / Playground launcher that does not match <code>versions.json</code></td>
-            </tr>
-            <tr>
-              <td><strong>Drive Paths, Archive Rule &amp; Notebook</strong><br><code>archive/&lt;subfolder&gt;/</code>, SOP, cheat sheet, naming canon, quality checklist, <code>readme.md</code>, <code>ai_agent_handover.md</code>, <code>master_guide.md</code>, <code>master_guide.docx</code>, Notebook snapshots</td>
-              <td>Every active file outside old episodes and <code>archive/</code> is inventoried and compared. Archived files live only inside subfolders of top-level <code>archive/</code>. Current operating text matches the scene-change rule, publish JSON flow, and knowledge base.</td>
-              <td>A skipped active file, a stale knowledge-base or test, extra <code>archive/</code> folders, a current shot quota, erased formula names, or an unlogged registry write. A dated changelog may keep an old number only when it names that date and version</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="split-grid">
-        <div class="sub-panel">
-          <h4>
-            <span>Audit Task Checklist (Saved in Browser)</span>
-            <span class="audit-status-badge" id="auditSummaryPill">In Progress</span>
-          </h4>
-          <div class="audit-task-list" id="auditChecklist">
-            <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Single-Source Versions:</strong> Checked <code>index.html</code>, <code>schedule.html</code>, <code>topics.html</code>, <code>main-series.html</code>, <code>quick-facts.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, <code>discover.html</code>, and <code>config.html</code> read from <code>versions.json</code>, use FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>), and <code>outputs/</code> paths.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the active <code>colab_riko_tts.ipynb</code>, <code>colab_shorts.ipynb</code>, <code>colab_longform.ipynb</code>, <code>colab_shorts_funnel.ipynb</code>, <code>colab_youtube_publish.ipynb</code>, <code>colab_github_pages_publish.ipynb</code>, <code>colab_backup.ipynb</code>, <code>colab_playground.ipynb</code>, <code>colab_asset_intake.ipynb</code>, and <code>colab_blender.ipynb</code> notebooks. Confirm every <code>colabs.*.url</code> is a Drive link (<code>colab.research.google.com/drive/...</code>), never a GitHub Colab URL, the Riko launcher uses <code>colabs.riko_tts.url</code>, the Deploy Hub launcher uses <code>colabs.github_pages_publish.url</code>, the Playground launcher uses <code>colabs.playground.url</code>, and the Blender launcher uses <code>colabs.blender_animation.url</code> from <code>versions.json</code>.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts, Versions &amp; Registry:</strong> Confirmed <code>versions.json</code>, <code>config.json</code>, <code>production_registry.json</code>, <code>topic_queue.json</code>, <code>base/scripts/shared.py</code>, <code>base/scripts/still_effects.py</code>, <code>base/scripts/image_shot_contract.py</code>, <code>base/scripts/riko_tts.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code>, <code>base/scripts/scaffold_episode.py</code>, <code>base/scripts/parse_funnel_suggestions.py</code>, <code>base/scripts/youtube_publish.py</code>, <code>base/scripts/asset_intake.py</code>, and <code>base/blender_lab/</code> (including <code>blender_runner.py</code> and <code>sprite_timing.py</code>) match. New scaffolds write empty <code>script.txt</code>. Assemblers keep approved cover stills as <code>type: still</code> and call <code>still_effects.py</code> after Telea cleanup.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of top-level <code>archive/</code> (no per-directory <code>archive/</code> folders), <code>episodes/{quick_facts,main_series,long_form}/</code> &amp; nested <code>funnel_shorts/</code> paths exist, <code>tests/</code>, <code>research/</code>, and <code>secrets/</code> (presence only) exist, and active folders have zero stray duplicates.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Gemini Skills &lt;-&gt; Drive Docs 1:1 Parity:</strong> Verified active Gemini skills match <code>production_assistant_skill.md</code>, <code>topic_intelligence_audit_skill.md</code>, <code>production_sop.md</code>, <code>unified_prompts_cheat_sheet.md</code>, <code>NAMING_AND_SETUP_CANON.md</code>, <code>quality_gate_checklist.md</code>, <code>readme.md</code>, <code>ai_agent_handover.md</code>, <code>base/docs/knowledge_base/</code>, <code>master_guide.md</code>, and <code>master_guide.docx</code>. Current text uses one still per narration scene change. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell checks.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Logging &amp; Exports Sync:</strong> Confirmed <code>python base/scripts/log_cli.py verify</code> passes, <code>base/logs/dashboard.html</code> + <code>trackers.csv</code> are fresh, and the single read-only Live Tracker Doc is synced (NotebookLM is static canonical docs only).</span></label>
-          </div>
-          <div class="audit-toolbar">
-            <button type="button" class="ql-btn gold" onclick="runHubSelfAudit()">&#128269; Run Hub Link &amp; Version Check</button>
-            <button type="button" class="ql-btn outline" onclick="resetAuditChecks()">&#8635; Reset Audit Tasks</button>
-          </div>
-          <div class="audit-report-box" id="auditSelfReport">Click <strong>Run Hub Link &amp; Version Check</strong> to scan links, <code>versions.json</code> loading, and expected targets on this hub page.</div>
-        </div>
-
-        <div class="sub-panel">
-          <h4><span>Copy-Paste Deep Cross-Asset Sync Audit Prompt</span></h4>
-          <p>Paste this prompt in Gemini with <code>base/production_registry.json</code> and <code>base/topic_queue.json</code> available to audit every active project file except old episodes and <code>archive/</code>.</p>
-          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="auditPromptCode">AUDIT ALL PROJECT REFERENCES, ACTIVE GEMINI SKILLS &amp; CROSS-FILE SYNC FOR WONDER &amp; MORE
-
-Perform a deep, value-level (not just version-number) sync audit across the whole Wonder And More project: Google Drive, active Gemini chat skills, HTML hub prompts, Python helpers, Colab notebooks, config, and every Notebook source.
-
-Read base/versions.json first. It is the version source of truth. Publish the hub with base/colab_github_pages_publish.ipynb, which writes versions.json, topic_queue.json, and config.json beside the nine hub HTML files in the GitHub repo. Each hub page fetches only ./versions.json.
-
-SCOPE: Audit every active file under My Drive/Wonder And More/ except old episodes and archive/.
-- Include: base/, tests/, Wonder And More/secrets/ presence only, and active_workstreams path checks in base/production_registry.json.
-- Exclude from content rewrite: old/published episode folders under episodes/, and every file under archive/. Confirm episode path templates exist. Do not open or rewrite old episode media.
-- List the live Drive tree first. Any extra active file that is not in the inventory below is still in scope. Flag a stale inventory.
-- Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
-- Inventory to check:
-  Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt + blender_lab, base/production_registry.json (schema v1.3 + analytics_schema v1.2), base/topic_queue.json.
-  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb.
-  Scripts: base/scripts/shared.py, base/scripts/still_effects.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py, base/scripts/asset_intake.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
-  Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
-  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, config.html, hub_shell.css, hub_shell.js, config_guide.json, field_help.json. Drive keeps only base/versions.json. Published hub copies versions.json, topic_queue.json, and config.json beside the HTML.
-  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
-  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md, base/docs/knowledge_base/config_json.md, base/docs/knowledge_base/field_help.md.
-  Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
-  Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
-  Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
-  References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
-  Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
-  Extra active assets: base/blender_lab/ (tracked in versions.json &amp; config.json), including blender_runner.py, scene_builder.py, sprite_slicer.py, sprite_timing.py, still_cinema.py, add_still_atmosphere.py, FLOW_PROMPTS.md, README.md, defaults.json, characters/, presets/, and compositor/; top-level research/ (Studio CSV exports &amp; analyses).
-  Tests: every file in tests/, including tests/test_youtube_publish_package.py, tests/test_hub_versions_source.py, tests/test_blender_lab.py, tests/test_asset_intake.py, and tests/test_still_effects.py.
-  Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
-
-MANDATORY DEEP CHECKS:
-1. Active Gemini Skills vs. Drive Skill Mirrors (1:1 Parity Check):
- - Expand and read the active Gemini skills (wonder-more-production-assistant &amp; wonder-more-topic-intelligence-audit) in this chat AND read the full content of base/docs/skills_and_sop/production_assistant_skill.md and base/docs/skills_and_sop/topic_intelligence_audit_skill.md.
- - Compare every numeric threshold, word count, runtime, shot-sizing rule, Riko TTS rule, character lock, publish step, and workflow step. Specifically verify:
-   * Unified 5-Stage Flow (Stage 0 Anti-Slop/Novelty keyword + mechanism anti-overlap vs. records + active_workstreams; Stage 1 0–3s Paradox Hook + Cause -> Friction -> Mechanism -> Payoff + Specific Pinned Comment (lab: no spoken Share/Save/Subscribe); Stage 2 base/scripts/scaffold_episode.py + locked script.txt + base/colab_riko_tts.ipynb Approve + meta.json duration; Stage 3 verify script.txt / approved Narration_v WAV / meta.json then Two-Stage JSON; Stage 4 Render + 4-Line Micro-Check + Sync) &amp; Multi-Project Isolation (ACTIVE PROJECT / SWITCH PROJECT / LIST ACTIVE PROJECTS).
-   * Main Series 9:16: 2:00–2:50 | 300–400w | one still per narration scene change (dwell comfort ~4.5–5.5s)
-   * Lab Tight Shorts / Quick Facts 9:16 (ACTIVE DEFAULT): 35–55s | ~85–135w (zero padding) | Option 5 / hard payoff (no spoken CTA) | one still per narration scene change (dwell comfort ~3.5–4.5s)
-   * 16:9 Long-Form &amp; Compilations: one still per narration scene change (dwell comfort ~6.5–8.5s)
-   * LF-to-Shorts Funnels: 35–45s | one still per narration scene change (dwell comfort ~3.5–4.5s)
-   * Do not add or drop stills to match round(D/5), round(D/4), or round(D/7.5). Those formulas are dwell comfort checks only. Split a scene only when the narration introduces a new visual idea.
-   * Reject any current rule that still requires 28–36 shots, ~6–10 shots, or ~24–32 shots as a quota.
-   * New beats set a varied motion: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift on wide comparisons, hold on the payoff. If a beat omits motion, the assembler keeps the alternating zoom. Do not repeat one motion for more than two consecutive shots. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold.
-   * Two-Stage JSON Pipeline: FILE WRITE LOCK — overwrite scaffold stub beats_plan.json on Drive (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) -> overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots.
-   * Active Policy Authority (channel_spine_90d.md / publish_schedule.md / lab_ship_card.md): Mon/Wed/Fri Head-to-Head Lab (Mon & Fri Story Shorts 2:00–2:50 with Wonder selective ~20–30% shots, OUT of SH01; Wed Tight Shorts 35–55s Wonder OFF, seamless_loop) + optional weekend 16:9 (S01_COMP / gated LF03+); Pillar 3 HOLD; 1–2 real PD archival visuals per video; max 1 public/day; Gate 12 follows production_registry.json analytics_schema v1.2: log engaged_views, viewed_pct / swiped_away_pct, apv_pct, steepest_drop_sec, experiment_next, views_public / views_scraped_at, plus north stars subs_per_1k_engaged, shares_per_1k_engaged, viewed_pct, apv_pct by ending_mode, min_data_status (<200 engaged = insufficient_data); isolate v1 from parked v2 (origin/v2-parked; Drive wonder-and-more-v2 folder removed 2026-12-19).
-   * Display name Wonder & More (not WonderAndMoreOfficial); handle @Wonder-and-More; descriptions follow Hashtag Policy v2: 3–5 lowercase description hashtags, default 4, Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. No title hashtags. No #wonderandmore on QF. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. Every format-page packaging prompt requires free deep research of description wording, hashtags, and supporting keywords before writing the package, plus 6–10 researched hidden Studio tags. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules.
-   * Publish: Finalize outputs/publish_package.json schema 1.0 from the hub publishing package and base/config.json youtube_publish defaults. The Publish Colab loads every upload field from that JSON and config.json, uploads privately, auto Mark Publishes (meta.json + registry + base/logs/events.jsonl + local exports). Optional: log_cli.py sync-doc updates the read-only Live Tracker Doc. NotebookLM is static canonical docs only. Same for all formats. Use the Publish Colab URL from versions.json. Knowledge base: base/docs/knowledge_base/youtube_publish.md.
-   * Blender Method 2: config.json blender_lab.output_fps 30; stickman_spec uses frames default 8, dynamic 4-12 from duration and action, and motion_profile (recoil_jump|press_lean|carve_struggle|idle_breath); anim_fps is an optional sprite-cycle rate, not the video fps. Hub Method 2 toggle is DEFAULT ON, but a beat is marked stickman_sprite only when it benefits. Scene JSON uses format/fps/duration/layers.background/actor.sprite_sheet, not a shots[] stub at 24 fps. Intake is base/colab_asset_intake.ipynb + base/scripts/asset_intake.py; render is base/colab_blender.ipynb. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.
-   * Still assembly: Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips. blender_lab.still_cinema stays false.
-2. HTML Hub Prompts (base/github_pages/: index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, config.html):
- - Verify dynamic version loading from ./versions.json, STORAGE_KEYs, beat-first prompts, outputs/ paths (no 05_Final), and Colab URLs (colab_riko_tts.ipynb / colab_shorts.ipynb / colab_longform.ipynb / colab_shorts_funnel.ipynb / colab_youtube_publish.ipynb / colab_github_pages_publish.ipynb / colab_backup.ipynb / colab_playground.ipynb / colab_asset_intake.ipynb / colab_blender.ipynb). Verify Gate 5 uses base/colab_riko_tts.ipynb, script.txt, approved Narration_v WAV, and meta.json duration. Bind the Riko launcher to colabs.riko_tts.url. Bind Deploy Hub, Playground, Asset Intake, and Blender launchers to colabs.github_pages_publish.url, colabs.playground.url, colabs.asset_intake.url, and colabs.blender_animation.url. If Generate hits an API limit, Import an uploaded WAV, listen, and Approve. VERIFY AUDIO LOCK on format hubs must stop when script.txt is missing (do not write script from later hub prompts).
- - Verify Stickman Studio and every format-page Method 2 prompt use output_fps/fps 30, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, and blender_scenes JSON with layers.background + actor.sprite_sheet. Reject any current hub rule that still writes 24 fps scene starters or a shots[] scene stub.
- - Verify every format page Stage 1/2 copy-paste prompt includes FILE WRITE LOCK — beats_plan.json (overwrite scaffold stub; non-empty beats; validator fields beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and FILE WRITE LOCK for episode.json / episode_16x9.json / funnels.json (non-empty shots; stop if Stage 1 beats is still empty). Stage 2 prompts must keep approved cover stills as type still, keep Telea watermark removal on, and follow this still rule: Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Use it only when a painted light is still missed after automatic detection. Ordinary episodes omit effect_hints. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. A new episode may use at most one extra object-tied cue from pen_scratch.mp3, coin_clink.mp3, small_bell.mp3, or paper_rustle.mp3, still about 3 SFX total, volume around 0.22. Do not rewrite old manifests. No ducking. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
- - Later prompts must stop when script.txt, the approved WAV named in meta.json, or matching audio_duration_sec is missing. For a new Gate 5 take, also confirm the matching DRAFT.txt sidecar. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar.
- - Verify every copy-paste production prompt names helper scripts as base/scripts/shared.py, base/scripts/scaffold_episode.py, and base/scripts/parse_funnel_suggestions.py where those scripts are required.
- - Verify accordions start collapsed, and prompts still use the scene-change shot rule.
- - Cheat sheets intentionally omit hardcoded exclusion lists (anti-repeat runs live via log_cli.py check-overlap against base/production_registry.json + base/topic_queue.json).
-3. Core Configs, Registries, Colabs &amp; Python Helpers in base/:
- - Read versions.json, config.json including youtube_publish, riko_tts, and blender_lab, production_registry.json, topic_queue.json, base/scripts/shared.py, base/scripts/still_effects.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/asset_intake.py, shorts_assembler/assemble_short.py, longform_assembler/assemble_longform.py, base/blender_lab/ including sprite_timing.py, and all Colab notebooks including base/colab_riko_tts.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb, base/colab_github_pages_publish.ipynb, and base/colab_playground.ipynb.
- - Verify dwell targets, canonical episodes/ paths, nested funnel_shorts/, scripts in base/scripts/, docs in base/docs/, blender output_fps 30, blender_lab.still_cinema false, and versions match. Render Colabs must mention intake → colab_blender → episode.json type video when stickman clips are used. Method 2 batches use blender_runner.py --batch or colab_blender.ipynb BATCH. Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Method 2 remains the sprite-clip path. Do not wire cinema draft clips.
-4. SOP, Skills Folder, Handover, README, Quality Checklist, Naming Canon &amp; Master Guide:
- - Read base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, and base/docs/master_guide.docx.
- - Current operating text must use the scene-change rule, base/scripts/ paths, base/docs/skills_and_sop/ paths, outputs/, and publish schema 1.0.
- - Flag broken replacements where a formula was overwritten by the words "narration scene changes" and the formula itself disappeared.
- - A dated changelog line may keep an old number only when it names the historical date and old version. Current body text may not keep that old number.
- - Also flag stale Quick Facts ~25–45s / ~65–110w, Option 4-as-default, Share/Save Trigger on lab Shorts, 1 video/day cadence, flat-and-uniform Riko, 50–58s / 12–16 shots, deprecated external NLE/template workflows, and legacy path claims in current text.
-5. Drive Folder Tree, Archive Policy &amp; Notebook Sources:
- - Confirm top-level Wonder And More/ contains base/, episodes/, secrets/, archive/, research/, and tests/. Run python base/scripts/check_tool_path_convention.py. Superseded files live only under archive/ subfolders. No per-directory archive/ folders and no duplicates in active directories.
- - Read every file in base/docs/notebooklm_snapshot/, including the series tracker and the engagement snapshot. Current Notebook rules must match the scene-change shot rule, script paths, and published URLs. Do not invent missing URLs.
-
-Output format:
-- Summary verdict (IN SYNC / DRIFT DETECTED)
-- Section-by-section comparison table (Component | Active Standard | Drive/HTML/Notebook Value | Status)
-- Exact actionable fix list for any mismatch in numbers, rules, links, paths, or version strings.</code></div>
-        </div>
-      </div>
-    </section>
-    </details>
-
-    <details class="hub-accordion" id="acc-cleanup">
-      <summary><span class="sum-title">Drift Remediation, Drive Updates &amp; Duplicate Cleanup <span class="pill pill-cleanup">Checklist</span></span></summary>
-    <section class="guide-card cleanup-accent" id="drift-fix-cleanup">
-      <div class="guide-header">
-        <h3>Drift Remediation, Drive File Updates &amp; Duplicate Cleanup</h3>
-        <span class="pill pill-cleanup" id="cleanupBadge">0 / 5 Cleanup Steps Complete</span>
-      </div>
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Run this remediation workflow after an audit to fix version/path/spec drift across Gemini skills, HTML portals, Google Drive docs and scripts, and archive all superseded files so only active files remain in working folders.
-      </p>
-
-      <div class="split-grid">
-        <div class="sub-panel">
-          <h4>
-            <span>Cleanup &amp; Drive Sync Checklist</span>
-            <span class="audit-status-badge" id="cleanupSummaryPill">Pending</span>
-          </h4>
-          <div class="audit-task-list" id="cleanupChecklist">
-            <label class="audit-item"><input type="checkbox" data-cleanup="c1"><span><strong>1. HTML Single-Source Versions &amp; Paths:</strong> Standardize <code>./versions.json</code> loading, FILE WRITE LOCK <code>beats_plan.json</code> &rarr; <code>episode.json</code> prompts (overwrite stubs; non-empty <code>beats</code>/<code>shots</code>; do not only print JSON in chat), <code>STORAGE_KEY</code> values, Colab URLs including Asset Intake, Blender, Deploy Hub, and Playground, <code>base/scripts/</code> paths including <code>still_effects.py</code>, collapsed accordions, and <code>outputs/</code> paths across all <strong>9</strong> HTML files (<code>index</code>, <code>schedule</code>, <code>topics</code>, <code>main-series</code>, <code>quick-facts</code>, <code>longform</code>, <code>shorts-funnel</code>, <code>discover</code>, <code>config</code>). Copy-paste prompts must use the scene-change rule and keep the three formulas as dwell checks. Stage 2 prompts must keep approved cover stills as <code>type: still</code>, keep Telea watermark removal on, and follow this still rule: Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Use it only when a painted light is still missed after automatic detection. Ordinary episodes omit effect_hints. Method 2 prompts and Stickman Studio must use <code>output_fps</code> 30, <code>motion_profile</code>, and <code>blender_scenes</code> JSON with <code>layers.background</code> + <code>actor.sprite_sheet</code>.</span></label>
-            <label class="audit-item"><input type="checkbox" data-cleanup="c2"><span><strong>2. Single Main Archive Root:</strong> Keep only one top-level <code>archive/</code> directory under <code>Wonder And More/</code> with organized subfolders (<code>github_pages_old/</code>, <code>funnel_colab_old/</code>, <code>root_old_notebooks_and_backups/</code>, <code>short_funnels_old/</code>, <code>episode_duplicates_cleanup/</code>) and zero per-directory <code>archive/</code> folders.</span></label>
-            <label class="audit-item"><input type="checkbox" data-cleanup="c3"><span><strong>3. Archive Old &amp; Superseded Files:</strong> Move superseded <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, and <code>*_backup*</code> scripts/notebooks/HTML files into <code>archive/</code> subfolders out of active folders.</span></label>
-            <label class="audit-item"><input type="checkbox" data-cleanup="c4"><span><strong>4. Sync Gemini Skills &amp; Drive Docs 1:1:</strong> Keep active Gemini skills, both skill mirrors, knowledge base, SOP, cheat sheet, naming canon, quality checklist, readme, handover, tests, <code>master_guide.md</code>, <code>master_guide.docx</code>, <code>versions.json</code>, <code>config.json</code>, <code>base/scripts/still_effects.py</code>, and <code>base/blender_lab/</code> matched 1:1. Do not rewrite old episodes or <code>archive/</code>. Current body text keeps the scene-change rule, the still-effect assembly path, and the Blender 30 fps / <code>motion_profile</code> contract. Dated changelog lines may keep an old number only when they name that date and version.</span></label>
-            <label class="audit-item"><input type="checkbox" data-cleanup="c5"><span><strong>5. Refresh tracker exports &amp; NotebookLM snapshots:</strong> Ensure the series tracker, the engagement snapshot, and Notebook sources match current versions and the scene-change rule, then re-check skills, hub prompts, docs, configs, Colabs, and scripts.</span></label>
-          </div>
-          <div class="audit-toolbar">
-            <button type="button" class="ql-btn" onclick="markAllCleanupDone()">&#9989; Mark All Cleanup Done</button>
-            <button type="button" class="ql-btn outline" onclick="resetCleanupChecks()">&#8635; Reset Cleanup</button>
-          </div>
-        </div>
-
-        <div class="sub-panel">
-          <h4><span>Copy-Paste Drift Fix &amp; Full Sync Prompt</span></h4>
-          <p>Paste this prompt to fix every detected drift in every active project file except old episodes and <code>archive/</code>.</p>
-          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="cleanupPromptCode">FIX ALL DETECTED DRIFTS &amp; SYNC ALL PROJECT ASSETS FOR WONDER &amp; MORE
-
-Read base/versions.json first. Do not invent YouTube URLs, Drive folder IDs, or audio files. Use the Publish Colab URL recorded in versions.json. Keep assembler pins in versions.json matched to assemble_short.py / assemble_longform.py headers; run tests/test_assembler_version_sync.py if either changes.
-
-SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes and archive/.
-- Include: base/, tests/, Wonder And More/secrets/ presence only, and active_workstreams path checks in base/production_registry.json.
-- Exclude from content rewrite: old/published episode folders under episodes/, and every file under archive/. Confirm episode path templates exist. Do not open or rewrite old episode media.
-- List the live Drive tree first. Any extra active file that is not in the inventory below is still in scope. Flag a stale inventory.
-- Do not print secret contents. Confirm secrets/ exists and name client_secret*.json / youtube_token.json / gemini_api_key.txt only if present.
-- Inventory to check:
-  Configs: base/versions.json, base/config.json including youtube_publish + riko_tts.style_prompt + blender_lab, base/production_registry.json (schema v1.3 + analytics_schema v1.2), base/topic_queue.json.
-  Colabs: base/colab_riko_tts.ipynb, base/colab_shorts.ipynb, base/colab_longform.ipynb, base/colab_shorts_funnel.ipynb, base/colab_youtube_publish.ipynb, base/colab_github_pages_publish.ipynb, base/colab_backup.ipynb, base/colab_playground.ipynb, base/colab_asset_intake.ipynb, base/colab_blender.ipynb.
-  Scripts: base/scripts/shared.py, base/scripts/still_effects.py, base/scripts/image_shot_contract.py, base/scripts/riko_tts.py, base/scripts/youtube_publish.py, base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/export_portable_backup.py, base/scripts/check_tool_path_convention.py, base/scripts/fetch_archival_media.py, base/scripts/log_cli.py, base/scripts/export_trackers_from_registry.py, base/scripts/verify_registry_vs_disk.py, base/scripts/export_skills_bundle.py, base/scripts/export_episode_assets_backup.py, base/scripts/validate_topic_queue.py, base/scripts/asset_intake.py; base/shorts_assembler/assemble_short.py; base/longform_assembler/assemble_longform.py.
-  Assembler assets: shorts and longform watermark_mask files; logging outputs in base/logs/ (events.jsonl, trackers.csv, dashboard.html).
-  Hub: base/github_pages/index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, config.html, hub_shell.css, hub_shell.js, config_guide.json, field_help.json. Drive keeps only base/versions.json. Published hub copies versions.json, topic_queue.json, and config.json beside the HTML.
-  Docs: base/docs/readme.md, ai_agent_handover.md, quality_gate_checklist.md, master_guide.md, master_guide.clean.md, master_guide.docx, and base/docs/gdoc_mirrors/master_guide.gdoc (embedded-images master Doc; the 6 stale text .gdoc mirrors were archived on 2026-12-19).
-  Knowledge base: base/docs/knowledge_base/README.md, base/docs/knowledge_base/channel_spine_90d.md, base/docs/knowledge_base/lab_ship_card.md, base/docs/knowledge_base/publish_schedule.md, base/docs/knowledge_base/topic_queue_90d.md, base/docs/knowledge_base/riko_tts.md, base/docs/knowledge_base/youtube_publish.md, base/docs/knowledge_base/studio_cleanup_checklist.md, base/docs/knowledge_base/studio_cleanup_paste.md, base/docs/knowledge_base/config_json.md, base/docs/knowledge_base/field_help.md.
-  Skills: base/docs/skills_and_sop/production_sop.md, production_assistant_skill.md, topic_intelligence_audit_skill.md, unified_prompts_cheat_sheet.md, NAMING_AND_SETUP_CANON.md; exports in base/docs/skill_exports/.
-  Specs and plans: every file in base/docs/superpowers/specs/ and base/docs/superpowers/plans/. Current publish design is base/docs/superpowers/specs/2026-12-14-youtube-publish-json-config-design.md.
-  Notebook snapshots: every file in base/docs/notebooklm_snapshot/.
-  References: base/references/figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2_stickmen_reference.png, figure_2b_stickmen_turnaround.png, figure_2c_stickmen_expressions.png, figure_2d_stickmen_poses.png, figure_3_typography_reference.png, base/references/fredoka_bold.ttf. Thumbnail policy: lab Shorts = paradox-first (1 subject + ≤4 words); Main/LF when active may use Full Branded.
-  Shared audio: every file under base/shared_audio/, including licences/DEFAULT_SOUNDS_CC0.md.
-  Extra active assets: base/blender_lab/ (tracked in versions.json &amp; config.json), including blender_runner.py, scene_builder.py, sprite_slicer.py, sprite_timing.py, still_cinema.py, add_still_atmosphere.py, FLOW_PROMPTS.md, README.md, defaults.json, characters/, presets/, and compositor/; top-level research/ (Studio CSV exports &amp; analyses).
-  Tests: every file in tests/, including tests/test_youtube_publish_package.py, tests/test_hub_versions_source.py, tests/test_blender_lab.py, tests/test_asset_intake.py, and tests/test_still_effects.py.
-  Secrets: Wonder And More/secrets/ folder presence only. Do not print secret contents.
-
-1. Sync Active Gemini Skills &lt;-&gt; Drive Skill Mirrors 1:1:
- - Align base/docs/skills_and_sop/production_assistant_skill.md and base/docs/skills_and_sop/topic_intelligence_audit_skill.md with the active Gemini skills in this chat, and update any editable Gemini skill if needed.
- - Match runtime, word count, scene-change shot rule, dwell comfort, Two-Stage JSON FILE WRITE LOCK (overwrite stub beats_plan.json with non-empty validator beats; overwrite episode manifests with non-empty shots; do not only print JSON in chat), Riko TTS prompt, character lock, motion vocabulary, still-effect assembly via base/scripts/still_effects.py, Blender Method 2 (30 fps, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, optional anim_fps sprite cycle), and publish flow. Sync Gate 5 to script.txt, base/colab_riko_tts.ipynb, approved Narration_v WAV, and meta.json duration. Later prompts stop when those files are missing.
- - Enforce active channel_spine_90d.md authority everywhere current operating text applies: Mon/Wed/Fri Head-to-Head Lab + weekend 16:9, Wonder split rule (selective ~20–30% on Story Shorts, OUT of SH01; OFF on Tight Shorts), Pillar 3 HOLD, 1–2 archival proof visuals, schema v1.3 / analytics_schema v1.2; channel_spine_90d.md + lab_ship_card.md + topic_queue_90d.md + publish_schedule.md must be in the inventory.
- - Main 9:16 (Mon/Fri flagship) 2:00–2:50 / 300–400w, dwell ~4.5–5.5s. Tight Shorts / Quick Facts (Wed feeder) 35–55s / ~85–135w (Option 5 seamless_loop, Wonder OFF), dwell ~3.5–4.5s. Long-Form 16:9 (weekend 6–9m doc / S01_COMP) dwell ~6.5–8.5s. Funnels 35–45s (optional), dwell ~3.5–4.5s.
- - Replace any remaining 28–36, ~6–10, or ~24–32 shot quota. Keep round(D/5), round(D/4), and round(D/7.5) only as named dwell checks. If a replacement erased those formula names, restore the formula names as dwell checks only.
-2. Sync HTML Hub Prompts (base/github_pages/):
- - Fix version loader, STORAGE_KEY, Colab URL, beat-first prompt, accordion default, and path drift across index.html, schedule.html, topics.html, main-series.html, quick-facts.html, longform.html, shorts-funnel.html, discover.html, and config.html. Bind Deploy Hub and Playground launchers to colabs.github_pages_publish.url and colabs.playground.url. Align Stickman Studio and format Method 2 prompts to config.json blender_lab.output_fps 30, frames default 8 dynamic 4-12, motion_profile, scene duration equal to beat duration_sec, and blender_scenes JSON with layers.background + actor.sprite_sheet. Do not leave 24 fps scene starters.
- - Keep locked publish cadence on schedule.html aligned with base/docs/knowledge_base/publish_schedule.md (Mon/Wed/Fri Head-to-Head Lab + Fri Tier-1 time test + optional weekend 16:9; never stack same-day publics).
- - Enforce FILE WRITE LOCK on every Stage 1/2 prompt: overwrite scaffold stub beats_plan.json (non-empty beats with beat_id/spoken/job/visible_proof/motion/scene_change: true; empty [] fails strict Colab preflight; do not only print JSON in chat) and overwrite episode.json / episode_16x9.json / funnels.json with non-empty shots. Stage 2 prompts must keep approved cover stills as type still, keep Telea watermark removal on, and follow this still rule: Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Use it only when a painted light is still missed after automatic detection. Ordinary episodes omit effect_hints. Wire Method 2 Blender clips only when sprite beats exist. Do not wire cinema draft clips.
- - Publish with base/colab_github_pages_publish.ipynb. That Colab copies base/versions.json, topic_queue.json, and config.json into the GitHub repo beside the nine hub HTML files, hub_shell.css, hub_shell.js, config_guide.json, and field_help.json. Pages fetch only ./versions.json.
- - Production prompts must name base/scripts/scaffold_episode.py, base/scripts/parse_funnel_suggestions.py, base/scripts/shared.py, and base/colab_riko_tts.ipynb for Gate 5. Still-assembly prompts must keep base/scripts/still_effects.py on the assembler path. Stickman prompts must name base/colab_asset_intake.ipynb and base/colab_blender.ipynb.
- - Include colab_youtube_publish.ipynb in the publish path. Launch it from the Publish Colab URL in versions.json. Format pages must keep the finalize prompts that write outputs/publish_package.json from base/config.json youtube_publish defaults.
-3. Sync Drive Docs, Notebook Snapshots, Registries &amp; Configs:
- - Update every inventoried active doc, including base/docs/knowledge_base/README.md, channel_spine_90d.md, publish_schedule.md, topic_queue_90d.md, riko_tts.md, youtube_publish.md, studio_cleanup_checklist.md, studio_cleanup_paste.md, every tests/ file that asserts current publish, hub, or Riko TTS behavior, base/docs/skills_and_sop/production_sop.md, base/docs/skills_and_sop/unified_prompts_cheat_sheet.md, base/docs/skills_and_sop/NAMING_AND_SETUP_CANON.md, base/docs/readme.md, base/docs/ai_agent_handover.md, base/docs/quality_gate_checklist.md, base/docs/master_guide.md, base/docs/master_guide.clean.md, base/docs/master_guide.docx, and every file in base/docs/notebooklm_snapshot/. Historical snapshots may keep old tool names. Current operating files may not.
- - Current operating text must match the scene-change rule, base/scripts/ paths including still_effects.py, base/docs/ paths, outputs/, publish_package.json schema 1.0, the knowledge base at base/docs/knowledge_base/, Blender Method 2 at 30 fps with motion_profile, approved cover stills kept as type still with Telea watermark removal ON. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Only painted lights animate; generic dust, ray, or overlay plates stay off. Optional effect_hints may force a missed painted light and are never required. Every cover still keeps living camera motion for the beat, including hold and static., blender_lab.still_cinema false, and no cinema draft clips wired as video.
- - Keep dated changelog lines when they name the historical date and old version. Do not leave an old quota in current body text.
- - Update base/versions.json, base/config.json, and base/production_registry.json only when a recorded value is actually wrong. If assembler source headers change, bump the matching pins in versions.json in the same pass (and keep the sync test green).
-4. Enforce Single Main Archive Root:
- - Move superseded _OLD, _DUPLICATE, PRE_*, and *_backup* files into subfolders under top-level Wonder And More/archive/ only (github_pages_old/, funnel_colab_old/, root_old_notebooks_and_backups/, short_funnels_old/, episode_duplicates_cleanup/, and any dated legacy_cleanup_* folder). Zero per-directory archive/ folders. Zero duplicates in active folders. Delete a duplicate only when a kept copy has the same SHA-256.
-5. Refresh Read-Only Exports &amp; Re-Verify:
- - Run python base/scripts/log_cli.py export (and optional sync-doc) to rebuild trackers.csv, dashboard.html, and live_tracker_doc.md. Refresh NotebookLM static canonical docs ONLY if SOP/spine/visual rules changed.
- - Re-run the full audit across every active file except old episodes and archive/. Report IN SYNC only when every inventoried current operating file matches.</code></div>
-        </div>
-      </div>
-    </section>
-    </details>
-
-    <details class="hub-accordion" id="acc-dedupe">
-      <summary><span class="sum-title">Legacy &amp; Duplicate File Sweep <span class="pill pill-dedupe">Inventory</span></span></summary>
-    <section class="guide-card dedupe-accent" id="legacy-duplicate-sweep">
-      <div class="guide-header">
-        <h3>Full-Project Legacy &amp; Duplicate File Listing + Cleanup</h3>
-        <span class="pill pill-dedupe">Complete Inventory &bull; Zero Leftovers</span>
-      </div>
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Run a project-wide sweep across <strong>every folder</strong> in <code>My Drive/Wonder And More/</code> (top-level <code>base/</code>, <code>episodes/</code>, and <code>archive/</code>) to list and clean up <strong>EVERYTHING that is duplicate or legacy</strong>—including same-name Google Docs vs. raw files, <code>(1)</code> copies, <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, <code>*_backup*</code>, and stray <code>__pycache__</code> artifacts.
-      </p>
-
-      <div class="split-grid">
-        <div class="sub-panel">
-          <h4><span>What the Full Duplicate &amp; Legacy Sweep Covers</span></h4>
-          <ol class="guide-steps">
-            <li><strong>Complete Project-Wide Listing:</strong> Scans every directory and subfolder under <code>Wonder And More/</code> and outputs a full inventory table grouped by folder showing <em>Active Canonical File</em> vs. <em>Duplicate / Legacy Copy</em>.</li>
-            <li><strong>Cross-Format Duplicate Detection:</strong> Catches auto-converted Google Docs sitting next to raw files (e.g., <code>index</code> vs. <code>index.html</code>, <code>longform</code> vs. <code>longform.html</code>, <code>README</code> vs. <code>readme.md</code>).</li>
-            <li><strong>Archive Consolidation &amp; Trash List:</strong> Moves any remaining stray duplicates out of active folders into <code>archive/&lt;subfolder&gt;/</code>.</li>
-          </ol>
-        </div>
-
-        <div class="sub-panel">
-          <h4><span>Copy-Paste Full Legacy &amp; Duplicate Listing + Cleanup Prompt</span></h4>
-          <p>Paste this prompt to list <strong>every single duplicate and legacy file</strong> across the entire Wonder &amp; More project and clean up all active folders.</p>
-          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="dedupePromptCode">LIST AND CLEAN UP ALL LEGACY &amp; DUPLICATE FILES ACROSS THE ENTIRE WONDER &amp; MORE PROJECT
-
-Within My Drive/Wonder And More/, scan EVERY folder and subfolder (top-level base/, episodes/, archive/, tests/, research/, plus secrets/ presence only, base/scripts/, base/blender_lab/, base/github_pages/, base/docs/, base/docs/skills_and_sop/, base/docs/knowledge_base/, base/logs/, base/shared_audio/, base/longform_assembler/, base/shorts_assembler/, base/references/, episodes/quick_facts/, episodes/main_series/, and episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/) to find EVERYTHING that is a duplicate, superseded version, or legacy artifact. Do not print secret contents.
-
-Required Output &amp; Actions:
-- Step 1 (Full Listing): Output a complete folder-by-folder table of ALL duplicate and legacy items found (Filename, Current Folder, Type/Size, Canonical Active File It Duplicates, and Action Taken).
-- Step 2 (Active Folder Cleanup): Move every duplicate or legacy item out of active folders into the appropriate subfolder under the single top-level Wonder And More/archive/ root (never leaving duplicates in Wonder And More/ root, base/, base/scripts/, base/blender_lab/, base/github_pages/, base/docs/, base/docs/skills_and_sop/, base/docs/knowledge_base/, tests/, or assembler folders).
-- Step 3 (Final Clean Verification): List the exact remaining active files in each folder to prove zero duplicates remain anywhere outside archive/.</code></div>
-        </div>
-      </div>
-    </section>
-    </details>
-
-    <details class="hub-accordion" id="acc-skills-nb-sync">
-      <summary><span class="sum-title">Sync Gemini Skills &amp; NotebookLM Sources <span class="pill pill-audit">Sync Prompt</span></span></summary>
-    <section class="guide-card audit-accent" id="skills-notebook-sync">
-      <div class="guide-header">
-        <h3>Sync Active Gemini Skills &amp; Wonder &amp; More NotebookLM Sources</h3>
-        <span class="pill pill-audit">Drive &rarr; Exports &rarr; Gemini &amp; NotebookLM</span>
-      </div>
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Regenerate both skill export bundles and auto-generated NotebookLM tracker snapshots from Drive, then refresh the two active Gemini chat skills and live <strong>Wonder &amp; More</strong> NotebookLM sources without hand-editing generated files.
-      </p>
-
-      <div class="split-grid">
-        <div class="sub-panel">
-          <h4><span>Refresh Order (Single Source &rarr; External Tools)</span></h4>
-          <ol class="guide-steps">
-            <li><strong>Regenerate Bundles on Drive:</strong> Run <code>python base/scripts/export_skills_bundle.py</code> and <code>python base/scripts/export_trackers_from_registry.py</code>, then <code>python base/scripts/verify_registry_vs_disk.py</code>.</li>
-            <li><strong>Update Active Gemini Skills:</strong> Paste/upload <code>base/docs/skill_exports/production_assistant_skill_EXPORT.md</code> into <code>wonder-more-production-assistant</code> and <code>topic_intelligence_audit_skill_EXPORT.md</code> into <code>wonder-more-topic-intelligence-audit</code>.</li>
-            <li><strong>Refresh Static Docs &amp; Live Doc:</strong> Run <code>python base/scripts/log_cli.py sync-doc</code> for the single read-only Google Doc. NotebookLM holds static canonical docs only (see <code>base/docs/notebooklm_snapshot/NOTEBOOKLM_SYNC_SUMMARY.md</code>).</li>
-          </ol>
-        </div>
-
-        <div class="sub-panel">
-          <h4><span>Copy-Paste Gemini Skills &amp; NotebookLM Sync Prompt</span></h4>
-          <p>Paste this prompt in Gemini, Cursor, or Antigravity after changing rules, skills, SOPs, or <code>production_registry.json</code>.</p>
-          <div class="prompt-box"><div class="prompt-toolbar"><span class="prompt-kicker">Copy-ready prompt</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="skillsNbSyncPromptCode">SYNC ACTIVE GEMINI SKILLS &amp; WONDER &amp; MORE NOTEBOOKLM SOURCES FROM DRIVE
-
-Read base/versions.json, base/config.json, base/production_registry.json (schema v1.3 + analytics_schema v1.2), and base/docs/knowledge_base/channel_spine_90d.md first. Do not invent YouTube URLs, Drive IDs, or Notebook URLs. Do not print secret contents.
-
-Step 1 — Regenerate Drive Exports &amp; Verify:
-- Run: python base/scripts/export_skills_bundle.py
-- Run: python base/scripts/export_trackers_from_registry.py
-- Run: python base/scripts/verify_registry_vs_disk.py
-- Never hand-edit wonder_more_series_episode_tracker.md or wonder_more_interesting_facts_log.md. Fix any source mismatch in base/production_registry.json or base/docs/skills_and_sop/ first, then re-run the exporters.
-
-Step 2 — Sync Active Gemini Chat Skills (1:1 Parity):
-- Compare and update BOTH active Gemini skills from the freshly generated exports:
-  1. wonder-more-production-assistant &lt;- base/docs/skill_exports/production_assistant_skill_EXPORT.md
-  2. wonder-more-topic-intelligence-audit &lt;- base/docs/skill_exports/topic_intelligence_audit_skill_EXPORT.md
-- Verify 1:1 parity on: versions from base/versions.json, Mon/Wed/Fri Head-to-Head Lab + optional weekend 16:9, Wonder split rule (Story Shorts selective ~20–30%, OUT of SH01; Tight Shorts OFF), Pillar 3 HOLD, 1–2 PD archival visuals, scene-change shot sizing (round(D/5), round(D/4), round(D/7.5) as dwell checks only), Two-Stage JSON FILE WRITE LOCK, Gate 5 Riko TTS (base/colab_riko_tts.ipynb, script.txt, approved WAV, meta.json duration, DRAFT.txt sidecar for new takes), still-effect assembly (approved cover stills stay type still; Telea on; still_effects.py animates painted effects; living camera motion including hold and static; no cinema drafts), publish_package.json schema 1.0 + Publish Colab URL from versions.json, @Wonder-and-More handle, Gate 12 analytics_schema v1.2 (engaged_views, viewed_pct / swiped_away_pct, apv_pct, steepest_drop_sec, experiment_next, views_public / views_scraped_at, plus north stars subs_per_1k_engaged, shares_per_1k_engaged, apv_pct by ending_mode, min_data_status &lt;200 engaged = insufficient_data), and multi-project isolation (ACTIVE PROJECT / SWITCH PROJECT / LIST ACTIVE PROJECTS).
-- If active Gemini chat skills are not editable from this session, state that explicitly and output the exact two export file paths for manual upload.
-
-Step 3 — Sync Live Google Doc &amp; Static NotebookLM Docs:
-- Run: python base/scripts/log_cli.py sync-doc (pushes concise live_tracker_doc.md to the single read-only Google Doc).
-- Read base/docs/notebooklm_snapshot/NOTEBOOKLM_SYNC_SUMMARY.md. NotebookLM is strictly for STATIC canonical docs only (do NOT upload episode trackers on every publish):
-  1. base/docs/knowledge_base/channel_spine_90d.md
-  2. base/docs/skills_and_sop/production_sop.md
-  3. base/docs/ai_agent_handover.md
-  4. base/docs/skills_and_sop/unified_prompts_cheat_sheet.md
-  5. base/docs/skill_exports/production_assistant_skill_EXPORT.md
-  6. base/docs/skill_exports/topic_intelligence_audit_skill_EXPORT.md
-- If NotebookLM docs are unchanged since the last policy edit, skip NotebookLM completely.
-
-Output format:
-- Exporter &amp; validator command results (with record/workstream counts from NOTEBOOKLM_SYNC_SUMMARY.md)
-- Gemini skills parity table (Skill | Export Version | Status: SYNCED / MANUAL UPLOAD NEEDED)
-- NotebookLM source refresh table (Source File | Action: REFRESHED / MANUAL UPLOAD NEEDED)</code></div>
-        </div>
-      </div>
-    </section>
-    </details>
-
-    <details class="hub-accordion" id="acc-backup">
-      <summary><span class="sum-title">Base Setup Backup &amp; New System / AI Agent Migration <span class="pill pill-backup">Portable Pack</span></span></summary>
-    <section class="guide-card navy-accent" id="backup-setup">
-      <div class="guide-header">
-        <h3>Base Setup Backup &amp; New System / AI Agent Migration</h3>
-        <span class="pill pill-backup">Portable Pack &bull; No Episodes</span>
-      </div>
-
-      <div class="split-grid">
-        <div class="sub-panel">
-          <h4>1. Run 1-Click Complete Base Setup Backup (Colab or Local)</h4>
-          <p>Packages your complete <code>Wonder And More/base/</code> setup&mdash;including the remaining <code>master_guide.gdoc</code> export as <code>.md</code> and <code>.docx</code>&mdash;into one self-contained <code>.zip</code> saved to <code>archive/root_old_notebooks_and_backups/</code> and downloaded to your device (excluding <code>episodes/</code> and <code>archive/</code>).</p>
-          <ol class="guide-steps">
-            <li><strong>In Colab (1-Click):</strong> Open <strong>Full Backup Tool Colab</strong> below and click <strong>Runtime &rarr; Run all</strong> to generate &amp; download <code>base_backup_YYYY-MM-DD.zip</code>.</li>
-            <li><strong>On Local Desktop / CLI (1-Click):</strong> Run <code>python base/scripts/export_portable_backup.py</code> to build the exact same self-contained archive locally.</li>
-            <li><strong>Included automatically (Zero Manual Exports):</strong> <code>versions.json</code>, <code>config.json</code>, <code>production_registry.json</code>, <code>topic_queue.json</code>, active <code>.py</code> assemblers &amp; helpers including <code>still_effects.py</code>, all 10 Colab <code>.ipynb</code> runners, <code>base/blender_lab/</code>, <code>base/references/</code> (4-Asset Kit + <code>fredoka_bold.ttf</code>), <code>shared_audio/</code> (including <code>bgm/</code> &amp; <code>sfx/</code>), <code>watermark_mask/</code>, <code>github_pages/</code> (9 HTML files + shell assets + <code>config_guide.json</code> + <code>field_help.json</code>), <code>base/docs/</code> including skills, knowledge base, handover, and <code>master_guide.gdoc</code> exported as <code>docs/master_guide.md</code> + <code>docs/master_guide.docx</code> with embedded images, plus <code>EXPORT_MANIFEST.json</code> &amp; <code>START_HERE_FOR_ANY_TOOL.md</code>.</li>
-          </ol>
-        </div>
-
-        <div class="sub-panel">
-          <h4>2. Set Up on a New Laptop, Mobile, or AI Agent</h4>
-          <ol class="guide-steps">
-            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>base/</code> folder into <code>My Drive/Wonder And More/</code> (alongside <code>episodes/</code> and <code>archive/</code>), open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong>.</li>
-            <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Follow the single canonical setup &amp; venv instructions in <a href="#run-locally" onclick="const a=document.getElementById('acc-local-run');if(a)a.open=true;">Run Colabs Locally &uarr;</a> (uses <code>base/requirements-local.txt</code> outside Google Drive).</li>
-            <li><strong>Handover to Any AI Agent:</strong> Share <code>base/docs/ai_agent_handover.md</code> + <code>versions.json</code> + <code>config.json</code> + <code>production_assistant_skill.md</code> &amp; <code>topic_intelligence_audit_skill.md</code> from <code>base/docs/skills_and_sop/</code> + <code>unified_prompts_cheat_sheet.md</code> + <code>base/docs/knowledge_base/channel_spine_90d.md</code> + <code>base/docs/master_guide.md</code> and <code>base/docs/master_guide.docx</code>. Copy <code>tests/</code> beside <code>base/</code> when setting up a local checkout.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="quick-links">
-        <a class="ql-btn" href="https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">readme.md</a>
-        <a class="ql-btn" href="https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">ai_agent_handover.md</a>
-        <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">base/docs/skills_and_sop/</a>
-        <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">master_guide</a>
-      </div>
-    </section>
-    </details>
   </main>
 
   <footer id="hubFooter">
@@ -1477,8 +1106,19 @@ Output format:
   </footer>
 
   <script>
-    const AUDIT_STORAGE_KEY   = 'wm_hub_reference_audit_v4';
-    const CLEANUP_STORAGE_KEY = 'wm_hub_drift_cleanup_v3';
+    (function () {
+      const moved = {
+        'reference-audit': 1, 'drift-fix-cleanup': 1, 'legacy-duplicate-sweep': 1,
+        'skills-notebook-sync': 1, 'backup-setup': 1, 'acc-audit': 1, 'acc-cleanup': 1,
+        'acc-dedupe': 1, 'acc-skills-nb-sync': 1, 'acc-backup': 1
+      };
+      const sendMovedHash = () => {
+        const id = (location.hash || '').slice(1);
+        if (moved[id]) location.replace('./tools.html#' + id);
+      };
+      sendMovedHash();
+      window.addEventListener('hashchange', sendMovedHash);
+    })();
     const VERSIONS_PATHS      = ['./versions.json'];
     let loadedVersions         = null;
 
@@ -1691,155 +1331,6 @@ Output format:
         const sectionTitle = document.getElementById('publishSectionTitle');
         if (sectionTitle && pubV) sectionTitle.textContent = `YouTube Publish Colab v${pubV} — Private Upload`;
       }
-    }
-
-    function loadAuditState() {
-      try {
-        const raw = localStorage.getItem(AUDIT_STORAGE_KEY) || localStorage.getItem('wm_hub_reference_audit_v3');
-        if (!raw) return {};
-        return JSON.parse(raw);
-      } catch (e) { return {}; }
-    }
-    function saveAuditState(auditChecks) {
-      try { localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(auditChecks)); } catch (e) {}
-    }
-    function loadCleanupState() {
-      try {
-        const raw = localStorage.getItem(CLEANUP_STORAGE_KEY) || localStorage.getItem('wm_hub_drift_cleanup_v2');
-        if (!raw) return {};
-        return JSON.parse(raw);
-      } catch (e) { return {}; }
-    }
-    function saveCleanupState(cleanupChecks) {
-      try { localStorage.setItem(CLEANUP_STORAGE_KEY, JSON.stringify(cleanupChecks)); } catch (e) {}
-    }
-
-    function updateAuditUI() {
-      const cbs = Array.from(document.querySelectorAll('[data-audit]'));
-      const total = cbs.length;
-      const done = cbs.filter(cb => cb.checked).length;
-      const badge = document.getElementById('auditBadge');
-      const pill = document.getElementById('auditSummaryPill');
-      if (badge) badge.textContent = `${done} / ${total} Sync Tasks Complete`;
-      if (pill) {
-        if (total > 0 && done === total) {
-          pill.textContent = 'All 6 Sync Tasks Checked';
-          pill.classList.add('synced');
-        } else {
-          pill.textContent = `${done} of ${total} Done`;
-          pill.classList.remove('synced');
-        }
-      }
-      cbs.forEach(cb => {
-        const row = cb.closest('.audit-item');
-        if (row) row.classList.toggle('checked', cb.checked);
-      });
-    }
-
-    function updateCleanupUI() {
-      const cbs = Array.from(document.querySelectorAll('[data-cleanup]'));
-      const total = cbs.length;
-      const done = cbs.filter(cb => cb.checked).length;
-      const badge = document.getElementById('cleanupBadge');
-      const pill = document.getElementById('cleanupSummaryPill');
-      if (badge) badge.textContent = `${done} / ${total} Cleanup Steps Complete`;
-      if (pill) {
-        if (total > 0 && done === total) {
-          pill.textContent = 'All 5 Cleanup Steps Done';
-          pill.classList.add('synced');
-        } else {
-          pill.textContent = `${done} of ${total} Done`;
-          pill.classList.remove('synced');
-        }
-      }
-      cbs.forEach(cb => {
-        const row = cb.closest('.audit-item');
-        if (row) row.classList.toggle('checked', cb.checked);
-      });
-    }
-
-    function resetAuditChecks() {
-      saveAuditState({});
-      document.querySelectorAll('[data-audit]').forEach(cb => { cb.checked = false; });
-      updateAuditUI();
-    }
-    function resetCleanupChecks() {
-      saveCleanupState({});
-      document.querySelectorAll('[data-cleanup]').forEach(cb => { cb.checked = false; });
-      updateCleanupUI();
-    }
-    function markAllCleanupDone() {
-      const next = {};
-      document.querySelectorAll('[data-cleanup]').forEach(cb => {
-        cb.checked = true;
-        next[cb.getAttribute('data-cleanup')] = true;
-      });
-      saveCleanupState(next);
-      updateCleanupUI();
-    }
-
-    async function runHubSelfAudit() {
-      if (!loadedVersions) await loadVersionsFromJson();
-      const expectedUrls = [
-        { label: 'Topic Queue Board', url: './topics.html' },
-        { label: 'Publish Schedule', url: './schedule.html' },
-        { label: 'Main Series (Gates 1-12)', url: './main-series.html' },
-        { label: 'Quick Facts 9:16', url: './quick-facts.html' },
-        { label: 'Long-Form 16:9', url: './longform.html' },
-        { label: 'LF-to-Shorts Funnel', url: './shorts-funnel.html' },
-        { label: 'Off-Queue Discover Lab', url: './discover.html' },
-        { label: 'Config Guide', url: './config.html' },
-        { label: 'Shorts-Funnel Colab', url: (loadedVersions?.colabs?.shorts_funnel?.url) || 'https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414' },
-        { label: 'Long-Form Colab', url: (loadedVersions?.colabs?.longform_16x9?.url) || 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
-        { label: 'Riko TTS Colab', url: (loadedVersions?.colabs?.riko_tts?.url) || 'https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414' },
-        { label: 'Asset ZIP Intake Colab', url: (loadedVersions?.colabs?.asset_intake?.url) || 'https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414' },
-        { label: 'Blender 2.5D Animation Colab', url: (loadedVersions?.colabs?.blender_animation?.url) || 'https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414' },
-        { label: 'Main & QF Colab', url: (loadedVersions?.colabs?.quick_facts_and_main_9x16?.url) || 'https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414' },
-        { label: '1-Click Backup Colab', url: (loadedVersions?.colabs?.full_backup_tool?.url) || 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
-        { label: 'Deploy Hub Colab', url: (loadedVersions?.colabs?.github_pages_publish?.url) || 'https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414' },
-        { label: 'Publish Colab', url: (loadedVersions?.colabs?.youtube_publish?.url) || 'https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414' },
-        { label: 'Open Live Hub', url: 'https://wonder-and-more.github.io/' },
-        { label: 'Dashboard (Private)', url: 'https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec' },
-        { label: 'GitHub Repo', url: 'https://github.com/wonder-and-more/wonder-and-more.github.io' },
-        { label: 'readme.md', url: 'https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414' },
-        { label: 'ai_agent_handover.md', url: 'https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414' },
-        { label: 'base/docs/skills_and_sop/', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
-        { label: 'master_guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' }
-      ];
-      const anchors = Array.from(document.querySelectorAll('a[href]'));
-      const hrefs = anchors.map(a => a.getAttribute('href').trim());
-      const missingUrls = expectedUrls.filter(item => !hrefs.includes(item.url));
-      const blankTargets = anchors.filter(a => a.getAttribute('target') === '_blank' && !a.getAttribute('rel'));
-
-      const bodyText = document.body.textContent || document.body.innerText;
-      const expectedTokens = [
-        'main-series.html', 'Gates 1–12',
-        'beats_plan.json', 'episode.json',
-        'base/', 'base/scripts/', 'base/docs/', 'versions.json', 'production_registry.json', 'base/scripts/shared.py',
-        'colab_shorts.ipynb', 'colab_youtube_publish.ipynb', 'colab_blender.ipynb', 'colab_asset_intake.ipynb', 'episodes/quick_facts/', 'episodes/main_series/',
-        'episodes/long_form/', 'funnel_shorts/', 'one still per narration scene change',
-        'base/docs/knowledge_base/', 'youtube_publish', 'except old episodes and archive/',
-        'base/scripts/still_effects.py', 'living camera motion', 'colab_github_pages_publish.ipynb', 'colab_playground.ipynb'
-      ];
-      const missingTokens = expectedTokens.filter(tok => !bodyText.includes(tok));
-
-      const reportEl = document.getElementById('auditSelfReport');
-      const lines = [];
-      lines.push(`versions.json Source: ${loadedVersions ? 'Loaded from ./versions.json beside these HTML files' : 'Not found at ./versions.json beside these HTML files (fallback labels shown)'}`);
-      lines.push(`Hub Links Scanned: ${anchors.length} total links | ${expectedUrls.length - missingUrls.length}/${expectedUrls.length} core project links present.`);
-      lines.push(`Path Tokens: ${expectedTokens.length - missingTokens.length}/${expectedTokens.length} baseline markers verified.`);
-      if (missingUrls.length) {
-        lines.push(`Missing URLs: ${missingUrls.map(m => m.label).join(', ')}`);
-      } else {
-        lines.push(`All ${expectedUrls.length} portal, Colab, Drive, and Guide URLs match expected targets.`);
-      }
-      if (missingTokens.length) lines.push(`Missing Tokens: ${missingTokens.join(', ')}`);
-      if (blankTargets.length) {
-        lines.push(`Security Note: ${blankTargets.length} target="_blank" link(s) missing rel attribute.`);
-      } else {
-        lines.push('All external target="_blank" links include rel="noopener".');
-      }
-      if (reportEl) reportEl.textContent = lines.join('\n');
     }
 
     const SM_ROLES = {
@@ -2152,30 +1643,6 @@ Output format:
         }
       });
       renderStickmanStudio();
-      const savedAudit = loadAuditState();
-      document.querySelectorAll('[data-audit]').forEach(cb => {
-        const key = cb.getAttribute('data-audit');
-        cb.checked = !!savedAudit[key];
-        cb.addEventListener('change', () => {
-          const next = loadAuditState();
-          next[key] = cb.checked;
-          saveAuditState(next);
-          updateAuditUI();
-        });
-      });
-      const savedCleanup = loadCleanupState();
-      document.querySelectorAll('[data-cleanup]').forEach(cb => {
-        const key = cb.getAttribute('data-cleanup');
-        cb.checked = !!savedCleanup[key];
-        cb.addEventListener('change', () => {
-          const next = loadCleanupState();
-          next[key] = cb.checked;
-          saveCleanupState(next);
-          updateCleanupUI();
-        });
-      });
-      updateAuditUI();
-      updateCleanupUI();
       const openHashAccordion = () => {
         const id = (location.hash || '').slice(1);
         const target = id ? document.getElementById(id) : null;
@@ -2194,6 +1661,6 @@ Output format:
       });
     });
   </script>
-  <script src="./hub_shell.js?v=13" defer></script>
+  <script src="./hub_shell.js?v=14" defer></script>
 </body>
 </html>

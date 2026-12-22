@@ -17,6 +17,7 @@
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
     { file: 'shorts-funnel.html', label: 'Funnels', href: './shorts-funnel.html' },
     { file: 'config.html', label: 'Config', href: './config.html' },
+    { file: 'tools.html', label: 'Tools', href: './tools.html' },
   ];
 
   // Fallback Drive-only Colab URLs synced with base/versions.json (overridden live when ./versions.json loads).
