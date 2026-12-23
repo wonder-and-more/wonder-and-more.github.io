@@ -559,7 +559,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Long-Form Colab (Shared Config + Seamless Chapter Splits + Registry)</strong>
-          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions off by default (phrase-visible karaoke if turned on), &amp; <code>base/production_registry.json</code> upsert.
+          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions off by default (phrase-visible karaoke if turned on), &amp; <code>base/production_registry.json</code> upsert. If Colab is killed, run it again with the same episode and settings: finished clips are reused.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
       </div>
@@ -646,6 +646,13 @@
   <section class="phase-card" id="phase6">
     <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Confirm Registry After Publish Colab</h2></div><span class="phase-meta">After private upload &bull; optional sync-doc</span></div>
     <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong>YouTube Analytics Colab &mdash; Gate 12</strong>
+          Run at 48h, 7d and 28d. It fetches most metrics and lists the checks that are due. Stayed to watch still comes from a Studio export.
+        </div>
+        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+      </div>
       <div class="prompt-box" id="box_p6">
         <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Confirm Published Long-Form, or fallback-log if the URL is missing</div><span class="prompt-where">After Publish Colab</span></div>
         <div class="inputs-panel">
@@ -1515,7 +1522,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=14" defer></script>
+<script src="./hub_shell.js?v=15" defer></script>
 
 </body>
 </html>

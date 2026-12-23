@@ -1061,6 +1061,26 @@
       "default": "false",
       "config_key": "youtube_publish.force_private"
     },
+    "colab_youtube_analytics.ipynb.FETCH_RETENTION": {
+      "short": "On fills the steepest drop second from the retention curve for videos that do not have one yet. Hand-entered values are kept.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_youtube_analytics.ipynb.SAVE_TO_REGISTRY": {
+      "short": "On writes the fetched metrics to the registry and rebuilds the dashboard. Turn off to preview only.",
+      "default": "true",
+      "config_key": ""
+    },
+    "colab_youtube_analytics.ipynb.STUDIO_CONTENT_CSV": {
+      "short": "Optional Studio Content export that fills in Stayed to watch. Type latest for the newest one in research/, or a path such as research/Content .../Table data.csv.",
+      "default": "blank",
+      "config_key": ""
+    },
+    "colab_youtube_analytics.ipynb.SIGN_OFF_DUE_CHECKS": {
+      "short": "On marks a due 48h, 7d or 28d check as done when YouTube data covers it and Stayed to watch is filled in. Off only lists them.",
+      "default": "false",
+      "config_key": ""
+    },
     "colab_asset_intake.ipynb.UPLOAD_MODE": {
       "short": "browser_upload uses the Colab file picker; drive_paths reads ZIPs already on Drive.",
       "default": "browser_upload",

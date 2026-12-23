@@ -436,7 +436,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; Shorts-Funnel Colab (Whisper Shot-Cut Sync + Watermark Fix Active)</strong>
-          Compiles beat-driven shots + verbatim per-shot <code>narration</code> inside <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/episode.json</code>, cleans watermarks via <code>base/scripts/shared.py</code>, and runs <code>assemble_short.py</code> with <code>SYNC_SHOT_CUTS = True</code>.
+          Compiles beat-driven shots + verbatim per-shot <code>narration</code> inside <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/episode.json</code>, cleans watermarks via <code>base/scripts/shared.py</code>, and runs <code>assemble_short.py</code> with <code>SYNC_SHOT_CUTS = True</code>. If Colab is killed, run it again with the same episode and settings: finished clips are reused.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab</a>
       </div>
@@ -564,6 +564,13 @@
       <span class="phase-meta">After private upload &bull; Studio Related Video</span>
     </div>
     <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong>YouTube Analytics Colab &mdash; Gate 12</strong>
+          Run at 48h, 7d and 28d. It fetches most metrics and lists the checks that are due. Stayed to watch still comes from a Studio export.
+        </div>
+        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+      </div>
       <div class="prompt-box" id="box_p4">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Confirm Published Funnel Shorts, or fallback-log if a URL is missing</div>
@@ -1055,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=14" defer></script>
+<script src="./hub_shell.js?v=15" defer></script>
 
 </body>
 </html>

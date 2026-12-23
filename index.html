@@ -569,6 +569,7 @@
         <div class="ql-group" aria-label="Ship and maintain Colabs">
           <div class="ql-group-label">Ship &amp; Maintain</div>
           <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Publish Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
           <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
           <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
           <a class="ql-btn outline is-disabled" id="lnk_colab_playground" aria-disabled="true" tabindex="-1">&#9654; Playground (No URL yet)</a>
@@ -838,6 +839,12 @@ python base/scripts/log_cli.py status</code></div>
               <td><code>secrets/client_secret*.json</code> &amp; <code>youtube_token.json</code>.</td>
             </tr>
             <tr>
+              <td><code>colab_youtube_analytics.ipynb</code></td>
+              <td>Checks Google API packages; opens a local browser for read-only sign-in (paste fallback).</td>
+              <td><code>base/scripts/youtube_analytics.py</code></td>
+              <td><code>secrets/client_secret*.json</code> &amp; <code>youtube_analytics_token.json</code>; YouTube Analytics API enabled.</td>
+            </tr>
+            <tr>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
               <td>Notebook only (keeps 16-file check)</td>
@@ -1058,9 +1065,11 @@ python base/scripts/log_cli.py status</code></div>
         <li><strong>Publish Colab:</strong> Open <code>base/colab_youtube_publish.ipynb</code> from the Publish Colab URL in <code>base/versions.json</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
         <li><strong>OAuth:</strong> Place Desktop OAuth JSON at <code>Wonder And More/secrets/client_secret.json</code>. Never zip or print that file. In Colab, Cell 3 prints a Google login URL; open it and paste the redirected address-bar URL back into the cell.</li>
         <li><strong>Mark Published:</strong> Publish Colab private upload auto Mark Publishes (<code>meta.json</code> + registry + <code>base/logs/events.jsonl</code> + local tracker exports). Optional: run <code>python base/scripts/log_cli.py sync-doc</code> for the read-only Live Tracker Doc.</li>
+        <li><strong>Gate 12 metrics:</strong> At 48h, 7d and 28d, open <code>base/colab_youtube_analytics.ipynb</code> and choose Run all. It fetches most metrics and lists due checks. Export a Studio Content CSV only when you need Stayed to watch.</li>
       </ol>
       <div class="quick-links">
         <a class="ql-btn gold" id="lnk_colab_publish_notes" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+        <a class="ql-btn" id="lnk_colab_analytics_notes" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
       </div>
     </section>
     </details>
@@ -1635,6 +1644,6 @@ python base/scripts/log_cli.py status</code></div>
       });
     });
   </script>
-  <script src="./hub_shell.js?v=14" defer></script>
+  <script src="./hub_shell.js?v=15" defer></script>
 </body>
 </html>

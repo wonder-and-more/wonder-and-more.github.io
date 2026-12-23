@@ -607,7 +607,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; GATE 9 &mdash; Main Series &amp; Quick Facts Colab (assemble_short.py + base/scripts/shared.py)</strong>
-          After Gate 8 writes a non-empty <code>shots</code> list: open Colab &bull; reads <code>episodes/main_series/&lt;FOLDER&gt;/episode.json</code> &bull; OpenCV Telea watermark removal ON, Whisper <code>small.en</code> + shot-cut sync ON, Static <code>fredoka_bold.ttf</code> (700), <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black &rarr; <code>outputs/</code>.
+          After Gate 8 writes a non-empty <code>shots</code> list: open Colab &bull; reads <code>episodes/main_series/&lt;FOLDER&gt;/episode.json</code> &bull; OpenCV Telea watermark removal ON, Whisper <code>small.en</code> + shot-cut sync ON, Static <code>fredoka_bold.ttf</code> (700), <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black &rarr; <code>outputs/</code>. If Colab is killed, run it again with the same episode and settings: finished clips are reused.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
       </div>
@@ -713,6 +713,13 @@
       <span class="phase-meta">After Publish Colab &bull; Gate 12 &bull; Step 10 after Ep 3</span>
     </div>
     <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong>YouTube Analytics Colab &mdash; Gate 12</strong>
+          Run at 48h, 7d and 28d. It fetches most metrics and lists the checks that are due. Stayed to watch still comes from a Studio export.
+        </div>
+        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+      </div>
       <div class="prompt-box" id="box_g12">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">GATES 11&ndash;12</span> Confirm Tracker After Publish Colab &amp; Optional Step 10</div>
@@ -1367,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=14" defer></script>
+<script src="./hub_shell.js?v=15" defer></script>
 
 </body>
 </html>

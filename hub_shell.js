@@ -64,6 +64,12 @@
       url: 'https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414',
       version: '',
     },
+    youtube_analytics: {
+      label: 'YouTube Analytics',
+      group: 'ship',
+      url: 'https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414',
+      version: '',
+    },
     github_pages_publish: {
       label: 'Deploy Hub',
       group: 'ship',
@@ -654,12 +660,25 @@
     }
   }
 
+  // Any <a data-colab="versions.json key"> gets its live URL and version here.
+  function bindColabLinks(colabs) {
+    document.querySelectorAll('a[data-colab]').forEach((a) => {
+      const entry = colabs[a.dataset.colab];
+      if (!entry) return;
+      if (entry.url) a.href = entry.url;
+      if (entry.version) a.textContent = `${a.textContent.trim().replace(/ v[\d.]+$/, '')} v${entry.version}`;
+    });
+  }
+
   async function refreshVersions(colabMenu) {
     try {
       const res = await fetch('./versions.json', { cache: 'no-store' });
       if (!res.ok) return null;
       const v = await res.json();
-      if (v && v.colabs) buildColabMenuItems(colabMenu, v.colabs);
+      if (v && v.colabs) {
+        buildColabMenuItems(colabMenu, v.colabs);
+        bindColabLinks(v.colabs);
+      }
       syncPageFooter(currentPageFile(), v);
       return v;
     } catch (e) {
@@ -1134,6 +1153,14 @@
         btnId: 'publishColabBtn',
         title: 'Run YouTube Publish locally',
         rows: () => [{ tag: 'Jupyter', cmd: `jupyter lab ${hubBaseDir()}/colab_youtube_publish.ipynb` }],
+      },
+      {
+        btnId: 'analyticsColabBtn',
+        title: 'Fetch YouTube Analytics locally',
+        rows: () => [
+          { tag: 'Jupyter', cmd: `jupyter lab ${hubBaseDir()}/colab_youtube_analytics.ipynb` },
+          { tag: 'CLI', cmd: `python ${hubBaseDir()}/${hubCfg('paths.scripts_dir', 'scripts')}/youtube_analytics.py --save` },
+        ],
       },
     ];
 

@@ -649,7 +649,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Quick Facts &amp; Main 9:16 Colab (Shared Config + Static Fredoka Bold 700)</strong>
-          After Prompt 4A writes a non-empty <code>shots</code> list: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_short.py</code> with 2x supersampled phrase-visible karaoke captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert.
+          After Prompt 4A writes a non-empty <code>shots</code> list: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_short.py</code> with 2x supersampled phrase-visible karaoke captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert. If Colab is killed, run it again with the same episode and settings: finished clips are reused.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
       </div>
@@ -803,6 +803,13 @@
       <span class="phase-meta">After private upload &bull; optional sync-doc &bull; Gate 12 later</span>
     </div>
     <div class="phase-body">
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong>YouTube Analytics Colab &mdash; Gate 12</strong>
+          Run at 48h, 7d and 28d. It fetches most metrics and lists the checks that are due. Stayed to watch still comes from a Studio export.
+        </div>
+        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+      </div>
       <div class="prompt-box" id="box_p6">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Confirm Published Short, or fallback-log if the URL is missing</div>
@@ -1620,7 +1627,7 @@ document.addEventListener('DOMContentLoaded', () => {
   syncUI();
 });
 </script>
-<script src="./hub_shell.js?v=14" defer></script>
+<script src="./hub_shell.js?v=15" defer></script>
 
 </body>
 </html>
