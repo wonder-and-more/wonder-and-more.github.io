@@ -58,6 +58,98 @@
   "entries": [
     {
       "date": "2026-12-23",
+      "level": "patch",
+      "area": "Hub",
+      "title": "The Tools page no longer links to the retired Google Doc copies of the readme and agent handover.",
+      "action": "Open the current .md files in base/docs/ on Drive instead.",
+      "versions": {
+        "tools.html": "1.8"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Tools page prompts now match the long-form gate, still atmosphere, launcher and Gate 12 rules, and the duplicate sweep covers every docs folder.",
+      "action": "",
+      "versions": {
+        "tools.html": "1.7"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Long-Form",
+      "title": "One long-form episode is approved to publish before the growth gate; the gate still applies to later ones.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Registry check now fails when a published video ID is reused or differs from the episode files.",
+      "action": "",
+      "versions": {
+        "verify_registry_vs_disk.py": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "Colab notebooks open with safe defaults: automatic episode pick, no overwrite, and a dry run before a hub push.",
+      "action": "To deploy the hub, turn DRY_RUN off and CONFIRM_PUSH on. Reload any notebook tab that was already open.",
+      "versions": {
+        "colab_shorts.ipynb": "3.21",
+        "colab_riko_tts.ipynb": "1.5",
+        "colab_asset_intake.ipynb": "1.3",
+        "colab_blender.ipynb": "1.9",
+        "colab_youtube_publish.ipynb": "1.9",
+        "colab_github_pages_publish.ipynb": "1.9"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Long-form pages now start at the next free ID, and long-form prompts include the caption and SFX hook lock.",
+      "action": "",
+      "versions": {
+        "longform.html": "1.52",
+        "shorts-funnel.html": "1.44",
+        "topics.html": "1.4",
+        "schedule.html": "1.9"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Guides and skills now list all seven reference figures and the correct music level of about -18 dB.",
+      "action": "Paste both refreshed skill exports into Gemini.",
+      "versions": {
+        "production_assistant_skill": "5.33",
+        "topic_intelligence_audit_skill": "5.8",
+        "cheat_sheet_version": "9.28",
+        "master_guide_version": "5.17",
+        "naming_canon": "1.14",
+        "colab_backup.ipynb": "1.5",
+        "tools.html": "1.6"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Topic queue spacing rule and weekend spacing note now match the real schedule.",
+      "action": "",
+      "versions": {
+        "validate_topic_queue.py": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-23",
       "level": "minor",
       "area": "Tooling",
       "title": "AI agents must now update every reference to what they change, and a test checks the Tools page prompts against the project files.",

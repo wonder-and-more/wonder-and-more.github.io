@@ -1015,7 +1015,7 @@ function clearField(elId) {
 
 function resetForNewFunnel() {
   if (!confirm('Start a new Shorts-Funnel batch? Clears inputs & Phases 1–4 checks (Phase 0 stays checked).')) return;
-  let nextId = 'LF03';
+  let nextId = 'LF05';
   const m = (state.sync.lf_id || '').trim().match(/^(LF)(\d+)$/i);
   if (m) nextId = 'LF' + String(parseInt(m[2], 10) + 1).padStart(2, '0');
   state.sync = { lf_id: nextId, folder: '', lf_url: '' };

@@ -684,7 +684,7 @@
         lf_grad: 'Research 3 standalone 16:9 Long-Form graduation documentary concepts (format: "lf", 6–9 min, search-intent title, archival cold open).',
       }[preset] || 'Research 3–5 brand-new topics.';
 
-      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF03' };
+      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF05' };
       const activeTopics = (queueData && queueData.topics || []).filter((t) => ACTIVE_STATUSES.has(t.status));
       const activeSummary = activeTopics.length
         ? activeTopics.map((t) => `- ${t.episode_id} (${t.format}, ${t.status}, ${t.story_engine}, ${t.topic_cluster}, india=${t.india_rooted ? 'yes' : 'no'}): ${t.title}`).join('\n')
@@ -725,7 +725,7 @@ python base/scripts/validate_topic_queue.py --export-md`;
     function buildSingleAuditPrompt() {
       const idea = (document.getElementById('spIdea').value || '').trim() || '[PASTE CANDIDATE TOPIC IDEA ABOVE]';
       const fmt = document.getElementById('spFmt').value;
-      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF03' };
+      const next = (queueData && queueData.next_ids) || { qf: 'QF22', main: 'S05_EP03', lf: 'LF05' };
       const fmtDesc = {
         main: `Main Story Short (format: "main", 2:00–2:50, 300–400w, ending_mode: "outro_fade", next ID: ${next.main || 'check registry'})`,
         qf: `Quick Facts Tight Short (format: "qf", 35–55s, 85–135w, ending_mode: "seamless_loop", Wonder OFF, next ID: ${next.qf || 'check registry'})`,
