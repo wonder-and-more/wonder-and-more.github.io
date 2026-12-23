@@ -59,6 +59,24 @@
     {
       "date": "2026-12-23",
       "level": "minor",
+      "area": "Tooling",
+      "title": "AI agents must now update every reference to what they change, and a test checks the Tools page prompts against the project files.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The Tools page has a new prompt that syncs all its prompts with the live project, and the audit and cleanup prompts cover the files they missed.",
+      "action": "",
+      "versions": {
+        "tools.html": "1.5"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
       "area": "Hub",
       "title": "The Hub home page no longer repeats YouTube Publish as a card; use the Publish Colab button in Quick Launch.",
       "action": "",
