@@ -584,6 +584,14 @@
       </div>
     </section>
 
+    <section class="launch-strip" id="whats-new" aria-labelledby="whatsNewTitle" hidden>
+      <div class="launch-strip-head">
+        <h2 id="whatsNewTitle">What's New</h2>
+        <a href="./changelog.html" style="font-size:12.5px; font-weight:700; color:var(--navy);">See all changes &rarr;</a>
+      </div>
+      <ul class="guide-steps" id="whatsNewList"></ul>
+    </section>
+
     <div class="grid" id="formats">
       <a class="card" href="./schedule.html">
         <div class="card-top">
@@ -696,48 +704,6 @@
           <li>Shorts-Funnel Colab (WM Fix Active)</li>
         </ul>
         <span class="cta">Open Shorts Funnel &rarr;</span>
-      </a>
-      <a class="card" href="#stickman-studio" id="lnk_stickman_card" onclick="const a=document.getElementById('acc-stickman'); if(a) a.open=true;">
-        <div class="card-top">
-          <span class="pill pill-main">Method 2 &bull; On By Default</span>
-          <span class="version" id="ver_stickman">versions.json</span>
-        </div>
-        <h2>Stickman Animation Studio</h2>
-        <p>Generate on-demand <strong>Google Flow sprite-sheet prompts</strong> for any role, expression, or custom action &mdash; with <code>AGENT ORGANIZE ONLY</code> rename lock, CLI commands, and <code>episode.json</code> snippets.</p>
-        <ul class="meta-list">
-          <li>11 roles + Custom Role</li>
-          <li>6 actions + Custom Action</li>
-          <li>Cream / Green BG + WebM</li>
-        </ul>
-        <span class="cta">Open Prompt Studio &rarr;</span>
-      </a>
-      <a class="card" id="lnk_publish_card" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="pill pill-backup">Private API Upload</span>
-          <span class="version" id="ver_publish">Publish Colab</span>
-        </div>
-        <h2 id="publishCardTitle">YouTube Publish Colab</h2>
-        <p>Private upload from each episode&rsquo;s <code>outputs/publish_package.json</code> (schema 1.0). Opens <code>colab_youtube_publish.ipynb</code>.</p>
-        <ul class="meta-list">
-          <li>publish_package.json</li>
-          <li>Mark Published</li>
-          <li>events.jsonl + Exports</li>
-        </ul>
-        <span class="cta">Open Publish Colab &rarr;</span>
-      </a>
-      <a class="card" id="lnk_dashboard_card" href="https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="pill pill-audit">Private &bull; Google Auth</span>
-          <span class="version">base/logs/dashboard.html</span>
-        </div>
-        <h2>Episode &amp; Gate 12 Dashboard</h2>
-        <p>Interactive private dashboard served from Drive via Apps Script: active workstreams, Studio analytics, Gate 12 overdue flags, and <code>events.jsonl</code>. Owner Google account only.</p>
-        <ul class="meta-list">
-          <li>Owner-only auth</li>
-          <li>Auto-built by log_cli.py</li>
-          <li>Live search, filter &amp; sort</li>
-        </ul>
-        <span class="cta">Open Dashboard &rarr;</span>
       </a>
     </div>
 
@@ -1271,11 +1237,6 @@ python base/scripts/log_cli.py status</code></div>
         const cinemaLink = document.getElementById('lnk_still_cinema_blender');
         if (cinemaLink && colabs.blender_animation.url) cinemaLink.href = colabs.blender_animation.url;
       }
-      const vSm = document.getElementById('ver_stickman');
-      if (vSm && v.blender_lab) {
-        const cv = colabs.blender_animation && colabs.blender_animation.version ? `Colab v${colabs.blender_animation.version}` : 'Colab';
-        vSm.textContent = `Lab v${v.blender_lab.version} • ${cv}`;
-      }
       if (colabs.longform_16x9) {
         const el = document.getElementById('lnk_colab_lf');
         if (el) {
@@ -1316,7 +1277,7 @@ python base/scripts/log_cli.py status</code></div>
         const pub = colabs.youtube_publish;
         const pubUrl = pub.url || '';
         const pubV = pub.version || '';
-        ['lnk_colab_publish', 'lnk_colab_publish_notes', 'lnk_publish_card'].forEach((id) => {
+        ['lnk_colab_publish', 'lnk_colab_publish_notes'].forEach((id) => {
           const el = document.getElementById(id);
           if (el && pubUrl) el.href = pubUrl;
         });
@@ -1324,10 +1285,6 @@ python base/scripts/log_cli.py status</code></div>
         if (launch && pubV) launch.textContent = `\u25b6 Publish Colab v${pubV}`;
         const notesLaunch = document.getElementById('lnk_colab_publish_notes');
         if (notesLaunch && pubV) notesLaunch.textContent = `\u25b6 Open Publish Colab v${pubV}`;
-        const verPub = document.getElementById('ver_publish');
-        if (verPub && pubV) verPub.textContent = `Publish Colab v${pubV}`;
-        const cardTitle = document.getElementById('publishCardTitle');
-        if (cardTitle && pubV) cardTitle.textContent = `YouTube Publish Colab v${pubV}`;
         const sectionTitle = document.getElementById('publishSectionTitle');
         if (sectionTitle && pubV) sectionTitle.textContent = `YouTube Publish Colab v${pubV} — Private Upload`;
       }
@@ -1623,8 +1580,25 @@ python base/scripts/log_cli.py status</code></div>
       }
     }
 
+    // Stays hidden when changelog.json is missing, so the hub never shows a dead link.
+    async function loadWhatsNew() {
+      try {
+        const res = await fetch('./changelog.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const { entries } = await res.json();
+        const list = document.getElementById('whatsNewList');
+        entries.slice(0, 3).forEach((e) => {
+          const li = document.createElement('li');
+          li.textContent = `${e.title}${e.action ? ' Do this: ' + e.action : ''}`;
+          list.appendChild(li);
+        });
+        document.getElementById('whats-new').hidden = entries.length === 0;
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       loadVersionsFromJson();
+      loadWhatsNew();
       const smActionEl = document.getElementById('sm_action');
       if (smActionEl) {
         smActionEl.addEventListener('change', () => {

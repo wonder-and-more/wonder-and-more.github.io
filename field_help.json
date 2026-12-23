@@ -1142,7 +1142,7 @@
       "config_key": "blender_lab.enabled"
     },
     "colab_blender.ipynb.BATCH": {
-      "short": "On to render every eligible still in the selected episode. Off to render one Method 2 shot.",
+      "short": "On to render every Method 2 blender_scenes shot in the selected episode. Off to render one Method 2 shot.",
       "default": "true",
       "config_key": ""
     },
@@ -1154,6 +1154,11 @@
     "colab_blender.ipynb.PREVIEW_ONLY": {
       "short": "On to preview without writing the final clip into the episode assets.",
       "default": "false",
+      "config_key": ""
+    },
+    "colab_playground.ipynb.SIGN_OFF_DUE_CHECKS": {
+      "short": "On marks every due 48h, 7d and 28d Gate 12 check as done for videos that already have Studio metrics. Turn off to list the due checks without writing.",
+      "default": "true",
       "config_key": ""
     },
     "colab_github_pages_publish.ipynb.REPO_URL": {

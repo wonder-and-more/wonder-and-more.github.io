@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wonder &amp; More — Changelog</title>
+  <link rel="stylesheet" href="./hub_shell.css?v=9">
+  <style>
+    :root {
+      --navy: #122857; --navy-dark: #0b1938; --navy-light: #1e3d7b;
+      --gold: #FFBC3D; --gold-soft: #fff4d9; --cream: #FDF3E7;
+      --bg: #f6f3ee; --card: #ffffff; --text: #1c2434; --muted: #5a657a;
+      --border: #e2dcd0; --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+    }
+    * { box-sizing: border-box; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      padding: 10px 14px; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 13px; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: var(--cream); padding: 28px 16px 24px;
+    }
+    .header-inner { max-width: 980px; margin: 0 auto; }
+    .brand-badge {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-weight: 800; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; color: #fff; }
+    .tagline { margin: 6px 0 0; font-size: 13.5px; }
+    main { max-width: 980px; width: 100%; margin: 24px auto; padding: 0 16px 40px; flex: 1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters button {
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--navy); cursor: pointer;
+      padding: 6px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+    }
+    .filters button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .filters button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .status { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+    h2 { margin: 24px 0 8px; font-size: 15px; font-weight: 800; color: var(--navy); }
+    .entry {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 10px; overflow-wrap: anywhere;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--navy);
+    }
+    .tag.major { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .tag.minor { background: var(--gold-soft); color: var(--navy-dark); border-color: #f0c96a; }
+    .entry p { margin: 8px 0 0; font-size: 14.5px; }
+    .entry .action { padding: 8px 12px; border-radius: 8px; background: var(--gold-soft); font-size: 13.5px; }
+    .entry .versions { font-size: 12px; color: var(--muted); }
+    footer { text-align: center; padding: 18px 16px 28px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand-badge">Wonder &amp; More • Changelog</div>
+      <h1>What's New</h1>
+      <p class="tagline">What changed, and whether you need to do anything.</p>
+    </div>
+  </header>
+  <main id="main">
+    <div class="filters" id="filters" role="group" aria-label="Filter by area"></div>
+    <p class="status" id="status" role="status">Loading changelog…</p>
+    <div id="list"></div>
+  </main>
+  <footer id="pageFooter">Wonder &amp; More • Changelog</footer>
+  <script>
+    const VERSIONS_PATHS = ['./versions.json'];
+    let entries = [];
+    let area = 'All';
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function formatDate(iso) {
+      return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function render() {
+      const list = document.getElementById('list');
+      const shown = entries.filter((e) => area === 'All' || e.area === area);
+      list.replaceChildren();
+      let lastDate = '';
+      shown.forEach((e) => {
+        if (e.date !== lastDate) {
+          list.appendChild(el('h2', '', formatDate(e.date)));
+          lastDate = e.date;
+        }
+        const card = el('article', 'entry');
+        const tags = el('div', 'tags');
+        tags.appendChild(el('span', 'tag ' + e.level, e.level[0].toUpperCase() + e.level.slice(1)));
+        tags.appendChild(el('span', 'tag', e.area));
+        card.appendChild(tags);
+        card.appendChild(el('p', '', e.title));
+        if (e.action) {
+          const action = el('p', 'action');
+          action.appendChild(el('strong', '', 'Do this: '));
+          action.appendChild(document.createTextNode(e.action));
+          card.appendChild(action);
+        }
+        const versions = Object.entries(e.versions || {}).map(([name, v]) => name + ' ' + v).join(' · ');
+        if (versions) card.appendChild(el('p', 'versions', versions));
+        list.appendChild(card);
+      });
+      document.getElementById('status').textContent = shown.length + (shown.length === 1 ? ' change' : ' changes');
+    }
+
+    function buildFilters() {
+      const box = document.getElementById('filters');
+      ['All', ...new Set(entries.map((e) => e.area))].forEach((name) => {
+        const btn = el('button', '', name);
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(name === area));
+        btn.addEventListener('click', () => {
+          area = name;
+          box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          render();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    async function loadJson(path) {
+      const res = await fetch(path, { cache: 'no-store' });
+      if (!res.ok) throw new Error(path + ' ' + res.status);
+      return res.json();
+    }
+
+    loadJson('./changelog.json').then((data) => {
+      entries = data.entries;
+      buildFilters();
+      render();
+    }).catch(() => {
+      document.getElementById('status').textContent = 'Could not load the changelog. Refresh the page or republish the hub.';
+    });
+
+    loadJson(VERSIONS_PATHS[0]).then((v) => {
+      const ver = (v.github_pages_hub || {})['changelog.html'];
+      if (ver) document.getElementById('pageFooter').textContent = 'Wonder & More • Changelog (v' + ver + ')';
+    }).catch(() => {});
+  </script>
+  <script src="./hub_shell.js?v=14" defer></script>
+</body>
+</html>

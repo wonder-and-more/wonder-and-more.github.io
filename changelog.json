@@ -1,0 +1,133 @@
+{
+  "baseline": {
+    "sop_version": "5.32",
+    "cheat_sheet_version": "9.26",
+    "master_guide_version": "5.16",
+    "naming_canon": "1.12",
+    "production_assistant_skill": "5.31",
+    "topic_intelligence_audit_skill": "5.7",
+    "shared.py": "1.20",
+    "image_shot_contract.py": "1.3",
+    "assemble_short.py": "3.21",
+    "assemble_longform.py": "1.22",
+    "still_effects.py": "1.3",
+    "still_atmosphere.py": "1.2",
+    "still_atmosphere_looks.py": "1.0",
+    "still_atmosphere_picker.py": "1.0",
+    "scaffold_episode.py": "1.2",
+    "riko_tts.py": "1.1",
+    "parse_funnel_suggestions.py": "1.2",
+    "export_portable_backup.py": "1.2",
+    "youtube_publish.py": "1.8",
+    "check_tool_path_convention.py": "1.1",
+    "fetch_archival_media.py": "1.0",
+    "export_trackers_from_registry.py": "1.2",
+    "log_cli.py": "1.2",
+    "verify_registry_vs_disk.py": "1.0",
+    "export_skills_bundle.py": "1.1",
+    "export_episode_assets_backup.py": "1.0",
+    "validate_topic_queue.py": "1.1",
+    "asset_intake.py": "1.1",
+    "index.html": "1.44",
+    "schedule.html": "1.8",
+    "topics.html": "1.3",
+    "main-series.html": "1.41",
+    "quick-facts.html": "6.47",
+    "longform.html": "1.51",
+    "shorts-funnel.html": "1.43",
+    "discover.html": "1.2",
+    "config.html": "1.2",
+    "tools.html": "1.3",
+    "blender_lab": "1.4",
+    "blender_runner.py": "1.3",
+    "scene_builder.py": "1.1",
+    "still_cinema.py": "1.0",
+    "sprite_slicer.py": "1.0",
+    "add_still_atmosphere.py": "1.0",
+    "colab_shorts.ipynb": "3.20",
+    "colab_longform.ipynb": "1.21",
+    "colab_shorts_funnel.ipynb": "1.14",
+    "colab_youtube_publish.ipynb": "1.8",
+    "colab_riko_tts.ipynb": "1.4",
+    "colab_backup.ipynb": "1.4",
+    "colab_github_pages_publish.ipynb": "1.7",
+    "colab_playground.ipynb": "1.1",
+    "colab_asset_intake.ipynb": "1.2",
+    "colab_blender.ipynb": "1.8"
+  },
+  "entries": [
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The Hub home page no longer repeats YouTube Publish as a card; use the Publish Colab button in Quick Launch.",
+      "action": "",
+      "versions": {
+        "index.html": "1.47"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The hub deploy notebook is back to preview by default, and hub tests match the current page layout.",
+      "action": "To publish the hub, turn DRY_RUN off and CONFIRM_PUSH on.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The Hub home page no longer repeats the Stickman Studio and Dashboard as cards; use the accordion and the Dashboard button.",
+      "action": "",
+      "versions": {
+        "index.html": "1.46"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Field help now describes Blender batch rendering correctly and covers the Gate 12 sign-off switch.",
+      "action": "",
+      "versions": {
+        "colab_playground.ipynb": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The hub now has a changelog, with the latest three changes shown on the Hub home page.",
+      "action": "",
+      "versions": {
+        "index.html": "1.45",
+        "changelog.html": "1.0",
+        "colab_github_pages_publish.ipynb": "1.8",
+        "verify_registry_vs_disk.py": "1.1",
+        "export_portable_backup.py": "1.3",
+        "sop_version": "5.33",
+        "production_assistant_skill": "5.32",
+        "cheat_sheet_version": "9.27",
+        "naming_canon": "1.13",
+        "tools.html": "1.4"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "AI agents must now log every major, minor and patch change to the project.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-22",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Audit, cleanup, duplicate sweep, skills sync and backup moved from the Hub home page to the Tools page.",
+      "action": "",
+      "versions": {}
+    }
+  ]
+}
