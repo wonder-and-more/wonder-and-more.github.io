@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
   "updated_at": "2026-12-24",
-  "sop_version": "5.37",
-  "cheat_sheet_version": "9.31",
-  "master_guide_version": "5.19",
-  "naming_canon": "1.17",
+  "sop_version": "5.39",
+  "cheat_sheet_version": "9.32",
+  "master_guide_version": "5.20",
+  "naming_canon": "1.19",
   "skills": {
-    "production_assistant_skill": "5.37",
+    "production_assistant_skill": "5.39",
     "topic_intelligence_audit_skill": "5.9"
   },
   "shot_sizing_standard": {
@@ -42,7 +42,7 @@
   },
   "core_scripts": {
     "shared.py": "1.24",
-    "image_shot_contract.py": "1.3",
+    "image_shot_contract.py": "1.4",
     "assemble_short.py": "3.25",
     "assemble_longform.py": "1.26",
     "still_effects.py": "1.4",
@@ -55,7 +55,7 @@
     "export_portable_backup.py": "1.3",
     "youtube_publish.py": "1.11",
     "youtube_analytics.py": "1.0",
-    "check_tool_path_convention.py": "1.3",
+    "check_tool_path_convention.py": "1.4",
     "fetch_archival_media.py": "1.1",
     "archival_proof.py": "1.0",
     "export_trackers_from_registry.py": "1.2",
@@ -65,7 +65,9 @@
     "export_episode_assets_backup.py": "1.0",
     "validate_topic_queue.py": "1.2",
     "asset_intake.py": "1.1",
-    "clean_saved_clips.py": "1.0"
+    "clean_saved_clips.py": "1.0",
+    "slice_context.py": "1.0",
+    "preflight_summary.py": "1.0"
   },
   "blender_lab": {
     "version": "1.6",
@@ -133,16 +135,16 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.49",
+    "index.html": "1.50",
     "schedule.html": "1.11",
     "topics.html": "1.6",
-    "main-series.html": "1.46",
-    "quick-facts.html": "6.52",
-    "longform.html": "1.57",
-    "shorts-funnel.html": "1.49",
+    "main-series.html": "1.47",
+    "quick-facts.html": "6.53",
+    "longform.html": "1.58",
+    "shorts-funnel.html": "1.50",
     "discover.html": "1.4",
     "config.html": "1.3",
-    "tools.html": "1.14",
+    "tools.html": "1.16",
     "changelog.html": "1.1"
   },
   "paths": {
@@ -166,7 +168,7 @@
   "hub_qf": "6.52",
   "hub_lf": "1.57",
   "hub_funnel": "1.49",
-  "sop": "5.37",
+  "sop": "5.38",
   "cheat_sheet": "9.31",
   "updated": "2026-12-24",
   "hub_main": "1.46"

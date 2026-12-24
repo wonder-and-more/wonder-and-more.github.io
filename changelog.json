@@ -59,6 +59,78 @@
     {
       "date": "2026-12-24",
       "level": "minor",
+      "area": "Docs",
+      "title": "The production skill keeps one still-assembly block, and the cheat sheet adds short audit and delta command headers.",
+      "action": "Paste the regenerated production assistant skill export into the Gemini skill.",
+      "versions": {
+        "sop_version": "5.39",
+        "production_assistant_skill": "5.39",
+        "cheat_sheet_version": "9.32"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Beat plans can be expanded from creative fields, and they fail if a visual brief is missing.",
+      "action": "",
+      "versions": {
+        "image_shot_contract.py": "1.4",
+        "master_guide_version": "5.20",
+        "naming_canon": "1.19",
+        "check_tool_path_convention.py": "1.4",
+        "tools.html": "1.16",
+        "index.html": "1.50",
+        "main-series.html": "1.47",
+        "quick-facts.html": "6.53",
+        "longform.html": "1.58",
+        "shorts-funnel.html": "1.50"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Episode preflight now prints terse PASS or FAIL lines from the existing validators plus script, audio, and QC checks.",
+      "action": "",
+      "versions": {
+        "preflight_summary.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Agents can print one episode, beat table, or queue slice instead of opening the full registry.",
+      "action": "",
+      "versions": {
+        "slice_context.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "major",
+      "area": "Docs",
+      "title": "Agents now start from the context index and slice episode state instead of preloading the full registry.",
+      "action": "Paste the regenerated production assistant skill export into the Gemini skill, and start new agent chats from CONTEXT_INDEX.md.",
+      "versions": {
+        "sop_version": "5.38",
+        "production_assistant_skill": "5.38",
+        "naming_canon": "1.18",
+        "tools.html": "1.15"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Added the unified token efficiency and quality-lock plan aligned to current project rules.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
       "area": "Hub",
       "title": "Beats, discovery, and Colab prompts now ask for approved archival proof frames before render.",
       "action": "",
