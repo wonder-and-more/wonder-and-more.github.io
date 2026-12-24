@@ -57,6 +57,75 @@
   },
   "entries": [
     {
+      "date": "2026-12-24",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "A render now stops if the computer runs out of memory while preparing effects, and a missing shot file with a short name no longer picks another shot's picture.",
+      "action": "",
+      "versions": {
+        "assemble_longform.py": "1.25",
+        "assemble_short.py": "3.24",
+        "still_atmosphere.py": "1.4"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Finished videos keep their clips, so one shot can be updated without rendering the rest.",
+      "action": "Reload the render Colabs. To change a shot, enter it in UPDATE_SHOTS.",
+      "versions": {
+        "shared.py": "1.23",
+        "assemble_short.py": "3.23",
+        "assemble_longform.py": "1.24",
+        "clean_saved_clips.py": "1.0",
+        "colab_shorts.ipynb": "3.23",
+        "colab_longform.ipynb": "1.23",
+        "colab_shorts_funnel.ipynb": "1.17",
+        "index.html": "1.49",
+        "main-series.html": "1.44",
+        "quick-facts.html": "6.50",
+        "longform.html": "1.55",
+        "shorts-funnel.html": "1.47",
+        "tools.html": "1.12",
+        "sop_version": "5.35",
+        "cheat_sheet_version": "9.29",
+        "master_guide_version": "5.18",
+        "naming_canon": "1.16",
+        "production_assistant_skill": "5.35",
+        "blender_lab": "1.6"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Painted fires now move, and candles flicker at a natural speed in long shots.",
+      "action": "",
+      "versions": {
+        "still_effects.py": "1.4"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": "patch",
+      "area": "Visuals",
+      "title": "Automatic snow stays outdoors, and petals appear only with flowers.",
+      "action": "",
+      "versions": {
+        "still_atmosphere.py": "1.3",
+        "still_atmosphere_picker.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Added an implementation plan for updating single shots and animating painted fires in every format.",
+      "action": "",
+      "versions": {}
+    },
+    {
       "date": "2026-12-23",
       "level": "minor",
       "area": "Tooling",
