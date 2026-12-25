@@ -57,6 +57,99 @@
   },
   "entries": [
     {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Episode preflight no longer fails a Short that has no spoken brand line; it only fails a wrong spelling.",
+      "action": "",
+      "versions": {
+        "preflight_summary.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Hub",
+      "title": "The Hub home and Tools pages now count all 11 Colabs.",
+      "action": "",
+      "versions": {
+        "index.html": "1.51",
+        "tools.html": "1.18"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "Colab notebooks are back to safe defaults: automatic episode pick, no saved episode ID, and a dry run before a hub push.",
+      "action": "Reload any open Colab tabs before running them. To publish the hub, turn DRY_RUN off and CONFIRM_PUSH on.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Duplicate version values match the main ones again, with a test to keep them equal, and registry backups stay out of Git.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-25",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "A diagram shot can dim the picture and light up the part being explained, with the new reveal setting.",
+      "action": "Saved Shorts clips from earlier renders are rebuilt once the next time that episode is rendered.",
+      "versions": {
+        "assemble_short.py": "3.26",
+        "still_reveal.py": "1.0",
+        "shared.py": "1.26",
+        "check_tool_path_convention.py": "1.5",
+        "tools.html": "1.17",
+        "naming_canon": "1.20"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "The production registry is backed up before every save, and a half-synced or damaged file stops the run instead of being replaced.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.25",
+        "log_cli.py": "1.3"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "The video ID is saved right after upload, so an interrupted publish cannot upload the same video twice.",
+      "action": "",
+      "versions": {
+        "youtube_publish.py": "1.12"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Audience shares now use all channel views, including views without a listed country.",
+      "action": "Run the analytics Colab once to correct the saved audience shares.",
+      "versions": {
+        "youtube_analytics.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Hub publishing removes the tracker doc link and can hide upcoming topics.",
+      "action": "",
+      "versions": {
+        "colab_github_pages_publish.ipynb": "1.11"
+      }
+    },
+    {
       "date": "2026-12-24",
       "level": "minor",
       "area": "Docs",
