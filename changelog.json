@@ -59,6 +59,16 @@
     {
       "date": "2026-12-25",
       "level": "patch",
+      "area": "Long-Form",
+      "title": "Long-form topic prompts on the Discover page now explain how to check a video that grows out of a winning Short.",
+      "action": "",
+      "versions": {
+        "discover.html": "1.5"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
       "area": "Hub",
       "title": "The animation prompt builder now copies a Blender command that runs, and a test checks every command shown on the hub.",
       "action": "",

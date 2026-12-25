@@ -414,6 +414,7 @@
     const VERSIONS_PATHS = ['./versions.json'];
     const STORAGE_KEY = 'wm_discover_v1';
     const ANTI_REPEAT_RULE = 'Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or check the read-only Live Episode Tracker Google Doc on mobile) to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
+    const LF_GRADUATE_RULE = 'If this long-form deepens a winning Short, add --graduates-from <SHORT_ID> to that command; only that Short is skipped.';
 
     const LF_PROFILES = {
       '4_6': { label: '4–6 min', words: '~600–900w', arc: 'Tight 1-mechanism case study' },
@@ -502,7 +503,7 @@ Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
 Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 
 MANDATORY ANTI-REPEAT CHECK:
-${ANTI_REPEAT_RULE}
+${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 
 REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
 1. Causal mechanism & archival cold open fit for ${dp.label}; zero listicle trivia or AI-slop filler.
@@ -517,7 +518,7 @@ Candidate Idea:
 ${val('lf_p1b_idea', '[PASTE YOUR LONG-FORM IDEA ABOVE]')}
 
 Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
-Anti-Repeat Check: ${ANTI_REPEAT_RULE}
+Anti-Repeat Check: ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
       }
       return '';
