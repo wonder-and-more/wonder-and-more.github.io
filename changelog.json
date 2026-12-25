@@ -59,6 +59,45 @@
     {
       "date": "2026-12-25",
       "level": "patch",
+      "area": "Hub",
+      "title": "The animation prompt builder now copies a Blender command that runs, and a test checks every command shown on the hub.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-25",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Hub prompts now register episodes with a safe command, give complete commands, and ask for a preflight check before render.",
+      "action": "Paste the regenerated production assistant skill export into the Gemini skill.",
+      "versions": {
+        "sop_version": "5.40",
+        "cheat_sheet_version": "9.33",
+        "production_assistant_skill": "5.40",
+        "main-series.html": "1.48",
+        "quick-facts.html": "6.54",
+        "longform.html": "1.59",
+        "shorts-funnel.html": "1.51"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "minor",
+      "area": "Docs",
+      "title": "The Word and Google Doc copies of the master guide are retired; the Markdown guide is the only current one.",
+      "action": "Reload the Backup Colab before the next backup.",
+      "versions": {
+        "master_guide_version": "5.21",
+        "naming_canon": "1.21",
+        "export_portable_backup.py": "1.4",
+        "colab_backup.ipynb": "1.7",
+        "index.html": "1.52",
+        "tools.html": "1.19"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": "patch",
       "area": "Tooling",
       "title": "Episode preflight no longer fails a Short that has no spoken brand line; it only fails a wrong spelling.",
       "action": "",
