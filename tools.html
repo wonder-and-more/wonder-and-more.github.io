@@ -698,7 +698,7 @@ MANDATORY DEEP CHECKS:
  - Confirm every Colab notebook in base/ follows the live log rule in AGENTS.md: commands use wm.run_live and slow notebook steps use wm.live_step.
  - Confirm both assemblers and Blender batches still resume through ResumeCache in base/scripts/shared.py, that finished Long-Form, Shorts and Funnel clips stay in _resume after the final MP4, that UPDATE_SHOTS re-renders only the named shots, and that every input that changes a clip is part of its resume key (tests/test_render_resume.py). Confirm clean_saved_clips.py lists or deletes saved clips of published videos.
  - Confirm config_guide.json covers the current base/config.json keys and field_help.json covers the current hub and Colab fields.
- - Run python -m unittest discover -s tests. List failures, and separate missing local packages from real drift.
+ - Run python tests/run_tests.py --full (about 20 minutes, one run at a time). List failures, and separate missing local packages from real drift.
 
 Output format:
 - Summary verdict (IN SYNC / DRIFT DETECTED)
@@ -796,7 +796,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
  - Re-run the full audit across every active file except old episodes and archive/. Report IN SYNC only when every inventoried current operating file matches.
 6. Finish Under the Project Rules:
  - Follow AGENTS.md: update every reference to what you changed, bump the affected versions in base/versions.json, and log each change in base/github_pages/changelog.json.
- - Run python -m unittest discover -s tests and report any failure that remains.</code></div>
+ - Run python tests/run_tests.py --full (about 20 minutes, one run at a time) and report any failure that remains.</code></div>
         </div>
       </div>
     </section>

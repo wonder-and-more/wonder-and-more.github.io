@@ -58,6 +58,16 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Project tests now have a one-minute quick check, and test runs at the same time no longer break each other.",
+      "action": "",
+      "versions": {
+        "tools.html": "1.25"
+      }
+    },
+    {
+      "date": "2026-12-26",
       "level": "patch",
       "area": "Tooling",
       "title": "Video IDs that contain underscores now show correctly in the Google Doc tracker.",
