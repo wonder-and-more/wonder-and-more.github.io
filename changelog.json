@@ -57,6 +57,219 @@
   },
   "entries": [
     {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "New Phone Control Colab: see what needs you, check an episode, play its video or voice, and leave notes for the AI agent from a phone.",
+      "action": "Bookmark the Phone Control Colab on your phone and run it once to allow Google Drive.",
+      "versions": {
+        "log_cli.py": "1.4",
+        "check_tool_path_convention.py": "1.8",
+        "phone_control.py": "1.0",
+        "colab_phone_control.ipynb": "1.0",
+        "naming_canon": "1.24",
+        "index.html": "1.56",
+        "tools.html": "1.23"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Visuals",
+      "title": "Animated characters made on a green background no longer keep green edges or green slivers between the arms and body.",
+      "action": "",
+      "versions": {
+        "blender_runner.py": "1.5",
+        "sprite_slicer.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "major",
+      "area": "Visuals",
+      "title": "Supporting characters are now paper puppets: cream paper cut-out people in layered paper settings. Wonder's illustrated look is unchanged.",
+      "action": "Attach the new Figure 2 sheets in Flow and make animated sprite sheets on a green background. Finish any started episode in its old style.",
+      "versions": {
+        "index.html": "1.55",
+        "main-series.html": "1.51",
+        "quick-facts.html": "6.57",
+        "longform.html": "1.62",
+        "shorts-funnel.html": "1.54",
+        "cheat_sheet_version": "9.36",
+        "blender_lab": "1.7"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The render and lamp tests pass on Windows again. They no longer depend on encoder timing or on a still that can be replaced.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "major",
+      "area": "Docs",
+      "title": "Each rule now lives in one guide. The Master Guide, skill exports and long help guides are retired, and their unique details moved into the owner guides.",
+      "action": "Start any AI agent in the project folder. It begins with AGENTS.md and the context index. You no longer paste skill files into an assistant.",
+      "versions": {
+        "master_guide_version": "retired",
+        "export_skills_bundle.py": "retired",
+        "sop_version": "5.42",
+        "cheat_sheet_version": "9.35",
+        "naming_canon": "1.23",
+        "production_assistant_skill": "5.42",
+        "topic_intelligence_audit_skill": "5.11",
+        "tools.html": "1.22",
+        "check_tool_path_convention.py": "1.7",
+        "export_portable_backup.py": "1.5",
+        "colab_backup.ipynb": "1.8"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Hub prompts and labels work with any AI assistant instead of naming one, and the old Master Guide links are gone.",
+      "action": "",
+      "versions": {
+        "index.html": "1.54",
+        "longform.html": "1.61",
+        "main-series.html": "1.50",
+        "quick-facts.html": "6.56",
+        "shorts-funnel.html": "1.53",
+        "topics.html": "1.8",
+        "discover.html": "1.7",
+        "export_trackers_from_registry.py": "1.3"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Status, workstream and queue commands no longer crash on a Windows console when a title contains a special character.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.28",
+        "archival_proof.py": "1.1",
+        "asset_intake.py": "1.2",
+        "fetch_archival_media.py": "1.2",
+        "character_style.py": "1.1",
+        "clean_saved_clips.py": "1.1",
+        "export_episode_assets_backup.py": "1.1",
+        "image_shot_contract.py": "1.5",
+        "slice_context.py": "1.1",
+        "validate_topic_queue.py": "1.4",
+        "verify_registry_vs_disk.py": "1.3"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Supporting-character styles now live in one folder, with a guide and a command to list, check and switch the active style.",
+      "action": "To change the look, follow the README in base/character_styles. The current stickman style is still active.",
+      "versions": {
+        "naming_canon": "1.22",
+        "character_style.py": "1.0",
+        "check_tool_path_convention.py": "1.6",
+        "tools.html": "1.21"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Docs",
+      "title": "Every script, image, thumbnail and publishing prompt and guide now follows one niche: Historical Ingenuity + Hidden Engineering.",
+      "action": "Copy fresh prompts from the hub, and paste the two updated skill exports into your assistant.",
+      "versions": {
+        "sop_version": "5.41",
+        "cheat_sheet_version": "9.34",
+        "production_assistant_skill": "5.41",
+        "topic_intelligence_audit_skill": "5.10",
+        "shorts-funnel.html": "1.52"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Every topic discovery and audit prompt now checks the channel niche, and the topic queue needs a written reason before a topic is locked.",
+      "action": "Copy fresh prompts from the Discover and Topics pages. Fill in one_question_filter_note before locking a topic.",
+      "versions": {
+        "discover.html": "1.6",
+        "topics.html": "1.7",
+        "tools.html": "1.20",
+        "main-series.html": "1.49",
+        "validate_topic_queue.py": "1.3"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The Master Guide no longer lists standalone space, nature, psychology or animal trivia as approved subjects.",
+      "action": "",
+      "versions": {
+        "master_guide_version": "5.22"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Removed old hidden discovery prompts from the Quick Facts, Main Series and Long-Form pages.",
+      "action": "",
+      "versions": {
+        "quick-facts.html": "6.55",
+        "longform.html": "1.60"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Atmosphere lab test clips and review images stay out of Git.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Shorts stills look sharper, colours match the approved stills, and Long-Form finals get a cleaner export.",
+      "action": "Do one normal render of an episode before using UPDATE_SHOTS on it again. Saved clips are rebuilt once.",
+      "versions": {
+        "assemble_short.py": "3.27",
+        "assemble_longform.py": "1.27"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Renders make several clips at once, and snow and rain draw about twice as fast with the same picture.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.27",
+        "still_atmosphere_looks.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The render Colabs now really run Whisper on the GPU when there is one, and fall back to the CPU if it fails.",
+      "action": "Reload any open render Colab tabs before running them.",
+      "versions": {
+        "colab_shorts.ipynb": "3.25",
+        "colab_longform.ipynb": "1.25",
+        "colab_shorts_funnel.ipynb": "1.19",
+        "index.html": "1.53"
+      }
+    },
+    {
       "date": "2026-12-25",
       "level": "patch",
       "area": "Long-Form",

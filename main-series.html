@@ -312,7 +312,7 @@
       <details class="chk-group" data-group="ga">
         <summary><span>Gates 1&ndash;2 &mdash; Topic Handover, 3-Episode Arc &amp; Episode Costume Anchor</span><span class="grp-count" id="cnt_ga">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g1" data-grp="ga"><span class="check-text"><strong>Gate 1:</strong> Validated 13-item handover brief (approved pillar, Level A/B evidence, dual-audience appeal, 3-episode / 2-minute substance test).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g1" data-grp="ga"><span class="check-text"><strong>Gate 1:</strong> Validated 13-item handover brief (approved pillar, passes the 1-question niche filter, Level A/B evidence, dual-audience appeal, 3-episode / 2-minute substance test).</span></label>
           <label class="check-item"><input type="checkbox" data-check="g2" data-grp="ga"><span class="check-text"><strong>Gate 2:</strong> Locked 3-Episode Series Plan (Step 2) &amp; Expanded Episode Brief (Step 2B) with <strong>Episode Costume Anchor</strong> (clothing only), <strong>Prop Lock</strong>, and scaffolded <code>episodes/main_series/&lt;FOLDER&gt;/{assets,outputs}/</code>.</span></label>
         </div>
       </details>
@@ -410,7 +410,7 @@
         <div class="inputs-panel">
           <div class="field-group">
             <div class="field-label-row">
-              <label for="g1_brief">13-Item Handover Brief (from Step 0C / @wonder-more-topic-intelligence-audit)</label>
+              <label for="g1_brief">13-Item Handover Brief (from Step 0C on Discover)</label>
               <div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g1_brief')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g1_brief')">Clear</button></div>
             </div>
             <textarea id="g1_brief" data-field="g1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..." data-help="main-series.html.g1_brief"></textarea>
@@ -810,6 +810,7 @@ async function loadVersionsFromJson() {
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
+const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
@@ -824,12 +825,6 @@ const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
 let state = {
   sync: { ep_id: '', topic: '', folder: '', dur: '', script: '' },
   fields: {
-    s0a_pillar: 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries',
-    s0a_theme: '',
-    s0a_avoid: '',
-    s0b_idea: '',
-    s0b_pillar: 'Auto-detect best approved pillar (History & Hidden Stories / Curiosity, Facts & Mysteries / Interesting Short Stories)',
-    s0c_winner: '',
     g1_brief: '',
     g2_step: 'Run Step 2 (Series Plan & Ep 1 Brief)',
     g2_costume: 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)',
@@ -912,7 +907,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableMain() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when its sliced pose count matches stickman_spec.frames. Otherwise emit a new Flow sprite-sheet prompt and set sheet_status generate_in_flow. For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/main_series/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
+  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when it already shows the paper-puppet look (never an older white-headed sheet) and its sliced pose count matches stickman_spec.frames. Otherwise emit a new Flow sprite-sheet prompt and set sheet_status generate_in_flow. For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (paper-puppet look from the Stickman Lock, flat #00FF00 green background, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/main_series/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.bg_mode: chroma, actor.tolerance: 100, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -929,9 +924,9 @@ function syncFieldEl(el) {
 function flowStillsDeliverableMain() {
   const agentNote = 'Optional Google Flow project Agent Instruction (set once): Never paint ASSET NAME, Target Filename, or any *_APPROVED.png string into images; rename is organize-only after generate.';
   if (!isFlowSinglePrompt()) {
-    return `Operators paste each still in Google Flow Agent mode. Output copy-pasteable Google Flow 9:16 prompts in strict narration story order (one per shot; attach refs per beat.attachments; Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action; prior still in Flow when continuity_from is set). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock; env/proof/maps: no figure attachments. Include Full Branded Outro. End EVERY Flow Agent prompt, including the Full Branded Outro, with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
+    return `Operators paste each still in Google Flow Agent mode. Output copy-pasteable Google Flow 9:16 prompts in strict narration story order (one per shot; attach refs per beat.attachments; Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action; prior still in Flow when continuity_from is set). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock (base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6); env/proof/maps: no figure attachments. Env settings use the same layered paper look. Include Full Branded Outro. End EVERY Flow Agent prompt, including the Full Branded Outro, with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
   }
-  return `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 9:16 images (1080x1920), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Keep each shot's visual brief verbatim in strict narration story order. List the union of figure attachments once at the top of the paste (attach those refs once for the whole run; Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action). When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock; env/proof/maps: no figure attachments. Include the Full Branded Outro as one additional image in the same multi-image paste. End EACH image section, including the Full Branded Outro, with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
+  return `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 9:16 images (1080x1920), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Keep each shot's visual brief verbatim in strict narration story order. List the union of figure attachments once at the top of the paste (attach those refs once for the whole run; Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action). When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock (base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6); env/proof/maps: no figure attachments. Env settings use the same layered paper look. Include the Full Branded Outro as one additional image in the same multi-image paste. End EACH image section, including the Full Branded Outro, with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
 }
 
 function openChecklistHub() {
@@ -949,69 +944,17 @@ function buildPrompt(id) {
   const dur = fmtVal(s.dur, '2:24');
   const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
 
-  if (id === 's0a') {
-    const pillar = fmtVal(f.s0a_pillar, 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries');
-    const theme = fmtVal(f.s0a_theme, 'Open high-retention series discovery across Indian + global themes');
-    const avoid = fmtVal(f.s0a_avoid, 'None beyond base/production_registry.json & Live Tracker Doc');
-    return {
-      raw: `DISCOVER TOPICS
-
-Focus / Pillar: ${pillar.raw}
-Theme / Angle Direction: ${theme.raw}
-Extra Exclusions: ${avoid.raw}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | one still per narration scene change | AutoAssembler)
-Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
-
-MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
-1. Run \`python base/scripts/log_cli.py check-overlap "<topic>"\` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
-2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -> Cause -> Friction -> Mechanism -> Payoff with zero padding).
-3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`,
-      html: `DISCOVER TOPICS
-
-Focus / Pillar: ${pillar.html}
-Theme / Angle Direction: ${theme.html}
-Extra Exclusions: ${avoid.html}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | one still per narration scene change | AutoAssembler)
-Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
-
-MANDATORY ANTI-REPEAT, ANTI-SLOP &amp; QUALITY CHECKS (STAGE 0):
-1. Run \`python base/scripts/log_cli.py check-overlap "&lt;topic&gt;"\` across base/production_registry.json (records + active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.
-2. Zero AI-Slop / Causal Mechanism Gate: Disqualify generic listicle trivia or recycled viral tropes. Every candidate MUST center on a verifiable causal mechanism (Level A or B sources), demonstrate dual-audience mechanism resonance (India + US, UK, Canada, Australia, global; zero clichés), and pass all 6 Mandatory Quality Gates + the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (0–3s paradox hook -&gt; Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff with zero padding).
-3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`
-    };
-  }
-  if (id === 's0b') {
-    const idea = fmtVal(f.s0b_idea, '[PASTE YOUR 3-EPISODE SERIES IDEA ABOVE]', true);
-    const pillar = fmtVal(f.s0b_pillar, 'Auto-detect best approved pillar');
-    return {
-      raw: `AUDIT SERIES: ${idea.raw}
-
-Target Pillar: ${pillar.raw}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat & Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via \`log_cli.py check-overlap\` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
-Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`,
-      html: `AUDIT SERIES: ${idea.html}
-
-Target Pillar: ${pillar.html}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
-Anti-Repeat &amp; Anti-Slop Check: Verify zero exact keyword OR core mechanism overlap via \`log_cli.py check-overlap\` against base/production_registry.json (records + active_workstreams) and base/topic_queue.json; confirm verifiable causal mechanism (Level A/B).
-Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`
-    };
-  }
-  if (id === 's0c') {
-    const winner = fmtVal(f.s0c_winner, '[PASTE WINNING SERIES TITLE ABOVE]', true);
-    return {
-      raw: `PRODUCTION HANDOVER: ${winner.raw}`,
-      html: `PRODUCTION HANDOVER: ${winner.html}`
-    };
-  }
   if (id === 'g1') {
     const brief = fmtVal(f.g1_brief, '[PASTE 13-ITEM GATE 1 HANDOVER BRIEF ABOVE]', true);
     return {
       raw: `Validate Gate 1 Handover:
 
+${NICHE_RULE}
+
 ${brief.raw}`,
       html: `Validate Gate 1 Handover:
+
+${escHtml(NICHE_RULE)}
 
 ${brief.html}`
     };
@@ -1023,6 +966,8 @@ ${brief.html}`
     const scaffoldCmdHtml = escHtml(scaffoldCmd);
     return {
       raw: `${step.raw} for ${ep.raw} — "${topic.raw}"
+
+${NICHE_RULE}
 
 ${DRIVE_ARTIFACT_RULE_RAW}
 
@@ -1037,6 +982,8 @@ Episode Costume Anchor (Wonder — clothing only): ${costume.raw}
 Prop Lock: No default brass magnifying glass; hands empty or shot-specific prop only.
 Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration scene change | Img2Vid OFF | AutoAssembler).`,
       html: `${step.html} for ${ep.html} — "${topic.html}"
+
+${escHtml(NICHE_RULE)}
 
 ${DRIVE_ARTIFACT_RULE_HTML}
 
@@ -1058,11 +1005,15 @@ Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration s
     return {
       raw: `ACTIVE PROJECT: ${ep.raw} | ${stage.raw} — "${topic.raw}"
 
+${NICHE_RULE}
+
 FOLDER PRECHECK: Confirm episodes/main_series/${folder.raw}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (base/scripts/scaffold_episode.py) first — do not draft against a chat-only episode ID.
 
 Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -> Friction -> Mechanism -> Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&").${guard ? `
 Fact-Check Guardrail: ${guard}` : ''}`,
       html: `ACTIVE PROJECT: ${ep.html} | ${stage.html} — "${topic.html}"
+
+${escHtml(NICHE_RULE)}
 
 FOLDER PRECHECK: Confirm episodes/main_series/${folder.html}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (<code>base/scripts/scaffold_episode.py</code>) first — do not draft against a chat-only episode ID.
 
@@ -1108,6 +1059,8 @@ Then run base/colab_riko_tts.ipynb, listen, and Approve the WAV. If Generate hit
     return {
       raw: `Run Step 5+6 Combined — Audio duration: ${dur.raw}
 
+${NICHE_RULE}
+
 Episode ID: ${ep.raw}
 Topic: ${topic.raw}
 Drive Episode Folder: episodes/main_series/${folder.raw}
@@ -1125,6 +1078,8 @@ DELIVERABLES:
 2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/main_series/${folder.raw}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Shorts UI safe zones (top 15%, right 18%, bottom 25% clear) and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates and approve with --approve. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
 3. ${flowStills}${stickmanSpriteDeliverableMain()}`,
       html: `Run Step 5+6 Combined — Audio duration: ${dur.html}
+
+${escHtml(NICHE_RULE)}
 
 Episode ID: ${ep.html}
 Topic: ${topic.html}
@@ -1179,11 +1134,15 @@ ${DRIVE_ARTIFACT_RULE_HTML}
     return {
       raw: `Run Step 8 (YouTube Publishing Package + Full Branded CTR Thumbnail) for ${ep.raw} — "${topic.raw}"
 
+${NICHE_RULE}
+
 Series Playlist: ${pl.raw}
 Deliver:
 1. Full Branded 9:16 CTR Thumbnail Prompt (paste in Google Flow Agent mode; Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen; Episode Costume Anchor + Prop Lock). End that Flow Agent prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep.raw}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.
 2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates only with explicit creator re-approval. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description: sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line that matches a logged archival_sources.json title, credit, or URL; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. #wonderandmore may appear only in Slot 5. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules. Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against base/production_registry.json & Live Tracker Doc.`,
       html: `Run Step 8 (YouTube Publishing Package + Full Branded CTR Thumbnail) for ${ep.html} — "${topic.html}"
+
+${escHtml(NICHE_RULE)}
 
 Series Playlist: ${pl.html}
 Deliver:
@@ -1195,6 +1154,8 @@ Deliver:
     const pl = fmtVal(f.g10_playlist, '[Series Title] | Wonder & More');
     return {
       raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+${NICHE_RULE}
 
 Episode ID: ${ep.raw}
 Topic: ${topic.raw}
@@ -1210,6 +1171,8 @@ Series playlist (Ep 1: ${pl.raw}; Ep 2+: reuse the same series playlist from Ep 
 Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Keep privacy private and made_for_kids false.
 Save to Drive and print the saved path plus title, tags, privacy, and filenames.`,
       html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+${escHtml(NICHE_RULE)}
 
 Episode ID: ${ep.html}
 Topic: ${topic.html}
@@ -1326,10 +1289,6 @@ function resetForNewEpisode() {
   if (!confirm('Start a new Main Series episode? This clears session fields and Gates 1–12 checkboxes.')) return;
   state.folderManual = false;
   state.sync = { ep_id: '', topic: '', folder: '', dur: '', script: '' };
-  state.fields.s0a_theme = '';
-  state.fields.s0a_avoid = '';
-  state.fields.s0b_idea = '';
-  state.fields.s0c_winner = '';
   state.fields.g1_brief = '';
   state.fields.g3_guardrail = '';
   state.fields.g12_url = '';

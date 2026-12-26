@@ -82,6 +82,12 @@
       url: 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414',
       version: '',
     },
+    phone_control: {
+      label: 'Phone Control',
+      group: 'ship',
+      url: 'https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414',
+      version: '',
+    },
     playground: {
       label: 'Playground',
       group: 'other',
@@ -91,7 +97,6 @@
   };
 
   const DOC_LINKS = [
-    { label: 'Master Guide', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
     { label: 'Skills & SOP Folder', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
     { label: 'GitHub Repo', url: 'https://github.com/wonder-and-more/wonder-and-more.github.io' },
   ];

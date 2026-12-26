@@ -570,6 +570,7 @@
           <div class="ql-group-label">Ship &amp; Maintain</div>
           <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Publish Colab</a>
           <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_phone" data-colab="phone_control" href="https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414" target="_blank" rel="noopener">&#128241; Phone Control Colab</a>
           <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
           <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
           <a class="ql-btn outline is-disabled" id="lnk_colab_playground" aria-disabled="true" tabindex="-1">&#9654; Playground (No URL yet)</a>
@@ -579,7 +580,6 @@
           <a class="ql-btn" id="lnk_live_hub" href="https://wonder-and-more.github.io/" target="_blank" rel="noopener">Open Live Hub</a>
           <a class="ql-btn gold" id="lnk_dashboard_drive" href="https://script.google.com/macros/s/AKfycbwTOh0o8UVHGxqHwKNw8tQjCGKvZ7ZB2EfQ6ZeVniG9hNl5gyhKy8S9UBr0lZHhxj3fQQ/exec" target="_blank" rel="noopener">&#128202; Dashboard</a>
           <a class="ql-btn outline" id="lnk_pages_repo" href="https://github.com/wonder-and-more/wonder-and-more.github.io" target="_blank" rel="noopener">GitHub Repo</a>
-          <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide</a>
           <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">Skills Folder</a>
         </div>
       </div>
@@ -736,7 +736,7 @@
       <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 11 Notebooks</span></span></summary>
     <section class="guide-card navy-accent" id="run-locally">
       <div class="guide-header">
-        <h3>Run All 11 Colabs Locally (Single Reference)</h3>
+        <h3>Run All 12 Colabs Locally (Single Reference)</h3>
         <span class="pill pill-backup">Same Quality &bull; Zero Notebook Forks</span>
       </div>
       <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">Every <code>base/colab_*.ipynb</code> notebook auto-detects Colab vs. local execution (<code>IN_COLAB</code>). On your computer it skips Google Drive mounting, auto-finds your <strong>Wonder And More</strong> folder, avoids silently mutating Python packages, and uses your exact same <code>base/config.json</code>, <code>base/versions.json</code>, scripts, and <code>fredoka_bold.ttf</code> so output quality matches or beats Colab.</p>
@@ -845,6 +845,12 @@ python base/scripts/log_cli.py status</code></div>
               <td><code>secrets/client_secret*.json</code> &amp; <code>youtube_analytics_token.json</code>; YouTube Analytics API enabled.</td>
             </tr>
             <tr>
+              <td><code>colab_phone_control.ipynb</code></td>
+              <td>Skips Drive mount; made for a phone when the PC is off. Read-only except for notes.</td>
+              <td><code>base/scripts/phone_control.py</code></td>
+              <td>FFmpeg for the video preview.</td>
+            </tr>
+            <tr>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
               <td>Notebook only (keeps 16-file check)</td>
@@ -873,7 +879,7 @@ python base/scripts/log_cli.py status</code></div>
             <li><strong>Same config &amp; font:</strong> Verify Cell 1 prints your expected <code>WORKSPACE_ROOT</code> and <code>python</code> inside the <code>wonder-and-more</code> venv. Captions use <code>base/references/fredoka_bold.ttf</code> (700) identically.</li>
             <li><strong>FFmpeg codec/caption check:</strong> Confirm <code>ffmpeg -filters</code> includes <code>ass</code> / <code>subtitles</code> (standard in <code>Gyan.FFmpeg</code> full build) and <code>libx264</code>.</li>
             <li><strong>Blender GPU enforcement:</strong> Local probe passes <code>--gpu-backend opengl</code> on Windows and refuses <code>llvmpipe</code>/<code>softpipe</code> so renders never silently downgrade.</li>
-            <li><strong>Whisper consistency:</strong> <code>config.json</code> defaults to <code>small.en</code> (<code>cpu</code>, <code>int8</code>) for identical alignment on Colab and local.</li>
+            <li><strong>Whisper consistency:</strong> <code>config.json</code> defaults to <code>small.en</code> (<code>cpu</code>, <code>int8</code>). The render Colabs use the GPU when there is one and fall back to the CPU. Word timings can differ slightly between the two, so an episode reuses its saved timings.</li>
           </ol>
         </div>
         <div class="sub-panel">
@@ -946,8 +952,8 @@ python base/scripts/log_cli.py status</code></div>
         <div class="sm-field">
           <label for="sm_bg">Background Mode</label>
           <select id="sm_bg" data-help="index.html.sm_bg">
-            <option value="cream">Warm Cream (#FDF3E7 &bull; flood-fill)</option>
-            <option value="green">Chroma Green (#00FF00 &bull; chroma)</option>
+            <option value="green">Chroma Green (#00FF00 &bull; use for paper puppets)</option>
+            <option value="cream">Warm Cream (#FDF3E7 &bull; old white-headed sheets only)</option>
           </select>
         </div>
         <div class="sm-field">
@@ -985,7 +991,7 @@ python base/scripts/log_cli.py status</code></div>
         </div>
         <div class="sm-field" style="grid-column: span 2;">
           <label for="sm_custom_costume">Custom Costume Prompt</label>
-          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, rubber boots" data-help="index.html.sm_custom_costume">
+          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, rubber boots" data-help="index.html.sm_custom_costume">
         </div>
       </div>
 
@@ -1025,10 +1031,10 @@ python base/scripts/log_cli.py status</code></div>
 
       <div class="sm-rules">
         <strong>Locked Method 2 Rules (<code>base/config.json</code> &rarr; <code>"blender_lab"</code>):</strong>
-        <code>output_fps: 30</code> &bull; <code>default_frames: 8</code>, dynamic 4&ndash;12 &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend black ink!) &bull; <code>motion_profile: recoil_jump|press_lean|carve_struggle|idle_breath</code> &bull; optional sprite-cycle <code>anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
+        <code>output_fps: 30</code> &bull; <code>default_frames: 8</code>, dynamic 4&ndash;12 &bull; <code>crossfade_sec: 0.0</code> (never alpha-blend the outlines!) &bull; <code>motion_profile: recoil_jump|press_lean|carve_struggle|idle_breath</code> &bull; optional sprite-cycle <code>anim_fps: [2, 3, 4, 6, 8, 12]</code> &bull;
         <code>ground_y_ratio: 0.64</code> (Shorts, clears captions at <code>margin_v: 470</code>) / <code>0.78</code> (16:9) &bull;
         <code>shorts_safe_x_range: [0.22, 0.74]</code> &bull; <code>show_hud: false</code>.<br>
-        <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/blender_lab/characters/&lt;role&gt;/</code> &mdash; <code>blender_runner.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png &rarr; ref</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
+        <strong>Auto-discovery:</strong> Save <code>&lt;action&gt;.png</code> or <code>&lt;action&gt;_&lt;expression&gt;.png</code> into <code>base/blender_lab/characters/&lt;role&gt;/</code> &mdash; <code>blender_runner.py</code> finds it immediately (fallback: <code>&lt;action&gt;_&lt;expr&gt;.png &rarr; &lt;action&gt;.png &rarr; idle_&lt;expr&gt;.png</code>). New roles: copy <code>characters/_template/role.json</code> and register in <code>characters/registry.json</code>.<br>
         <strong>Watermark lock:</strong> Set <code>"remove_watermark": false</code> and <code>"crop_watermark": false</code> <strong>only</strong> on stickman/clean video shots so <code>assemble_short.py</code> preserves exact <code>1.00&times;</code> framing. Normal Google Flow stills keep Telea watermark removal ON.<br>
         <strong>Mixed ZIP auto-intake:</strong> Upload one Google Flow export ZIP in <code>base/colab_asset_intake.ipynb</code> (or run <code>python base/scripts/asset_intake.py</code>). Intake keeps only matching files: stills and <code>SH##_bg.png</code> plates go to the episode <code>assets/</code> folder, sprites go to <code>base/blender_lab/characters/&lt;role&gt;/</code>, Flow hash suffixes are stripped, and unmatched extras are skipped. Separate images and sprites ZIPs still work.
       </div>
@@ -1084,8 +1090,8 @@ python base/scripts/log_cli.py status</code></div>
     (function () {
       const moved = {
         'reference-audit': 1, 'drift-fix-cleanup': 1, 'legacy-duplicate-sweep': 1,
-        'skills-notebook-sync': 1, 'skills-gemini-sync': 1, 'backup-setup': 1, 'acc-audit': 1, 'acc-cleanup': 1,
-        'acc-dedupe': 1, 'acc-skills-nb-sync': 1, 'acc-skills-gemini-sync': 1, 'acc-backup': 1
+        'skills-notebook-sync': 1, 'skills-gemini-sync': 1, 'docs-tracker-sync': 1, 'backup-setup': 1, 'acc-audit': 1, 'acc-cleanup': 1,
+        'acc-dedupe': 1, 'acc-skills-nb-sync': 1, 'acc-skills-gemini-sync': 1, 'acc-docs-tracker-sync': 1, 'acc-backup': 1
       };
       const sendMovedHash = () => {
         const id = (location.hash || '').slice(1);
@@ -1302,73 +1308,73 @@ python base/scripts/log_cli.py status</code></div>
     const SM_ROLES = {
       wonder_trenchcoat: {
         name: 'Wonder Host (Trench Coat)',
-        ref: 'base/references/figure_2b_stickmen_turnaround.png',
-        costume: 'messy dark brown/black hair, white round head, crisp black ink outline, dark navy belted trench coat with lapels and white undershirt peek, thin black stick legs, cartoon white hands, and minimal oval shoes',
+        ref: 'base/references/figure_2_stickmen_reference.png',
+        costume: 'messy dark brown/black hair, uneven round cream head, navy outline, cream paper edge, dark navy belted trench coat with lapels and white undershirt peek, long thin navy legs, cream mitten hands, and minimal oval shoes',
       },
       scientist: {
         name: 'Scientist',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'round glasses, neat hair, white lab coat over navy shirt, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+        costume: 'round glasses, neat hair, white lab coat over navy shirt, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
       },
       engineer: {
         name: 'Engineer / Inventor',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'practical work apron or rolled-sleeve waistcoat, goggles pushed up on forehead, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and sturdy boots',
+        costume: 'practical work apron or rolled-sleeve waistcoat, goggles pushed up on forehead, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and sturdy boots',
       },
       astronaut: {
         name: 'Astronaut',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'simplified white 2D spacesuit with navy chest trim, clear visor helmet framing white round head, crisp black ink outline, thin black stick legs, cartoon gloves, and boots',
+        costume: 'simplified white 2D spacesuit with navy chest trim, clear visor helmet framing uneven round cream head, navy outline, cream paper edge, long thin navy legs, mitten gloves, and boots',
       },
       king: {
         name: 'King / Ruler',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'small golden crown, navy and gold-trimmed royal tunic/cape, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+        costume: 'small golden crown, navy and gold-trimmed royal tunic/cape, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
       },
       medieval_peasant: {
         name: 'Medieval Peasant',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'simple muted linen tunic with rope belt and cap, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and worn shoes',
+        costume: 'simple muted linen tunic with rope belt and cap, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and worn shoes',
       },
       explorer: {
         name: 'Explorer / Navigator',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'field coat or maritime jacket with scarf/hat, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and boots',
+        costume: 'field coat or maritime jacket with scarf/hat, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and boots',
       },
       detective: {
         name: 'Detective',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, white round head, crisp black ink outline, thin black stick legs, cartoon white hands, and dark shoes',
+        costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
       },
       colonial_forger: {
         name: 'Colonial Forger',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, thin black stick legs, cartoon white hands, dark slate tricorn hat, dark slate cloak over Deep Navy (#122857) 18th-century coat with rolled Warm Cream (#FDF3E7) shirt cuffs, Antique Gold (#D4B36A) waistcoat trim, dark breeches, and dark buckled shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, dark slate tricorn hat, dark slate cloak over Deep Navy (#122857) 18th-century coat with rolled Warm Cream (#FDF3E7) shirt cuffs, Antique Gold (#D4B36A) waistcoat trim, dark breeches, and dark buckled shoes',
       },
       colonial_printer: {
         name: 'Colonial Printer',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat dark tied colonial hair, rolled-sleeve Warm Cream (#FDF3E7) linen shirt, Deep Navy (#122857) work apron over Antique Gold (#D4B36A) waistcoat trim, dark slate breeches, thin black stick legs, cartoon white hands, and dark buckled shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat dark tied colonial hair, rolled-sleeve Warm Cream (#FDF3E7) linen shirt, Deep Navy (#122857) work apron over Antique Gold (#D4B36A) waistcoat trim, dark slate breeches, long thin navy legs, cream mitten hands, and dark buckled shoes',
       },
       colonial_engraver: {
         name: 'Colonial Engraver',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, thin black stick legs, cartoon white hands, and dark buckled shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, long thin navy legs, cream mitten hands, and dark buckled shoes',
       },
       craftsman_1940s: {
         name: '1940s Banknote Craftsman',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat short dark combed hair, muted Slate Blue (#6D7890) 1940s workshop coat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, dark trousers, thin black stick legs, cartoon white hands, and simple dark leather shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat short dark combed hair, muted Slate Blue (#6D7890) 1940s workshop coat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, dark trousers, long thin navy legs, cream mitten hands, and simple dark leather shoes',
       },
       bank_examiner: {
         name: '1940s Bank Examiner',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat parted dark 1940s hair, tailored Deep Navy (#122857) wool suit jacket and waistcoat over crisp Warm Cream (#FDF3E7) collared shirt and subtle Antique Gold (#D4B36A) pocket watch chain accent, dark trousers, thin black stick legs, cartoon white hands, and dark polished leather shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat parted dark 1940s hair, tailored Deep Navy (#122857) wool suit jacket and waistcoat over crisp Warm Cream (#FDF3E7) collared shirt and subtle Antique Gold (#D4B36A) pocket watch chain accent, dark trousers, long thin navy legs, cream mitten hands, and dark polished leather shoes',
       },
       bank_clerk: {
         name: '1940s Bank Clerk',
         ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack, large pure white circular head, crisp black ink outline, neat dark side-parted hair, Deep Navy (#122857) buttoned waistcoat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, thin black dark tie, dark trousers, thin black stick legs, cartoon white hands, and simple dark leather shoes',
+        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat dark side-parted hair, Deep Navy (#122857) buttoned waistcoat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, thin black dark tie, dark trousers, long thin navy legs, cream mitten hands, and simple dark leather shoes',
       },
     };
 
@@ -1377,7 +1383,7 @@ python base/scripts/log_cli.py status</code></div>
       curious: 'slightly raised eyebrows, attentive tilted head, and small intrigued smile',
       focus: 'slanted determined eyebrows, concentrated eyes, and tight thoughtful mouth',
       smirk: 'one eyebrow playfully raised, crooked confident smirk',
-      surprise: 'wide round white eyes with tiny pupils, raised eyebrows, and tall open O-mouth',
+      surprise: 'wide oval navy eyes, high raised eyebrows, and tall open O-mouth',
       worry: 'tilted inner-raised eyebrows and small tense frown',
       delight: 'curved happy laughing arc eyes and big joyful open smile',
       strain: 'squeezed > < eyes and clenched gritted teeth expression',
@@ -1460,7 +1466,7 @@ python base/scripts/log_cli.py status</code></div>
         ? {
             name: rid,
             ref: 'base/references/figure_2_stickmen_reference.png',
-            costume: (document.getElementById('sm_custom_costume').value || '').trim() || 'white round head, crisp black ink outline, simple story-appropriate tunic/coat, thin black stick legs, cartoon white hands, and oval shoes',
+            costume: (document.getElementById('sm_custom_costume').value || '').trim() || 'uneven round cream head, navy outline, cream paper edge, simple story-appropriate tunic/coat, long thin navy legs, cream mitten hands, and oval shoes',
           }
         : SM_ROLES[roleSel];
 
@@ -1477,8 +1483,8 @@ python base/scripts/log_cli.py status</code></div>
       const saveRel = `base/blender_lab/characters/${rid}/${filename}`;
       const exprClause = expr ? ` Facial expression in key frames: ${SM_EXPRESSIONS[expr]}.` : '';
       const propClause = prop ? ` Story prop (keep consistent in every frame): ${prop}.` : '';
-      const bgClause = bg === 'green' ? 'Solid flat pure chroma green background (#00FF00).' : 'Solid flat pure warm cream background (#FDF3E7).';
-      const animBgFlags = bg === 'green' ? ' --bg-mode chroma --tolerance 70' : ' --clear-pockets';
+      const bgClause = bg === 'green' ? 'Solid flat pure chroma green background (#00FF00), with no bright green on the character.' : 'Solid flat pure warm cream background (#FDF3E7).';
+      const animBgFlags = bg === 'green' ? ' --bg-mode chroma --tolerance 100' : ' --clear-pockets';
 
       const refs = [roleMeta.ref];
       if (expr) refs.push('base/references/figure_2c_stickmen_expressions.png');
@@ -1486,7 +1492,7 @@ python base/scripts/log_cli.py status</code></div>
         refs.push('base/references/figure_2d_stickmen_poses.png');
       }
 
-      const visual = `A clean 2D cartoon animation sprite sheet ${layout}. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames for this beat, motion_profile ${motionProfile}, Blender output_fps 30, scene duration matches the narration beat, playback narration. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
+      const visual = `A clean handmade paper cut-out animation sprite sheet ${layout}. Match the attached Figure 2 pack: tall slim bodies about four heads high, each limb one bent paper piece, small oval navy eyes, navy brush-stroke eyebrows and a simple navy mouth. No nose, ears, wrinkles, separate fingers, pins or black outlines. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames for this beat, motion_profile ${motionProfile}, Blender output_fps 30, scene duration matches the narration beat, playback narration. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
       const footer = withFooter
         ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${flowUploadName}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
         : '';
@@ -1521,6 +1527,7 @@ python base/scripts/log_cli.py status</code></div>
         crossfade_sec: 0.0,
         height_ratio: fmt === '16x9' ? 0.50 : 0.42,
       };
+      if (bg === 'green') Object.assign(actor, { bg_mode: 'chroma', tolerance: 100 });
       if (expr) actor.expression = expr;
       if (motion === 'walk_across') {
         actor.x_start = fmt === '16x9' ? 0.16 : 0.22;

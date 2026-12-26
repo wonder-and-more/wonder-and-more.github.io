@@ -323,7 +323,7 @@
 │   ├── <span class="hl">scripts/shared.py</span> &larr; Shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
 │   ├── <span class="hl">config.json</span> &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
 │   ├── <span class="hl">scripts/parse_funnel_suggestions.py</span> &larr; Validates &amp; scaffolds from <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code>
-│   ├── <span class="hl">docs/</span> &larr; readme, handover, master guide, skills_and_sop
+│   ├── <span class="hl">docs/</span> &larr; CONTEXT_INDEX, readme, skills_and_sop
 │   ├── <span class="hl">colab_riko_tts.ipynb</span> &larr; Dedicated Riko TTS Colab (draft then Approve)
 │   ├── <span class="hl">scripts/riko_tts.py</span> &larr; Gemini TTS helper used by the Riko Colab
 │   ├── <span class="hl">colab_shorts_funnel.ipynb</span> &larr; Shorts-Funnel Colab Runner
@@ -710,7 +710,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableSf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when its sliced pose count matches stickman_spec.frames. Otherwise set sheet_status generate_in_flow and emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Output starter blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
+  return '\n3. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a funnel beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when it already shows the paper-puppet look (never an older white-headed sheet) and its sliced pose count matches stickman_spec.frames. Otherwise set sheet_status generate_in_flow and emit a Google Flow Agent sprite-sheet prompt (paper-puppet look from the Stickman Lock, flat #00FF00 green background, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Output starter blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.bg_mode: chroma, actor.tolerance: 100, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -746,6 +746,8 @@ function openChecklistHub() {
   if (hub.open) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
+const NICHE_VISUAL_RULE = 'NICHE FOCUS: Show the real object, mechanism, or engineered design from this topic large and readable. No generic history, nature, or space scenery.';
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
@@ -767,6 +769,8 @@ function buildPrompt(id) {
     return {
       raw: `LOCK FUNNEL SCRIPTS AND GENERATE RIKO TTS
 
+${NICHE_RULE}
+
 Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
 Target folders:
@@ -781,6 +785,8 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 4. Confirm meta.json audio_file and audio_duration_sec match that approved WAV.
 Do not rename a random download straight to the approved filename. Do not paste the script into the Colab.`,
       html: `LOCK FUNNEL SCRIPTS AND GENERATE RIKO TTS
+
+${escHtml(NICHE_RULE)}
 
 Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
@@ -805,6 +811,8 @@ Do not rename a random download straight to the approved filename. Do not paste 
     return {
       raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
 
+${NICHE_RULE}
+
 Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
 Target Nested Path: episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/assets/
@@ -819,6 +827,8 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 1. FILE WRITE LOCK — beats_plan.json (required): For each funnel folder episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/, overwrite the scaffold stub beats_plan.json on Drive. Do not only print JSON in chat — beats must be a non-empty list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. ${flowClauseRaw} After writing each beats_plan.json, re-read the Drive file and confirm beats.length >= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates and approve with --approve. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
 2. FILE WRITE LOCK — funnels.json (required): Before writing episode.json or funnels.json shots, read that funnel's beats_plan.json at episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X/beats_plan.json. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then write machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json on Drive (overwrite if present). Do not only print JSON in chat. Give each funnel entry in funnels.json "atmosphere": "auto" too. Also write each funnel's episode.json with a non-empty shots list + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting base/scripts/shared.py & config.json). Validate with base/scripts/parse_funnel_suggestions.py so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. A new episode may use at most one extra object-tied cue from pen_scratch.mp3, coin_clink.mp3, small_bell.mp3, or paper_rustle.mp3, still about 3 SFX total, volume around 0.22. Do not rewrite old manifests. No ducking. No caption scale-pop and no startle SFX at 0.02s. Include required "ending_mode": "outro_fade" (with "end_pad_sec": 0.5, "fade_to_black_sec": 0.4; or set "ending_mode": "seamless_loop" ONLY with "end_pad_sec": 0 and "fade_to_black_sec": 0). After writing, re-read the Drive files and confirm they are non-empty. Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. Use it only when a painted light or fire is still missed after automatic detection. A fire hint forces a missed fire. Set "fire": "off" to turn automatic fire off on that shot. Ordinary episodes omit effect_hints. Set top-level "atmosphere": "auto" beside "shots" in every new manifest. The assembler then adds one generated effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. To force an effect on a shot, set its "atmosphere", such as "embers", or "none" to switch it off. Do not add the field to old manifests. Method 2 remains the sprite-clip path. If sprite beats exist, run python base/blender_lab/blender_runner.py --batch --episode episodes/long_form/${folder.raw}/funnel_shorts/${lf.raw}_FN0X, then wire approved Blender clips as type video with watermark removal off. Do not wire cinema draft clips. Archival proof: fetch candidates with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates, approve with --approve, then wire each approved ARCHIVE_ file onto the matching proof beat with fit_mode contain_blur and remove_watermark false. Propose beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. In-scope render stops if approved proof is missing. Published funnels stay on the current path. After writing the manifest, run python base/scripts/preflight_summary.py EPISODE_DIR and fix every FAIL line before render. Optional, on one mechanism diagram only: set "reveal": {"box": [left, top, right, bottom]} as fractions of the approved still, so the rest dims while the narration explains that part. Check the box first with python base/scripts/still_reveal.py STILL_PATH --box 0.44,0,0.56,1. Never use reveal on ARCHIVE_ frames.${stickmanSpriteDeliverableSf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
+
+${escHtml(NICHE_RULE)}
 
 Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
@@ -845,15 +855,15 @@ ${DRIVE_ARTIFACT_RULE_HTML}
     const stickmanBlockRaw = useStickmen
       ? `
 
-PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure 2 pack: figure_2 + figure_2b + figure_2c; add figure_2d on strong poses):
-"Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
+PERMANENT SUPPORTING-CHARACTER DESIGN RULE (Attach Figure 2 pack: figure_2 + figure_2b + figure_2c; add figure_2d on strong poses):
+"Use the attached Wonder & More Figure 2 character pack (figure_2_stickmen_reference.png main cast; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached) for the art style, proportions, expressions and pose energy. Every supporting character is a handmade paper cut-out puppet: uneven round cream head, small oval navy eyes, bold navy brush-stroke eyebrows, a simple navy mouth, hair or a hat, a tall slim body about four heads high, long thin navy limbs that are each one bent paper piece, and cream mitten hands with one thumb that visibly grip objects. Give each figure a thin cream paper edge, fine paper grain and a soft short shadow. Everyone has the same cream paper skin; clothing, hair and props show the period, place and role. Show one strong emotion with the eyebrows, eyes and mouth. Show the action at its peak: a clear body lean, firm contact and a visible result. The setting is layered, textured, muted paper with real depth and directional light, filling the frame. Gold marks only the key story item. No nose, ears, wrinkles, separate fingers, pins, joints, black outlines, pure white skin or maroon clothing. Do not copy the people in the pack unless the story needs them, and do not draw ordinary cartoon people or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look."
 `
       : '';
     const stickmanBlockHtml = useStickmen
       ? `
 
-PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure 2 pack: figure_2 + figure_2b + figure_2c; add figure_2d on strong poses):
-"Use the attached Wonder &amp; More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
+PERMANENT SUPPORTING-CHARACTER DESIGN RULE (Attach Figure 2 pack: figure_2 + figure_2b + figure_2c; add figure_2d on strong poses):
+"Use the attached Wonder &amp; More Figure 2 character pack (figure_2_stickmen_reference.png main cast; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached) for the art style, proportions, expressions and pose energy. Every supporting character is a handmade paper cut-out puppet: uneven round cream head, small oval navy eyes, bold navy brush-stroke eyebrows, a simple navy mouth, hair or a hat, a tall slim body about four heads high, long thin navy limbs that are each one bent paper piece, and cream mitten hands with one thumb that visibly grip objects. Give each figure a thin cream paper edge, fine paper grain and a soft short shadow. Everyone has the same cream paper skin; clothing, hair and props show the period, place and role. Show one strong emotion with the eyebrows, eyes and mouth. Show the action at its peak: a clear body lean, firm contact and a visible result. The setting is layered, textured, muted paper with real depth and directional light, filling the frame. Gold marks only the key story item. No nose, ears, wrinkles, separate fingers, pins, joints, black outlines, pure white skin or maroon clothing. Do not copy the people in the pack unless the story needs them, and do not draw ordinary cartoon people or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look."
 `
       : '';
     const thumbFileRaw = `${lf.raw}_${slot.raw}_Thumbnail_9x16_CTR_APPROVED.png`;
@@ -868,6 +878,8 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 ${stickmanBlockRaw}
 HIGH-CTR SCENE & WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.raw}". ${sceneVal.raw} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
+
+${NICHE_VISUAL_RULE}
 
 MANDATORY BRANDING & TYPOGRAPHY (Attach figure_3_typography_reference.png):
 - TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
@@ -886,6 +898,8 @@ ${stickmanBlockHtml}
 HIGH-CTR SCENE &amp; WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.html}". ${sceneVal.html} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
 
+${escHtml(NICHE_VISUAL_RULE)}
+
 MANDATORY BRANDING &amp; TYPOGRAPHY (Attach figure_3_typography_reference.png):
 - TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
 - UPPER-MIDDLE FOCAL HEADLINE: Display "${headlineVal.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) with 1–2 Golden Yellow (#FFBC3D) emphasis words, thick Deep Navy (#122857) outline, and subtle drop shadow. Do NOT add duplicate episode tags.
@@ -899,6 +913,8 @@ ${agentOrganizeFooterHtml(`<span class="filled-val">${escHtml(thumbFileRaw)}</sp
     return {
       raw: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 & FN02)
 
+${NICHE_RULE}
+
 Source Long-Form ID: ${lf.raw}
 Target Related Video URL: ${lfUrl.raw}
 
@@ -908,6 +924,8 @@ For BOTH Funnel Shorts (${lf.raw}_FN01 and ${lf.raw}_FN02), provide:
 3. 1 Specific Pinned Comment Question per Short rooted in the mechanism/trade-off (NO generic "What do you think?"). Pin only — NO spoken Share/Save/Subscribe bait; funnel viewers via Related Video + playlist, not spoken CTAs.
 4. Confirm Studio settings: Category = Education (sub-fields None) | Made for Kids = No | Related Video = ${lf.raw}.`,
       html: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 &amp; FN02)
+
+${escHtml(NICHE_RULE)}
 
 Source Long-Form ID: ${lf.html}
 Target Related Video URL: ${lfUrl.html}
@@ -923,6 +941,8 @@ For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
     return {
       raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON FOR FUNNEL SHORTS
 
+${NICHE_RULE}
+
 Source Long-Form ID: ${lf.raw}
 Drive root: episodes/long_form/${folder.raw}/funnel_shorts/
 Read first: base/config.json and base/versions.json.
@@ -937,6 +957,8 @@ Load defaults from config.youtube_publish.
 Keep privacy private and made_for_kids false.
 Save each JSON to Drive and print both saved paths.`,
       html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON FOR FUNNEL SHORTS
+
+${escHtml(NICHE_RULE)}
 
 Source Long-Form ID: ${lf.html}
 Drive root: episodes/long_form/${folder.html}/funnel_shorts/

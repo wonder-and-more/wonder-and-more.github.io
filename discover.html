@@ -202,13 +202,13 @@
           <span class="phase-num">MAIN SERIES</span>
           <h2>3-Episode Series Discovery, Audit &amp; Handover</h2>
         </div>
-        <span class="phase-meta">2:00–2:50 Story Shorts &bull; @wonder-more-topic-intelligence-audit</span>
+        <span class="phase-meta">2:00–2:50 Story Shorts</span>
       </div>
       <div class="phase-body">
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">STEP 0A</span> Discover &amp; Rank 5 New 3-Episode Series Concepts</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -240,7 +240,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">STEP 0B</span> Audit Your Own 3-Episode Series Idea</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -297,13 +297,13 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Hook-First Quick Facts</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
               <div class="field-group">
                 <label for="qf_p1a_theme">Theme / Focus (Optional)</label>
-                <input type="text" id="qf_p1a_theme" data-field="qf_p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts" data-help="discover.html.qf_p1a_theme">
+                <input type="text" id="qf_p1a_theme" data-field="qf_p1a_theme" placeholder="Default: Indian + Global hidden engineering and forgotten ingenuity" data-help="discover.html.qf_p1a_theme">
               </div>
               <div class="field-group">
                 <label for="qf_p1a_avoid">Extra Topics to Avoid (Optional)</label>
@@ -320,7 +320,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Quick Fact Idea</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="field-group">
@@ -349,7 +349,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Long-Form 16:9 Concepts</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="inputs-row">
@@ -390,7 +390,7 @@
         <div class="prompt-box">
           <div class="prompt-header">
             <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Long-Form Idea</div>
-            <span class="prompt-where">Antigravity / Gemini + Registry</span>
+            <span class="prompt-where">Any AI agent + Registry</span>
           </div>
           <div class="inputs-panel">
             <div class="field-group">
@@ -414,6 +414,7 @@
     const VERSIONS_PATHS = ['./versions.json'];
     const STORAGE_KEY = 'wm_discover_v1';
     const ANTI_REPEAT_RULE = 'Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or check the read-only Live Episode Tracker Google Doc on mobile) to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
+    const NICHE_LOCK_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Ask: "Does this reveal a clever real-world design, hidden mechanism, or engineered workaround to a hard problem?" If no, the verdict is REJECT or REVISE ANGLE, even when the fact is true. Name one editorial lane per topic: Hidden Engineering, Forgotten Ingenuity, or Systems That Changed the World. Reject fiction and standalone space, geology, wildlife, or abstract lab physics trivia without a human design stake.';
     const LF_GRADUATE_RULE = 'If this long-form deepens a winning Short, add --graduates-from <SHORT_ID> to that command; only that Short is skipped.';
 
     const LF_PROFILES = {
@@ -443,10 +444,12 @@
         return `DISCOVER TOPICS
 
 Focus / Pillar: ${val('s0a_pillar', 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries')}
-Theme / Angle Direction: ${val('s0a_theme', 'Open high-retention series discovery across Indian + global themes')}
+Theme / Angle Direction: ${val('s0a_theme', 'Historical ingenuity + hidden engineering across Indian + global stories')}
 Extra Exclusions: ${val('s0a_avoid', 'None beyond base/production_registry.json, base/topic_queue.json & Live Tracker Doc')}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | one still per narration scene change | AutoAssembler)
 Audience: Global English general audiences (India + US, UK, Canada, Australia)
+
+${NICHE_LOCK_RULE}
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
 1. ${ANTI_REPEAT_RULE}
@@ -458,6 +461,7 @@ MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
 
 Target Pillar: ${val('s0b_pillar', 'Auto-detect best approved pillar')}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
+${NICHE_LOCK_RULE}
 Anti-Repeat & Anti-Slop Check: ${ANTI_REPEAT_RULE}
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), archival PD visual leads, 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`;
       }
@@ -467,9 +471,11 @@ Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence L
       if (id === 'qf_p1a') {
         return `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Swipe-First Lab Shorts — "Interesting Facts | Wonder & More")
 
-Focus / Theme: ${val('qf_p1a_theme', 'Balanced mix of Indian + Global high-retention facts')}
+Focus / Theme: ${val('qf_p1a_theme', 'Balanced mix of Indian + Global hidden engineering and forgotten ingenuity')}
 Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words | seamless_loop | Wonder OFF) — zero padding.
+
+${NICHE_LOCK_RULE}
 
 MANDATORY ANTI-REPEAT CHECK:
 ${ANTI_REPEAT_RULE}
@@ -485,6 +491,8 @@ REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
 
 Candidate Topic / Fact:
 ${val('qf_p1b_idea', '[PASTE YOUR TOPIC IDEA ABOVE]')}
+
+${NICHE_LOCK_RULE}
 
 MANDATORY CHECKS:
 1. Anti-Repeat Check: ${ANTI_REPEAT_RULE}
@@ -502,6 +510,8 @@ Focus / Theme: ${val('lf_p1a_theme', 'India + Global Ingenuity, Espionage, or An
 Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
 Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 
+${NICHE_LOCK_RULE}
+
 MANDATORY ANTI-REPEAT CHECK:
 ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 
@@ -518,6 +528,7 @@ Candidate Idea:
 ${val('lf_p1b_idea', '[PASTE YOUR LONG-FORM IDEA ABOVE]')}
 
 Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
+${NICHE_LOCK_RULE}
 Anti-Repeat Check: ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
       }

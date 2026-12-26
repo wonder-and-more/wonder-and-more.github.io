@@ -411,7 +411,7 @@
 │   ├── <span class="hl">config.json</span> &larr; Single-place shared config (edit here or via Colab Cell 2)
 │   ├── <span class="hl">scripts/shared.py</span> &larr; Shared Static Fredoka Bold (700), Whisper, masks &amp; registry helpers
 │   ├── <span class="hl">scripts/scaffold_episode.py</span> &larr; CLI scaffolder (<code>--format qf|main</code>)
-│   ├── <span class="hl">docs/</span> &larr; readme, handover, master guide, skills_and_sop
+│   ├── <span class="hl">docs/</span> &larr; CONTEXT_INDEX, readme, skills_and_sop
 │   ├── <span class="hl">colab_shorts.ipynb</span> &larr; 9:16 Shorts &amp; Main Series Colab Runner
 │   ├── references/
 │   │   ├── figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_2 pack (2/2b/2c/2d), figure_3
@@ -659,13 +659,13 @@
   <section class="phase-card" id="phase5">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 5</span><h2>Google Flow CTR Thumbnail (5A) &amp; Publishing Metadata (5B)</h2></div>
-      <span class="phase-meta">~5 mins &bull; Flow + Gemini + YT Studio</span>
+      <span class="phase-meta">~5 mins &bull; Flow + AI assistant + YT Studio</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p5a">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">PROMPT 5A</span> Google Flow Paradox-First CTR Thumbnail (Lab Shorts)</div>
-          <span class="prompt-where">Gemini &rarr; Paste in Google Flow Agent mode</span>
+          <span class="prompt-where">Any AI assistant &rarr; Paste in Google Flow Agent mode</span>
         </div>
         <div class="att-strip" id="att_strip_5a"></div>
         <div class="inputs-panel">
@@ -922,6 +922,8 @@ const DEFAULT_RELATED = 'Auto-pick the best thematic match from published episod
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
+const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
+const NICHE_VISUAL_RULE = 'NICHE FOCUS: Show the real object, mechanism, or engineered design from this topic large and readable. No generic history, nature, or space scenery.';
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
 - Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
 - Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
@@ -947,14 +949,13 @@ COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this s
 PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
 Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
 
-const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
+const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More Figure 2 character pack (figure_2_stickmen_reference.png main cast; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached) for the art style, proportions, expressions and pose energy. Every supporting character is a handmade paper cut-out puppet: uneven round cream head, small oval navy eyes, bold navy brush-stroke eyebrows, a simple navy mouth, hair or a hat, a tall slim body about four heads high, long thin navy limbs that are each one bent paper piece, and cream mitten hands with one thumb that visibly grip objects. Give each figure a thin cream paper edge, fine paper grain and a soft short shadow. Everyone has the same cream paper skin; clothing, hair and props show the period, place and role. Show one strong emotion with the eyebrows, eyes and mouth. Show the action at its peak: a clear body lean, firm contact and a visible result. The setting is layered, textured, muted paper with real depth and directional light, filling the frame. Gold marks only the key story item. No nose, ears, wrinkles, separate fingers, pins, joints, black outlines, pure white skin or maroon clothing. Do not copy the people in the pack unless the story needs them, and do not draw ordinary cartoon people or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look."`;
 
-const ANTI_REPEAT_RULE = `Run \`python base/scripts/log_cli.py check-overlap "<topic>"\` against base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or inspect the read-only Live Episode Tracker Doc on mobile) to STRICTLY EXCLUDE exact keyword AND core mechanism/subject overlaps, including every published QF ID and in-flight workstreams.`;
 
 let state = {
   sync: { qf_id: '', topic: '', folder: '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT },
   fields: {
-    p1a_theme: '', p1a_avoid: '', p1b_idea: '', p2a_closer: DEFAULT_CLOSER, p2a_notes: '',
+    p2a_closer: DEFAULT_CLOSER, p2a_notes: '',
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
@@ -1038,7 +1039,7 @@ function isStickmanSpritesOn() {
 }
 function stickmanSpriteDeliverableQf() {
   if (!isStickmanSpritesOn()) return '';
-  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion (Lab Shorts lock: NO wonder_trenchcoat in SH01 or story beats — supporting roles only: engineer, scientist, detective, king, medieval_peasant, explorer, astronaut, or a new role), mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "cream"|"green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (flat #FDF3E7 cream or #00FF00 green, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/<catDir>/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
+  return '\n4. Stickman Sprite Animations (Method 2 — DEFAULT ON): Where a beat benefits from hand-drawn character motion (Lab Shorts lock: NO wonder_trenchcoat in SH01 or story beats — supporting roles only: engineer, scientist, detective, king, medieval_peasant, explorer, astronaut, or a new role), mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "green", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when it already shows the paper-puppet look (never an older white-headed sheet) and its sliced pose count matches stickman_spec.frames. For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (paper-puppet look from the Stickman Lock, flat #00FF00 green background, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/<catDir>/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, actor.bg_mode: chroma, actor.tolerance: 100, actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.';
 }
 function fieldValue(el) {
   return el.type === 'checkbox' ? el.checked : el.value;
@@ -1055,9 +1056,9 @@ function syncFieldEl(el) {
 function flowStillsDeliverable916() {
   const agentNote = 'Optional Google Flow project Agent Instruction (set once): Never paint ASSET NAME, Target Filename, or any *_APPROVED.png string into images; rename is organize-only after generate.';
   if (!isFlowSinglePrompt()) {
-    return `Operators paste each still in Google Flow Agent mode. Copy-pasteable Google Flow 9:16 image prompts in strict narration story order (one prompt per shot; Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"). Attach refs per beat.attachments. Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action beats. When continuity_from is set, also attach that prior shot's approved still in Flow as a soft reference (injected at generate time — never in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, story-adaptive Costume Override (clothing only in prompt header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only). Stickman/wonder+stickman: verbatim Stickman Lock. env/proof: no figure attachments unless a named prop ref is required. End EVERY Flow Agent prompt with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
+    return `Operators paste each still in Google Flow Agent mode. Copy-pasteable Google Flow 9:16 image prompts in strict narration story order (one prompt per shot; Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"). Attach refs per beat.attachments. Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action beats. When continuity_from is set, also attach that prior shot's approved still in Flow as a soft reference (injected at generate time — never in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, story-adaptive Costume Override (clothing only in prompt header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only). Stickman/wonder+stickman: verbatim Stickman Lock (base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6). Env settings use the same layered paper look. env/proof: no figure attachments unless a named prop ref is required. End EVERY Flow Agent prompt with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
   }
-  return `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 9:16 images (1080x1920), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Keep each shot's visual brief verbatim in strict narration story order (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"). List the union of figure attachments once at the top of the paste (attach those refs once for the whole run). Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action beats. When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, story-adaptive Costume Override (clothing only in prompt header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only). Stickman/wonder+stickman: verbatim Stickman Lock. env/proof: no figure attachments unless a named prop ref is required. End EACH image section with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
+  return `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 9:16 images (1080x1920), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Keep each shot's visual brief verbatim in strict narration story order (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"). List the union of figure attachments once at the top of the paste (attach those refs once for the whole run). Stickman casts: always figure_2_stickmen_reference.png; default figure_2b_stickmen_turnaround.png + figure_2c_stickmen_expressions.png; add figure_2d_stickmen_poses.png on action beats. When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: verbatim Facial Hair Lock, story-adaptive Costume Override (clothing only in prompt header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only). Stickman/wonder+stickman: verbatim Stickman Lock (base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6). Env settings use the same layered paper look. env/proof: no figure attachments unless a named prop ref is required. End EACH image section with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
 }
 
 function openChecklistHub() {
@@ -1075,67 +1076,6 @@ function updateAttachmentStrip5A() {
 
 function buildPrompt(id) {
   const s = state.sync, f = state.fields;
-  if (id === 'p1a') {
-    const theme = fmtVal(f.p1a_theme, 'Balanced mix of Indian + Global high-retention facts');
-    const avoid = fmtVal(f.p1a_avoid, 'None beyond production_registry.json & Live Tracker Doc');
-    return {
-      raw: `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Swipe-First Lab Shorts — "Interesting Facts | Wonder & More")
-
-Focus / Theme: ${theme.raw}
-Extra Topics to Avoid: ${avoid.raw}
-Primary Goal: Maximum 0:00–0:03 scroll-stop hook, Viewed vs Swiped Away, and APV — not spoken Subscribe bait.
-Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words) — zero padding.
-
-MANDATORY ANTI-REPEAT CHECK:
-${ANTI_REPEAT_RULE}
-
-REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0 ANTI-SLOP & NOVELTY GATE):
-1. Every candidate MUST open with a 0:00–0:03 paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered..."), center on a verifiable causal mechanism (no listicle trivia or AI-slop filler), and deliver dual-audience resonance (India + US, UK, Canada, Australia, global).
-2. Evidence Level A or B ONLY (cite authoritative sources — zero viral myths or unverified trivia; note any open uncertainties plainly).
-3. High 2D visual/diagram potential (clean objects, nature, cutaways, or simple stickmen).
-4. Give each candidate a verdict (APPROVE / REJECT), Evidence Level, causal mechanism summary, 1-sentence 0:00–0:03 hook, Visual Hook idea, and recommend the #1 strongest pick to produce first.`,
-      html: `DISCOVER &amp; AUDIT 5 HOOK-FIRST QUICK FACTS (Retention &amp; Swipe-First Lab Shorts — "Interesting Facts | Wonder &amp; More")
-
-Focus / Theme: ${theme.html}
-Extra Topics to Avoid: ${avoid.html}
-Primary Goal: Maximum 0:00–0:03 scroll-stop hook, Viewed vs Swiped Away, and APV — not spoken Subscribe bait.
-Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words) — zero padding.
-
-MANDATORY ANTI-REPEAT CHECK:
-${escHtml(ANTI_REPEAT_RULE)}
-
-REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0 ANTI-SLOP &amp; NOVELTY GATE):
-1. Every candidate MUST open with a 0:00–0:03 paradox/mechanism hook (NO "Did you know...", "In a world where...", "Have you ever wondered..."), center on a verifiable causal mechanism (no listicle trivia or AI-slop filler), and deliver dual-audience resonance (India + US, UK, Canada, Australia, global).
-2. Evidence Level A or B ONLY (cite authoritative sources — zero viral myths or unverified trivia; note any open uncertainties plainly).
-3. High 2D visual/diagram potential (clean objects, nature, cutaways, or simple stickmen).
-4. Give each candidate a verdict (APPROVE / REJECT), Evidence Level, causal mechanism summary, 1-sentence 0:00–0:03 hook, Visual Hook idea, and recommend the #1 strongest pick to produce first.`
-    };
-  }
-  if (id === 'p1b') {
-    const idea = fmtVal(f.p1b_idea, '[PASTE YOUR TOPIC IDEA ABOVE]', true);
-    return {
-      raw: `AUDIT HOOK-FIRST QUICK FACT IDEA (Retention & Swipe-First Lab Short — "Interesting Facts | Wonder & More")
-
-Candidate Topic / Fact:
-${idea.raw}
-
-MANDATORY CHECKS:
-1. Anti-Repeat Check: ${ANTI_REPEAT_RULE}
-2. Fact Verification: Verify the core claim against authoritative sources and assign Evidence Level (A/B/C/D).
-3. Hook & Retention Fit (Lab Tight Shorts 35–55s | ~85–135 words — zero padding): Confirm whether it supports an instant 0:00–0:03 pattern-interrupt hook, clear 2D visual progression, and a tight payoff.
-4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Evidence Level + source, and a punchy, factually airtight 0:00–0:03 hook suggestion.`,
-      html: `AUDIT HOOK-FIRST QUICK FACT IDEA (Retention &amp; Swipe-First Lab Short — "Interesting Facts | Wonder &amp; More")
-
-Candidate Topic / Fact:
-${idea.html}
-
-MANDATORY CHECKS:
-1. Anti-Repeat Check: ${escHtml(ANTI_REPEAT_RULE)}
-2. Fact Verification: Verify the core claim against authoritative sources and assign Evidence Level (A/B/C/D).
-3. Hook &amp; Retention Fit (Lab Tight Shorts 35–55s | ~85–135 words — zero padding): Confirm whether it supports an instant 0:00–0:03 pattern-interrupt hook, clear 2D visual progression, and a tight payoff.
-4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Evidence Level + source, and a punchy, factually airtight 0:00–0:03 hook suggestion.`
-    };
-  }
   if (id === 'p2a') {
     const qf = fmtVal(s.qf_id, '[EPISODE_ID]', true);
     const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
@@ -1150,6 +1090,8 @@ MANDATORY CHECKS:
     const notes = fmtVal(f.p2a_notes, 'None');
     return {
       raw: `ACTIVE PROJECT: ${qf.raw} | WRITE HOOK-FIRST QUICK FACT SCRIPT & RIKO TTS BLOCK
+
+${NICHE_RULE}
 
 Quick Fact ID: ${qf.raw}
 Approved Topic: ${topic.raw}
@@ -1167,6 +1109,8 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 4. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/${catDir}/${folder.raw}/script.txt on Drive (overwrite the empty scaffold file). Clean single-pass for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes. Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. For a new Gate 5 / Riko Approve take, also write the matching DRAFT.txt sidecar beside the approved WAV.
 5. Run base/colab_riko_tts.ipynb, listen, and Approve ${qf.raw}_Narration_vN_APPROVED.wav. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`,
       html: `ACTIVE PROJECT: ${qf.html} | WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK
+
+${escHtml(NICHE_RULE)}
 
 Quick Fact ID: ${qf.html}
 Approved Topic: ${topic.html}
@@ -1204,6 +1148,8 @@ ${DRIVE_ARTIFACT_RULE_HTML}
     return {
       raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS & HERO PROMPTS
 
+${NICHE_RULE}
+
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
 Drive Episode Folder: ${folder.raw}
@@ -1223,6 +1169,8 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 2. ${flowStills}
 3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}"). Start each animation prompt with Target Filename using that still's filename.${stickmanSpriteDeliverableQf()}`,
       html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS &amp; HERO PROMPTS
+
+${escHtml(NICHE_RULE)}
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1320,6 +1268,8 @@ ${DRIVE_ARTIFACT_RULE_HTML}
     return {
       raw: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT (paste in Google Flow Agent mode)
 
+${NICHE_VISUAL_RULE}
+
 Episode / QF ID: ${qf.raw}
 Topic (context only — do NOT paint the full title): ${topicName.raw}
 Mode: ${modeRaw}
@@ -1330,7 +1280,7 @@ Paradox subject / visual (1 focal object or scene): ${hook.raw}
 RULES (lab Shorts — paradox-first):
 - ONE focal subject only: paradox object, archival detail, mechanism, or diagram. Prefer object/scene over any host face.
 - NO Wonder host. Do NOT attach figure_1a, figure_1b, or figure_3.
-- NO stickmen unless the paradox itself is impossible without a tiny scale figure (default: none).
+- NO supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
 - NO stacked "Wonder & More" logo, NO "Discover • Learn • Explore" tagline, NO Ep./Part badge, NO full topic headline.
 - On-image text: at most 4 words — exactly or tightly matching "${thumbWords.raw}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep text clear of Shorts UI (top 15%, right 18%, bottom 25%).
 - Fill-frame ${aspect.raw} composition; polished 2D storybook-documentary illustration; palette Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7). Clean corners; zero garbled text; no watermarks.
@@ -1342,6 +1292,8 @@ RULES (lab Shorts — paradox-first):
 ${agentOrganizeFooterRaw(thumbFileRaw)}`,
       html: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT (paste in Google Flow Agent mode)
 
+${escHtml(NICHE_VISUAL_RULE)}
+
 Episode / QF ID: ${qf.html}
 Topic (context only — do NOT paint the full title): ${topicName.html}
 Mode: <span class="filled-val">${escHtml(modeRaw)}</span>
@@ -1352,7 +1304,7 @@ Paradox subject / visual (1 focal object or scene): ${hook.html}
 RULES (lab Shorts — paradox-first):
 - ONE focal subject only: paradox object, archival detail, mechanism, or diagram. Prefer object/scene over any host face.
 - NO Wonder host. Do NOT attach figure_1a, figure_1b, or figure_3.
-- NO stickmen unless the paradox itself is impossible without a tiny scale figure (default: none).
+- NO supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
 - NO stacked "Wonder &amp; More" logo, NO "Discover • Learn • Explore" tagline, NO Ep./Part badge, NO full topic headline.
 - On-image text: at most 4 words — exactly or tightly matching "${thumbWords.html}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep text clear of Shorts UI (top 15%, right 18%, bottom 25%).
 - Fill-frame ${aspect.html} composition; polished 2D storybook-documentary illustration; palette Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7). Clean corners; zero garbled text; no watermarks.
@@ -1380,6 +1332,8 @@ Final Script:
     return {
       raw: `GENERATE YOUTUBE PUBLISHING PACKAGE & FLAGSHIP FUNNEL
 
+${NICHE_RULE}
+
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
 Target Flagship Related Video: ${related.raw}${scriptBlockRaw}
@@ -1390,6 +1344,8 @@ DELIVERABLES REQUIRED:
 4. Best Flagship Related Video recommendation (with 1-line reason, checked live against base/production_registry.json / Live Tracker Doc).
 5. Upload Settings: Playlist = "Interesting Facts | Wonder & More" (or Series Playlist) | Category = Education (sub-fields: None) | Made for Kids = No.`,
       html: `GENERATE YOUTUBE PUBLISHING PACKAGE &amp; FLAGSHIP FUNNEL
+
+${escHtml(NICHE_RULE)}
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1416,6 +1372,8 @@ DELIVERABLES REQUIRED:
       : 'Interesting Facts | Wonder & More';
     return {
       raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+${NICHE_RULE}
 
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
@@ -1456,6 +1414,8 @@ Rules:
 - Save the JSON to Drive beside the final MP4.
 - Print the saved path and the loaded title, tags, privacy, and file names.`,
       html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+
+${escHtml(NICHE_RULE)}
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1568,7 +1528,7 @@ function resetForNewShort() {
   state.folderManual = false;
   state.sync = { qf_id: nextQf, topic: '', folder: nextQf ? deriveFolderFallback(nextQf, '') : '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT };
   state.fields = {
-    p1a_theme: '', p1a_avoid: '', p1b_idea: '', p2a_closer: DEFAULT_CLOSER, p2a_notes: '',
+    p2a_closer: DEFAULT_CLOSER, p2a_notes: '',
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     flow_single_prompt: true,
     stickman_sprites_on: true,

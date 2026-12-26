@@ -17,9 +17,9 @@
       "config_key": ""
     },
     "index.html.sm_bg": {
-      "short": "Cream #FDF3E7 uses flood-fill; chroma green #00FF00 uses chroma key. Match the background you will actually generate.",
-      "default": "cream",
-      "config_key": "brand_palette.warm_cream"
+      "short": "Use chroma green #00FF00 for paper puppets, because their cream heads would be cut out of a cream background. Cream #FDF3E7 is only for older white-headed sheets.",
+      "default": "green",
+      "config_key": ""
     },
     "index.html.sm_frames": {
       "short": "Sprite frame count from 4 to 12. Method 2 default is 8 frames, chosen from narration duration and action.",
@@ -732,7 +732,7 @@
       "config_key": ""
     },
     "discover.html.qf_p1a_theme": {
-      "short": "Quick Facts discovery theme. Default is balanced Indian plus global high-retention facts.",
+      "short": "Quick Facts discovery theme. Default is Indian plus global hidden engineering and forgotten ingenuity.",
       "default": "",
       "config_key": ""
     },
@@ -1129,6 +1129,21 @@
     "colab_youtube_analytics.ipynb.SIGN_OFF_DUE_CHECKS": {
       "short": "On marks a due 48h, 7d or 28d check as done when YouTube data covers it and Stayed to watch is filled in. Off only lists them.",
       "default": "false",
+      "config_key": ""
+    },
+    "colab_phone_control.ipynb.ACTION": {
+      "short": "What needs me? lists the episodes in progress and the next step for each. The other choices check one episode, play its video or voice, save a note, or check that the project files match. None of them approves, uploads or publishes.",
+      "default": "What needs me?",
+      "config_key": ""
+    },
+    "colab_phone_control.ipynb.EPISODE_ID": {
+      "short": "Episode ID, such as QF22 or LF05_FN01. Leave blank when only one episode is in progress. For a note, blank means the whole project.",
+      "default": "",
+      "config_key": ""
+    },
+    "colab_phone_control.ipynb.NOTE": {
+      "short": "Only for Leave a note. The next AI agent sees it when it checks the project status. Up to 500 characters. A note never counts as an approval.",
+      "default": "",
       "config_key": ""
     },
     "colab_asset_intake.ipynb.UPLOAD_MODE": {
