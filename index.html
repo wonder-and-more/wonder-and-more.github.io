@@ -562,6 +562,7 @@
           <a class="ql-btn gold" id="lnk_colab_riko" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Riko TTS Colab</a>
           <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
           <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
+          <a class="ql-btn" id="lnk_colab_mechanism" href="https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo?ouid=107554365776648332414" target="_blank" rel="noopener">&#9881; Mechanism Clips Colab</a>
           <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
           <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
           <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
@@ -733,10 +734,10 @@
     </section>
     </details>
     <details class="hub-accordion" id="acc-local-run">
-      <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 12 Notebooks</span></span></summary>
+      <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 13 Notebooks</span></span></summary>
     <section class="guide-card navy-accent" id="run-locally">
       <div class="guide-header">
-        <h3>Run All 12 Colabs Locally (Single Reference)</h3>
+        <h3>Run All 13 Colabs Locally (Single Reference)</h3>
         <span class="pill pill-backup">Same Quality &bull; Zero Notebook Forks</span>
       </div>
       <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">Every <code>base/colab_*.ipynb</code> notebook auto-detects Colab vs. local execution (<code>IN_COLAB</code>). On your computer it skips Google Drive mounting, auto-finds your <strong>Wonder And More</strong> folder, avoids silently mutating Python packages, and uses your exact same <code>base/config.json</code>, <code>base/versions.json</code>, scripts, and <code>fredoka_bold.ttf</code> so output quality matches or beats Colab.</p>
@@ -746,7 +747,7 @@
           <h4>1. One-Time Prerequisites &amp; Venv (Outside Google Drive)</h4>
           <p>Keep the virtual environment <strong>outside</strong> Google Drive so Drive does not sync thousands of package files.</p>
           <ol class="guide-steps">
-            <li><strong>System tools:</strong> Python <strong>3.10&ndash;3.12</strong>, <strong>FFmpeg + FFprobe</strong> (with <code>libx264</code>, <code>libass</code>, <code>libfreetype</code>), <strong>Git</strong> (required for local hub deploy), and <strong>Blender 5.2 LTS</strong> (optional, required only for Method 2 <code>colab_blender.ipynb</code>).</li>
+            <li><strong>System tools:</strong> Python <strong>3.10&ndash;3.12</strong>, <strong>FFmpeg + FFprobe</strong> (with <code>libx264</code>, <code>libass</code>, <code>libfreetype</code>), <strong>Git</strong> (required for local hub deploy), and <strong>Blender 5.2 LTS</strong> (optional, required only for Method 2 <code>colab_blender.ipynb</code>). <strong>Node.js 18+</strong> is optional too, for mechanism clips; their other packages install themselves outside Google Drive on first use.</li>
             <li><strong>Create venv &amp; install <code>base/requirements-local.txt</code> (Windows PowerShell):</strong>
               <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Windows PowerShell</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code>winget install Gyan.FFmpeg Git.Git
 py -3.12 -m venv "$env:USERPROFILE\.venvs\wonder-and-more"
@@ -784,7 +785,7 @@ python base/scripts/log_cli.py status</code></div>
         </div>
       </div>
 
-      <h4 style="margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy);">All 12 Notebooks &mdash; Local Matrix</h4>
+      <h4 style="margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy);">All 13 Notebooks &mdash; Local Matrix</h4>
       <div style="overflow-x:auto;">
         <table class="audit-table">
           <thead>
@@ -831,6 +832,12 @@ python base/scripts/log_cli.py status</code></div>
               <td>Uses local Blender 5.2 via <code>find_blender_executable()</code> + OpenGL GPU probe; refuses software GL; runs with <code>sys.executable</code>. On Colab only, <code>ALLOW_CPU_RENDER</code> permits slow CPU rendering.</td>
               <td><code>base/blender_lab/blender_runner.py</code></td>
               <td>Blender 5.2 LTS + hardware GPU + FFmpeg.</td>
+            </tr>
+            <tr>
+              <td><code>colab_mechanism.ipynb</code></td>
+              <td>Uses local Node.js and FFmpeg. The first run installs Remotion and its browser in <code>.wm_mechanism</code> in your user folder. No GPU needed.</td>
+              <td><code>base/mechanism_lab/mechanism_runner.py</code></td>
+              <td>Node.js 18+ and FFmpeg.</td>
             </tr>
             <tr>
               <td><code>colab_youtube_publish.ipynb</code></td>
@@ -1254,6 +1261,13 @@ python base/scripts/log_cli.py status</code></div>
         if (sl && colabs.blender_animation.url) sl.href = colabs.blender_animation.url;
         const cinemaLink = document.getElementById('lnk_still_cinema_blender');
         if (cinemaLink && colabs.blender_animation.url) cinemaLink.href = colabs.blender_animation.url;
+      }
+      if (colabs.mechanism_clips) {
+        const el = document.getElementById('lnk_colab_mechanism');
+        if (el) {
+          if (colabs.mechanism_clips.url) el.href = colabs.mechanism_clips.url;
+          el.textContent = `\u2699 Mechanism Clips Colab${colabs.mechanism_clips.version ? ' v' + colabs.mechanism_clips.version : ''}`;
+        }
       }
       if (colabs.longform_16x9) {
         const el = document.getElementById('lnk_colab_lf');

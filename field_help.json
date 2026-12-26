@@ -156,6 +156,11 @@
       "default": "off",
       "config_key": "blender_lab.enabled"
     },
+    "quick-facts.html.p3a_mechanism_clips": {
+      "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Quick Fact takes at most 2. Each clip needs your approval before it goes into the video.",
+      "default": "off",
+      "config_key": ""
+    },
     "quick-facts.html.p3a_script": {
       "short": "Paste the Gate/Phase locked script. Beat prompts must follow this text, not a rewritten draft.",
       "default": "",
@@ -376,6 +381,11 @@
       "default": "off",
       "config_key": "blender_lab.enabled"
     },
+    "main-series.html.g56_mechanism_clips": {
+      "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Story Short takes at most 3. Each clip needs your approval before it goes into the video.",
+      "default": "off",
+      "config_key": ""
+    },
     "main-series.html.g56_script": {
       "short": "Paste the Gate 4 locked script. Gates 5–6 write beats from this text.",
       "default": "",
@@ -526,6 +536,11 @@
       "default": "off",
       "config_key": "blender_lab.longform_ground_y_ratio"
     },
+    "longform.html.p3a_mechanism_clips": {
+      "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Long-Form takes at most 8. Each clip needs your approval before it goes into the video.",
+      "default": "off",
+      "config_key": ""
+    },
     "longform.html.p3a_script": {
       "short": "Paste the locked Long-Form script or current chapter text.",
       "default": "",
@@ -675,6 +690,11 @@
       "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
       "config_key": "blender_lab.enabled"
+    },
+    "shorts-funnel.html.p2a_mechanism_clips": {
+      "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A funnel Short takes at most 2. Each clip needs your approval before it goes into the video.",
+      "default": "off",
+      "config_key": ""
     },
     "shorts-funnel.html.p3b_slot": {
       "short": "Which funnel slot the thumbnail prompt is for: FN01 or FN02.",
@@ -1268,6 +1288,26 @@
     },
     "colab_blender.ipynb.ALLOW_CPU_RENDER": {
       "short": "On to let this Colab render on the CPU when Blender finds no GPU. Expect over an hour for a 3-second clip, so preview one shot first.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_mechanism.ipynb.ACTION": {
+      "short": "Render makes the clips. Preview saves one picture with three moments of each shot, which is much quicker. Approve puts the drafts you have watched into the video.",
+      "default": "Render",
+      "config_key": ""
+    },
+    "colab_mechanism.ipynb.SHOTS": {
+      "short": "Shots to work on, such as SH03, SH07. Leave blank for every mechanism shot. Approve always needs the shot names.",
+      "default": "blank",
+      "config_key": ""
+    },
+    "colab_mechanism.ipynb.QUALITY": {
+      "short": "smooth adds soft motion blur and is the one to publish. fast skips the blur and is about 3 times quicker.",
+      "default": "smooth",
+      "config_key": ""
+    },
+    "colab_mechanism.ipynb.FRESH_START": {
+      "short": "On to render again even when nothing changed. Off keeps finished clips, so a stopped run carries on where it ended.",
       "default": "false",
       "config_key": ""
     },

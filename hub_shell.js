@@ -40,6 +40,12 @@
       url: 'https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414',
       version: '',
     },
+    mechanism_clips: {
+      label: 'Mechanism Clips',
+      group: 'create',
+      url: 'https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo?ouid=107554365776648332414',
+      version: '',
+    },
     quick_facts_and_main_9x16: {
       label: 'Main & QF Shorts',
       group: 'create',
@@ -1137,7 +1143,7 @@
       },
       {
         btnId: 'assetIntakeColabBtn',
-        title: 'Run Asset Intake & Blender locally (dry-run; add --apply to intake)',
+        title: 'Run Asset Intake, Blender & Mechanism Clips locally (dry-run; add --apply to intake)',
         rows: (t) => [
           {
             tag: 'Intake CLI',
@@ -1146,6 +1152,10 @@
           {
             tag: 'Blender CLI',
             cmd: `python ${hubBaseDir()}/${hubCfg('paths.blender_lab_dir', 'blender_lab')}/blender_runner.py --batch --episode "${t.epDir}"`,
+          },
+          {
+            tag: 'Mechanism CLI',
+            cmd: `python ${hubBaseDir()}/mechanism_lab/mechanism_runner.py --episode "${t.epDir}"`,
           },
         ],
       },

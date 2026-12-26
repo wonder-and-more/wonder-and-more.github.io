@@ -58,6 +58,37 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Moving a subject in front of its background in still pictures was tried and dropped, because the difference was too small to notice.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "All four formats can now include animated machine clips, made with Remotion on the PC or in the new Mechanism Clips Colab.",
+      "action": "Publish the hub once. To use them, tick Include Mechanism Clips on the episode page, then watch and approve each draft before you render.",
+      "versions": {
+        "sop_version": "5.47",
+        "naming_canon": "1.30",
+        "shared.py": "1.34",
+        "image_shot_contract.py": "1.8",
+        "check_tool_path_convention.py": "1.11",
+        "index.html": "1.63",
+        "main-series.html": "1.61",
+        "quick-facts.html": "6.67",
+        "longform.html": "1.73",
+        "shorts-funnel.html": "1.65",
+        "tools.html": "1.34",
+        "mechanism_lab": "1.0",
+        "mechanism_runner.py": "1.0",
+        "colab_mechanism.ipynb": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-26",
       "level": "minor",
       "area": "Hub",
       "title": "The Deploy Hub Colab now starts with CONFIRM_PUSH on, so DRY_RUN is the only switch to change when you publish.",
