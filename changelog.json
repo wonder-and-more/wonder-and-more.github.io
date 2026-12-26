@@ -58,6 +58,75 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Video IDs that contain underscores now show correctly in the Google Doc tracker.",
+      "action": "",
+      "versions": {
+        "export_trackers_from_registry.py": "1.5"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The project tests no longer fail after a notebook is saved in Colab or on a computer without the Google upload package.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Visuals",
+      "title": "Animated characters from pose sheets with two rows now stay on the ground instead of floating for half of the clip.",
+      "action": "Render again any clip made from a two-row pose sheet.",
+      "versions": {
+        "sprite_slicer.py": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "The read-only Google Doc tracker is now refreshed from the Phone Control Colab and no longer needs a separate tool.",
+      "action": "To refresh it, open the Phone Control Colab, set ACTION to Refresh the Google Doc and tap play.",
+      "versions": {
+        "log_cli.py": "1.6",
+        "export_trackers_from_registry.py": "1.4",
+        "colab_phone_control.ipynb": "1.1",
+        "production_assistant_skill": "5.43",
+        "index.html": "1.58",
+        "main-series.html": "1.52",
+        "quick-facts.html": "6.58",
+        "longform.html": "1.63",
+        "shorts-funnel.html": "1.55",
+        "tools.html": "1.24"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "A new retitle command records a changed video title in the project without logging the video as published again.",
+      "action": "After changing a live title on YouTube, run log_cli.py retitle with the episode ID and new title.",
+      "versions": {
+        "log_cli.py": "1.5"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "The Blender Colab can now render animated character clips without a GPU, using a very slow CPU mode that is off by default.",
+      "action": "To use it, turn on ALLOW_CPU_RENDER in cell 1 and preview one shot first. Expect over an hour for a 3-second clip.",
+      "versions": {
+        "colab_blender.ipynb": "1.11",
+        "blender_lab": "1.8",
+        "index.html": "1.57"
+      }
+    },
+    {
+      "date": "2026-12-26",
       "level": "minor",
       "area": "Tooling",
       "title": "New Phone Control Colab: see what needs you, check an episode, play its video or voice, and leave notes for the AI agent from a phone.",

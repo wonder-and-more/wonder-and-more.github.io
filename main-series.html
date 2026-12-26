@@ -347,7 +347,7 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; Policy v2 SEO Publishing Package (Step 8), then Prompt 8B wrote <code>outputs/publish_package.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Ran <strong>Publish Colab</strong> private upload, then finished Studio QC (Playlist, Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Confirmed registry / <code>meta.json</code> / <code>events.jsonl</code> after Mark Published (optional <code>sync-doc</code>); 48h/7d/28d analytics and Step 10 16:9 Compilation after Ep 3.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Confirmed registry / <code>meta.json</code> / <code>events.jsonl</code> after Mark Published (optional: refresh the Google Doc); 48h/7d/28d analytics and Step 10 16:9 Compilation after Ep 3.</span></label>
         </div>
       </details>
     </div>
@@ -700,7 +700,7 @@
         <li>Confirm Gate 10 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc.</li>
+        <li>Optional: in the Phone Control Colab, choose <strong>Refresh the Google Doc</strong> to update the read-only Live Episode Tracker.</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>, <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. If a shot omits motion, the assembler keeps the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -1195,13 +1195,13 @@ Save to Drive and print the saved path plus title, tags, privacy, and filenames.
       raw: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${ep.raw} --folder "${folder.raw}" --title "${topic.raw}" --url "${url.raw}" --date ${dt.raw} --format main --sync-doc
+python base/scripts/log_cli.py publish --id ${ep.raw} --folder "${folder.raw}" --title "${topic.raw}" --url "${url.raw}" --date ${dt.raw} --format main
 
 Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`,
       html: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${ep.html} --folder "${folder.html}" --title "${topic.html}" --url "${url.html}" --date ${dt.html} --format main --sync-doc
+python base/scripts/log_cli.py publish --id ${ep.html} --folder "${folder.html}" --title "${topic.html}" --url "${url.html}" --date ${dt.html} --format main
 
 Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`
     };

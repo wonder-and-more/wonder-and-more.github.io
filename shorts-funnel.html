@@ -302,7 +302,7 @@
           <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Ran <strong>Prompt 3A</strong> for titles, descriptions, and pinned comments, then <strong>Prompt 3C</strong> to write each <code>outputs/publish_package.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Ran <strong>Publish Colab</strong> private upload for both funnel Shorts (auto Mark Published).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>Studio QC:</strong> Attached the parent <strong>Long-Form</strong> in each Short's <strong>Related Video</strong> slot and pinned the documentary comment.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Confirmed live URLs in <code>production_registry.json</code>, <code>meta.json</code>, and <code>events.jsonl</code> (optional <code>sync-doc</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Confirmed live URLs in <code>production_registry.json</code>, <code>meta.json</code>, and <code>events.jsonl</code> (optional: refresh the Google Doc).</span></label>
         </div>
       </details>
 
@@ -551,7 +551,7 @@
         <li>Confirm Phase 4 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports. Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc.</li>
+        <li>Optional: in the Phone Control Colab, choose <strong>Refresh the Google Doc</strong> to update the read-only Live Episode Tracker.</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>, <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. If a shot omits motion, the assembler keeps the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -981,12 +981,12 @@ Save each JSON to Drive and print both saved paths.`
 
 Run:
 python base/scripts/log_cli.py publish --id ${lf.raw}_FN01 --url "${u1.raw}" --format funnel
-python base/scripts/log_cli.py publish --id ${lf.raw}_FN02 --url "${u2.raw}" --format funnel --sync-doc`,
+python base/scripts/log_cli.py publish --id ${lf.raw}_FN02 --url "${u2.raw}" --format funnel`,
       html: `LOG PUBLISHED SHORTS FUNNELS VIA LOG_CLI.PY
 
 Run:
 python base/scripts/log_cli.py publish --id ${lf.html}_FN01 --url "${u1.html}" --format funnel
-python base/scripts/log_cli.py publish --id ${lf.html}_FN02 --url "${u2.html}" --format funnel --sync-doc`
+python base/scripts/log_cli.py publish --id ${lf.html}_FN02 --url "${u2.html}" --format funnel`
     };
   }
   return { raw: '', html: '' };

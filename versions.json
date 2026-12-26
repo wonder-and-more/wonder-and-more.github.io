@@ -6,7 +6,7 @@
   "cheat_sheet_version": "9.36",
   "naming_canon": "1.24",
   "skills": {
-    "production_assistant_skill": "5.42",
+    "production_assistant_skill": "5.43",
     "topic_intelligence_audit_skill": "5.11"
   },
   "shot_sizing_standard": {
@@ -58,8 +58,8 @@
     "check_tool_path_convention.py": "1.8",
     "fetch_archival_media.py": "1.2",
     "archival_proof.py": "1.1",
-    "export_trackers_from_registry.py": "1.3",
-    "log_cli.py": "1.4",
+    "export_trackers_from_registry.py": "1.5",
+    "log_cli.py": "1.6",
     "verify_registry_vs_disk.py": "1.3",
     "export_episode_assets_backup.py": "1.1",
     "validate_topic_queue.py": "1.4",
@@ -71,11 +71,11 @@
     "phone_control.py": "1.0"
   },
   "blender_lab": {
-    "version": "1.7",
+    "version": "1.8",
     "blender_runner.py": "1.5",
     "scene_builder.py": "1.1",
     "still_cinema.py": "1.0",
-    "sprite_slicer.py": "1.1",
+    "sprite_slicer.py": "1.2",
     "add_still_atmosphere.py": "1.0"
   },
   "colabs": {
@@ -130,27 +130,27 @@
       "url": "https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414"
     },
     "blender_animation": {
-      "version": "1.10",
+      "version": "1.11",
       "notebook": "colab_blender.ipynb",
       "url": "https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414"
     },
     "phone_control": {
-      "version": "1.0",
+      "version": "1.1",
       "notebook": "colab_phone_control.ipynb",
       "url": "https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414"
     }
   },
   "github_pages_hub": {
-    "index.html": "1.56",
+    "index.html": "1.58",
     "schedule.html": "1.11",
     "topics.html": "1.8",
-    "main-series.html": "1.51",
-    "quick-facts.html": "6.57",
-    "longform.html": "1.62",
-    "shorts-funnel.html": "1.54",
+    "main-series.html": "1.52",
+    "quick-facts.html": "6.58",
+    "longform.html": "1.63",
+    "shorts-funnel.html": "1.55",
     "discover.html": "1.7",
     "config.html": "1.3",
-    "tools.html": "1.23",
+    "tools.html": "1.24",
     "changelog.html": "1.1"
   },
   "paths": {
@@ -171,11 +171,11 @@
   "colab_lf": "1.25",
   "colab_funnel": "1.19",
   "colab_publish": "1.10",
-  "hub_qf": "6.57",
-  "hub_lf": "1.62",
-  "hub_funnel": "1.54",
+  "hub_qf": "6.58",
+  "hub_lf": "1.63",
+  "hub_funnel": "1.55",
   "sop": "5.42",
   "cheat_sheet": "9.36",
   "updated": "2026-12-26",
-  "hub_main": "1.51"
+  "hub_main": "1.52"
 }

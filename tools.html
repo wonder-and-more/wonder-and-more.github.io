@@ -792,7 +792,7 @@ SCOPE: Fix every active file under My Drive/Wonder And More/ except old episodes
 4. Enforce Single Main Archive Root:
  - Move superseded _OLD, _DUPLICATE, PRE_*, and *_backup* files into subfolders under top-level Wonder And More/archive/ only (github_pages_old/, funnel_colab_old/, root_old_notebooks_and_backups/, short_funnels_old/, episode_duplicates_cleanup/, and any dated legacy_cleanup_* folder). Zero per-directory archive/ folders. Zero duplicates in active folders. Delete a duplicate only when a kept copy has the same SHA-256.
 5. Refresh Read-Only Exports &amp; Re-Verify:
- - Run python base/scripts/log_cli.py export (and optional sync-doc) to rebuild trackers.csv, dashboard.html, and base/docs/tracker_exports/live_tracker_doc.md.
+ - Run python base/scripts/log_cli.py export to rebuild trackers.csv, dashboard.html, and base/docs/tracker_exports/live_tracker_doc.md.
  - Re-run the full audit across every active file except old episodes and archive/. Report IN SYNC only when every inventoried current operating file matches.
 6. Finish Under the Project Rules:
  - Follow AGENTS.md: update every reference to what you changed, bump the affected versions in base/versions.json, and log each change in base/github_pages/changelog.json.
@@ -856,7 +856,7 @@ Required Output &amp; Actions:
           <ol class="guide-steps">
             <li><strong>Check the docs:</strong> <code>python -m unittest tests.test_doc_ownership tests.test_agent_context_sync</code> fails if a rule is written twice or an owner file is missing.</li>
             <li><strong>Rebuild the trackers:</strong> Run <code>python base/scripts/export_trackers_from_registry.py</code>, then <code>python base/scripts/verify_registry_vs_disk.py</code>.</li>
-            <li><strong>Refresh the Live Tracker Doc:</strong> Run <code>python base/scripts/log_cli.py sync-doc</code> for the single read-only Google Doc made from <code>base/docs/tracker_exports/live_tracker_doc.md</code>. Use that Doc in an assistant that cannot open the project files.</li>
+            <li><strong>Refresh the Live Tracker Doc:</strong> In the Phone Control Colab, set ACTION to <strong>Refresh the Google Doc</strong>. It updates the single read-only Google Doc from <code>base/docs/tracker_exports/live_tracker_doc.md</code>. Use that Doc in an assistant that cannot open the project files.</li>
           </ol>
         </div>
 
@@ -877,7 +877,7 @@ Step 2 — Rebuild and verify the trackers:
 - Never edit base/docs/tracker_exports/live_tracker_doc.md, base/logs/trackers.csv, base/logs/dashboard.html or base/production_registry.json by hand. Fix a wrong value with python base/scripts/log_cli.py, then run the exporter again.
 
 Step 3 — Refresh the Google Doc:
-- Run: python base/scripts/log_cli.py sync-doc
+- Ask me to open the Phone Control Colab and run "Refresh the Google Doc". It needs my Google sign-in, so you cannot run it.
 - Confirm base/docs/tracker_exports/live_tracker_doc.md is the only generated markdown tracker export.
 
 Output format:

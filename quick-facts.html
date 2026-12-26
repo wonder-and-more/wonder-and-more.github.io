@@ -373,7 +373,7 @@
       <details class="chk-group" data-group="g6">
         <summary><span>Publish, then Phase 6 &mdash; Confirm Registry</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Ran <strong>Publish Colab</strong> private upload (auto Mark Published), finished Studio QC (Related Video + pinned comment), then confirmed the live URL in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <code>base/logs/events.jsonl</code> (optional: <code>log_cli.py sync-doc</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Ran <strong>Publish Colab</strong> private upload (auto Mark Published), finished Studio QC (Related Video + pinned comment), then confirmed the live URL in <code>production_registry.json</code>, <code>meta.json</code>, &amp; <code>base/logs/events.jsonl</code> (optional: refresh the Google Doc).</span></label>
         </div>
       </details>
 
@@ -790,7 +790,7 @@
         <li>Confirm Phase 5 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports (<code>trackers.csv</code>, <code>dashboard.html</code>, <code>live_tracker_doc.md</code>). Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
-        <li>Optional: run <code>python base/scripts/log_cli.py sync-doc</code> to refresh the single read-only Live Episode Tracker Google Doc.</li>
+        <li>Optional: in the Phone Control Colab, choose <strong>Refresh the Google Doc</strong> to update the read-only Live Episode Tracker.</li>
       </ol>
       <p><strong>Motion vocabulary:</strong> <code>zoom_in</code>, <code>zoom_out</code>, <code>crash_zoom</code>, <code>pan_left</code>, <code>pan_right</code>, <code>static</code>, <code>hold</code>, <code>punch_in</code>, <code>drift_left</code>, <code>drift_right</code>, <code>push_up</code>, <code>push_down</code>. If a shot omits motion, the assembler keeps the alternating zoom. New episodes set an explicit motion on every beat and vary it with the spoken job. Shorts <code>pan_left</code> and <code>pan_right</code> travel with a cosine ease. Unknown names fall back to the alternating zoom.</p>
       <p><strong>Beat lock:</strong> write the beat list before the shot list. Each shot needs visible proof. Do not use the same composition and the same motion on two consecutive shots. The hook frame must still make sense with sound off.</p>
@@ -800,7 +800,7 @@
   <section class="phase-card" id="phase6">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 6</span><h2>Confirm Registry After Publish Colab</h2></div>
-      <span class="phase-meta">After private upload &bull; optional sync-doc &bull; Gate 12 later</span>
+      <span class="phase-meta">After private upload &bull; optional Google Doc refresh &bull; Gate 12 later</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
@@ -1438,13 +1438,13 @@ Detect files from outputs/. Save the JSON to Drive beside the final MP4 and prin
       raw: `LOG PUBLISHED SHORT VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${qf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format qf --sync-doc
+python base/scripts/log_cli.py publish --id ${qf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format qf
 
 This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, rebuilds trackers.csv / dashboard.html / live_tracker_doc.md, and refreshes the read-only Live Episode Tracker Google Doc.`,
       html: `LOG PUBLISHED SHORT VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${qf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format qf --sync-doc
+python base/scripts/log_cli.py publish --id ${qf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format qf
 
 This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, rebuilds trackers.csv / dashboard.html / live_tracker_doc.md, and refreshes the read-only Live Episode Tracker Google Doc.`
     };

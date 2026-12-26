@@ -1132,7 +1132,7 @@
       "config_key": ""
     },
     "colab_phone_control.ipynb.ACTION": {
-      "short": "What needs me? lists the episodes in progress and the next step for each. The other choices check one episode, play its video or voice, save a note, or check that the project files match. None of them approves, uploads or publishes.",
+      "short": "What needs me? lists the episodes in progress and the next step for each. The other choices check one episode, play its video or voice, save a note, check that the project files match, or refresh the read-only Google Doc tracker. None of them approves a voice, uploads a video or publishes.",
       "default": "What needs me?",
       "config_key": ""
     },
@@ -1238,6 +1238,11 @@
     },
     "colab_blender.ipynb.PREVIEW_ONLY": {
       "short": "On to preview without writing the final clip into the episode assets.",
+      "default": "false",
+      "config_key": ""
+    },
+    "colab_blender.ipynb.ALLOW_CPU_RENDER": {
+      "short": "On to let this Colab render on the CPU when Blender finds no GPU. Expect over an hour for a 3-second clip, so preview one shot first.",
       "default": "false",
       "config_key": ""
     },
