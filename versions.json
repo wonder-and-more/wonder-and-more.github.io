@@ -40,9 +40,9 @@
     }
   },
   "core_scripts": {
-    "shared.py": "1.34",
+    "shared.py": "1.35",
     "image_shot_contract.py": "1.8",
-    "assemble_short.py": "3.28",
+    "assemble_short.py": "3.29",
     "assemble_longform.py": "1.28",
     "still_effects.py": "1.4",
     "still_reveal.py": "1.0",
@@ -175,8 +175,8 @@
     "funnel_manifest_template": "episodes/long_form/<LF_FOLDER>/funnel_shorts/funnels.json",
     "nested_funnel_dir_template": "episodes/long_form/<LF_FOLDER>/funnel_shorts/<LF_ID>_FN0X/"
   },
-  "shared": "1.34",
-  "assemble_short": "3.28",
+  "shared": "1.35",
+  "assemble_short": "3.29",
   "assemble_longform": "1.28",
   "colab_qf": "3.25",
   "colab_lf": "1.25",

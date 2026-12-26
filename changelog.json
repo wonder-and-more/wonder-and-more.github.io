@@ -59,6 +59,17 @@
     {
       "date": "2026-12-26",
       "level": "patch",
+      "area": "Shorts",
+      "title": "Shorts no longer cut early or drop caption words when the script joins two words with a long dash or a sentence ends at a cut.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.35",
+        "assemble_short.py": "3.29"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
       "area": "Docs",
       "title": "Moving a subject in front of its background in still pictures was tried and dropped, because the difference was too small to notice.",
       "action": "",
