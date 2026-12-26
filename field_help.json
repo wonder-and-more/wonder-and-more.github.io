@@ -1292,13 +1292,13 @@
       "config_key": ""
     },
     "colab_github_pages_publish.ipynb.DRY_RUN": {
-      "short": "Leave on for the first run so you can inspect the staged file list without pushing.",
+      "short": "Leave on for the first run so you can inspect the staged file list without pushing. Turn off to publish the hub.",
       "default": "true",
       "config_key": ""
     },
     "colab_github_pages_publish.ipynb.CONFIRM_PUSH": {
-      "short": "Turn on only after the staged list is correct and DRY_RUN is off.",
-      "default": "false",
+      "short": "Leave on. Nothing is pushed while DRY_RUN is on, so DRY_RUN is the only switch to change when you publish.",
+      "default": "true",
       "config_key": ""
     }
   }

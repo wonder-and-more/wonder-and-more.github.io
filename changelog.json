@@ -59,6 +59,27 @@
     {
       "date": "2026-12-26",
       "level": "minor",
+      "area": "Hub",
+      "title": "The Deploy Hub Colab now starts with CONFIRM_PUSH on, so DRY_RUN is the only switch to change when you publish.",
+      "action": "Reload the notebook tab if it is open. To publish the hub, turn DRY_RUN off and run Cell 3.",
+      "versions": {
+        "colab_github_pages_publish.ipynb": "1.14",
+        "index.html": "1.62"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Tools prompts follow the current rules: the audit only reports, and cleanup waits for your OK before moving files. The page check now finds real gaps.",
+      "action": "Publish the hub once, then copy fresh Tools prompts.",
+      "versions": {
+        "tools.html": "1.33"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
       "area": "Visuals",
       "title": "Archival image search now also covers the Wellcome Collection and The Metropolitan Museum of Art, with the same licence check and approval step.",
       "action": "Publish the hub once, then copy fresh picture-plan prompts. Use --source wellcome or --source met when Wikimedia has nothing suitable.",

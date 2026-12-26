@@ -854,7 +854,7 @@ python base/scripts/log_cli.py status</code></div>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
               <td>Notebook only (keeps 20-file check)</td>
-              <td>Git on PATH; <code>DRY_RUN=True</code> default.</td>
+              <td>Git on PATH; <code>DRY_RUN</code> starts on. Turn it off to publish; <code>CONFIRM_PUSH</code> is already on.</td>
             </tr>
             <tr>
               <td><code>colab_backup.ipynb</code></td>

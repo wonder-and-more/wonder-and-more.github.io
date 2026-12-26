@@ -117,7 +117,7 @@
       "url": "https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414"
     },
     "github_pages_publish": {
-      "version": "1.13",
+      "version": "1.14",
       "notebook": "colab_github_pages_publish.ipynb",
       "url": "https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414"
     },
@@ -143,7 +143,7 @@
     }
   },
   "github_pages_hub": {
-    "index.html": "1.61",
+    "index.html": "1.62",
     "schedule.html": "1.11",
     "topics.html": "1.10",
     "main-series.html": "1.60",
@@ -152,7 +152,7 @@
     "shorts-funnel.html": "1.64",
     "discover.html": "1.9",
     "config.html": "1.3",
-    "tools.html": "1.32",
+    "tools.html": "1.33",
     "changelog.html": "1.1"
   },
   "paths": {
