@@ -1,6 +1,11 @@
 {
   "schema_version": "1.0",
   "fields": {
+    "index.html.sm_character_style": {
+      "short": "Look of the supporting characters in this prompt. Match character_style in the episode's meta.json. It also sets the background.",
+      "default": "active style",
+      "config_key": ""
+    },
     "index.html.sm_role": {
       "short": "Pick the character folder under base/blender_lab/characters/. Wonder Host is Main Series only; lab Shorts use supporting roles.",
       "default": "wonder_trenchcoat",
@@ -17,7 +22,7 @@
       "config_key": ""
     },
     "index.html.sm_bg": {
-      "short": "Use chroma green #00FF00 for paper puppets, because their cream heads would be cut out of a cream background. Cream #FDF3E7 is only for older white-headed sheets.",
+      "short": "Flat background for the sprite sheet. Picking a character style sets the right one, so change it only for a special case.",
       "default": "green",
       "config_key": ""
     },
@@ -52,7 +57,7 @@
       "config_key": ""
     },
     "index.html.sm_custom_costume": {
-      "short": "Visual costume brief for a custom role. Keep one readable silhouette; no text in the sprite sheet.",
+      "short": "Clothing and props only for a custom role. The head, limbs and hands come from the character style. No text in the sprite sheet.",
       "default": "",
       "config_key": ""
     },
@@ -136,14 +141,19 @@
       "default": "",
       "config_key": ""
     },
+    "quick-facts.html.p3a_character_style": {
+      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "default": "active style",
+      "config_key": ""
+    },
     "quick-facts.html.p3a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
       "config_key": ""
     },
     "quick-facts.html.p3a_stickman_sprites": {
-      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
-      "default": "on",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "off",
       "config_key": "blender_lab.enabled"
     },
     "quick-facts.html.p3a_script": {
@@ -351,14 +361,19 @@
       "default": "",
       "config_key": ""
     },
+    "main-series.html.g56_character_style": {
+      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "default": "active style",
+      "config_key": ""
+    },
     "main-series.html.g56_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
       "config_key": ""
     },
     "main-series.html.g56_stickman_sprites": {
-      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
-      "default": "on",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "off",
       "config_key": "blender_lab.enabled"
     },
     "main-series.html.g56_script": {
@@ -496,14 +511,19 @@
       "default": "",
       "config_key": ""
     },
+    "longform.html.p3a_character_style": {
+      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "default": "active style",
+      "config_key": ""
+    },
     "longform.html.p3a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
       "config_key": ""
     },
     "longform.html.p3a_stickman_sprites": {
-      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats. 16:9 ground_y is 0.78.",
-      "default": "on",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats. 16:9 ground_y is 0.78.",
+      "default": "off",
       "config_key": "blender_lab.longform_ground_y_ratio"
     },
     "longform.html.p3a_script": {
@@ -641,14 +661,19 @@
       "default": "",
       "config_key": ""
     },
+    "shorts-funnel.html.p2a_character_style": {
+      "short": "Look of the supporting characters. A funnel uses the same style as its Long-Form. Attach the Figure 2 sheets from the folder shown below it.",
+      "default": "active style",
+      "config_key": ""
+    },
     "shorts-funnel.html.p2a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
       "config_key": ""
     },
     "shorts-funnel.html.p2a_stickman_sprites": {
-      "short": "Default ON. Include Method 2 stickman sprites only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
-      "default": "on",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "default": "off",
       "config_key": "blender_lab.enabled"
     },
     "shorts-funnel.html.p3b_slot": {
@@ -1057,8 +1082,8 @@
       "config_key": ""
     },
     "colab_riko_tts.ipynb.EPISODE_ID": {
-      "short": "Episode id whose script.txt will be narrated.",
-      "default": "QF18",
+      "short": "Episode id whose script.txt will be narrated, for example QF12. Blank uses the episode you picked in the list.",
+      "default": "",
       "config_key": ""
     },
     "colab_riko_tts.ipynb.TEMPERATURE": {
@@ -1097,8 +1122,8 @@
       "config_key": ""
     },
     "colab_youtube_publish.ipynb.CONFIRM_UPLOAD": {
-      "short": "Must be on to actually upload. Privacy still stays private.",
-      "default": "true",
+      "short": "Starts off, so Run all stops before the upload. Turn on only after you check the package. Privacy still stays private.",
+      "default": "false",
       "config_key": "youtube_publish.privacy_status"
     },
     "colab_youtube_publish.ipynb.ALLOW_REUPLOAD": {
@@ -1123,7 +1148,7 @@
     },
     "colab_youtube_analytics.ipynb.STUDIO_CONTENT_CSV": {
       "short": "Optional Studio Content export that fills in Stayed to watch. Type latest for the newest one in research/, or a path such as research/Content .../Table data.csv.",
-      "default": "blank",
+      "default": "",
       "config_key": ""
     },
     "colab_youtube_analytics.ipynb.SIGN_OFF_DUE_CHECKS": {
@@ -1132,7 +1157,7 @@
       "config_key": ""
     },
     "colab_phone_control.ipynb.ACTION": {
-      "short": "What needs me? lists the episodes in progress and the next step for each. The other choices check one episode, play its video or voice, save a note, check that the project files match, or refresh the read-only Google Doc tracker. None of them approves a voice, uploads a video or publishes.",
+      "short": "What needs me? lists the episodes in progress and the next step for each. Is this week ready? checks each publishing slot of the week, or of next week from Saturday on. The other choices check one episode, play its video or voice, save a note, check that the project files match, or refresh the read-only Google Doc tracker. None of them approves a voice, uploads a video or publishes.",
       "default": "What needs me?",
       "config_key": ""
     },
@@ -1249,6 +1274,11 @@
     "colab_playground.ipynb.SIGN_OFF_DUE_CHECKS": {
       "short": "On marks every due 48h, 7d and 28d Gate 12 check as done for videos that already have Studio metrics. Turn off to list the due checks without writing.",
       "default": "true",
+      "config_key": ""
+    },
+    "colab_github_pages_publish.ipynb.HIDE_UNRELEASED_TOPICS": {
+      "short": "On leaves upcoming topics out of the public hub. The hub topic pickers are then empty.",
+      "default": "false",
       "config_key": ""
     },
     "colab_github_pages_publish.ipynb.REPO_URL": {

@@ -1260,3 +1260,80 @@
     init();
   }
 })();
+
+// Character style picker. The wording comes from character_styles.json, which is generated from each style.json.
+// If it cannot load, prompts that need it stay blocked. Never fall back to another style.
+(function () {
+  let data = null;
+  let failed = false;
+  let used = new Set();
+  const SAVED_FIELDS = ['references', 'lock_source'];
+
+  const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const get = (id) => (data ? data.styles.find((s) => s.id === (id || data.active)) || null : null);
+
+  function problem(id) {
+    if (get(id)) return '';
+    if (data) return 'The saved character style is no longer approved. Pick a style before copying.';
+    return failed
+      ? 'The character style wording did not load, so this prompt is blocked. Reload the page.'
+      : 'Loading the character style...';
+  }
+
+  function text(id, key) {
+    used.add(key);
+    const style = get(id);
+    if (!style) return '';
+    return SAVED_FIELDS.includes(key) ? style[key] : style.prompts[key];
+  }
+
+  // Runs a page's prompt builder. Prompts for an assistant also say which style they use.
+  // Prompts that go straight into Flow only use the lock, so they get no extra note.
+  function build(id, makePrompt) {
+    used = new Set();
+    const out = makePrompt();
+    const keys = [...used];
+    used = new Set();
+    if (!keys.length) return out;
+    const error = problem(id);
+    if (error) return { raw: '', html: `<span class="empty-val">${escapeHtml(error)}</span>`, error };
+    if (keys.every((k) => k === 'lock' || k === 'references')) return out;
+    const style = get(id);
+    const note = `CHARACTER STYLE: ${style.id} (${style.name}). Compare it with character_style in the episode's meta.json first. If they differ or it is missing, stop and ask the creator. Attach the figure_2 sheets from ${style.references} only.\n\n`;
+    return { raw: note + out.raw, html: escapeHtml(note) + out.html };
+  }
+
+  function showNote(id) {
+    const style = get(id);
+    let note = `<strong>${escapeHtml(problem(id))}</strong>`;
+    if (style) {
+      note = `Attach the Figure 2 sheets from <code>${escapeHtml(style.references)}</code>. Both styles use the same file names, so check the folder.`;
+      if (data.trial_episode && style.id === data.active) {
+        note += ` On trial in <strong>${escapeHtml(data.trial_episode)}</strong> only. For another new episode, choose its style first.`;
+      }
+    }
+    document.querySelectorAll('[data-style-note]').forEach((el) => { el.innerHTML = note; });
+  }
+
+  async function load() {
+    try {
+      const res = await fetch('./character_styles.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      const loaded = await res.json();
+      if (!loaded.styles.some((s) => s.id === loaded.active)) throw new Error('no active style');
+      data = loaded;
+    } catch (e) {
+      failed = true;
+      return;
+    }
+    // The active style has an empty value, so a page follows it until someone picks another one.
+    document.querySelectorAll('select[data-character-style]').forEach((select) => {
+      select.replaceChildren(...data.styles.map((s) => {
+        const active = s.id === data.active;
+        return new Option(active ? `${s.name} (default)` : s.name, active ? '' : s.id);
+      }));
+    });
+  }
+
+  window.wmStyles = { load, get, text, build, problem, showNote, saved: (id) => (data && id === data.active ? '' : id || '') };
+})();

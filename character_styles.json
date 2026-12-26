@@ -1,0 +1,54 @@
+{
+  "active": "paper_puppets_v1",
+  "trial_episode": "S04_EP01",
+  "styles": [
+    {
+      "id": "paper_puppets_v1",
+      "name": "Paper puppets",
+      "summary": "Tall, slim paper cut-out people with cream heads, navy ink, one-piece limbs, a cream paper edge and one gold story item.",
+      "references": "base/character_styles/paper_puppets_v1/references/",
+      "lock_source": "base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6",
+      "prompts": {
+        "lock": "Use the attached Wonder & More Figure 2 character pack (figure_2_stickmen_reference.png main cast; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached) for the art style, proportions, expressions and pose energy. Every supporting character is a handmade paper cut-out puppet: uneven round cream head, small oval navy eyes, bold navy brush-stroke eyebrows, a simple navy mouth, hair or a hat, a tall slim body about four heads high, long thin navy limbs that are each one bent paper piece, and cream mitten hands with one thumb that visibly grip objects. Give each figure a thin cream paper edge, fine paper grain and a soft short shadow. Everyone has the same cream paper skin; clothing, hair and props show the period, place and role. Show one strong emotion with the eyebrows, eyes and mouth. Show the action at its peak: a clear body lean, firm contact and a visible result. The setting is layered, textured, muted paper with real depth and directional light, filling the frame. Gold marks only the key story item. No nose, ears, wrinkles, separate fingers, pins, joints, black outlines, pure white skin or maroon clothing. Do not copy the people in the pack unless the story needs them, and do not draw ordinary cartoon people or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look.",
+        "settings": "Env settings use the same layered paper look.",
+        "sheet_ready": "the paper-puppet look (never an older white-headed sheet)",
+        "sheet_look": "paper-puppet look from the Stickman Lock, flat #00FF00 green background",
+        "sheet_scene": "actor.bg_mode: chroma, actor.tolerance: 100, ",
+        "background": "green",
+        "background_note": "Cream heads would be cut out of a cream background, so this style needs green.",
+        "sheet_opening": "A clean handmade paper cut-out animation sprite sheet",
+        "sheet_match": "Match the attached Figure 2 pack: tall slim bodies about four heads high, each limb one bent paper piece, small oval navy eyes, navy brush-stroke eyebrows and a simple navy mouth. No nose, ears, wrinkles, separate fingers, pins or black outlines.",
+        "intro": "paper cut-out puppet matching the Wonder & More Figure 2 pack",
+        "head": "uneven round cream head, navy outline, cream paper edge",
+        "legs": "long thin navy legs",
+        "hands": "cream mitten hands",
+        "gloves": "mitten gloves",
+        "surprise": "wide oval navy eyes, high raised eyebrows, and tall open O-mouth"
+      }
+    },
+    {
+      "id": "classic_ink_v1",
+      "name": "Classic ink stickmen",
+      "summary": "White round heads, black ink outlines, thin black limbs and role costumes.",
+      "references": "base/character_styles/classic_ink_v1/references/",
+      "lock_source": "field prompts.lock in base/character_styles/classic_ink_v1/style.json",
+      "prompts": {
+        "lock": "Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look.",
+        "settings": "Env settings use the same painterly ink and watercolour look.",
+        "sheet_ready": "the classic ink look (white head and black ink outline)",
+        "sheet_look": "classic ink look from the Stickman Lock, flat #FDF3E7 cream background",
+        "sheet_scene": "",
+        "background": "cream",
+        "background_note": "White heads stand out from cream, so this style uses the cream background.",
+        "sheet_opening": "A clean 2D cartoon animation sprite sheet",
+        "sheet_match": "Match the attached Figure 2 pack: large white circular heads, black ink outlines, dot eyes, a line mouth and thin black limbs.",
+        "intro": "minimalist expressive 2D line-art stickman matching the Wonder & More Figure 2 pack",
+        "head": "white round head, crisp black ink outline",
+        "legs": "thin black stick legs",
+        "hands": "cartoon white hands",
+        "gloves": "cartoon gloves",
+        "surprise": "wide round white eyes with tiny pupils, raised eyebrows, and tall open O-mouth"
+      }
+    }
+  ]
+}

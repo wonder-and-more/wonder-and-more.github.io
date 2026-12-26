@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "workflow_name": "Seamless Flow v1 + Beat-to-Shot JSON Standard",
   "updated_at": "2026-12-26",
-  "sop_version": "5.42",
-  "cheat_sheet_version": "9.36",
-  "naming_canon": "1.24",
+  "sop_version": "5.45",
+  "cheat_sheet_version": "9.38",
+  "naming_canon": "1.28",
   "skills": {
     "production_assistant_skill": "5.43",
     "topic_intelligence_audit_skill": "5.11"
@@ -40,35 +40,37 @@
     }
   },
   "core_scripts": {
-    "shared.py": "1.28",
-    "image_shot_contract.py": "1.5",
-    "assemble_short.py": "3.27",
-    "assemble_longform.py": "1.27",
+    "shared.py": "1.31",
+    "image_shot_contract.py": "1.7",
+    "assemble_short.py": "3.28",
+    "assemble_longform.py": "1.28",
     "still_effects.py": "1.4",
     "still_reveal.py": "1.0",
     "still_atmosphere.py": "1.4",
     "still_atmosphere_looks.py": "1.1",
     "still_atmosphere_picker.py": "1.1",
     "scaffold_episode.py": "1.2",
-    "riko_tts.py": "1.1",
+    "riko_tts.py": "1.2",
     "parse_funnel_suggestions.py": "1.2",
     "export_portable_backup.py": "1.5",
-    "youtube_publish.py": "1.12",
+    "youtube_publish.py": "1.14",
     "youtube_analytics.py": "1.1",
-    "check_tool_path_convention.py": "1.8",
+    "check_tool_path_convention.py": "1.10",
     "fetch_archival_media.py": "1.2",
     "archival_proof.py": "1.1",
     "export_trackers_from_registry.py": "1.5",
-    "log_cli.py": "1.6",
-    "verify_registry_vs_disk.py": "1.3",
+    "log_cli.py": "1.7",
+    "verify_registry_vs_disk.py": "1.4",
     "export_episode_assets_backup.py": "1.1",
-    "validate_topic_queue.py": "1.4",
+    "validate_topic_queue.py": "1.5",
     "asset_intake.py": "1.2",
     "clean_saved_clips.py": "1.1",
     "slice_context.py": "1.1",
-    "character_style.py": "1.1",
-    "preflight_summary.py": "1.1",
-    "phone_control.py": "1.0"
+    "character_style.py": "1.3",
+    "preflight_summary.py": "1.3",
+    "phone_control.py": "1.2",
+    "notebook_defaults.py": "1.0",
+    "video_freshness.py": "1.0"
   },
   "blender_lab": {
     "version": "1.8",
@@ -95,7 +97,7 @@
       "url": "https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414"
     },
     "youtube_publish": {
-      "version": "1.10",
+      "version": "1.11",
       "notebook": "colab_youtube_publish.ipynb",
       "url": "https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414"
     },
@@ -105,7 +107,7 @@
       "url": "https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414"
     },
     "riko_tts": {
-      "version": "1.6",
+      "version": "1.7",
       "notebook": "colab_riko_tts.ipynb",
       "url": "https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414"
     },
@@ -115,7 +117,7 @@
       "url": "https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414"
     },
     "github_pages_publish": {
-      "version": "1.11",
+      "version": "1.13",
       "notebook": "colab_github_pages_publish.ipynb",
       "url": "https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414"
     },
@@ -135,22 +137,22 @@
       "url": "https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414"
     },
     "phone_control": {
-      "version": "1.1",
+      "version": "1.2",
       "notebook": "colab_phone_control.ipynb",
       "url": "https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414"
     }
   },
   "github_pages_hub": {
-    "index.html": "1.58",
+    "index.html": "1.59",
     "schedule.html": "1.11",
-    "topics.html": "1.8",
-    "main-series.html": "1.52",
-    "quick-facts.html": "6.58",
-    "longform.html": "1.63",
-    "shorts-funnel.html": "1.55",
+    "topics.html": "1.9",
+    "main-series.html": "1.55",
+    "quick-facts.html": "6.61",
+    "longform.html": "1.67",
+    "shorts-funnel.html": "1.59",
     "discover.html": "1.7",
     "config.html": "1.3",
-    "tools.html": "1.25",
+    "tools.html": "1.30",
     "changelog.html": "1.1"
   },
   "paths": {
@@ -164,18 +166,18 @@
     "funnel_manifest_template": "episodes/long_form/<LF_FOLDER>/funnel_shorts/funnels.json",
     "nested_funnel_dir_template": "episodes/long_form/<LF_FOLDER>/funnel_shorts/<LF_ID>_FN0X/"
   },
-  "shared": "1.28",
-  "assemble_short": "3.27",
-  "assemble_longform": "1.27",
+  "shared": "1.31",
+  "assemble_short": "3.28",
+  "assemble_longform": "1.28",
   "colab_qf": "3.25",
   "colab_lf": "1.25",
   "colab_funnel": "1.19",
-  "colab_publish": "1.10",
-  "hub_qf": "6.58",
-  "hub_lf": "1.63",
-  "hub_funnel": "1.55",
-  "sop": "5.42",
-  "cheat_sheet": "9.36",
+  "colab_publish": "1.11",
+  "hub_qf": "6.61",
+  "hub_lf": "1.67",
+  "hub_funnel": "1.59",
+  "sop": "5.45",
+  "cheat_sheet": "9.38",
   "updated": "2026-12-26",
-  "hub_main": "1.52"
+  "hub_main": "1.55"
 }

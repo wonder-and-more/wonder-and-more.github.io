@@ -26,7 +26,8 @@
     "token_filename": "youtube_token.json",
     "oauth_scopes": [
       "https://www.googleapis.com/auth/youtube.upload",
-      "https://www.googleapis.com/auth/youtube"
+      "https://www.googleapis.com/auth/youtube",
+      "https://www.googleapis.com/auth/youtube.force-ssl"
     ],
     "default_tags": [
       "Wonder and More"

@@ -182,7 +182,7 @@
       "group": "youtube_publish",
       "label": "confirm_upload_default",
       "short": "Default for the Publish Colab confirm-upload switch.",
-      "detail": "The Colab form currently defaults `CONFIRM_UPLOAD` on so a deliberate run can upload. This config default stays `false` so package builders do not auto-confirm. Treat a real upload as an explicit operator action."
+      "detail": "The Colab form also starts with `CONFIRM_UPLOAD` off, and Colab remembers it if you leave it on. This config default stays `false` so package builders do not auto-confirm. Treat a real upload as an explicit operator action."
     },
     "youtube_publish.allow_reupload_default": {
       "group": "youtube_publish",
@@ -211,8 +211,8 @@
     "youtube_publish.oauth_scopes": {
       "group": "youtube_publish",
       "label": "oauth_scopes",
-      "short": "OAuth scopes requested for upload and playlist work.",
-      "detail": "Needs both `youtube.upload` and `youtube` so the Colab can upload privately and call `ensure_playlist_and_add_video`. Narrowing scopes will break playlist ensure."
+      "short": "Permissions the YouTube login asks for: upload, playlists and captions.",
+      "detail": "`youtube.upload` and `youtube` cover the private upload and the playlist step. `youtube.force-ssl` is needed for caption files. After a permission is added here, Cell 3 of the Publish Colab asks you to sign in once more. Removing one breaks its step."
     },
     "youtube_publish.default_tags": {
       "group": "youtube_publish",
@@ -1142,7 +1142,7 @@
       "group": "blender_lab",
       "label": "enabled",
       "short": "Master switch for Method 2 Blender 2.5D renders.",
-      "detail": "When true, beats marked `stickman_sprite` can render through Blender. Hub Method 2 toggles default ON, but a beat is marked only when motion helps. Lab Shorts still keep `wonder_trenchcoat` out of SH01 and story beats."
+      "detail": "When true, beats marked `stickman_sprite` can render through Blender. The hub tickboxes for it start off. When one is on, a beat is still marked only when motion helps. Lab Shorts still keep `wonder_trenchcoat` out of SH01 and story beats."
     },
     "blender_lab.mode": {
       "group": "blender_lab",

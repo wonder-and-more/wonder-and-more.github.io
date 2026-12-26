@@ -59,6 +59,170 @@
     {
       "date": "2026-12-26",
       "level": "minor",
+      "area": "Hub",
+      "title": "The format pages and Stickman Studio now have a Character style picker, so each episode gets prompts and picture folders in its own look.",
+      "action": "Before copying a picture prompt, set Character style to match the episode. Publish the hub once with the updated Publish Colab.",
+      "versions": {
+        "character_style.py": "1.3",
+        "index.html": "1.59",
+        "quick-facts.html": "6.61",
+        "main-series.html": "1.55",
+        "longform.html": "1.67",
+        "shorts-funnel.html": "1.59",
+        "tools.html": "1.30",
+        "colab_github_pages_publish.ipynb": "1.13",
+        "cheat_sheet_version": "9.38",
+        "naming_canon": "1.28"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Renders now warn about shot settings that nothing draws, and real archival pictures are accepted in the shot plan.",
+      "action": "If a render warns that a setting is not drawn, use reveal in a Short, or leave the setting out.",
+      "versions": {
+        "shared.py": "1.31",
+        "image_shot_contract.py": "1.7",
+        "preflight_summary.py": "1.3",
+        "assemble_short.py": "3.28",
+        "assemble_longform.py": "1.28",
+        "sop_version": "5.45"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The channel About text now opens with what the channel makes, and the Studio checklist shows the name, About and title jobs as done.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Each episode now records its character style, and picture prompts stop until an approved style is set.",
+      "action": "Paper puppets are on trial in one episode. For any other new episode with supporting characters, choose a style when the tools ask.",
+      "versions": {
+        "shared.py": "1.30",
+        "image_shot_contract.py": "1.6",
+        "character_style.py": "1.2",
+        "preflight_summary.py": "1.2",
+        "quick-facts.html": "6.60",
+        "main-series.html": "1.54",
+        "longform.html": "1.66",
+        "shorts-funnel.html": "1.58",
+        "tools.html": "1.29",
+        "sop_version": "5.44",
+        "cheat_sheet_version": "9.37"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Include Stickman Sprite Animations is now off by default, and its tickbox shows the real setting on all four format pages.",
+      "action": "Tick it only for an episode that should use sprite animations. Each browser is switched off once after this update.",
+      "versions": {
+        "quick-facts.html": "6.59",
+        "main-series.html": "1.53",
+        "longform.html": "1.65",
+        "shorts-funnel.html": "1.57"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Phone Control can now show whether each episode of the coming week is ready, and the topic queue has a calendar date for Week 1.",
+      "action": "In the Phone Control Colab, choose Is this week ready? and tap play.",
+      "versions": {
+        "phone_control.py": "1.2",
+        "colab_phone_control.ipynb": "1.2",
+        "validate_topic_queue.py": "1.5",
+        "topics.html": "1.9"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "Uploads stop when the named thumbnail is missing, misspelled package fields are reported, and the YouTube login now covers captions.",
+      "action": "Run Cell 3 of the Publish Colab and sign in once more. Leave every permission ticked.",
+      "versions": {
+        "youtube_publish.py": "1.14",
+        "shared.py": "1.29"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "Uploads now stop when the video is older than its approved voice, pictures or shot plan. The health check reports it too.",
+      "action": "If the Publish Colab says the video is out of date, render it again and watch it before you upload.",
+      "versions": {
+        "video_freshness.py": "1.0",
+        "youtube_publish.py": "1.13",
+        "verify_registry_vs_disk.py": "1.4",
+        "phone_control.py": "1.1",
+        "riko_tts.py": "1.2",
+        "check_tool_path_convention.py": "1.10",
+        "naming_canon": "1.27",
+        "tools.html": "1.28"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Tests now fail when a Colab switch, its help text or a hub tickbox disagree, and a new command puts leftover Colab switches back.",
+      "action": "Before committing a notebook, run notebook_defaults.py --apply.",
+      "versions": {
+        "notebook_defaults.py": "1.0",
+        "check_tool_path_convention.py": "1.9",
+        "naming_canon": "1.26",
+        "tools.html": "1.27",
+        "longform.html": "1.64",
+        "shorts-funnel.html": "1.56"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "Guides now say the Publish Colab starts with upload off, and leftover switches in four Colabs are back to their documented defaults.",
+      "action": "Turn on CONFIRM_UPLOAD only to upload, then turn it off. In Analytics, turn on SIGN_OFF_DUE_CHECKS to mark checks done.",
+      "versions": {
+        "colab_youtube_publish.ipynb": "1.11",
+        "colab_riko_tts.ipynb": "1.7",
+        "colab_github_pages_publish.ipynb": "1.12"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "A new needs-render command marks an episode whose video is out of date, so the Publish Colab no longer picks it by itself.",
+      "action": "After replacing the voice, pictures or shot plan of a rendered episode, run log_cli.py needs-render with the ID and reason.",
+      "versions": {
+        "log_cli.py": "1.7",
+        "naming_canon": "1.25",
+        "sop_version": "5.43",
+        "tools.html": "1.26"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Docs",
+      "title": "AI agents must now update every guide, hub prompt, cheat sheet and help text that a change affects, without being asked.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
       "area": "Tooling",
       "title": "Project tests now have a one-minute quick check, and test runs at the same time no longer break each other.",
       "action": "",

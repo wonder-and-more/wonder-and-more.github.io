@@ -904,6 +904,10 @@ python base/scripts/log_cli.py status</code></div>
       </p>
       <div class="sm-grid">
         <div class="sm-field">
+          <label for="sm_character_style">Character Style</label>
+          <select id="sm_character_style" data-character-style data-help="index.html.sm_character_style"></select>
+        </div>
+        <div class="sm-field">
           <label for="sm_role">Character Role</label>
           <select id="sm_role" data-help="index.html.sm_role">
             <option value="wonder_trenchcoat">Wonder Host (Trench Coat) &mdash; Main only</option>
@@ -952,8 +956,8 @@ python base/scripts/log_cli.py status</code></div>
         <div class="sm-field">
           <label for="sm_bg">Background Mode</label>
           <select id="sm_bg" data-help="index.html.sm_bg">
-            <option value="green">Chroma Green (#00FF00 &bull; use for paper puppets)</option>
-            <option value="cream">Warm Cream (#FDF3E7 &bull; old white-headed sheets only)</option>
+            <option value="green">Chroma Green (#00FF00)</option>
+            <option value="cream">Warm Cream (#FDF3E7)</option>
           </select>
         </div>
         <div class="sm-field">
@@ -991,7 +995,7 @@ python base/scripts/log_cli.py status</code></div>
         </div>
         <div class="sm-field" style="grid-column: span 2;">
           <label for="sm_custom_costume">Custom Costume Prompt</label>
-          <input type="text" id="sm_custom_costume" placeholder="e.g., yellow oilskin raincoat, dark cap, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, rubber boots" data-help="index.html.sm_custom_costume">
+          <input type="text" id="sm_custom_costume" placeholder="Clothing only, e.g., yellow oilskin raincoat, dark cap, rubber boots" data-help="index.html.sm_custom_costume">
         </div>
       </div>
 
@@ -1305,76 +1309,63 @@ python base/scripts/log_cli.py status</code></div>
       }
     }
 
+    // Clothing only. {intro}, {head}, {legs}, {hands} and {gloves} are filled in from the chosen character style.
     const SM_ROLES = {
       wonder_trenchcoat: {
         name: 'Wonder Host (Trench Coat)',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'messy dark brown/black hair, uneven round cream head, navy outline, cream paper edge, dark navy belted trench coat with lapels and white undershirt peek, long thin navy legs, cream mitten hands, and minimal oval shoes',
+        costume: 'messy dark brown/black hair, {head}, dark navy belted trench coat with lapels and white undershirt peek, {legs}, {hands}, and minimal oval shoes',
       },
       scientist: {
         name: 'Scientist',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'round glasses, neat hair, white lab coat over navy shirt, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
+        costume: 'round glasses, neat hair, white lab coat over navy shirt, {head}, {legs}, {hands}, and dark shoes',
       },
       engineer: {
         name: 'Engineer / Inventor',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'practical work apron or rolled-sleeve waistcoat, goggles pushed up on forehead, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and sturdy boots',
+        costume: 'practical work apron or rolled-sleeve waistcoat, goggles pushed up on forehead, {head}, {legs}, {hands}, and sturdy boots',
       },
       astronaut: {
         name: 'Astronaut',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'simplified white 2D spacesuit with navy chest trim, clear visor helmet framing uneven round cream head, navy outline, cream paper edge, long thin navy legs, mitten gloves, and boots',
+        costume: 'simplified white 2D spacesuit with navy chest trim, clear visor helmet framing {head}, {legs}, {gloves}, and boots',
       },
       king: {
         name: 'King / Ruler',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'small golden crown, navy and gold-trimmed royal tunic/cape, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
+        costume: 'small golden crown, navy and gold-trimmed royal tunic/cape, {head}, {legs}, {hands}, and dark shoes',
       },
       medieval_peasant: {
         name: 'Medieval Peasant',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'simple muted linen tunic with rope belt and cap, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and worn shoes',
+        costume: 'simple muted linen tunic with rope belt and cap, {head}, {legs}, {hands}, and worn shoes',
       },
       explorer: {
         name: 'Explorer / Navigator',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'field coat or maritime jacket with scarf/hat, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and boots',
+        costume: 'field coat or maritime jacket with scarf/hat, {head}, {legs}, {hands}, and boots',
       },
       detective: {
         name: 'Detective',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, and dark shoes',
+        costume: 'classic deerstalker/fedora cap and warm tweed/navy trench coat, {head}, {legs}, {hands}, and dark shoes',
       },
       colonial_forger: {
         name: 'Colonial Forger',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, long thin navy legs, cream mitten hands, dark slate tricorn hat, dark slate cloak over Deep Navy (#122857) 18th-century coat with rolled Warm Cream (#FDF3E7) shirt cuffs, Antique Gold (#D4B36A) waistcoat trim, dark breeches, and dark buckled shoes',
+        costume: '{intro}, {head}, {legs}, {hands}, dark slate tricorn hat, dark slate cloak over Deep Navy (#122857) 18th-century coat with rolled Warm Cream (#FDF3E7) shirt cuffs, Antique Gold (#D4B36A) waistcoat trim, dark breeches, and dark buckled shoes',
       },
       colonial_printer: {
         name: 'Colonial Printer',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat dark tied colonial hair, rolled-sleeve Warm Cream (#FDF3E7) linen shirt, Deep Navy (#122857) work apron over Antique Gold (#D4B36A) waistcoat trim, dark slate breeches, long thin navy legs, cream mitten hands, and dark buckled shoes',
+        costume: '{intro}, {head}, neat dark tied colonial hair, rolled-sleeve Warm Cream (#FDF3E7) linen shirt, Deep Navy (#122857) work apron over Antique Gold (#D4B36A) waistcoat trim, dark slate breeches, {legs}, {hands}, and dark buckled shoes',
       },
       colonial_engraver: {
         name: 'Colonial Engraver',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, long thin navy legs, cream mitten hands, and dark buckled shoes',
+        costume: '{intro}, {head}, tousled dark hair, rolled-sleeve Warm Cream (#FDF3E7) shirt, Deep Navy (#122857) waistcoat, dark slate breeches, {legs}, {hands}, and dark buckled shoes',
       },
       craftsman_1940s: {
         name: '1940s Banknote Craftsman',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat short dark combed hair, muted Slate Blue (#6D7890) 1940s workshop coat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, dark trousers, long thin navy legs, cream mitten hands, and simple dark leather shoes',
+        costume: '{intro}, {head}, neat short dark combed hair, muted Slate Blue (#6D7890) 1940s workshop coat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, dark trousers, {legs}, {hands}, and simple dark leather shoes',
       },
       bank_examiner: {
         name: '1940s Bank Examiner',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat parted dark 1940s hair, tailored Deep Navy (#122857) wool suit jacket and waistcoat over crisp Warm Cream (#FDF3E7) collared shirt and subtle Antique Gold (#D4B36A) pocket watch chain accent, dark trousers, long thin navy legs, cream mitten hands, and dark polished leather shoes',
+        costume: '{intro}, {head}, neat parted dark 1940s hair, tailored Deep Navy (#122857) wool suit jacket and waistcoat over crisp Warm Cream (#FDF3E7) collared shirt and subtle Antique Gold (#D4B36A) pocket watch chain accent, dark trousers, {legs}, {hands}, and dark polished leather shoes',
       },
       bank_clerk: {
         name: '1940s Bank Clerk',
-        ref: 'base/references/figure_2_stickmen_reference.png',
-        costume: 'paper cut-out puppet matching the Wonder & More Figure 2 pack, uneven round cream head, navy outline, cream paper edge, neat dark side-parted hair, Deep Navy (#122857) buttoned waistcoat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, thin black dark tie, dark trousers, long thin navy legs, cream mitten hands, and simple dark leather shoes',
+        costume: '{intro}, {head}, neat dark side-parted hair, Deep Navy (#122857) buttoned waistcoat over rolled-sleeve Warm Cream (#FDF3E7) collared shirt, thin black dark tie, dark trousers, {legs}, {hands}, and simple dark leather shoes',
       },
     };
 
@@ -1383,7 +1374,7 @@ python base/scripts/log_cli.py status</code></div>
       curious: 'slightly raised eyebrows, attentive tilted head, and small intrigued smile',
       focus: 'slanted determined eyebrows, concentrated eyes, and tight thoughtful mouth',
       smirk: 'one eyebrow playfully raised, crooked confident smirk',
-      surprise: 'wide oval navy eyes, high raised eyebrows, and tall open O-mouth',
+      surprise: '{surprise}',
       worry: 'tilted inner-raised eyebrows and small tense frown',
       delight: 'curved happy laughing arc eyes and big joyful open smile',
       strain: 'squeezed > < eyes and clenched gritted teeth expression',
@@ -1445,7 +1436,25 @@ python base/scripts/log_cli.py status</code></div>
       return s || fallback;
     }
 
+    const SM_STYLE_KEY = 'wm_studio_character_style';
+    let smStyleId = '';
+
+    // Each style needs its own background, so picking a style also sets it.
+    function setStudioStyle(id) {
+      smStyleId = wmStyles.saved(id);
+      document.getElementById('sm_character_style').value = smStyleId;
+      const style = wmStyles.get(smStyleId);
+      if (style) document.getElementById('sm_bg').value = style.prompts.background;
+      try { localStorage.setItem(SM_STYLE_KEY, smStyleId); } catch (e) {}
+      renderStickmanStudio();
+    }
+
     function buildStickmanStudioData() {
+      const style = window.wmStyles ? wmStyles.get(smStyleId) : null;
+      if (!style) return { error: window.wmStyles ? wmStyles.problem(smStyleId) : 'hub_shell.js did not load. Reload the page.' };
+      const look = style.prompts;
+      const dress = (words) => words.replace(/\{(\w+)\}/g, (all, key) => look[key] || all);
+      const customClothes = (document.getElementById('sm_custom_costume').value || '').trim();
       const roleSel = document.getElementById('sm_role').value;
       const actSel = document.getElementById('sm_action').value;
       const expr = document.getElementById('sm_expression').value;
@@ -1465,8 +1474,7 @@ python base/scripts/log_cli.py status</code></div>
       const roleMeta = isCustomRole
         ? {
             name: rid,
-            ref: 'base/references/figure_2_stickmen_reference.png',
-            costume: (document.getElementById('sm_custom_costume').value || '').trim() || 'uneven round cream head, navy outline, cream paper edge, simple story-appropriate tunic/coat, long thin navy legs, cream mitten hands, and oval shoes',
+            costume: customClothes ? `{head}, ${customClothes}, {legs}, {hands}` : '{head}, simple story-appropriate tunic/coat, {legs}, {hands}, and oval shoes',
           }
         : SM_ROLES[roleSel];
 
@@ -1481,18 +1489,18 @@ python base/scripts/log_cli.py status</code></div>
       const filename = expr ? `${act}_${expr}.png` : `${act}.png`;
       const flowUploadName = `${rid}__${filename}`;
       const saveRel = `base/blender_lab/characters/${rid}/${filename}`;
-      const exprClause = expr ? ` Facial expression in key frames: ${SM_EXPRESSIONS[expr]}.` : '';
+      const exprClause = expr ? ` Facial expression in key frames: ${dress(SM_EXPRESSIONS[expr])}.` : '';
       const propClause = prop ? ` Story prop (keep consistent in every frame): ${prop}.` : '';
       const bgClause = bg === 'green' ? 'Solid flat pure chroma green background (#00FF00), with no bright green on the character.' : 'Solid flat pure warm cream background (#FDF3E7).';
       const animBgFlags = bg === 'green' ? ' --bg-mode chroma --tolerance 100' : ' --clear-pockets';
 
-      const refs = [roleMeta.ref];
-      if (expr) refs.push('base/references/figure_2c_stickmen_expressions.png');
+      const refs = [`${style.references}figure_2_stickmen_reference.png`];
+      if (expr) refs.push(`${style.references}figure_2c_stickmen_expressions.png`);
       if (['point', 'react', 'run', 'operate_tool'].includes(act) || isCustomAction) {
-        refs.push('base/references/figure_2d_stickmen_poses.png');
+        refs.push(`${style.references}figure_2d_stickmen_poses.png`);
       }
 
-      const visual = `A clean handmade paper cut-out animation sprite sheet ${layout}. Match the attached Figure 2 pack: tall slim bodies about four heads high, each limb one bent paper piece, small oval navy eyes, navy brush-stroke eyebrows and a simple navy mouth. No nose, ears, wrinkles, separate fingers, pins or black outlines. Character design (keep 100% consistent across every frame): ${roleMeta.costume}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames for this beat, motion_profile ${motionProfile}, Blender output_fps 30, scene duration matches the narration beat, playback narration. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
+      const visual = `${look.sheet_opening} ${layout}. ${look.sheet_match} Character design (keep 100% consistent across every frame): ${dress(roleMeta.costume)}.${exprClause}${propClause} Exact same scale and proportions in every frame, wide empty horizontal spacing between poses, feet aligned on one invisible horizontal baseline. ${bgClause} NO text, NO numbers, NO ground line, NO shadows, NO boxes, NO borders. Method 2 lock: exactly ${nFrames} frames for this beat, motion_profile ${motionProfile}, Blender output_fps 30, scene duration matches the narration beat, playback narration. Sprite-cycle anim_fps stays ${animFps} and is not the video fps.`;
       const footer = withFooter
         ? `\n\n---\nAGENT ORGANIZE ONLY (do not draw, render, or include any of this as on-image text):\nAfter this image is generated, rename that new asset to exactly:\n${flowUploadName}\nCharacter-for-character. No prefixes/suffixes. Do not regenerate to rename.`
         : '';
@@ -1546,18 +1554,25 @@ python base/scripts/log_cli.py status</code></div>
         actor,
       }, null, 2);
 
-      return { refs, saveRel, flowUploadName, prompt: visual + footer, cliRender, cliSprite, episodeJson, sceneJson, isCustomRole, isCustomAction };
+      return { refs, backgroundNote: look.background_note, saveRel, flowUploadName, prompt: visual + footer, cliRender, cliSprite, episodeJson, sceneJson, isCustomRole, isCustomAction };
     }
 
     function renderStickmanStudio() {
       const box = document.getElementById('sm_prompt_out');
       if (!box) return;
       const data = buildStickmanStudioData();
+      const refsBox = document.getElementById('sm_refs_box');
+      if (data.error) {
+        refsBox.textContent = data.error;
+        box.textContent = '';
+        document.getElementById('sm_scene_json_out').textContent = '';
+        return;
+      }
       document.getElementById('sm_custom_role_row').classList.toggle('sm-hidden', !data.isCustomRole);
       document.getElementById('sm_custom_action_row').classList.toggle('sm-hidden', !data.isCustomAction);
-      document.getElementById('sm_refs_box').innerHTML =
+      refsBox.innerHTML =
         `<strong>Attach in Google Flow:</strong> ${data.refs.map(r => `<code>${r}</code>`).join(' + ')}<br>` +
-        `<strong>Flow Agent name &rarr; final path:</strong> <code>${data.flowUploadName}</code> &rarr; <code>${data.saveRel}</code>` +
+        `<strong>Flow Agent name &rarr; final path:</strong> <code>${data.flowUploadName}</code> &rarr; <code>${data.saveRel}</code><br><strong>Background:</strong> ${data.backgroundNote}` +
         (data.isCustomRole ? ' &nbsp;<span style="color:#7d2a2a;">(also copy <code>_template/role.json</code> &amp; register in <code>registry.json</code>)</span>' : '');
       box.textContent = data.prompt;
       const sjOut = document.getElementById('sm_scene_json_out');
@@ -1574,13 +1589,14 @@ python base/scripts/log_cli.py status</code></div>
         episode_json: data.episodeJson,
         scene_json: data.sceneJson,
       };
-      const text = map[kind] || data.prompt;
+      const text = map[kind] || data.prompt || '';
       const orig = btn ? btn.textContent : '';
       const flash = (msg) => {
         if (!btn) return;
         btn.textContent = msg;
         setTimeout(() => { btn.textContent = orig; }, 1600);
       };
+      if (data.error) { flash('Blocked: no character style'); return; }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => flash('Copied!')).catch(() => flash('Copy failed'));
       } else {
@@ -1632,6 +1648,14 @@ python base/scripts/log_cli.py status</code></div>
         }
       });
       renderStickmanStudio();
+      if (window.wmStyles) {
+        document.getElementById('sm_character_style').addEventListener('change', (e) => setStudioStyle(e.target.value));
+        wmStyles.load().then(() => {
+          let saved = '';
+          try { saved = localStorage.getItem(SM_STYLE_KEY) || ''; } catch (e) {}
+          setStudioStyle(saved);
+        });
+      }
       const openHashAccordion = () => {
         const id = (location.hash || '').slice(1);
         const target = id ? document.getElementById(id) : null;
@@ -1650,6 +1674,6 @@ python base/scripts/log_cli.py status</code></div>
       });
     });
   </script>
-  <script src="./hub_shell.js?v=15" defer></script>
+  <script src="./hub_shell.js?v=16" defer></script>
 </body>
 </html>
