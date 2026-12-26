@@ -398,6 +398,7 @@
 
   <script>
     const VERSIONS_PATHS = ['./versions.json'];
+    const VIDEO_RESEARCH_RULE = 'OPTIONAL VIDEO RESEARCH: If the wonder-more-video-researcher skill is available, run it on the one strongest candidate before the final verdict. If it is not available, do the normal YouTube saturation check. Project rules win over the skill.';
     const TOPIC_QUEUE_PATH = './topic_queue.json';
     const STORAGE_KEY = 'wm_topics_v1';
     const ACTIVE_STATUSES = new Set(['LOCKED', 'SCAFFOLDED', 'PARKED', 'IN_PROGRESS']);
@@ -713,6 +714,8 @@ MANDATORY STAGE 0 RULES (base/docs/knowledge_base/channel_spine_90d.md):
 4. Slate Balance: Rotate story_engine (myth_bust | object_mystery | engineering_failure | historical_heist | comparison) with NO consecutive duplicates. Never put two "money_forgery" topics back-to-back. No hashtags or Ep./Part in titles.
 5. Debate First: For EACH candidate, list clear Pros (hook/stay/share/Tier-1 fit), Cons & Risks (epistemic caveats, saturation, visual difficulty), 0–2s visual proof (NO Wonder in SH01!), thumb concept, pinned comment seed, and epistemic note.
 
+${VIDEO_RESEARCH_RULE}
+
 OUTPUT FORMAT (TWO PARTS):
 Part 1 — Concise ranked pros/cons table + recommended publish order (Mon/Fri Main, Wed QF, optional Sun 16:9).
 Part 2 — Strict JSON objects matching base/topic_queue.json schema_version "1.0" (metadata only — NO full scripts, NO secrets, NO raw analytics) with fields:
@@ -738,6 +741,8 @@ Candidate Idea:
 ${idea}
 
 Target Format: ${fmtDesc}
+
+${VIDEO_RESEARCH_RULE}
 
 CHECKS REQUIRED:
 1. Anti-Repeat Check against base/production_registry.json (records + active_workstreams) AND base/topic_queue.json.

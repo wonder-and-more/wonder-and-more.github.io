@@ -997,7 +997,7 @@
   }
 
   function hubDefaultRole() {
-    return String(hubCfg('blender_lab.default_role', 'wonder_trenchcoat'));
+    return String(hubCfg('blender_lab.default_role', 'engineer'));
   }
 
   async function loadHubConfig() {

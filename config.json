@@ -201,6 +201,26 @@
         "history": "history_shift.mp3",
         "curiosity": "curiosity_shift.mp3",
         "stories": "stories_shift.mp3"
+      },
+      "rotation": {
+        "history": [
+          "history_bed.mp3",
+          "history_empire_short.mp3",
+          "mystery_ancient_short.mp3"
+        ],
+        "curiosity": [
+          "qf_curious_bed.mp3",
+          "curiosity_nature.mp3",
+          "curiosity_space_short.mp3"
+        ],
+        "stories": [
+          "mystery_bed.mp3",
+          "mystery_ancient_short.mp3"
+        ],
+        "longform": [
+          "longform_doc_bed.mp3",
+          "longform_doc_bed_alt.mp3"
+        ]
       }
     }
   },
@@ -282,7 +302,7 @@
     "api_version": "v1beta",
     "voice": "Riko",
     "temperature": 0.3,
-    "style_prompt": "Neutral international English accent with clean, crisp consonants. Medium-low pitch register, conversational documentary cadence at roughly 145 words per minute. Calm, grounded studio tone with natural emphasis on paradoxes, mechanism turns, and payoffs—avoid theatrical accents, sudden character shifts, or cartoonish swells. Keep energy consistent across paragraphs while allowing light contrast for key revelations. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.",
+    "style_prompt": "Curious, warm storyteller sharing a surprising discovery with a friend.",
     "secrets_dir_name": "secrets",
     "api_key_filename": "gemini_api_key.txt",
     "script_filename": "script.txt",
@@ -309,7 +329,7 @@
       0.22,
       0.74
     ],
-    "default_role": "wonder_trenchcoat",
+    "default_role": "engineer",
     "defringe": true,
     "paper_grain_default": 0.08,
     "eevee_samples": 8,

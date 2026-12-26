@@ -59,6 +59,142 @@
     {
       "date": "2026-12-26",
       "level": "minor",
+      "area": "Visuals",
+      "title": "Archival image search now also covers the Wellcome Collection and The Metropolitan Museum of Art, with the same licence check and approval step.",
+      "action": "Publish the hub once, then copy fresh picture-plan prompts. Use --source wellcome or --source met when Wikimedia has nothing suitable.",
+      "versions": {
+        "fetch_archival_media.py": "1.3",
+        "quick-facts.html": "6.66",
+        "main-series.html": "1.60",
+        "longform.html": "1.72",
+        "shorts-funnel.html": "1.64"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Commits no longer wait for the 20-minute full test run. The quick check runs before a commit, and the full run happens once a day.",
+      "action": "Run the full tests once at the end of each working day.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Render prompts now ask for rotating music and list which sound effect suits each on-screen moment. Long-Form prompts no longer ask for sound effects.",
+      "action": "Publish the hub once, then copy the render prompt again for any episode you have not built yet.",
+      "versions": {
+        "quick-facts.html": "6.65",
+        "main-series.html": "1.59",
+        "longform.html": "1.71",
+        "shorts-funnel.html": "1.63",
+        "tools.html": "1.32"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Topic prompts can now use the video researcher skill on the strongest topic when it is installed, and work as before without it.",
+      "action": "Publish the hub once, then copy fresh topic prompts.",
+      "versions": {
+        "discover.html": "1.9",
+        "topics.html": "1.10",
+        "cheat_sheet_version": "9.39",
+        "topic_intelligence_audit_skill": "5.13"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Wonder no longer has an animated sprite in any format. He appears only as a still, and asset intake refuses Wonder sprite sheets.",
+      "action": "Keep the sprite tickbox off in new episodes until a smooth, well-blended sample is approved. Publish the hub once.",
+      "versions": {
+        "blender_lab": "1.9",
+        "asset_intake.py": "1.3",
+        "colab_asset_intake.ipynb": "1.5",
+        "index.html": "1.61",
+        "quick-facts.html": "6.64",
+        "main-series.html": "1.58",
+        "longform.html": "1.70",
+        "shorts-funnel.html": "1.62"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Music can now rotate by episode number, and the shared library has 25 more sound effects for objects, places and on-screen actions.",
+      "action": "For a new episode, set the music to rotate. Use a sound effect that matches what the shot shows, about 3 in total.",
+      "versions": {
+        "shared.py": "1.33",
+        "sop_version": "5.46"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Long-Form",
+      "title": "Long-Form scripts now ask for the subscribe once, in the closing line, and no longer in the middle of the video.",
+      "action": "Publish the hub once, then copy fresh Long-Form script prompts.",
+      "versions": {
+        "longform.html": "1.69"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Picture-plan prompts now say how often Wonder appears and that his pose never repeats, and episode setup commands run on Windows.",
+      "action": "Publish the hub once, then copy fresh prompts.",
+      "versions": {
+        "main-series.html": "1.57",
+        "quick-facts.html": "6.63",
+        "shorts-funnel.html": "1.61"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Thumbnail, fade, word-count, notebook-count and audit-score wording now agrees across the hub and guides, with tests that catch new differences.",
+      "action": "",
+      "versions": {
+        "index.html": "1.60",
+        "discover.html": "1.8",
+        "tools.html": "1.31",
+        "naming_canon": "1.29",
+        "topic_intelligence_audit_skill": "5.12"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The Tools prompt check now passes on a fresh download, where folders that Git ignores are missing.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Voice",
+      "title": "New Riko narrations use a short, warmer storyteller style prompt, which gave a livelier delivery in a listening test.",
+      "action": "On the next draft, check the pace and how the channel name is spoken before you Approve. Publish the hub once.",
+      "versions": {
+        "shared.py": "1.32",
+        "riko_tts.py": "1.3",
+        "quick-facts.html": "6.62",
+        "main-series.html": "1.56",
+        "longform.html": "1.68",
+        "shorts-funnel.html": "1.60"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
       "area": "Hub",
       "title": "The format pages and Stickman Studio now have a Character style picker, so each episode gets prompts and picture folders in its own look.",
       "action": "Before copying a picture prompt, set Character style to match the episode. Publish the hub once with the updated Publish Colab.",

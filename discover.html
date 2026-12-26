@@ -356,7 +356,7 @@
               <div class="field-group">
                 <label for="lf_dur_preset">Target Video Duration</label>
                 <select id="lf_dur_preset" data-field="lf_dur_preset" data-help="discover.html.lf_dur_preset">
-                  <option value="6_9" selected>6–9 min (Default Weekend Doc, ~900–1,350w)</option>
+                  <option value="6_9" selected>6–9 min (Default Weekend Doc, ~900–1,300w)</option>
                   <option value="4_6">4–6 min (Tight Single Case Study, ~600–900w)</option>
                   <option value="9_12">9–12 min (Deep Multi-Act Doc, ~1,350–1,800w)</option>
                 </select>
@@ -415,11 +415,12 @@
     const STORAGE_KEY = 'wm_discover_v1';
     const ANTI_REPEAT_RULE = 'Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or check the read-only Live Episode Tracker Google Doc on mobile) to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
     const NICHE_LOCK_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Ask: "Does this reveal a clever real-world design, hidden mechanism, or engineered workaround to a hard problem?" If no, the verdict is REJECT or REVISE ANGLE, even when the fact is true. Name one editorial lane per topic: Hidden Engineering, Forgotten Ingenuity, or Systems That Changed the World. Reject fiction and standalone space, geology, wildlife, or abstract lab physics trivia without a human design stake.';
+    const VIDEO_RESEARCH_RULE = 'OPTIONAL VIDEO RESEARCH: If the wonder-more-video-researcher skill is available, run it on the one strongest candidate before the final verdict. If it is not available, do the normal YouTube saturation check. Project rules win over the skill.';
     const LF_GRADUATE_RULE = 'If this long-form deepens a winning Short, add --graduates-from <SHORT_ID> to that command; only that Short is skipped.';
 
     const LF_PROFILES = {
       '4_6': { label: '4–6 min', words: '~600–900w', arc: 'Tight 1-mechanism case study' },
-      '6_9': { label: '6–9 min', words: '~900–1,350w', arc: '3-act historical engineering doc + archival cold open' },
+      '6_9': { label: '6–9 min', words: '~900–1,300w', arc: '3-act historical engineering doc + archival cold open' },
       '9_12': { label: '9–12 min', words: '~1,350–1,800w', arc: 'Multi-act deep dive with recurring tension pivots' },
     };
 
@@ -450,6 +451,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Global English general audiences (India + US, UK, Canada, Australia)
 
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
 1. ${ANTI_REPEAT_RULE}
@@ -462,6 +464,7 @@ MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
 Target Pillar: ${val('s0b_pillar', 'Auto-detect best approved pillar')}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 Anti-Repeat & Anti-Slop Check: ${ANTI_REPEAT_RULE}
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), archival PD visual leads, 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`;
       }
@@ -476,6 +479,7 @@ Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond registry, topic_queue.
 Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words | seamless_loop | Wonder OFF) — zero padding.
 
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 
 MANDATORY ANTI-REPEAT CHECK:
 ${ANTI_REPEAT_RULE}
@@ -493,6 +497,7 @@ Candidate Topic / Fact:
 ${val('qf_p1b_idea', '[PASTE YOUR TOPIC IDEA ABOVE]')}
 
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 
 MANDATORY CHECKS:
 1. Anti-Repeat Check: ${ANTI_REPEAT_RULE}
@@ -511,6 +516,7 @@ Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
 Extra Topics to Avoid: ${val('lf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 
 MANDATORY ANTI-REPEAT CHECK:
 ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
@@ -529,6 +535,7 @@ ${val('lf_p1b_idea', '[PASTE YOUR LONG-FORM IDEA ABOVE]')}
 
 Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
 ${NICHE_LOCK_RULE}
+${VIDEO_RESEARCH_RULE}
 Anti-Repeat Check: ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
       }

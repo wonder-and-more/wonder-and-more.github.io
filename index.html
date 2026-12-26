@@ -733,7 +733,7 @@
     </section>
     </details>
     <details class="hub-accordion" id="acc-local-run">
-      <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 11 Notebooks</span></span></summary>
+      <summary><span class="sum-title">Run Colabs Locally (Windows / macOS / Linux) <span class="pill pill-backup">Same 12 Notebooks</span></span></summary>
     <section class="guide-card navy-accent" id="run-locally">
       <div class="guide-header">
         <h3>Run All 12 Colabs Locally (Single Reference)</h3>
@@ -784,7 +784,7 @@ python base/scripts/log_cli.py status</code></div>
         </div>
       </div>
 
-      <h4 style="margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy);">All 11 Notebooks &mdash; Local Matrix</h4>
+      <h4 style="margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy);">All 12 Notebooks &mdash; Local Matrix</h4>
       <div style="overflow-x:auto;">
         <table class="audit-table">
           <thead>
@@ -853,7 +853,7 @@ python base/scripts/log_cli.py status</code></div>
             <tr>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
-              <td>Notebook only (keeps 16-file check)</td>
+              <td>Notebook only (keeps 20-file check)</td>
               <td>Git on PATH; <code>DRY_RUN=True</code> default.</td>
             </tr>
             <tr>
@@ -910,7 +910,6 @@ python base/scripts/log_cli.py status</code></div>
         <div class="sm-field">
           <label for="sm_role">Character Role</label>
           <select id="sm_role" data-help="index.html.sm_role">
-            <option value="wonder_trenchcoat">Wonder Host (Trench Coat) &mdash; Main only</option>
             <option value="engineer">Engineer / Inventor</option>
             <option value="scientist">Scientist</option>
             <option value="detective">Detective</option>
@@ -1071,7 +1070,7 @@ python base/scripts/log_cli.py status</code></div>
     <section class="guide-card" id="publish-colab">
       <h3 id="publishSectionTitle">YouTube Publish Colab &mdash; Private Upload</h3>
       <ol class="guide-steps">
-        <li><strong>Package:</strong> Confirm thumbnail (lab Shorts = paradox-first 1 subject + ≤4 words; Main/LF when active may use Full Branded), then Finalize <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> and the approved publishing package.</li>
+        <li><strong>Package:</strong> Confirm thumbnail (Tight Shorts = paradox-first, 1 subject + ≤4 words; Story Shorts and funnels = Full Branded; Long-Form = Full Branded or an uncluttered search thumbnail), then Finalize <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> and the approved publishing package.</li>
         <li><strong>Publish Colab:</strong> Open <code>base/colab_youtube_publish.ipynb</code> from the Publish Colab URL in <code>base/versions.json</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
         <li><strong>OAuth:</strong> Place Desktop OAuth JSON at <code>Wonder And More/secrets/client_secret.json</code>. Never zip or print that file. In Colab, Cell 3 prints a Google login URL; open it and paste the redirected address-bar URL back into the cell.</li>
         <li><strong>Mark Published:</strong> Publish Colab private upload auto Mark Publishes (<code>meta.json</code> + registry + <code>base/logs/events.jsonl</code> + local tracker exports). Optional: in the Phone Control Colab, choose <strong>Refresh the Google Doc</strong> for the read-only Live Tracker Doc.</li>
@@ -1311,10 +1310,6 @@ python base/scripts/log_cli.py status</code></div>
 
     // Clothing only. {intro}, {head}, {legs}, {hands} and {gloves} are filled in from the chosen character style.
     const SM_ROLES = {
-      wonder_trenchcoat: {
-        name: 'Wonder Host (Trench Coat)',
-        costume: 'messy dark brown/black hair, {head}, dark navy belted trench coat with lapels and white undershirt peek, {legs}, {hands}, and minimal oval shoes',
-      },
       scientist: {
         name: 'Scientist',
         costume: 'round glasses, neat hair, white lab coat over navy shirt, {head}, {legs}, {hands}, and dark shoes',

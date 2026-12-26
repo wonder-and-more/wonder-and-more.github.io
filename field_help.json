@@ -7,8 +7,8 @@
       "config_key": ""
     },
     "index.html.sm_role": {
-      "short": "Pick the character folder under base/blender_lab/characters/. Wonder Host is Main Series only; lab Shorts use supporting roles.",
-      "default": "wonder_trenchcoat",
+      "short": "Pick the character folder under base/blender_lab/characters/. Supporting roles only. Wonder appears only in stills.",
+      "default": "engineer",
       "config_key": "blender_lab.default_role"
     },
     "index.html.sm_action": {
@@ -152,7 +152,7 @@
       "config_key": ""
     },
     "quick-facts.html.p3a_stickman_sprites": {
-      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
       "config_key": "blender_lab.enabled"
     },
@@ -372,7 +372,7 @@
       "config_key": ""
     },
     "main-series.html.g56_stickman_sprites": {
-      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
       "config_key": "blender_lab.enabled"
     },
@@ -522,7 +522,7 @@
       "config_key": ""
     },
     "longform.html.p3a_stickman_sprites": {
-      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats. 16:9 ground_y is 0.78.",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills. 16:9 ground_y is 0.78.",
       "default": "off",
       "config_key": "blender_lab.longform_ground_y_ratio"
     },
@@ -562,9 +562,9 @@
       "config_key": ""
     },
     "longform.html.p4a_bgm": {
-      "short": "Optional BGM filename. Blank auto-picks longform_doc_bed.mp3 from audio.bgm_map.",
+      "short": "Optional BGM filename. Blank writes rotate, which alternates the two Long-Form tracks by episode number.",
       "default": "",
-      "config_key": "audio.bgm_map.longform"
+      "config_key": "audio.bgm_map.rotation.longform"
     },
     "longform.html.p5a_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
@@ -572,7 +572,7 @@
       "config_key": ""
     },
     "longform.html.p5a_mode": {
-      "short": "16:9 thumbnail branding mode. Main/LF may use Full Branded when active.",
+      "short": "16:9 thumbnail branding mode. Long-Form uses Full Branded or an uncluttered search thumbnail.",
       "default": "",
       "config_key": ""
     },
@@ -672,7 +672,7 @@
       "config_key": ""
     },
     "shorts-funnel.html.p2a_stickman_sprites": {
-      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Lab Shorts keep wonder_trenchcoat out of SH01 and story beats.",
+      "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
       "config_key": "blender_lab.enabled"
     },

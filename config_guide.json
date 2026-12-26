@@ -826,6 +826,30 @@
       "short": "audio: stories defaults to \"stories_shift.mp3\".",
       "detail": "`audio.bgm_map.short_shift.stories` is read by Assemblers, BGM planning, and loudness checks. Current value: \"stories_shift.mp3\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot. Blank episode BGM fields auto-pick from this map. Files live under `base/shared_audio/bgm/`."
     },
+    "audio.bgm_map.rotation.history": {
+      "group": "audio",
+      "label": "history",
+      "short": "Tracks that History episodes rotate through.",
+      "detail": "Used when an episode sets its music to `rotate`. The episode number picks the track, so a re-render keeps the same one. If a file is missing, the fixed track plays. Files live under `base/shared_audio/bgm/`. Changing the order or length changes the track of episodes that use `rotate`."
+    },
+    "audio.bgm_map.rotation.curiosity": {
+      "group": "audio",
+      "label": "curiosity",
+      "short": "Tracks that Curiosity episodes rotate through.",
+      "detail": "Used when an episode sets its music to `rotate`. The episode number picks the track, so a re-render keeps the same one. If a file is missing, the fixed track plays. Files live under `base/shared_audio/bgm/`. Changing the order or length changes the track of episodes that use `rotate`."
+    },
+    "audio.bgm_map.rotation.stories": {
+      "group": "audio",
+      "label": "stories",
+      "short": "Tracks that Stories episodes rotate through.",
+      "detail": "Used when an episode sets its music to `rotate`. The episode number picks the track, so a re-render keeps the same one. If a file is missing, the fixed track plays. Files live under `base/shared_audio/bgm/`. Changing the order or length changes the track of episodes that use `rotate`."
+    },
+    "audio.bgm_map.rotation.longform": {
+      "group": "audio",
+      "label": "longform",
+      "short": "Tracks that Long-Form episodes rotate through.",
+      "detail": "Used when an episode sets its music to `rotate`. The episode number picks the track, so a re-render keeps the same one. If a file is missing, the fixed track plays. Files live under `base/shared_audio/bgm/`. Changing the order or length changes the track of episodes that use `rotate`."
+    },
     "video.fps": {
       "group": "video",
       "label": "fps",
@@ -1100,13 +1124,13 @@
       "group": "riko_tts",
       "label": "temperature",
       "short": "Default Riko sampling temperature.",
-      "detail": "Default `0.3`, allowed band `0.2–0.4`. Colab `TEMPERATURE` should stay in that band. Higher values make the documentary cadence theatrical."
+      "detail": "Default `0.3`, allowed band `0.2–0.4`. Colab `TEMPERATURE` should stay in that band. Higher values can make the delivery theatrical."
     },
     "riko_tts.style_prompt": {
       "group": "riko_tts",
       "label": "style_prompt",
-      "short": "Locked Riko acoustic style prompt.",
-      "detail": "Copied verbatim into Riko generation. Neutral international English, ~145 WPM, documentary cadence, pronounce `Wonder and More` as one phrase. Do not rewrite this for a single episode."
+      "short": "Locked Riko style prompt.",
+      "detail": "Copied verbatim into Riko generation. One short line: a curious, warm storyteller. Keep it short, because long style text makes the voice drift. Do not rewrite this for a single episode."
     },
     "riko_tts.secrets_dir_name": {
       "group": "riko_tts",
@@ -1142,7 +1166,7 @@
       "group": "blender_lab",
       "label": "enabled",
       "short": "Master switch for Method 2 Blender 2.5D renders.",
-      "detail": "When true, beats marked `stickman_sprite` can render through Blender. The hub tickboxes for it start off. When one is on, a beat is still marked only when motion helps. Lab Shorts still keep `wonder_trenchcoat` out of SH01 and story beats."
+      "detail": "When true, beats marked `stickman_sprite` can render through Blender. The hub tickboxes for it start off. When one is on, a beat is still marked only when motion helps. Wonder has no sprite and appears only in stills."
     },
     "blender_lab.mode": {
       "group": "blender_lab",
@@ -1207,8 +1231,8 @@
     "blender_lab.default_role": {
       "group": "blender_lab",
       "label": "default_role",
-      "short": "blender_lab: default role defaults to \"wonder_trenchcoat\".",
-      "detail": "`blender_lab.default_role` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"wonder_trenchcoat\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "short": "blender_lab: default role defaults to \"engineer\".",
+      "detail": "`blender_lab.default_role` is read by Blender Colab, Stickman Studio, and Method 2 prompts. Current value: \"engineer\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "blender_lab.defringe": {
       "group": "blender_lab",
