@@ -530,7 +530,7 @@
       "group": "typography",
       "label": "font_family",
       "short": "typography: font family defaults to \"Fredoka\".",
-      "detail": "`typography.font_family` is read by Caption burn-in and thumbnail type. Current value: \"Fredoka\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "detail": "`typography.font_family` is read by on-screen labels, chapter titles and thumbnail type. Current value: \"Fredoka\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "typography.font_weight": {
       "group": "typography",
@@ -542,13 +542,31 @@
       "group": "typography",
       "label": "static_font_filename",
       "short": "typography: static font filename defaults to \"fredoka_bold.ttf\".",
-      "detail": "`typography.static_font_filename` is read by Caption burn-in and thumbnail type. Current value: \"fredoka_bold.ttf\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "detail": "`typography.static_font_filename` is read by on-screen labels, chapter titles and thumbnail type. Current value: \"fredoka_bold.ttf\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "typography.static_font_urls": {
       "group": "typography",
       "label": "static_font_urls",
       "short": "typography: static font urls is a locked list of 3 entries.",
-      "detail": "`typography.static_font_urls` is read by Caption burn-in and thumbnail type. Current value: [\"https://cdn.jsdelivr.net/fontsource/fonts/fredoka@latest/latin-700-normal.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/static/Fredoka-Bold.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+      "detail": "`typography.static_font_urls` is read by on-screen labels, chapter titles and thumbnail type. Current value: [\"https://cdn.jsdelivr.net/fontsource/fonts/fredoka@latest/latin-700-normal.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/static/Fredoka-Bold.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.caption_font_family": {
+      "group": "typography",
+      "label": "caption_font_family",
+      "short": "typography: caption font family defaults to \"Nunito\".",
+      "detail": "`typography.caption_font_family` is read by Caption burn-in and the small line on chapter cards. Current value: \"Nunito\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.caption_font_filename": {
+      "group": "typography",
+      "label": "caption_font_filename",
+      "short": "typography: caption font filename defaults to \"nunito_bold.ttf\".",
+      "detail": "`typography.caption_font_filename` is read by Caption burn-in and the small line on chapter cards. Current value: \"nunito_bold.ttf\". Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
+    },
+    "typography.caption_font_urls": {
+      "group": "typography",
+      "label": "caption_font_urls",
+      "short": "typography: caption font urls is a locked list of 2 entries.",
+      "detail": "`typography.caption_font_urls` is read by Caption burn-in and the small line on chapter cards. Current value: [\"https://cdn.jsdelivr.net/fontsource/fonts/nunito@latest/latin-700-normal.ttf\", \"https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf\"]. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
     "typography.fallback_fonts": {
       "group": "typography",

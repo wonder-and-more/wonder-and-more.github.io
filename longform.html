@@ -314,7 +314,7 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>nunito_bold.ttf</code> + <code>fredoka_bold.ttf</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/shared_audio/bgm/</code>.</span></label>
@@ -399,13 +399,14 @@
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; unified registry
 │   ├── <span class="hl">config.json</span> &larr; Edit once here (or via Colab Cell 2) for Long-Form, Shorts &amp; Funnels
-│   ├── <span class="hl">scripts/shared.py</span> &larr; Shared Static Fredoka Bold (700) font, captions &amp; Whisper engine
+│   ├── <span class="hl">scripts/shared.py</span> &larr; Shared fonts (Nunito Bold captions, Fredoka Bold chapter titles), captions &amp; Whisper engine
 │   ├── <span class="hl">scripts/scaffold_episode.py</span> &amp; <span class="hl">scripts/parse_funnel_suggestions.py</span> &larr; CLI scaffolder &amp; funnel manifest validator
 │   ├── <span class="hl">docs/</span> &larr; CONTEXT_INDEX, readme, skills_and_sop
 │   ├── <span class="hl">colab_longform.ipynb</span> &larr; 16:9 Long-Form Colab Runner
 │   ├── references/
 │   │   ├── figure_1a, figure_1b, figure_2 pack (2/2b/2c/2d), figure_3
-│   │   └── <span class="hl">fredoka_bold.ttf</span> &larr; Auto-cached static 700-weight font (Chapter Cards + Captions)
+│   │   ├── <span class="hl">nunito_bold.ttf</span> &larr; Captions + small line on Chapter Cards
+│   │   └── <span class="hl">fredoka_bold.ttf</span> &larr; Chapter Card titles
 │   ├── longform_assembler/
 │   │   ├── <span class="hl">assemble_longform.py</span> &larr; 16:9 engine (1920&times;1080 @ 30fps — seamless chapter splits + registry)
 │   │   ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
@@ -567,7 +568,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Long-Form Colab (Shared Config + Seamless Chapter Splits + Registry)</strong>
-          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions off by default (phrase-visible karaoke if turned on), &amp; <code>base/production_registry.json</code> upsert. Finished clips stay in the episode _resume folder after the final video. If Colab is killed, run it again with the same episode and settings: finished clips are reused. After one normal render, type a shot in UPDATE_SHOTS to change only that shot. Turn on PREVIEW_ONLY to see it first.
+          After Prompt 4A writes a non-empty <code>shots</code> list in <code>episode_16x9.json</code>: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Nunito Bold (700) captions off by default (phrase-visible karaoke if turned on), &amp; <code>base/production_registry.json</code> upsert. Finished clips stay in the episode _resume folder after the final video. If Colab is killed, run it again with the same episode and settings: finished clips are reused. After one normal render, type a shot in UPDATE_SHOTS to change only that shot. Turn on PREVIEW_ONLY to see it first.
         </div>
         <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
       </div>

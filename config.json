@@ -134,6 +134,12 @@
       "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/static/Fredoka-Bold.ttf",
       "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
     ],
+    "caption_font_family": "Nunito",
+    "caption_font_filename": "nunito_bold.ttf",
+    "caption_font_urls": [
+      "https://cdn.jsdelivr.net/fontsource/fonts/nunito@latest/latin-700-normal.ttf",
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+    ],
     "fallback_fonts": [
       "DejaVu Sans",
       "Liberation Sans"

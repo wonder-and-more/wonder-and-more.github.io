@@ -273,7 +273,7 @@
         <summary><span>Phase 0 &mdash; One-Time Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab</strong> (<code>colab_shorts_funnel.ipynb</code>) in Drive.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>base/scripts/shared.py</code>, <code>base/scripts/riko_tts.py</code>, <code>config.json</code>, <code>base/scripts/parse_funnel_suggestions.py</code>, <code>assemble_short.py</code> &amp; <code>fredoka_bold.ttf</code> exist in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>base/scripts/shared.py</code>, <code>base/scripts/riko_tts.py</code>, <code>config.json</code>, <code>base/scripts/parse_funnel_suggestions.py</code>, <code>assemble_short.py</code>, <code>nunito_bold.ttf</code> &amp; <code>fredoka_bold.ttf</code> exist in Drive.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Riko TTS Colab</strong> (<code>colab_riko_tts.ipynb</code>) and confirmed <code>secrets/gemini_api_key.txt</code> exists without reading it.</span></label>
         </div>
       </details>
@@ -320,7 +320,7 @@
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Seamless Flow v1 + Beat-to-Shot JSON manifest &amp; registry
-│   ├── <span class="hl">scripts/shared.py</span> &larr; Shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
+│   ├── <span class="hl">scripts/shared.py</span> &larr; Shared config, Whisper spelling, brand fonts &amp; watermark helpers
 │   ├── <span class="hl">config.json</span> &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
 │   ├── <span class="hl">scripts/parse_funnel_suggestions.py</span> &larr; Validates &amp; scaffolds from <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/funnels.json</code>
 │   ├── <span class="hl">docs/</span> &larr; CONTEXT_INDEX, readme, skills_and_sop
@@ -456,7 +456,7 @@
           <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>base/scripts/shared.py</code> + <code>assemble_short.py</code>, and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
           <li><strong>Review Cell 3 (Synced Narration Specs):</strong> Confirm <code>LF_ID</code>, <code>LF_FOLDER</code>, and each funnel's beat-driven spoken shots and proper-noun fixes.</li>
           <li><strong>Before Cells 4 &amp; 5:</strong> Confirm each funnel still has locked <code>script.txt</code>, the approved <code>Narration_vN_APPROVED.wav</code> named in <code>meta.json</code>, and matching <code>audio_duration_sec</code>. If Generate hit an API limit, Import the uploaded WAV, listen, and Approve. Do not rename a random download straight to the approved filename.</li>
-          <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Fredoka Bold phrase-visible karaoke captions (2–4 words stay on screen; only the spoken word turns gold), and writes <code>*_9x16_FINAL.mp4</code> + <code>&lt;LF_ID&gt;_FN0X_meta.json</code> into <code>outputs/</code>. To update one shot after a normal render, set <code>UPDATE_FUNNEL</code> and <code>UPDATE_SHOTS</code>.</li>
+          <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Nunito Bold phrase-visible karaoke captions (2–4 words stay on screen; only the spoken word turns gold), and writes <code>*_9x16_FINAL.mp4</code> + <code>&lt;LF_ID&gt;_FN0X_meta.json</code> into <code>outputs/</code>. To update one shot after a normal render, set <code>UPDATE_FUNNEL</code> and <code>UPDATE_SHOTS</code>.</li>
         </ol>
       </div>
     </div>

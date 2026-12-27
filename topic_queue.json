@@ -573,7 +573,7 @@
       "series_group": null,
       "slot_day": "Wed",
       "stage0_pass": true,
-      "status": "IN_PROGRESS",
+      "status": "PUBLISHED",
       "story_engine": "historical_heist",
       "target_week": "Wk 3",
       "thumb_concept": "Security thread macro + 'Metal in Money'",

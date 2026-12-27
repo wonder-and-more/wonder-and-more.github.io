@@ -967,7 +967,7 @@
       "config_key": "captions.auto_align_script"
     },
     "colab_shorts.ipynb.CAPTION_SUPERSAMPLE": {
-      "short": "Shorts caption supersample. Default 2 keeps Fredoka Bold sharp.",
+      "short": "Shorts caption supersample. Default 2 keeps Nunito Bold sharp.",
       "default": "2",
       "config_key": ""
     },

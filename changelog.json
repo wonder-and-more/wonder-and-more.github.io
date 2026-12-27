@@ -57,6 +57,60 @@
   },
   "entries": [
     {
+      "date": "2026-12-27",
+      "level": "patch",
+      "area": "Long-Form",
+      "title": "The small line under the title on Long-Form chapter cards is now drawn in Nunito Bold. It had been using a font outside the style guide.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.39",
+        "assemble_longform.py": "1.30"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Captions are now drawn in Nunito Bold in all four formats. On-screen labels, chapter titles and thumbnails stay in Fredoka Bold.",
+      "action": "Publish the hub once and run Cell 1 again in any open render Colab. In an episode you have not rendered yet, set captions.font to Nunito in episode.json.",
+      "versions": {
+        "shared.py": "1.38",
+        "assemble_short.py": "3.30",
+        "assemble_longform.py": "1.29",
+        "check_tool_path_convention.py": "1.12",
+        "index.html": "1.64",
+        "main-series.html": "1.62",
+        "quick-facts.html": "6.68",
+        "longform.html": "1.74",
+        "shorts-funnel.html": "1.66",
+        "tools.html": "1.35",
+        "naming_canon": "1.31",
+        "colab_shorts.ipynb": "3.26",
+        "colab_shorts_funnel.ipynb": "1.20",
+        "colab_backup.ipynb": "1.9"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "A new upload now saves its playlist and an empty analytics section, so the record check passes straight after publishing.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.37"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Captions are drawn in Fredoka Bold again, on Colab and on a PC. Recent videos had fallen back to a different font.",
+      "action": "Run Cell 1 again in any open render Colab. Saved clips are made again once, so the next render of each episode takes longer.",
+      "versions": {
+        "shared.py": "1.36"
+      }
+    },
+    {
       "date": "2026-12-26",
       "level": "patch",
       "area": "Shorts",
