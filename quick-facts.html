@@ -365,7 +365,7 @@
       <details class="chk-group" data-group="g5">
         <summary><span>Phase 5 &mdash; CTR Thumbnail, SEO &amp; Publish Package</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated paradox-first 9:16 CTR thumbnail (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated paradox-first 9:16 CTR thumbnail (1 focal subject + ≤4 words + Wonder + the logo; no Ep badge).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B / 5C:</strong> Wrote the publishing package, then finalized <code>outputs/publish_package.json</code> schema 1.0.</span></label>
         </div>
       </details>
@@ -397,8 +397,8 @@
           <tbody>
             <tr><td><strong>Beat-First Shot Sizing</strong></td><td>One still per narration scene change. QF dwell comfort ~3.5&ndash;4.5s. Main dwell comfort ~4.5&ndash;5.5s. Duration is not a shot quota. round(D/4) and round(D/5) are dwell checks only.</td><td>Create shots on narrative/visual beats (new idea, subject shift, or retention pivot) calibrated to locked Riko audio duration <code>D</code>&mdash;never filler.</td></tr>
             <tr><td><strong>Two-Stage JSON</strong></td><td><code>beats_plan.json</code> &rarr; <code>episode.json</code></td><td><code>beats_plan.json</code> uses <code>image_contract: cast_continuity_v1</code> with per-beat <code>cast</code>, <code>continuity_from</code>, and derived <code>attachments</code>; <code>episode.json</code> feeds Colab AutoAssembler with varied per-beat motion, BGM shift, SFX &amp; <code>outro_fade</code>.</td></tr>
-            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow</td><td><strong>Mandatory</strong> only when <strong>Wonder</strong> appears in a story cast (wonder / wonder+stickman). Lab Shorts: prefer <code>env</code>/<code>proof</code>/<code>stickman</code> — no Wonder in SH01/story; paradox-first CTR thumbs do <strong>not</strong> attach Fig 1A/1B. Enforces Facial Hair Lock, Costume Override, and Prop Lock when Wonder is used.</td></tr>
-            <tr><td>Figure 2 stickman pack</td><td>Google Flow</td><td><code>figure_2</code> always for stickman casts; default <code>figure_2b</code> + <code>figure_2c</code>; <code>figure_2d</code> on action beats. <code>figure_3</code> for Full Branded Outro (and Main/LF thumbs when active — not lab Shorts CTR). Prior still from <code>continuity_from</code> attaches in Flow only (not in JSON <code>attachments</code>).</td></tr>
+            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow</td><td><strong>Mandatory</strong> only when <strong>Wonder</strong> appears in a story cast (wonder / wonder+stickman). Lab Shorts: prefer <code>env</code>/<code>proof</code>/<code>stickman</code> — no Wonder in SH01/story; paradox-first CTR thumbs always attach Fig 1A/1B. Enforces Facial Hair Lock, Costume Override, and Prop Lock when Wonder is used.</td></tr>
+            <tr><td>Figure 2 stickman pack</td><td>Google Flow</td><td><code>figure_2</code> always for stickman casts; default <code>figure_2b</code> + <code>figure_2c</code>; <code>figure_2d</code> on action beats. <code>figure_3</code> for Full Branded Outro (and Main/LF thumbs when active; lab Shorts CTR for the logo). Prior still from <code>continuity_from</code> attaches in Flow only (not in JSON <code>attachments</code>).</td></tr>
           </tbody>
         </table>
       </div>
@@ -683,7 +683,7 @@
             <div class="field-group">
               <div class="field-label-row"><label for="p5a_mode">Thumb Mode</label></div>
               <select id="p5a_mode" data-field="p5b_mode" data-help="quick-facts.html.p5a_mode">
-                <option value="Paradox-first lab Shorts (1 subject + ≤4 words; no logo/tagline/Ep badge; no Wonder/Fig 3)">Paradox-first (lab Shorts)</option>
+                <option value="Paradox-first: object + Wonder + logo">Paradox-first: object + Wonder + logo</option>
               </select>
             </div>
             <div class="field-group">
@@ -707,6 +707,10 @@
           <div class="field-group">
             <div class="field-label-row"><label for="p5a_hook">Paradox subject / visual (1 focal object or scene)</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('p5a_hook')">Paste</button><button type="button" class="mini-btn" onclick="clearField('p5a_hook')">Clear</button></div></div>
             <textarea id="p5a_hook" data-field="p5b_hook" placeholder="e.g., Extreme close-up of fibrous leaf-vein print on a colonial note…" data-help="quick-facts.html.p5a_hook"></textarea>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="p5a_wonder">Wonder's action and expression</label><button type="button" class="mini-btn" onclick="clearField('p5a_wonder')">Clear</button></div>
+            <input type="text" id="p5a_wonder" data-field="p5b_wonder" placeholder="e.g., Holds the note to the light, eyes wide, jaw tight. Blank = AI fits it to the story" data-help="quick-facts.html.p5a_wonder">
           </div>
         </div>
         <div class="preview-wrap">
@@ -804,7 +808,7 @@
         <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
       </div>
       <ol>
-        <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words; no logo / tagline / Ep badge; no Wonder / Fig 3 required).</li>
+        <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words + Wonder + the logo; no Ep badge).</li>
         <li>Confirm Phase 5 already wrote <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> plus the approved publishing package. Finals stay in <code>outputs/</code>.</li>
         <li>Open <code>base/colab_youtube_publish.ipynb</code>. The Colab loads every upload field from that JSON and <code>base/config.json</code>. Private upload automatically Mark Publishes <code>meta.json</code> + <code>base/production_registry.json</code>, appends to <code>base/logs/events.jsonl</code>, clears matching <code>active_workstreams</code>, and rebuilds local tracker exports (<code>trackers.csv</code>, <code>dashboard.html</code>, <code>live_tracker_doc.md</code>). Same path for Quick Facts, Main Series, Long-Form, and Funnel.</li>
 
@@ -974,6 +978,11 @@ PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from F
 Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
 
 
+const WONDER_ACTING_RULE = `WONDER'S ACTING: Give Wonder one clear action and one clear facial expression that fit this story and what this thumbnail shows. He looks at, points to or handles the focal object, and his face shows how it feels to discover this exact fact. Match the mood: serious, tense or shocked for war, crime, danger or loss; amazed or delighted only when the story is. No stock smile, no generic wave, and no pose that ignores the object.`;
+
+// Wonder and the logo are on every thumbnail. The object stays the one focal subject.
+const THUMB_MODE = 'Paradox-first: object + Wonder + logo';
+
 let state = {
   sync: { qf_id: '', topic: '', folder: '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT },
   fields: {
@@ -981,8 +990,8 @@ let state = {
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
-    p5b_mode: 'Paradox-first lab Shorts (1 subject + ≤4 words; no logo/tagline/Ep badge; no Wonder/Fig 3)',
-    p5b_aspect: '9:16', p5b_thumb_words: '', p5b_hook: '',
+    p5b_mode: THUMB_MODE,
+    p5b_aspect: '9:16', p5b_thumb_words: '', p5b_hook: '', p5b_wonder: '',
     p6_date: new Date().toISOString().slice(0, 10),
     p6_mode: 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)', p6_title: '', p6_url: ''
   },
@@ -1046,6 +1055,7 @@ function loadState() {
     state.sprites_off_default = true;
   }
   if (state.fields.mechanism_clips_on === undefined) state.fields.mechanism_clips_on = false;
+  state.fields.p5b_mode = THUMB_MODE; // Replaces any older saved choice.
 }
 
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -1100,7 +1110,7 @@ function openChecklistHub() {
 function updateAttachmentStrip5A() {
   const strip = document.getElementById('att_strip_5a');
   if (!strip) return;
-  strip.innerHTML = `<strong>Attach in Google Flow:</strong> none by default &mdash; <em>Paradox-first CTR (1 subject + ≤4 words; no Wonder / Fig 3 / logo stack). Full Branded backup: <code>archive/prompt_backups_2026-12-18/QF_Prompt_5A_Full_Branded_CTR_thumbnail_PRE_PARADOX_FIRST.md</code>.</em>`;
+  strip.innerHTML = `<strong>Attach in Google Flow:</strong> <code>figure_1a_wonder_master_sheet.png</code> + <code>figure_1b_wonder_face_closeup.png</code> + <code>figure_3_typography_reference.png</code> &mdash; <em>Paradox-first CTR (1 subject + ≤4 words + Wonder + the logo). Full Branded backup: <code>archive/prompt_backups_2026-12-18/QF_Prompt_5A_Full_Branded_CTR_thumbnail_PRE_PARADOX_FIRST.md</code>.</em>`;
 }
 
 function styleText(key) { return window.wmStyles ? wmStyles.text(state.fields.character_style, key) : ''; }
@@ -1294,10 +1304,11 @@ ${DRIVE_ARTIFACT_RULE_HTML}
   if (id === 'p5a') {
     const qf = fmtVal(s.qf_id, 'QF10');
     const topicName = fmtVal(s.topic, '[PASTE TOPIC ABOVE]', true);
-    const modeRaw = (f.p5b_mode || 'Paradox-first lab Shorts (1 subject + ≤4 words; no logo/tagline/Ep badge; no Wonder/Fig 3)').trim();
+    const modeRaw = f.p5b_mode || THUMB_MODE;
     const aspect = fmtVal(f.p5b_aspect, '9:16');
     const thumbWords = fmtVal(f.p5b_thumb_words, '[≤4 WORDS — e.g. Leaf vs Forger]', true);
-    const hook = fmtVal(f.p5b_hook, 'One extreme close-up or dramatic scale paradox object/scene for the topic (no host face)');
+    const hook = fmtVal(f.p5b_hook, 'One extreme close-up or dramatic scale paradox object/scene for the topic');
+    const wonderAct = fmtVal(f.p5b_wonder, "Choose them from the topic and the paradox subject, following WONDER'S ACTING below");
     const thumbFileRaw = `${qf.raw}_Thumbnail_${aspect.raw.replace(':', 'x')}_CTR_APPROVED.png`;
     const thumbFileHtml = `<span class="filled-val">${escHtml(qf.raw)}_Thumbnail_${escHtml(aspect.raw.replace(':', 'x'))}_CTR_APPROVED.png</span>`;
     return {
@@ -1311,17 +1322,21 @@ Mode: ${modeRaw}
 Aspect Ratio: ${aspect.raw}
 On-thumb text (≤4 words, hard cap): ${thumbWords.raw}
 Paradox subject / visual (1 focal object or scene): ${hook.raw}
+Wonder's action and expression: ${wonderAct.raw}
 
 RULES (lab Shorts — paradox-first):
-- ONE focal subject only: paradox object, archival detail, mechanism, or diagram. Prefer object/scene over any host face.
-- NO Wonder host. Do NOT attach figure_1a, figure_1b, or figure_3.
-- NO supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
-- NO stacked "Wonder & More" logo, NO "Discover • Learn • Explore" tagline, NO Ep./Part badge, NO full topic headline.
-- On-image text: at most 4 words — exactly or tightly matching "${thumbWords.raw}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep text clear of Shorts UI (top 15%, right 18%, bottom 25%).
+- ONE focal subject only: paradox object, archival detail, mechanism, or diagram.
+- Include Wonder once, with his face clearly readable at 160px wide. The paradox object stays larger than he is. Dress him for the topic's place and period. Attach figure_1a + figure_1b.
+- ${WONDER_ACTING_RULE}
+- ${WONDER_IDENTITY_LOCK}
+- Place the exact stacked "Wonder & More" logo from figure_3 (attach it), with its swoosh and tagline, in Deep Navy (#122857) on a soft Warm Cream (#FDF3E7) mist in the top-left corner. Never retype or redesign it. Take nothing else from figure_3.
+- NO other supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
+- NO Ep./Part badge, NO full topic headline.
+- On-image text: at most 4 words — exactly or tightly matching "${thumbWords.raw}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep these words clear of Shorts UI (top 15%, right 18%, bottom 25%).
 - Fill-frame ${aspect.raw} composition; polished 2D storybook-documentary illustration; palette Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7). Clean corners; zero garbled text; no watermarks.
 
 1. Subject lock: Render "${hook.raw}" as the single click-stopping paradox for "${topicName.raw}".
-2. Text lock: Paint ≤4 words ("${thumbWords.raw}") only — nothing else on-image.
+2. Text lock: Paint ≤4 words ("${thumbWords.raw}") only — nothing else on-image except the logo.
 3. Aspect ratio: ${aspect.raw}.
 
 ${agentOrganizeFooterRaw(thumbFileRaw)}`,
@@ -1335,17 +1350,21 @@ Mode: <span class="filled-val">${escHtml(modeRaw)}</span>
 Aspect Ratio: ${aspect.html}
 On-thumb text (≤4 words, hard cap): ${thumbWords.html}
 Paradox subject / visual (1 focal object or scene): ${hook.html}
+Wonder's action and expression: ${wonderAct.html}
 
 RULES (lab Shorts — paradox-first):
-- ONE focal subject only: paradox object, archival detail, mechanism, or diagram. Prefer object/scene over any host face.
-- NO Wonder host. Do NOT attach figure_1a, figure_1b, or figure_3.
-- NO supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
-- NO stacked "Wonder &amp; More" logo, NO "Discover • Learn • Explore" tagline, NO Ep./Part badge, NO full topic headline.
-- On-image text: at most 4 words — exactly or tightly matching "${thumbWords.html}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep text clear of Shorts UI (top 15%, right 18%, bottom 25%).
+- ONE focal subject only: paradox object, archival detail, mechanism, or diagram.
+- Include Wonder once, with his face clearly readable at 160px wide. The paradox object stays larger than he is. Dress him for the topic's place and period. Attach figure_1a + figure_1b.
+- ${escHtml(WONDER_ACTING_RULE)}
+- ${escHtml(WONDER_IDENTITY_LOCK)}
+- Place the exact stacked "Wonder &amp; More" logo from figure_3 (attach it), with its swoosh and tagline, in Deep Navy (#122857) on a soft Warm Cream (#FDF3E7) mist in the top-left corner. Never retype or redesign it. Take nothing else from figure_3.
+- NO other supporting characters unless the paradox itself is impossible without a tiny scale figure (default: none).
+- NO Ep./Part badge, NO full topic headline.
+- On-image text: at most 4 words — exactly or tightly matching "${thumbWords.html}" — in bold Fredoka-style Warm Cream (#FDF3E7) and/or Golden Yellow (#FFBC3D) with a thick Deep Navy (#122857) outline; keep these words clear of Shorts UI (top 15%, right 18%, bottom 25%).
 - Fill-frame ${aspect.html} composition; polished 2D storybook-documentary illustration; palette Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7). Clean corners; zero garbled text; no watermarks.
 
 1. Subject lock: Render "${hook.html}" as the single click-stopping paradox for "${topicName.html}".
-2. Text lock: Paint ≤4 words ("${thumbWords.html}") only — nothing else on-image.
+2. Text lock: Paint ≤4 words ("${thumbWords.html}") only — nothing else on-image except the logo.
 3. Aspect ratio: ${aspect.html}.
 
 ${agentOrganizeFooterHtml(thumbFileHtml)}`
@@ -1571,8 +1590,8 @@ function resetForNewShort() {
     stickman_sprites_on: false, mechanism_clips_on: false, character_style: '',
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
-    p5b_mode: 'Paradox-first lab Shorts (1 subject + ≤4 words; no logo/tagline/Ep badge; no Wonder/Fig 3)',
-    p5b_aspect: '9:16', p5b_thumb_words: '', p5b_hook: '',
+    p5b_mode: THUMB_MODE,
+    p5b_aspect: '9:16', p5b_thumb_words: '', p5b_hook: '', p5b_wonder: '',
     p6_date: new Date().toISOString().slice(0, 10), p6_mode: 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)', p6_title: '', p6_url: ''
   };
   document.querySelectorAll('[data-check]:not([data-keep="1"])').forEach(cb => delete state.checks[cb.getAttribute('data-check')]);

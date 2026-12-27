@@ -758,6 +758,7 @@ async function loadVersionsFromJson() {
 
 const RIKO_STYLE_PROMPT = `Curious, warm storyteller sharing a surprising discovery with a friend.`;
 
+const WONDER_ACTING_RULE = `WONDER'S ACTING: Give Wonder one clear action and one clear facial expression that fit this story and what this thumbnail shows. He looks at, points to or handles the focal object, and his face shows how it feels to discover this exact fact. Match the mood: serious, tense or shocked for war, crime, danger or loss; amazed or delighted only when the story is. No stock smile, no generic wave, and no pose that ignores the object.`;
 const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
 const NICHE_VISUAL_RULE = 'NICHE FOCUS: Show the real object, mechanism, or engineered design from this topic large and readable. No generic history, nature, or space scenery.';
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
@@ -1232,6 +1233,7 @@ ${WONDER_IDENTITY_LOCK}${stickRaw}
 
 COMPOSITION & BRANDING:
 - High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- ${WONDER_ACTING_RULE}
 - ${brandRaw}
 - Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.
 
@@ -1250,6 +1252,7 @@ ${escHtml(WONDER_IDENTITY_LOCK)}${escHtml(stickRaw)}
 
 COMPOSITION &amp; BRANDING:
 - High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- ${escHtml(WONDER_ACTING_RULE)}
 - ${escHtml(brandRaw)}
 - Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.
 

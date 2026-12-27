@@ -768,6 +768,7 @@ function openChecklistHub() {
   if (hub.open) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+const WONDER_ACTING_RULE = `WONDER'S ACTING: Give Wonder one clear action and one clear facial expression that fit this story and what this thumbnail shows. He looks at, points to or handles the focal object, and his face shows how it feels to discover this exact fact. Match the mood: serious, tense or shocked for war, crime, danger or loss; amazed or delighted only when the story is. No stock smile, no generic wave, and no pose that ignores the object.`;
 const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
 const NICHE_VISUAL_RULE = 'NICHE FOCUS: Show the real object, mechanism, or engineered design from this topic large and readable. No generic history, nature, or space scenery.';
 const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
@@ -881,7 +882,7 @@ ${DRIVE_ARTIFACT_RULE_HTML}
     const useStickmen = (f.p3b_stickmen || 'no') === 'yes';
     const titleVal = fmtVal(f.p3b_title, '[INSERT FUNNEL SHORT TITLE]', true);
     const headlineVal = fmtVal(f.p3b_headline, '[INSERT 3-4 WORD HEADLINE]', true);
-    const sceneVal = fmtVal(f.p3b_scene, 'Wonder dressed in a story-appropriate outfit (keeping subtle Deep Navy #122857, Golden Yellow #FFBC3D, and Warm Cream #FDF3E7 harmony), leaning forward in amazed curiosity with an expressive open-palm or pointing gesture (hands empty or holding a topic-specific prop — NO default magnifying glass) beside a dramatic visual paradox illustrating the story.', false);
+    const sceneVal = fmtVal(f.p3b_scene, 'Wonder dressed in a story-appropriate outfit (keeping subtle Deep Navy #122857, Golden Yellow #FFBC3D, and Warm Cream #FDF3E7 harmony), with a story-matched action and expression (hands empty or holding a topic-specific prop — NO default magnifying glass) beside a dramatic visual paradox illustrating the story.', false);
     const stickmanBlockRaw = useStickmen
       ? `
 
@@ -908,6 +909,7 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 ${stickmanBlockRaw}
 HIGH-CTR SCENE & WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.raw}". ${sceneVal.raw} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
+${WONDER_ACTING_RULE}
 
 ${NICHE_VISUAL_RULE}
 
@@ -927,6 +929,7 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 ${stickmanBlockHtml}
 HIGH-CTR SCENE &amp; WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.html}". ${sceneVal.html} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
+${escHtml(WONDER_ACTING_RULE)}
 
 ${escHtml(NICHE_VISUAL_RULE)}
 

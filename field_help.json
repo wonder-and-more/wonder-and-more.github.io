@@ -207,7 +207,7 @@
       "config_key": ""
     },
     "quick-facts.html.p5a_mode": {
-      "short": "Thumbnail mode. Lab Shorts stay paradox-first: one subject plus a short punch headline.",
+      "short": "Thumbnail mode. Always one subject, a short headline, Wonder and the logo.",
       "default": "",
       "config_key": ""
     },
@@ -228,6 +228,11 @@
     },
     "quick-facts.html.p5a_hook": {
       "short": "One focal object or scene that carries the paradox. Avoid collage thumbnails.",
+      "default": "",
+      "config_key": ""
+    },
+    "quick-facts.html.p5a_wonder": {
+      "short": "What Wonder does and how his face looks. Match the story's mood. Leave blank and the prompt fits it to the topic.",
       "default": "",
       "config_key": ""
     },
@@ -587,7 +592,7 @@
       "config_key": ""
     },
     "longform.html.p5a_mode": {
-      "short": "16:9 thumbnail branding mode. Long-Form uses Full Branded or an uncluttered search thumbnail.",
+      "short": "16:9 thumbnail branding mode. Long-Form uses Full Branded or an uncluttered search thumbnail. Both carry Wonder and the logo.",
       "default": "",
       "config_key": ""
     },
