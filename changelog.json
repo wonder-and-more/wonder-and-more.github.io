@@ -58,6 +58,16 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The duplicate check now finds queued and dropped topics by their blocked keywords and core topic, shows the real episode ID, and lists each episode once.",
+      "action": "",
+      "versions": {
+        "log_cli.py": "1.8"
+      }
+    },
+    {
+      "date": "2026-12-27",
       "level": "minor",
       "area": "Long-Form",
       "title": "The Long-Form and Discover pages now offer only 6–9 minutes or Custom. A saved page with an older length returns to 6–9 minutes.",
