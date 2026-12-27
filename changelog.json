@@ -58,6 +58,29 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The project rules now require the Continue steps and the starter text to be updated with every change to how episodes are made.",
+      "action": "",
+      "versions": {
+        "tools.html": "1.36"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "major",
+      "area": "Tooling",
+      "title": "Write Continue and an episode ID, and your AI agent does the next step by itself, stopping only at key decisions.",
+      "action": "Publish the hub once. Copy the starter text from Continue an Episode on the home page and send it to your AI agent once.",
+      "versions": {
+        "production_assistant_skill": "5.44",
+        "cheat_sheet_version": "9.40",
+        "index.html": "1.66",
+        "main-series.html": "1.64"
+      }
+    },
+    {
+      "date": "2026-12-27",
       "level": "minor",
       "area": "Visuals",
       "title": "Wonder and the logo are now on every thumbnail, Quick Facts included, and his action and expression must fit the story.",

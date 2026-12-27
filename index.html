@@ -586,6 +586,35 @@
       </div>
     </section>
 
+    <section class="launch-strip" id="continue-episode" aria-labelledby="continueTitle">
+      <div class="launch-strip-head">
+        <h2 id="continueTitle">&#9654; Continue an Episode</h2>
+        <span>Send the text once, then only write <strong>Continue QF20</strong></span>
+      </div>
+      <ol class="guide-steps">
+        <li>Copy the text below and send it to your AI agent, such as the one you message in WhatsApp.</li>
+        <li>It should list the stops: topic, script, voice, pictures, final video, private upload, public. If it cannot, it is not reading the project.</li>
+        <li>From then on, write <strong>Continue</strong> and the episode ID. Send the text again if the agent forgets.</li>
+      </ol>
+      <details class="hub-accordion" id="acc-continue">
+        <summary><span class="sum-title">Starter text to send once</span></summary>
+        <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Send to your AI agent</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="agentStarterText">Keep this as a standing instruction for my Wonder &amp; More videos.
+
+1. Work only inside the "Wonder And More" folder in my Google Drive. Do not open, search, list or change anything else in my Drive or my other accounts.
+2. Never open the "secrets" folder inside it. Never show passwords, keys or tokens.
+3. When I write "Continue" with an episode ID, such as "Continue QF20", open base/docs/skills_and_sop/production_assistant_skill.md, find "Continue an episode" and follow it. Read that file again every time, because the steps can change.
+4. Work out the next step from the episode folder. Do not ask me to explain the process.
+5. Stop and wait for my yes at: topic, script, voice, pictures, final video, private upload, and making a video public. One yes covers only that stop.
+6. Never upload, publish, post, message anyone or spend money unless I say yes to it in this chat.
+7. Save each finished file in the episode folder. If you cannot save it or cannot run a command, give it to me and say where it goes. Never say something is done when it is not.
+8. At each stop, tell me in five short lines or fewer: what is ready, what I must do, and what to reply.
+
+"New episode: &lt;topic&gt;" starts a new one. "Status" tells me what is done and what is next, and changes nothing.
+
+To show that you can read the project, open the file in rule 3 now and list the stops you find there. Do nothing else yet.</code></div>
+      </details>
+    </section>
+
     <section class="launch-strip" id="whats-new" aria-labelledby="whatsNewTitle" hidden>
       <div class="launch-strip-head">
         <h2 id="whatsNewTitle">What's New</h2>
