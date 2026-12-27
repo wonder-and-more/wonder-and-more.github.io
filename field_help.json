@@ -352,8 +352,8 @@
       "config_key": ""
     },
     "main-series.html.g4_outro_line": {
-      "short": "Spoken outro, 10–14 words, no ampersand. Default thanks the viewer and names Wonder and More.",
-      "default": "Thank you for watching. Like and subscribe to Wonder and More.",
+      "short": "Spoken outro, 10–14 words, no ampersand. Leave it blank and the prompt asks for a subscribe line with a tease for the next episode.",
+      "default": "",
       "config_key": "channel.spoken_name"
     },
     "main-series.html.g56_ep_id": {
@@ -472,7 +472,7 @@
       "config_key": "youtube_publish.playlists.pillars.history"
     },
     "longform.html.global_dur_preset": {
-      "short": "Target duration preset. Default documentary window is 6–9 minutes unless you pick custom.",
+      "short": "Target length. Keep 6–9 minutes, or pick Custom for a deliberate exception.",
       "default": "",
       "config_key": ""
     },
@@ -497,7 +497,7 @@
       "config_key": ""
     },
     "longform.html.p2a_dur_preset": {
-      "short": "Synced duration preset used by the script prompt.",
+      "short": "Synced target length used by the script prompt: 6–9 minutes or Custom.",
       "default": "",
       "config_key": ""
     },
@@ -797,7 +797,12 @@
       "config_key": ""
     },
     "discover.html.lf_dur_preset": {
-      "short": "Long-Form discovery duration preset.",
+      "short": "Target length for the Long-Form ideas: 6–9 minutes, or Custom for a deliberate exception.",
+      "default": "",
+      "config_key": ""
+    },
+    "discover.html.lf_custom_min": {
+      "short": "Target minutes when the length is Custom. The prompt works out the word count from this.",
       "default": "",
       "config_key": ""
     },

@@ -357,9 +357,12 @@
                 <label for="lf_dur_preset">Target Video Duration</label>
                 <select id="lf_dur_preset" data-field="lf_dur_preset" data-help="discover.html.lf_dur_preset">
                   <option value="6_9" selected>6–9 min (Default Weekend Doc, ~900–1,300w)</option>
-                  <option value="4_6">4–6 min (Tight Single Case Study, ~600–900w)</option>
-                  <option value="9_12">9–12 min (Deep Multi-Act Doc, ~1,350–1,800w)</option>
+                  <option value="custom">Custom Duration (Minutes)...</option>
                 </select>
+              </div>
+              <div class="field-group" id="lfCustomMinRow" style="display:none">
+                <label for="lf_custom_min">Custom Target Minutes</label>
+                <input type="number" id="lf_custom_min" data-field="lf_custom_min" min="2" max="30" step="0.5" placeholder="e.g., 7.5" data-help="discover.html.lf_custom_min">
               </div>
               <div class="field-group">
                 <label for="lf_pillar">Target Pillar</label>
@@ -419,10 +422,15 @@
     const LF_GRADUATE_RULE = 'If this long-form deepens a winning Short, add --graduates-from <SHORT_ID> to that command; only that Short is skipped.';
 
     const LF_PROFILES = {
-      '4_6': { label: '4–6 min', words: '~600–900w', arc: 'Tight 1-mechanism case study' },
       '6_9': { label: '6–9 min', words: '~900–1,300w', arc: '3-act historical engineering doc + archival cold open' },
-      '9_12': { label: '9–12 min', words: '~1,350–1,800w', arc: 'Multi-act deep dive with recurring tension pivots' },
     };
+
+    function getLfProfile() {
+      if (fields.lf_dur_preset !== 'custom') return LF_PROFILES['6_9'];
+      const mins = Math.max(2, Math.min(30, parseFloat(fields.lf_custom_min) || 7.5));
+      const wLow = Math.round(mins * 138 / 10) * 10, wHigh = Math.round(mins * 152 / 10) * 10;
+      return { label: `~${mins} min`, words: `~${wLow}–${wHigh}w`, arc: 'Structure sized to the custom length + archival cold open' };
+    }
 
     let fields = {};
 
@@ -505,7 +513,7 @@ MANDATORY CHECKS:
 3. Hook & Retention Fit (Lab Tight Shorts 35–55s | ~85–135 words | seamless_loop): Confirm instant 0:00–0:03 pattern-interrupt hook and tight payoff.
 4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Pros/Cons, epistemic caveats, and a punchy 0:00–0:03 hook suggestion.`;
       }
-      const dp = LF_PROFILES[fields.lf_dur_preset || '6_9'] || LF_PROFILES['6_9'];
+      const dp = getLfProfile();
       if (id === 'lf_p1a') {
         return `DISCOVER & AUDIT 5 LONG-FORM 16:9 VIDEO CONCEPTS (${dp.label} | Wonder & More)
 
@@ -524,7 +532,7 @@ ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
 REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
 1. Causal mechanism & archival cold open fit for ${dp.label}; zero listicle trivia or AI-slop filler.
 2. Evidence Level A or B ONLY + at least 1 licensed public-domain/CC archival visual URL. The later ARCHIVE_ frame count follows the spoken proof.
-3. Search-intent title (<50 chars, zero hashtags) + uncluttered 16:9 thumbnail paradox (2–4 words).
+3. Search-intent title (up to 60 characters, key words in the first 40; zero hashtags) + uncluttered 16:9 thumbnail paradox (2–4 words).
 4. Score on 100-Point Audit Rubric, list Pros/Cons, write a 2-sentence cold hook preview, and pick #1.`;
       }
       if (id === 'lf_p1b') {
@@ -537,7 +545,7 @@ Target Pillar: ${val('lf_pillar', 'History & Hidden Stories')}
 ${NICHE_LOCK_RULE}
 ${VIDEO_RESEARCH_RULE}
 Anti-Repeat Check: ${ANTI_REPEAT_RULE} ${LF_GRADUATE_RULE}
-Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
+Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visual leads, Pros/Cons, search-intent title (up to 60 characters, key words in the first 40) + 16:9 thumb concept, and ${dp.label} (${dp.words}) chapter blueprint.`;
       }
       return '';
     }
@@ -545,6 +553,7 @@ Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visua
     const ALL_IDS = ['s0a', 's0b', 's0c', 'qf_p1a', 'qf_p1b', 'lf_p1a', 'lf_p1b'];
 
     function renderAll() {
+      document.getElementById('lfCustomMinRow').style.display = fields.lf_dur_preset === 'custom' ? '' : 'none';
       ALL_IDS.forEach((id) => {
         const pre = document.getElementById(`preview_${id}`);
         if (pre) pre.textContent = buildPrompt(id);
@@ -560,6 +569,8 @@ Deliver: Verdict (APPROVE / REVISE / REJECT), Evidence Level + PD archival visua
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         if (saved && typeof saved === 'object') fields = saved;
       } catch (e) {}
+      // A page saved with a retired length goes back to the 6–9 min default.
+      if (fields.lf_dur_preset !== 'custom') fields.lf_dur_preset = '6_9';
       document.querySelectorAll('[data-field]').forEach((el) => {
         const k = el.getAttribute('data-field');
         if (fields[k] !== undefined) el.value = fields[k];

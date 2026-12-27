@@ -749,6 +749,7 @@
                 <option value="QF15 — Microwave door holes (iKoADbNdjcw)">QF15 — Microwave door holes (iKoADbNdjcw)</option>
                 <option value="QF16 — Altermagnets (gTbClTd5bpE)">QF16 — Altermagnets (gTbClTd5bpE)</option>
                 <option value="QF17 — Leaf veins on colonial money (FpAgIZRZRGE)">QF17 — Leaf veins on colonial money (FpAgIZRZRGE)</option>
+                <option value="QF18 — Forged pounds and the metal thread (vqo-3FRAazs)">QF18 — Forged pounds and the metal thread (vqo-3FRAazs)</option>
                 <option value="QF19 — Florence bankers spelled-out numbers (OFNC7t82Xo4)">QF19 — Florence bankers spelled-out numbers (OFNC7t82Xo4)</option>
                 <option value="QF21 — Soviet paper behind stealth jets (rxtCpBVGJXQ)">QF21 — Soviet paper behind stealth jets (rxtCpBVGJXQ)</option>
                 <option value="S01_EP01 — Everest measurement (sQPwERuol-k)">S01_EP01 — Everest measurement (sQPwERuol-k)</option>
@@ -1113,6 +1114,33 @@ function updateAttachmentStrip5A() {
   strip.innerHTML = `<strong>Attach in Google Flow:</strong> <code>figure_1a_wonder_master_sheet.png</code> + <code>figure_1b_wonder_face_closeup.png</code> + <code>figure_3_typography_reference.png</code> &mdash; <em>Paradox-first CTR (1 subject + ≤4 words + Wonder + the logo). Full Branded backup: <code>archive/prompt_backups_2026-12-18/QF_Prompt_5A_Full_Branded_CTR_thumbnail_PRE_PARADOX_FIRST.md</code>.</em>`;
 }
 
+// Same function on every format page. The uploader ignores any field that is not listed here.
+function packageJson(id, format, folder, playlist, source) {
+  return `{
+  "schema_version": "1.0",
+  "id": "${id}",
+  "format": "${format}",
+  "folder": "${folder}",
+  "title": "<meta.json title unless creator re-approved an alternate>",
+  "description": "<${source} description>",
+  "tags": ["<${source} hidden tags>"],
+  "playlist": "${playlist}",
+  "related_video": "<${source} related video>",
+  "pinned_comment": "<${source} pinned comment>",
+  "category_id": "<config.youtube_publish.category_id>",
+  "made_for_kids": false,
+  "privacy_status": "private",
+  "default_language": "<config.youtube_publish.default_language>",
+  "captions_language": "<config.youtube_publish.captions_language>",
+  "files": {
+    "video": "<newest outputs/*_FINAL.mp4>",
+    "captions_srt": "<outputs/*_SUBTITLES.srt or null>",
+    "thumbnail": "<outputs/ or assets/ *Thumbnail*_APPROVED.png or null>"
+  },
+  "youtube": {"video_id": null, "url": null, "uploaded_at": null}
+}`;
+}
+
 function styleText(key) { return window.wmStyles ? wmStyles.text(state.fields.character_style, key) : ''; }
 // Use this, not buildPrompt, for anything shown or copied. It adds the character style and blocks when that is missing.
 function promptFor(id) {
@@ -1151,7 +1179,7 @@ ${DRIVE_ARTIFACT_RULE_RAW}
 3. FOLDER WRITE LOCK (required — before Riko): Run exactly from the Wonder And More project root:
    ${scaffoldCmd}
    Re-read episodes/${catDir}/${folder.raw}/meta.json on Drive and confirm the folder exists with empty script.txt + beats_plan.json stub + episode.json stub. Register the episode with python base/scripts/log_cli.py workstream set --id ${qf.raw} --format ${fmtFlag} --folder episodes/${catDir}/${folder.raw} --title "${topic.raw}" --gate "Script" --next-action "Run Riko TTS". If the command fails, STOP. Never edit base/production_registry.json by hand. If the folder is missing, STOP.
-4. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/${catDir}/${folder.raw}/script.txt on Drive (overwrite the empty scaffold file). Clean single-pass for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes. Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. For a new Gate 5 / Riko Approve take, also write the matching DRAFT.txt sidecar beside the approved WAV.
+4. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/${catDir}/${folder.raw}/script.txt on Drive (overwrite the empty scaffold file). Clean single-pass for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes. Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. Do not write a DRAFT.txt yourself. The Riko Colab saves it with each take, as the record of the words it read.
 5. Run base/colab_riko_tts.ipynb, listen, and Approve ${qf.raw}_Narration_vN_APPROVED.wav. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`,
       html: `ACTIVE PROJECT: ${qf.html} | WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK
 
@@ -1170,7 +1198,7 @@ ${DRIVE_ARTIFACT_RULE_HTML}
 3. FOLDER WRITE LOCK (required — before Riko): Run exactly from the Wonder And More project root:
    ${escHtml(scaffoldCmd)}
    Re-read episodes/${catDir}/${folder.html}/meta.json on Drive and confirm the folder exists with empty script.txt + beats_plan.json stub + episode.json stub. Register the episode with python base/scripts/log_cli.py workstream set --id ${qf.html} --format ${fmtFlag} --folder episodes/${catDir}/${folder.html} --title "${topic.html}" --gate "Script" --next-action "Run Riko TTS". If the command fails, STOP. Never edit base/production_registry.json by hand. If the folder is missing, STOP.
-4. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/${catDir}/${folder.html}/script.txt on Drive (overwrite the empty scaffold file). Clean single-pass for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&amp;", plus phonetic notes. Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. For a new Gate 5 / Riko Approve take, also write the matching DRAFT.txt sidecar beside the approved WAV.
+4. SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/${catDir}/${folder.html}/script.txt on Drive (overwrite the empty scaffold file). Clean single-pass for base/colab_riko_tts.ipynb (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&amp;", plus phonetic notes. Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. Do not write a DRAFT.txt yourself. The Riko Colab saves it with each take, as the record of the words it read.
 5. Run base/colab_riko_tts.ipynb, listen, and Approve ${qf.html}_Narration_vN_APPROVED.wav. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`
     };
   }
@@ -1232,7 +1260,7 @@ ${script.html}
 DELIVERABLES REQUIRED:
 ${DRIVE_ARTIFACT_RULE_HTML}
 0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${qf.html}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-1. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/${catDir}/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. It also stops when supporting characters have no approved character_style in meta.json: ask the creator which style to use, never pick one. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query &quot;...&quot; --episode EPISODE_DIR --candidates and approve with --approve. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
+1. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/${catDir}/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. It also stops when supporting characters have no approved character_style in meta.json: ask the creator which style to use, never pick one. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Set Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query &quot;...&quot; --episode EPISODE_DIR --candidates and approve with --approve. If Wikimedia has nothing suitable, use --source wellcome or --source met the same way. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
 2. ${escHtml(flowStills)}
 3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}"). Start each animation prompt with Target Filename using that still's filename.${escHtml(stickmanSpriteDeliverableQf())}${escHtml(mechanismDeliverableQf())}`
     };
@@ -1392,7 +1420,7 @@ Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
 Target Flagship Related Video: ${related.raw}${scriptBlockRaw}
 DELIVERABLES REQUIRED:
-1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: NO hashtags, NO "Ep." / "Part", NO "${qf.raw}" clutter.
+1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: up to 60 characters, key words in the first 40; NO hashtags, NO "Ep." / "Part", NO "${qf.raw}" clutter.
 2. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description: sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line that matches a logged archival_sources.json title, credit, or URL; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. No #wonderandmore on QF. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules.
 3. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?"). Lab Shorts: pin only — do NOT add spoken Share/Save/Subscribe lines to the script or description CTA block.
 4. Best Flagship Related Video recommendation (with 1-line reason, checked live against base/production_registry.json / Live Tracker Doc).
@@ -1405,7 +1433,7 @@ Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
 Target Flagship Related Video: ${related.html}${scriptBlockHtml}
 DELIVERABLES REQUIRED:
-1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: NO hashtags, NO "Ep." / "Part", NO "${qf.html}" clutter.
+1. Optional 5–10 alternate curiosity titles only if the creator wants explicit re-approval — default upload title stays the early-locked meta.json title. Titles: up to 60 characters, key words in the first 40; NO hashtags, NO "Ep." / "Part", NO "${qf.html}" clutter.
 2. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description: sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line that matches a logged archival_sources.json title, credit, or URL; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. No #wonderandmore on QF. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules.
 3. Specific Pinned Comment Question rooted in the episode's mechanism/trade-off (NO generic "What do you think?"). Lab Shorts: pin only — do NOT add spoken Share/Save/Subscribe lines to the script or description CTA block.
 4. Best Flagship Related Video recommendation (with 1-line reason, checked live against base/production_registry.json / Live Tracker Doc).
@@ -1419,10 +1447,10 @@ DELIVERABLES REQUIRED:
     const catDir = deriveShortCategory(s.qf_id);
     const fmtCode = catDir === 'main_series' ? 'main' : 'qf';
     const playlistLine = catDir === 'main_series'
-      ? 'Set playlist from the Main Series playlist rule in base/config.json youtube_publish. Do not invent a playlist title.'
+      ? 'Set playlist to this series\' own title, "{Series Theme} | Wonder & More". From Episode 2 on, reuse the Episode 1 playlist from base/production_registry.json. Do not use config.youtube_publish.playlists.main, which is empty.'
       : 'Set playlist from config.youtube_publish.playlists.qf (Interesting Facts | Wonder & More).';
     const playlistValue = catDir === 'main_series'
-      ? '<Main Series playlist from config.youtube_publish>'
+      ? '{Series Theme} | Wonder & More'
       : 'Interesting Facts | Wonder & More';
     return {
       raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
@@ -1437,31 +1465,10 @@ Read episodes/${catDir}/${folder.raw}/meta.json and default "title" to the early
 Use approved Prompt 5B description, tags, pinned comment, related video, and the Prompt 5B research note. Confirm the saved description follows Policy v2 and config.json youtube_publish.hashtag_rules: 3–5 lowercase description hashtags, no title hashtags, no #wonderandmore on QF.
 
 Write episodes/${catDir}/${folder.raw}/outputs/publish_package.json with schema 1.0:
-{
-  "schema_version": "1.0",
-  "id": "${qf.raw}",
-  "format": "${fmtCode}",
-  "folder": "${folder.raw}",
-  "title": "<meta.json title unless creator re-approved an alternate>",
-  "description": "<PROMPT 5B DESCRIPTION>",
-  "tags": ["<PROMPT 5B TAGS>"],
-  "playlist": "${playlistValue}",
-  "related_video": "<PROMPT 5B related video>",
-  "pinned_comment": "<PROMPT 5B pinned comment>",
-  "category_id": "<config.youtube_publish.category_id>",
-  "made_for_kids": false,
-  "privacy_status": "private",
-  "default_language": "<config.youtube_publish.default_language>",
-  "captions_language": "<config.youtube_publish.captions_language>",
-  "files": {
-    "video": "<newest outputs/*_FINAL.mp4>",
-    "captions_srt": "<outputs/*_SUBTITLES.srt or null>",
-    "thumbnail": "<outputs/ or assets/ *Thumbnail*_APPROVED.png or null>"
-  },
-  "youtube": {"video_id": null, "url": null, "uploaded_at": null}
-}
+${packageJson(qf.raw, fmtCode, folder.raw, playlistValue, 'Prompt 5B')}
 
 Rules:
+- Use only these field names. The uploader ignores any other name.
 - Load defaults from base/config.json youtube_publish. ${playlistLine} Do not invent category, privacy, or Made for Kids.
 - Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Do not invent media filenames.
 - Keep privacy private.
@@ -1475,10 +1482,19 @@ Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
 Drive folder: episodes/${catDir}/${folder.html}/
 Read first: base/config.json and base/versions.json.
-Default title from episodes/${catDir}/${folder.html}/meta.json (explicit re-approval only to change). Use Prompt 5B description, tags, pinned comment, related video, and the Prompt 5B research note. Confirm the saved description follows Policy v2 and config.json youtube_publish.hashtag_rules: 3–5 lowercase description hashtags, no title hashtags, no #wonderandmore on QF.
-Write episodes/${catDir}/${folder.html}/outputs/publish_package.json schema 1.0. ${playlistLine.replace(/&/g, '&amp;')}
-Load defaults from base/config.json youtube_publish. Keep privacy private and made_for_kids false.
-Detect files from outputs/. Save the JSON to Drive beside the final MP4 and print the saved path plus title, tags, privacy, and file names.`
+Read episodes/${catDir}/${folder.html}/meta.json and default "title" to the early-locked meta.json title. Prompt 5B alternates (if any) may replace it only after explicit creator re-approval — never silently swap the lock.
+Use approved Prompt 5B description, tags, pinned comment, related video, and the Prompt 5B research note. Confirm the saved description follows Policy v2 and config.json youtube_publish.hashtag_rules: 3–5 lowercase description hashtags, no title hashtags, no #wonderandmore on QF.
+
+Write episodes/${catDir}/${folder.html}/outputs/publish_package.json with schema 1.0:
+${escHtml(packageJson(qf.raw, fmtCode, folder.raw, playlistValue, 'Prompt 5B'))}
+
+Rules:
+- Use only these field names. The uploader ignores any other name.
+- Load defaults from base/config.json youtube_publish. ${escHtml(playlistLine)} Do not invent category, privacy, or Made for Kids.
+- Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Do not invent media filenames.
+- Keep privacy private.
+- Save the JSON to Drive beside the final MP4.
+- Print the saved path and the loaded title, tags, privacy, and file names.`
     };
   }
   if (id === 'p6') {
@@ -1487,18 +1503,19 @@ Detect files from outputs/. Save the JSON to Drive beside the final MP4 and prin
     const keywords = fmtVal(s.topic, '[PASTE CORE TOPIC & KEYWORDS ABOVE]', true);
     const url = fmtVal(f.p6_url, '[PASTE LIVE YOUTUBE URL ABOVE]', true);
     const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
+    const fmtCode = deriveShortCategory(s.qf_id) === 'main_series' ? 'main' : 'qf';
     const mode = fmtVal(f.p6_mode, 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)');
     return {
       raw: `LOG PUBLISHED SHORT VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${qf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format qf
+python base/scripts/log_cli.py publish --id ${qf.raw} --title "${title.raw}" --url "${url.raw}" --date ${dt.raw} --format ${fmtCode}
 
 This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, and rebuilds trackers.csv / dashboard.html / live_tracker_doc.md. It does not refresh the read-only Live Episode Tracker Google Doc. For that, open base/colab_phone_control.ipynb and set ACTION to 'Refresh the Google Doc'.`,
       html: `LOG PUBLISHED SHORT VIA LOG_CLI.PY
 
 Run:
-python base/scripts/log_cli.py publish --id ${qf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format qf
+python base/scripts/log_cli.py publish --id ${qf.html} --title "${title.html}" --url "${url.html}" --date ${dt.html} --format ${fmtCode}
 
 This updates meta.json + base/production_registry.json, clears active_workstreams, appends to base/logs/events.jsonl, and rebuilds trackers.csv / dashboard.html / live_tracker_doc.md. It does not refresh the read-only Live Episode Tracker Google Doc. For that, open base/colab_phone_control.ipynb and set ACTION to 'Refresh the Google Doc'.`
     };

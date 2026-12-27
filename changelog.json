@@ -58,6 +58,76 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "level": "minor",
+      "area": "Long-Form",
+      "title": "The Long-Form and Discover pages now offer only 6–9 minutes or Custom. A saved page with an older length returns to 6–9 minutes.",
+      "action": "Publish the hub once. For any other length, pick Custom and enter the minutes.",
+      "versions": {
+        "longform.html": "1.77",
+        "discover.html": "1.10",
+        "sop_version": "5.49"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "Every format now shares one title target: up to 60 characters, with the key words in the first 40. It replaces the separate 50 and 60 limits.",
+      "action": "",
+      "versions": {
+        "main-series.html": "1.66",
+        "quick-facts.html": "6.71",
+        "shorts-funnel.html": "1.69",
+        "topics.html": "1.11",
+        "topic_intelligence_audit_skill": "5.14"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Story Short and Long-Form script prompts now close with a subscribe line and a tease for the next episode. The thank-you line is the fallback.",
+      "action": "Publish the hub once so the live pages show the corrected prompts.",
+      "versions": {
+        "main-series.html": "1.65",
+        "longform.html": "1.76"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Finalize prompts list every upload field, script prompts leave the draft transcript to the Riko Colab, and previews match the copied text.",
+      "action": "",
+      "versions": {
+        "quick-facts.html": "6.70",
+        "shorts-funnel.html": "1.68",
+        "schedule.html": "1.12"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The channel spine now sets the Funnel Short length, and Tight Short thumbnail notes name Wonder and the logo everywhere.",
+      "action": "",
+      "versions": {
+        "sop_version": "5.48"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The Deploy Hub Colab starts as a dry run again, and the project check now covers the saved-clip cleaner and the sprite timing helper.",
+      "action": "",
+      "versions": {
+        "check_tool_path_convention.py": "1.13",
+        "sprite_timing.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-27",
       "level": "patch",
       "area": "Docs",
       "title": "The project rules now require the Continue steps and the starter text to be updated with every change to how episodes are made.",
