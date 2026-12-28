@@ -16,6 +16,7 @@
     { file: 'quick-facts.html', label: 'Quick Facts', href: './quick-facts.html' },
     { file: 'longform.html', label: 'Long-Form', href: './longform.html' },
     { file: 'shorts-funnel.html', label: 'Funnels', href: './shorts-funnel.html' },
+    { file: 'muse-prompts.html', label: 'Muse', href: './muse-prompts.html' },
     { file: 'config.html', label: 'Config', href: './config.html' },
     { file: 'tools.html', label: 'Tools', href: './tools.html' },
   ];
@@ -73,7 +74,7 @@
     youtube_analytics: {
       label: 'YouTube Analytics',
       group: 'ship',
-      url: 'https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414',
+      url: 'https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414',
       version: '',
     },
     github_pages_publish: {

@@ -282,7 +282,7 @@
       <div class="stat-card">
         <span class="stat-label">India-Rooted Shorts</span>
         <span class="stat-value" id="stIndia">&mdash;</span>
-        <span class="stat-hint">Global-framed hypothesis</span>
+        <span class="stat-hint">Aim: 2 of 3 each week</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Next Free IDs</span>
@@ -341,13 +341,13 @@
               <option value="topup">Rolling Top-Up (3–5 new topics to refill buffer to 10)</option>
               <option value="main5">Main Story Batch (5 new Story Shorts, 2:00–2:50)</option>
               <option value="qf5">Quick Facts Batch (5 new Tight Shorts, 35–55s)</option>
-              <option value="slate10">Full 10-Topic Slate (5 Main + 4 QF + 1 LF)</option>
+              <option value="week">One Week (2 India-rooted Shorts + 1 world Short)</option>
               <option value="lf_grad">Weekend 16:9 Graduation Candidates (3 Long-Form docs)</option>
             </select>
           </div>
           <div class="rc-field">
             <label for="rpTheme">Focus / Theme (Optional)</label>
-            <input type="text" id="rpTheme" placeholder="e.g., Global engineering + 1-in-3 India-rooted" data-help="topics.html.rpTheme">
+            <input type="text" id="rpTheme" placeholder="e.g., Water, navigation or temple engineering" data-help="topics.html.rpTheme">
           </div>
           <div class="rc-field">
             <label for="rpAvoid">Extra Topics / Clusters to Avoid (Optional)</label>
@@ -398,6 +398,7 @@
 
   <script>
     const VERSIONS_PATHS = ['./versions.json'];
+    const WEEKLY_MIX_RULE = 'WEEKLY MIX (base/docs/knowledge_base/channel_spine_90d.md): from the week of 2027-01-11, each Monday-to-Sunday week has 2 India-rooted Shorts and 1 world Short. The Sunday long video does not count. During the Wednesday trial, the trial video is the world Short, so both Story Shorts are India-rooted. For each candidate, say whether it is India-rooted, and write one line on why a viewer in India cares and one on why a viewer abroad cares. For a Story Short, also give demand proof: the link of a video on a similar subject that got at least twice the usual views of its own channel, and how ours differs. With no such video, the verdict is HOLD FOR RESEARCH.';
     const VIDEO_RESEARCH_RULE = 'OPTIONAL VIDEO RESEARCH: If the wonder-more-video-researcher skill is available, run it on the one strongest candidate before the final verdict. If it is not available, do the normal YouTube saturation check. Project rules win over the skill.';
     const TOPIC_QUEUE_PATH = './topic_queue.json';
     const STORAGE_KEY = 'wm_topics_v1';
@@ -674,14 +675,14 @@
 
     function buildBatchResearchPrompt() {
       const preset = document.getElementById('rpPreset').value;
-      const theme = (document.getElementById('rpTheme').value || '').trim() || 'Balanced global historical ingenuity + hidden engineering (controlled 1-in-3 global-framed India test, zero #india hashtags)';
+      const theme = (document.getElementById('rpTheme').value || '').trim() || 'Historical ingenuity + hidden engineering in the weekly mix below (zero #india hashtags)';
       const avoid = (document.getElementById('rpAvoid').value || '').trim() || 'None beyond published registry and active queue below';
 
       const presetText = {
         topup: 'Research 3 to 5 brand-new topics to top up our rolling buffer back to 10 active slots (prioritize Main Story Shorts 2:00–2:50 unless Wednesday Tight Shorts are low).',
         main5: 'Research 5 brand-new Main Story Shorts (format: "main", 2:00–2:50, 300–400w, ending_mode: "outro_fade").',
         qf5: 'Research 5 brand-new Quick Facts Tight Shorts (format: "qf", 35–55s, 85–135w, ending_mode: "seamless_loop", Wonder OFF).',
-        slate10: 'Research a full 10-topic interleaved slate (5 Main Story Shorts + 4 Tight QF Shorts + 1 weekend 16:9 Long-Form doc).',
+        week: 'Research one week of Shorts: two India-rooted Main Story Shorts (format: "main", Mon and Fri) and one world Short for Wednesday (format: "qf"). For the Wednesday slot, read base/docs/knowledge_base/wednesday_trials.md first. Add one spare India-rooted Story topic.',
         lf_grad: 'Research 3 standalone 16:9 Long-Form graduation documentary concepts (format: "lf", 6–9 min, search-intent title, archival cold open).',
       }[preset] || 'Research 3–5 brand-new topics.';
 
@@ -713,13 +714,14 @@ MANDATORY STAGE 0 RULES (base/docs/knowledge_base/channel_spine_90d.md):
 3. Verifiable Evidence Rule: Find at least 1 licensed public-domain/CC archival visual URL (Wikimedia Commons, Library of Congress, Wellcome, RMG, museum collections) AND at least 1 Level A/B primary source URL. The later ARCHIVE_ frame count follows the spoken proof. Never invent fake URLs.
 4. Slate Balance: Rotate story_engine (myth_bust | object_mystery | engineering_failure | historical_heist | comparison) with NO consecutive duplicates. Never put two "money_forgery" topics back-to-back. Titles: up to 60 characters, key words in the first 40; no hashtags or Ep./Part.
 5. Debate First: For EACH candidate, list clear Pros (hook/stay/share/Tier-1 fit), Cons & Risks (epistemic caveats, saturation, visual difficulty), 0–2s visual proof (NO Wonder in SH01!), thumb concept, pinned comment seed, and epistemic note.
+6. ${WEEKLY_MIX_RULE}
 
 ${VIDEO_RESEARCH_RULE}
 
 OUTPUT FORMAT (TWO PARTS):
 Part 1 — Concise ranked pros/cons table + recommended publish order (Mon/Fri Main, Wed QF, optional Sun 16:9).
 Part 2 — Strict JSON objects matching base/topic_queue.json schema_version "1.0" (metadata only — NO full scripts, NO secrets, NO raw analytics) with fields:
-  queue_id, episode_id, folder, format, slot_day ("Mon" to "Sun"), target_week ("Wk 1", "Wk 2", …), order, status ("DRAFT" until I approve, or "LOCKED" once confirmed), title, core_topic, blocked_keywords[], pillar ("History & Hidden Stories" | "Curiosity, Facts & Mysteries"), editorial_lane ("Hidden Engineering" | "Forgotten Ingenuity" | "Systems That Changed the World"), story_engine, mechanism_type, topic_cluster, geographic_region, india_rooted (bool), series_group, series_ep, stage0_pass (bool), one_question_filter_note, hook_0_2s_visual, hook_line_seed, thumb_concept, pinned_comment_seed, ending_mode ("outro_fade" | "seamless_loop"), epistemic_note, archival_proof[{label,url,source,license}], primary_sources[{citation,url,level}], pros[], cons_risks[], verdict_note.
+  queue_id, episode_id, folder, format, slot_day ("Mon" to "Sun"), target_week ("Wk 1", "Wk 2", …), order, status ("DRAFT" until I approve, or "LOCKED" once confirmed), title, core_topic, blocked_keywords[], pillar ("History & Hidden Stories" | "Curiosity, Facts & Mysteries"), editorial_lane ("Hidden Engineering" | "Forgotten Ingenuity" | "Systems That Changed the World"), story_engine, mechanism_type, topic_cluster, geographic_region, india_rooted (bool), audience_india, audience_global, demand_proof{url,beat_usual,difference} (Story Shorts), series_group, series_ep, stage0_pass (bool), one_question_filter_note, hook_0_2s_visual, hook_line_seed, thumb_concept, pinned_comment_seed, ending_mode ("outro_fade" | "seamless_loop"), epistemic_note, archival_proof[{label,url,source,license}], primary_sources[{citation,url,level}], pros[], cons_risks[], verdict_note.
 
 After I approve, update base/topic_queue.json and run:
 python base/scripts/validate_topic_queue.py --export-md`;
@@ -742,6 +744,7 @@ ${idea}
 
 Target Format: ${fmtDesc}
 
+${WEEKLY_MIX_RULE}
 ${VIDEO_RESEARCH_RULE}
 
 CHECKS REQUIRED:

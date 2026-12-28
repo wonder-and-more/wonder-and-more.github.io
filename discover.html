@@ -417,6 +417,8 @@
     const VERSIONS_PATHS = ['./versions.json'];
     const STORAGE_KEY = 'wm_discover_v1';
     const ANTI_REPEAT_RULE = 'Run `python base/scripts/log_cli.py check-overlap "<topic>"` across base/production_registry.json (both records and active_workstreams) and base/topic_queue.json (or check the read-only Live Episode Tracker Google Doc on mobile) to STRICTLY EXCLUDE exact keyword OR core mechanism/subject overlaps.';
+    const WED_TRIAL_RULE = 'WEDNESDAY TRIAL: If the idea is a Pause Game or a Top 3, read base/docs/knowledge_base/wednesday_trials.md first. Its length, words and niche test replace the ones in this prompt. Every other check stays. No other list format is allowed.';
+    const WEEKLY_MIX_RULE = 'WEEKLY MIX (base/docs/knowledge_base/channel_spine_90d.md): from the week of 2027-01-11, each Monday-to-Sunday week has 2 India-rooted Shorts and 1 world Short. The Sunday long video does not count. During the Wednesday trial, the trial video is the world Short, so both Story Shorts are India-rooted. For each candidate, say whether it is India-rooted, and write one line on why a viewer in India cares and one on why a viewer abroad cares. For a Story Short, also give demand proof: the link of a video on a similar subject that got at least twice the usual views of its own channel, and how ours differs. With no such video, the verdict is HOLD FOR RESEARCH.';
     const NICHE_LOCK_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Ask: "Does this reveal a clever real-world design, hidden mechanism, or engineered workaround to a hard problem?" If no, the verdict is REJECT or REVISE ANGLE, even when the fact is true. Name one editorial lane per topic: Hidden Engineering, Forgotten Ingenuity, or Systems That Changed the World. Reject fiction and standalone space, geology, wildlife, or abstract lab physics trivia without a human design stake.';
     const VIDEO_RESEARCH_RULE = 'OPTIONAL VIDEO RESEARCH: If the wonder-more-video-researcher skill is available, run it on the one strongest candidate before the final verdict. If it is not available, do the normal YouTube saturation check. Project rules win over the skill.';
     const LF_GRADUATE_RULE = 'If this long-form deepens a winning Short, add --graduates-from <SHORT_ID> to that command; only that Short is skipped.';
@@ -459,6 +461,7 @@ Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spok
 Audience: Global English general audiences (India + US, UK, Canada, Australia)
 
 ${NICHE_LOCK_RULE}
+${WEEKLY_MIX_RULE}
 ${VIDEO_RESEARCH_RULE}
 
 MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
@@ -472,6 +475,7 @@ MANDATORY ANTI-REPEAT, ANTI-SLOP & QUALITY CHECKS (STAGE 0):
 Target Pillar: ${val('s0b_pillar', 'Auto-detect best approved pillar')}
 Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | one still per narration scene change | AutoAssembler)
 ${NICHE_LOCK_RULE}
+${WEEKLY_MIX_RULE}
 ${VIDEO_RESEARCH_RULE}
 Anti-Repeat & Anti-Slop Check: ${ANTI_REPEAT_RULE}
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), archival PD visual leads, 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`;
@@ -485,6 +489,8 @@ Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence L
 Focus / Theme: ${val('qf_p1a_theme', 'Balanced mix of Indian + Global hidden engineering and forgotten ingenuity')}
 Extra Topics to Avoid: ${val('qf_p1a_avoid', 'None beyond registry, topic_queue.json & Live Tracker Doc')}
 Runtime Rule: Lab Tight Shorts (35–55s | ~85–135 spoken words | seamless_loop | Wonder OFF) — zero padding.
+${WED_TRIAL_RULE}
+${WEEKLY_MIX_RULE}
 
 ${NICHE_LOCK_RULE}
 ${VIDEO_RESEARCH_RULE}
@@ -504,6 +510,8 @@ REQUIREMENTS FOR ALL 5 CANDIDATES (STAGE 0):
 Candidate Topic / Fact:
 ${val('qf_p1b_idea', '[PASTE YOUR TOPIC IDEA ABOVE]')}
 
+${WED_TRIAL_RULE}
+${WEEKLY_MIX_RULE}
 ${NICHE_LOCK_RULE}
 ${VIDEO_RESEARCH_RULE}
 

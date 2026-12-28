@@ -1,0 +1,98 @@
+{
+  "about": "The options for each video. The runner reads this file to ask them, the choice card uses the same answers, and the Muse Prompts page shows them. Change a usual setting here only. Rules: base/docs/knowledge_base/episode_options.md",
+  "formats": {"qf": "Quick Facts", "main": "Main Series", "lf": "Long-Form", "funnel": "Funnels"},
+  "options": [
+    {"name": "angle", "label": "Angle in one sentence", "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script"},
+    {
+      "name": "supporting_characters", "label": "Supporting characters", "ask": "Should other people appear besides Wonder?", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
+      "answers": {"qf": ["yes", "optional", "no"], "main": ["yes", "optional", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
+      "usual": {"qf": "no", "main": "yes", "lf": "yes", "funnel": "no"},
+      "hub_field": {"qf": "p3a_stickmen", "main": "g56_stickmen", "lf": "p5a_stickmen", "funnel": "p3b_stickmen"}
+    },
+    {
+      "name": "character_style", "label": "Character style", "ask": "Which look should they have?", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script", "only_with": "supporting_characters",
+      "answers_from": "character_styles.json", "saved_in": "meta.json",
+      "hub_field": {"qf": "character_style", "main": "character_style", "lf": "character_style", "funnel": "character_style"}
+    },
+    {
+      "name": "hero_clips", "label": "Animated hero clips", "ask": "How many AI video clips should it have? Auto means one for each big moment.", "runner_asks": true,
+      "formats": ["qf"], "needed_for": "script",
+      "answers": {"qf": ["0", "auto", "1", "2", "3", "4+"]}, "usual": {"qf": "0"}, "hub_field": {"qf": "hero_count"}
+    },
+    {
+      "name": "sprite_clips", "label": "Animated character clips", "ask": "Should the supporting characters move in short clips?", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
+      "answers": {"qf": ["yes", "no"], "main": ["yes", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
+      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"},
+      "hub_field": {"qf": "stickman_sprites_on", "main": "stickman_sprites_on", "lf": "stickman_sprites_on", "funnel": "stickman_sprites_on"}
+    },
+    {
+      "name": "mechanism_clips", "label": "Animated machine clips", "ask": "Should a machine be shown moving in short clips?", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
+      "answers": {"qf": ["yes", "no"], "main": ["yes", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
+      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"},
+      "hub_field": {"qf": "mechanism_clips_on", "main": "mechanism_clips_on", "lf": "mechanism_clips_on", "funnel": "mechanism_clips_on"}
+    },
+    {
+      "name": "ending", "label": "Ending", "ask": "Should it loop back to the start, or end on the payoff?", "runner_asks": true,
+      "formats": ["qf"], "needed_for": "script",
+      "answers": {"qf": ["loop", "payoff"]}, "usual": {"qf": "loop"}, "hub_field": {"qf": "p2a_closer"}
+    },
+    {
+      "name": "pillar", "label": "Pillar", "ask": "Which pillar does it belong to?", "runner_asks": true,
+      "formats": ["lf"], "needed_for": "script",
+      "answers": {"lf": ["History & Hidden Stories", "Curiosity, Facts & Mysteries"]}, "usual": {"lf": "History & Hidden Stories"}, "hub_field": {"lf": "pillar"}
+    },
+    {
+      "name": "length", "label": "Length in minutes", "ask": "How long should it be? Tap 6-9, or type a number of minutes from 2 to 30.", "runner_asks": true,
+      "formats": ["lf"], "needed_for": "script", "usual": {"lf": "6-9"}, "hub_field": {"lf": "dur_preset"}
+    },
+    {"name": "wonder_costume", "label": "Wonder's costume", "formats": ["main"], "needed_for": "script", "hub_field": {"main": "g2_costume"}},
+    {"name": "playlist", "label": "Series playlist", "formats": ["main"], "needed_for": "script", "hub_field": {"main": "g10_playlist"}},
+    {
+      "name": "must_show", "label": "Must be shown", "ask": "Is there anything the video must show? Type it, or tap Nothing extra.", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "usual": {"qf": "", "main": "", "lf": "", "funnel": ""}
+    },
+    {"name": "notes", "label": "Notes", "formats": ["qf", "main", "lf", "funnel"]},
+    {"name": "thumbnail_words", "label": "Thumbnail words", "formats": ["qf", "lf", "funnel"], "needed_for": "shots", "hub_field": {"qf": "p5b_thumb_words", "lf": "p5a_headline", "funnel": "p3b_headline"}},
+    {"name": "thumbnail_scene", "label": "Thumbnail scene", "formats": ["qf", "funnel"], "needed_for": "shots", "hub_field": {"qf": "p5b_hook", "funnel": "p3b_scene"}},
+    {"name": "thumbnail_wonder", "label": "Wonder in the thumbnail", "formats": ["qf"], "hub_field": {"qf": "p5b_wonder"}}
+  ],
+  "later_questions": [
+    {"step": 8, "ask": "Who makes the pictures?", "buttons": ["I make them", "You make them in Flow"]},
+    {"step": 11, "ask": "Do you want the full video audit first?", "buttons": ["Run the full audit", "Skip it"]},
+    {"step": 13, "ask": "When should it go public?", "buttons": ["Next free slot", "Another date", "Public now"]}
+  ],
+  "phases": {
+    "qf": [
+      {"steps": [1], "group": "g1", "label": "Phase 1: Topic"},
+      {"steps": [2, 3, 4, 5, 6], "group": "g2", "label": "Phase 2: Script and voice"},
+      {"steps": [7, 8, 9], "group": "g3", "label": "Phase 3: Shots and pictures"},
+      {"steps": [10, 11], "group": "g4", "label": "Phase 4: Render"},
+      {"steps": [12], "group": "g5", "label": "Phase 5: Thumbnail and publish text"},
+      {"steps": [13, 14], "group": "g6", "label": "Phase 6: Publish and tracker"}
+    ],
+    "main": [
+      {"steps": [1], "group": "ga", "label": "Gates 1–2: Topic and series plan"},
+      {"steps": [2, 3], "group": "gb", "label": "Gates 3–4: Script"},
+      {"steps": [4, 5, 6, 7, 8, 9], "group": "gc", "label": "Gates 5–7: Voice, shots and pictures"},
+      {"steps": [10, 11], "group": "gd", "label": "Gates 8–9: Render"},
+      {"steps": [12, 13, 14], "group": "ge", "label": "Gates 10–12: Package, publish and tracker"}
+    ],
+    "lf": [
+      {"steps": [1], "group": "g1", "label": "Phase 1: Topic"},
+      {"steps": [2, 3, 4, 5, 6], "group": "g2", "label": "Phase 2: Script and voice"},
+      {"steps": [7, 8, 9], "group": "g3", "label": "Phase 3: Shots and pictures"},
+      {"steps": [10, 11], "group": "g4", "label": "Phase 4: Render"},
+      {"steps": [12], "group": "g5", "label": "Phase 5: Thumbnail and publish text"},
+      {"steps": [13, 14], "group": "g6", "label": "Phase 6: Publish and tracker"}
+    ],
+    "funnel": [
+      {"steps": [1, 2, 3, 4, 5, 6], "group": "g1", "label": "Phase 1: Topic, script and voice"},
+      {"steps": [7, 8, 9, 10, 11], "group": "g2", "label": "Phases 2–3: Shots, pictures and render"},
+      {"steps": [12, 13, 14], "group": "g3", "label": "Phases 4–5: Thumbnail, package and publish"}
+    ]
+  }
+}

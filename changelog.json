@@ -57,6 +57,91 @@
   },
   "entries": [
     {
+      "date": "2026-12-29",
+      "level": "major",
+      "area": "Hub",
+      "title": "The agent you message now asks for each video's options first and names the hub phase. A Muse Prompts page has every message to copy.",
+      "action": "Publish the hub, then send the starter text from the new Muse Prompts page to your agent again. Check your usual options on that page.",
+      "versions": {
+        "muse-prompts.html": "1.0",
+        "index.html": "1.73",
+        "tools.html": "1.44",
+        "production_assistant_skill": "5.53",
+        "cheat_sheet_version": "9.45",
+        "naming_canon": "1.37",
+        "colab_github_pages_publish.ipynb": "1.15",
+        "verify_registry_vs_disk.py": "1.5",
+        "export_portable_backup.py": "1.6"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "New choice cards start with every option open, and an online script draft cannot be sent before you have picked its options.",
+      "action": "Answer the option questions once for each new video. Long-Form cards now also ask for the length.",
+      "versions": {
+        "episode_card.py": "1.3",
+        "handoff.py": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Hub",
+      "title": "The Analytics Colab button opens the live notebook again instead of an old copy in the trash.",
+      "action": "Publish the hub once so the website uses the new link.",
+      "versions": {
+        "index.html": "1.72",
+        "schedule.html": "1.15",
+        "main-series.html": "1.68",
+        "quick-facts.html": "6.73",
+        "longform.html": "1.79",
+        "shorts-funnel.html": "1.71"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "major",
+      "area": "Publishing",
+      "title": "Each week now has two India-rooted Shorts and one world Short, and Story topics must show proof that people want them.",
+      "action": "From the week of 11 January, add two audience lines to every Short topic and a demand link to every Story topic. Write Analyse channel to review the rules. Publish the hub.",
+      "versions": {
+        "production_assistant_skill": "5.52",
+        "topic_intelligence_audit_skill": "5.16",
+        "validate_topic_queue.py": "1.6",
+        "schedule.html": "1.14",
+        "topics.html": "1.12",
+        "discover.html": "1.12",
+        "cheat_sheet_version": "9.44"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Two new Wednesday Shorts can be tried: an 11-second Pause Game made for replays, and a Top 3 countdown.",
+      "action": "Read wednesday_trials.md before you start one, and set its variant in meta.json. Publish the hub to update the topic prompts.",
+      "versions": {
+        "preflight_summary.py": "1.5",
+        "production_assistant_skill": "5.51",
+        "topic_intelligence_audit_skill": "5.15",
+        "schedule.html": "1.13",
+        "discover.html": "1.11",
+        "tools.html": "1.43"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "An episode started with the laptop off now uses up its number and gets the right folder in the tracker.",
+      "action": "",
+      "versions": {
+        "handoff.py": "1.1"
+      }
+    },
+    {
       "date": "2026-12-28",
       "level": "patch",
       "area": "Long-Form",

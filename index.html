@@ -570,7 +570,7 @@
         <div class="ql-group" aria-label="Ship and maintain Colabs">
           <div class="ql-group-label">Ship &amp; Maintain</div>
           <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Publish Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
           <a class="ql-btn gold" id="lnk_colab_phone" data-colab="phone_control" href="https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414" target="_blank" rel="noopener">&#128241; Phone Control Colab</a>
           <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
           <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
@@ -592,36 +592,14 @@
         <span>Creative steps with your writing agent, routine steps with the agent you message</span>
       </div>
       <ol class="guide-steps">
-        <li>Copy the text below and send it once to the agent you message, such as the one in WhatsApp. It becomes the <strong>runner</strong>: it saves, checks, shows and reminds, but never writes or chooses anything creative.</li>
+        <li>Copy the starter text from <a href="./muse-prompts.html#setup">Muse Prompts</a> and send it once to the agent you message, such as Muse. It becomes the <strong>runner</strong>: it saves, checks, shows and reminds, but never writes or chooses anything creative.</li>
         <li>It should list eight stops: topic, script, voice, shot list, pictures, final video, private upload, public. If it cannot, it is not reading the project.</li>
         <li>Start each video with your <strong>writing agent</strong>, the assistant you open to work on the project, such as Claude. Write <strong>New episode</strong> and the topic. Together you fill in a short choice card, then settle the script and title, and later the shot list. What you approve is locked: voice, render and upload stop if it changes.</li>
         <li>For everything else, write <strong>Continue</strong> and the episode ID to the runner. It asks with buttons you can tap. When it says &ldquo;Needs a creative session&rdquo;, write the same to your writing agent.</li>
-        <li><strong>Laptop off?</strong> Write <strong>New Quick Fact</strong> to the runner. It starts your writing agent online, shows you the draft, and a Colab puts it in place after your tap.</li>
+        <li><strong>Options first:</strong> the runner shows your usual settings for the format, with <strong>Use my usual</strong> and <strong>Change some</strong>. For a video that is not a Quick Fact, write <strong>Options</strong> and its ID.</li>
+        <li><strong>Laptop off?</strong> Write <strong>New Quick Fact</strong> to the runner. It starts your writing agent online, asks for your options, shows you the draft, and a Colab puts it in place after your tap.</li>
       </ol>
-      <details class="hub-accordion" id="acc-continue">
-        <summary><span class="sum-title">Starter text to send once</span></summary>
-        <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">Send to the agent you message</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="agentStarterText">Keep this as a standing instruction for my Wonder &amp; More videos. It replaces any earlier one.
-
-1. Work only inside the "Wonder And More" folder in my Google Drive. Do not open, search, list or change anything else in my Drive or my other accounts.
-2. Never open the "secrets" folder inside it. Never show passwords, keys or tokens.
-3. You are the runner. You carry out decisions that are already made. Never write, reword, shorten, correct or choose narration, hooks, titles, shot lists, picture prompts, sounds, thumbnail text, descriptions or tags. Copy approved text exactly. If you see a mistake in it, tell me and change nothing.
-4. If something creative is missing or has to change, open base/docs/knowledge_base/online_link.md and start my writing agent online as it says. If that cannot do it, stop and write "Needs a creative session:" and what is missing.
-5. When I write "Continue" with an episode ID, such as "Continue QF22", open base/docs/skills_and_sop/production_assistant_skill.md, find "Continue an episode" and do only the steps marked Runner. Read that file again every time, because the steps can change.
-6. Work out the next step from the episode folder. Do not ask me to explain the process.
-7. Never go past these stops without my yes: topic, script, voice, shot list, pictures, final video, private upload, and making a video public. One yes covers only that stop.
-8. Show me before you ask. Send the audio, the pictures with their shot numbers, or a small copy of the video in this chat, with the Drive link. Do not tell me that it is good. I decide that.
-9. Never upload, publish, post, message anyone or spend money unless I say yes to it in this chat.
-10. Save each file with the exact name and folder the project gives, then open it again to check. Never delete or overwrite an approved file. Do not use pictures from this chat in a video, because chat apps can shrink them.
-11. If a step fails or you cannot do it, give me the exact reason. Do not work around it. Never say something is done when it is not.
-12. After each step, add your lines to runner_log.txt in the episode folder, in the format that base/docs/knowledge_base/work_log.md gives. Also log every problem, and everything I ask to have redone.
-13. Start every message with your name, the episode and the step, such as [Runner · QF22 · Step 9]. At each stop, tell me in five short lines or fewer what is ready and what I must do.
-14. Ask me with real buttons that I can tap: Approve, Change, Stop. Say in the same message what the yes covers. Ask about one stop at a time, and never offer to approve several at once. After Change, ask what to change. I may also type or send a voice note. If I do not answer, that is not a yes.
-15. Keep the start key for my writing agent in your secure storage. Never show it, never save it in Drive, and never ask me for it in this chat.
-
-"Status" tells me what is done, what is next and whose step it is, and changes nothing. "Gaps" shows me base/logs/gaps.txt and how old it is, and changes nothing. "New Quick Fact" means: start my writing agent online for step 1. For any other new episode or idea, tell me it needs a creative session.
-
-To show that you can read the project, open the file in rule 5 now. List the stops and the step numbers that are yours. Do nothing else yet.</code></div>
-      </details>
+      <p style="margin:12px 0 0;"><a class="ql-btn gold" href="./muse-prompts.html">Open Muse Prompts</a></p>
     </section>
 
     <section class="launch-strip" id="whats-new" aria-labelledby="whatsNewTitle" hidden>
@@ -674,6 +652,20 @@ To show that you can read the project, open the file in rule 5 now. List the sto
           <li>Links back to Queue</li>
         </ul>
         <span class="cta">Open Discover Lab &rarr;</span>
+      </a>
+      <a class="card" href="./muse-prompts.html">
+        <div class="card-top">
+          <span class="pill pill-backup">Phone Messages</span>
+          <span class="version" id="ver_muse">versions.json</span>
+        </div>
+        <h2>Muse Prompts</h2>
+        <p>Messages to copy to Muse, or any agent you message, for every phase of a video. Also your usual options for each format.</p>
+        <ul class="meta-list">
+          <li>Starter text</li>
+          <li>Fills in the episode ID</li>
+          <li>Help when a step goes wrong</li>
+        </ul>
+        <span class="cta">Open Muse Prompts &rarr;</span>
       </a>
       <a class="card" href="./config.html">
         <div class="card-top">
@@ -898,7 +890,7 @@ python base/scripts/log_cli.py status</code></div>
             <tr>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
-              <td>Notebook only (keeps 20-file check)</td>
+              <td>Notebook only (keeps 22-file check)</td>
               <td>Git on PATH; <code>DRY_RUN</code> starts on. Turn it off to publish; <code>CONFIRM_PUSH</code> is already on.</td>
             </tr>
             <tr>
@@ -1123,7 +1115,7 @@ python base/scripts/log_cli.py status</code></div>
       </ol>
       <div class="quick-links">
         <a class="ql-btn gold" id="lnk_colab_publish_notes" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
-        <a class="ql-btn" id="lnk_colab_analytics_notes" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1YCuxliK39Ph8Ocgk_PKfVS3yPBourKNC?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+        <a class="ql-btn" id="lnk_colab_analytics_notes" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
       </div>
     </section>
     </details>
@@ -1256,6 +1248,10 @@ python base/scripts/log_cli.py status</code></div>
       const vDiscover = document.getElementById('ver_discover');
       if (vDiscover && hub['discover.html']) {
         vDiscover.textContent = `v${hub['discover.html']} • ad-hoc`;
+      }
+      const vMuse = document.getElementById('ver_muse');
+      if (vMuse && hub['muse-prompts.html']) {
+        vMuse.textContent = `v${hub['muse-prompts.html']} • copy and send`;
       }
       const vConfig = document.getElementById('ver_config');
       if (vConfig && hub['config.html']) {

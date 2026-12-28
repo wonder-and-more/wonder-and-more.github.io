@@ -851,6 +851,16 @@
       "default": "",
       "config_key": ""
     },
+    "muse-prompts.html.mp_episode_id": {
+      "short": "The video you are working on. Every message on this page then uses this ID, and the format is picked from it.",
+      "default": "",
+      "config_key": ""
+    },
+    "muse-prompts.html.mp_format": {
+      "short": "Shows the options and phases of this format. It follows the episode ID when you type one.",
+      "default": "Quick Facts",
+      "config_key": ""
+    },
     "config.html.configSearch": {
       "short": "Search config keys, current values, and explanations. Matching groups open while a query is active; clearing search collapses them again.",
       "default": "",

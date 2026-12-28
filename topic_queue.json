@@ -4,7 +4,7 @@
   "next_ids": {
     "lf": "LF05",
     "main": "S05_EP03",
-    "qf": "QF22"
+    "qf": "QF23"
   },
   "parked_series_note": "S03_EP02 (Newton / forgers) stays paused: its case overlaps S03_EP01 and the subject is crowded, and QF17, QF18 and QF19 were all money topics. Re-checked 2026-12-27.",
   "schema_version": "1.0",
@@ -27,20 +27,20 @@
       ],
       "cons_risks": [
         "Keep zero #india hashtags and global engineering framing to protect Tier-1 retention",
-        "Many existing Shorts cover 'how Dholavira stored water'; lead with the third-of-the-city trade-off, not a general tour",
+        "Many existing Shorts cover 'how Dholavira stored water'; lead with why a walled city gave up protected land for water, not a general tour",
         "Reservoir sizes and counts differ between sources; use the ASI report's figures"
       ],
-      "core_topic": "Dholavira (Khadir Bet, Rann of Kutch) — a Harappan city that set aside about a third of its walled area for reservoirs, filled by damming two monsoon-only streams",
+      "core_topic": "Dholavira (Khadir Bet, Rann of Kutch) — a Harappan city that gave up a large area inside its walls to reservoirs, filled by damming two monsoon-only streams",
       "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). Desert khaki tunic override; keep face/facial hair locked.",
       "editorial_lane": "Hidden Engineering",
       "ending_mode": "outro_fade",
       "episode_id": "S04_EP01",
-      "epistemic_note": "Never say the city had no river or stream: the Manhar and Mansar monsoon channels fed the reservoirs. Say 'about a third of the walled area' (R. S. Bisht, 1994: about 17 ha, 36%, which he calls a rough estimate), not of the whole 100 ha site. Avoid claims like '700 years without rain'. Dates: about 2650-1450 BCE for the main phases.",
+      "epistemic_note": "Never say the city had no river or stream: the Manhar and Mansar monsoon channels fed the reservoirs. Never state the reservoir area as a fixed share of the city: the lead archaeologist's estimates disagree (R. S. Bisht: about 17 ha in 1994, about 10 ha in a later paper) and both are rough. Lead with the smaller figure, about 10 ha. Avoid claims like '700 years without rain'. Dates: about 2650-1450 BCE for the main phases.",
       "folder": "S04_EP01_Dholavira_Desert_Reservoirs",
       "format": "main",
       "geographic_region": "IN",
       "hook_0_2s_visual": "High-angle archival photo of Dholavira's giant stepped stone reservoir sitting dry inside a cracked white desert.",
-      "hook_line_seed": "This desert city gave about a third of the space inside its walls to one thing: water.",
+      "hook_line_seed": "Inside the walls of this desert city, an area as big as fourteen football pitches was given over to storing water.",
       "india_rooted": true,
       "mechanism_type": "hydraulic_storage",
       "one_question_filter_note": "Yes — check dams on two streams that ran only in the monsoon fed at least 16 reservoirs inside the walls, turning a short wet season into stored city water.",
@@ -54,7 +54,7 @@
           "url": "https://whc.unesco.org/en/list/1645/"
         },
         {
-          "citation": "R. S. Bisht (excavation director), 'Secrets of the Water Fort', 1994 — 17 ha / 36% of the walled area, 16 reservoirs, dams on both streams",
+          "citation": "R. S. Bisht (excavation director), 'Secrets of the Water Fort', 1994 — his early 17 ha estimate (a later paper says about 10 ha), 16 reservoirs, dams on both streams",
           "level": "A",
           "url": "https://indiaenvironmentportal.org.in/articles/secrets-of-the-water-fort"
         },
@@ -64,7 +64,7 @@
           "url": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/Dholavira-Bisht2015.pdf"
         },
         {
-          "citation": "India Water Portal, Dholavira's water wisdom — reservoirs nearly one-third of the fortified area",
+          "citation": "India Water Portal, Dholavira's water wisdom — background only; its reservoir share follows the older, larger estimate",
           "level": "B",
           "url": "https://www.indiawaterportal.org/technology/dholaviras-water-wisdom-what-a-4500-year-old-city-teaches-modern-india-about-managing-scarcity"
         }
@@ -83,10 +83,87 @@
       "status": "LOCKED",
       "story_engine": "object_mystery",
       "target_week": "Wk 1",
-      "thumb_concept": "Stepped rock-cut reservoir wall + max 3 words ('A Third Water')",
-      "title": "The Desert City That Gave a Third of Itself to Water",
+      "thumb_concept": "Stepped rock-cut reservoir wall + Wonder looking in + max 3 words ('WHY SO MUCH?')",
+      "title": "The Desert City That Walled In Its Water",
       "topic_cluster": "water_engineering",
-      "verdict_note": "Locked — Week 1 Monday Story Short opener. Re-audited 2026-12-27: 74/100; angle moved from 'no river' to 'a third of the city'."
+      "verdict_note": "Locked — Week 1 Monday Story Short opener. Re-audited 2026-12-27: 74/100; angle moved from 'no river' to the land given up for water. Title, hook and thumbnail words updated 2026-12-28 to match the approved script."
+    },
+    {
+      "archival_proof": [
+        {
+          "label": "Testimony of cashier Frederick N. Deland, 9 April 1880, p. 315",
+          "license": "Public Domain",
+          "source": "Internet Archive",
+          "url": "https://archive.org/details/per_scotus_1889_261/page/n320"
+        },
+        {
+          "label": "James Sargent time lock patent drawing, Reissue 7,947, 1877",
+          "license": "Public Domain",
+          "source": "Internet Archive",
+          "url": "https://archive.org/details/per_scotus_1889_261/page/n468"
+        }
+      ],
+      "blocked_keywords": [
+        "bank vault time lock",
+        "time lock",
+        "frederick deland",
+        "james sargent",
+        "great barrington"
+      ],
+      "cons_risks": [
+        "A YouTube Short may cover the same raid (BpdtziTe3vk); the online writing agent could not watch it",
+        "QF20 was also about a clock, so keep the packaging on the vault"
+      ],
+      "core_topic": "The bank vault time lock — a clock inside the door that held the same four bolts as the combination dial, so a kidnapped cashier could not open the vault (Great Barrington, Massachusetts, May 1875)",
+      "editorial_lane": "Hidden Engineering",
+      "ending_mode": "seamless_loop",
+      "episode_id": "QF22",
+      "epistemic_note": "It was a vault door, not a safe. Do not say Sargent invented the first time lock. Leave out what was taken from Deland's house: only Wikipedia was found for it. The testimony was given for the lock makers' side in a patent case.",
+      "folder": "QF22_Bank_Vault_Time_Lock",
+      "format": "qf",
+      "geographic_region": "US",
+      "hook_0_2s_visual": "Vault door with the dial lined up and a gloved hand straining at a bolt knob that will not turn.",
+      "hook_line_seed": "The combination is right. The vault still won't open.",
+      "india_rooted": false,
+      "mechanism_type": "clock_controlled_lock",
+      "one_question_filter_note": "Yes — a clock inside the door made kidnapping the banker useless, because even the right combination could not free the bolts.",
+      "order": 2,
+      "pillar": "History & Hidden Stories",
+      "pinned_comment_seed": "Once this clock was set, even the banker had to wait. Would you accept being locked out of your own vault all night if it meant nobody had a reason to kidnap you?",
+      "primary_sources": [
+        {
+          "citation": "Yale Lock Mfg. Co. v. Berkshire National Bank, US Supreme Court record — Deland's sworn testimony, p. 315 (the raid and the ticking)",
+          "level": "A",
+          "url": "https://archive.org/details/per_scotus_1889_261/page/n320"
+        },
+        {
+          "citation": "Same record, p. 314 — the date, and both locks holding the same four bolts",
+          "level": "A",
+          "url": "https://archive.org/details/per_scotus_1889_261/page/n319"
+        },
+        {
+          "citation": "Same record, p. 316 — the time lock was fitted three days before",
+          "level": "A",
+          "url": "https://archive.org/details/per_scotus_1889_261/page/n321"
+        }
+      ],
+      "pros": [
+        "Clear contradiction: the right combination fails",
+        "First-hand sworn testimony of the night",
+        "Script, voice, shot list and pictures already approved"
+      ],
+      "queue_id": "TQ-011",
+      "series_ep": null,
+      "series_group": null,
+      "slot_day": "Wed",
+      "stage0_pass": true,
+      "status": "LOCKED",
+      "story_engine": "historical_heist",
+      "target_week": "Wk 1",
+      "thumb_concept": "Vault door with a small brass clock glowing in cutaway + Wonder with his ear to the door + 'RIGHT CODE. STILL LOCKED.'",
+      "title": "The Bank Vault That Locked Out Its Own Banker",
+      "topic_cluster": "locks_security",
+      "verdict_note": "Week 1 Wednesday slot, added 2026-12-29 after the creator chose Wed 30 December. Topic, script and shot list approved by the creator 2026-12-28. Provisional score 84/100 by the online writing agent."
     },
     {
       "archival_proof": [
@@ -141,7 +218,7 @@
       "india_rooted": false,
       "mechanism_type": "mechanical_programming",
       "one_question_filter_note": "Yes — holes in paper, then in linked cards, chose which warp threads to lift, so a complex silk pattern could be stored and repeated.",
-      "order": 2,
+      "order": 3,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "What everyday craft today hides a mechanism that could inspire the next breakthrough?",
       "primary_sources": [
@@ -217,7 +294,7 @@
       "linked_related_video": "S01_EP02",
       "mechanism_type": "geodetic_surveying",
       "one_question_filter_note": "Yes — repackages already-proven S01_EP01-03 (~74%+ stayed, 23 subs) to test weekend 16:9 CTR & APV without burning a fresh topic.",
-      "order": 3,
+      "order": 4,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Which of the three surveyors pulled off the hardest mission — Everest, Tibet, or the Brahmaputra?",
       "primary_sources": [
@@ -288,7 +365,7 @@
       "editorial_lane": "Systems That Changed the World",
       "ending_mode": "outro_fade",
       "episode_id": "S04_EP02",
-      "epistemic_note": "Do not say 'ancient'. The date is disputed: some authors give the 9th century, while the firm written evidence starts with 15th-century navigators such as Ibn Majid. The kamal gave LATITUDE only, which contrasts with QF20 (longitude) two days earlier. 'Kamal' may not be the name the navigators used. It worked beside the compass, winds and star lore, not alone.",
+      "epistemic_note": "Do not say 'ancient'. The date is disputed: some authors give the 9th century, while the firm written evidence starts with 15th-century navigators such as Ibn Majid. The kamal gave LATITUDE only, which contrasts with QF20 (longitude), already published. 'Kamal' may not be the name the navigators used. It worked beside the compass, winds and star lore, not alone.",
       "folder": "S04_EP02_Kamal_Monsoon_Navigation",
       "format": "main",
       "geographic_region": "IN",
@@ -297,7 +374,7 @@
       "india_rooted": true,
       "mechanism_type": "celestial_latitude",
       "one_question_filter_note": "Yes — knots tied at set distances turned a plank and a cord into a reusable latitude memory: match the horizon and the star, and you are level with your port.",
-      "order": 4,
+      "order": 5,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Could you trust a knotted string to steer back to the exact port across open sea?",
       "primary_sources": [
@@ -315,7 +392,7 @@
       "pros": [
         "Echoes top winner S01_EP02 (tangible pocket measurement gadget + human ingenuity)",
         "Global-framed maritime history spanning Arab, Indian and East African sailors; the Portuguese called it the 'Indian little wooden plates'",
-        "Natural latitude-vs-longitude pairing with Wed QF20 without repeating mechanisms"
+        "Natural latitude-vs-longitude pairing with QF20 without repeating mechanisms"
       ],
       "queue_id": "TQ-005",
       "series_ep": 2,
@@ -378,7 +455,7 @@
       "india_rooted": false,
       "mechanism_type": "optical_collimation",
       "one_question_filter_note": "Yes — cutting a thick lens into stepped rings kept its light-bending power without the weight, solving a brightness failure that mirrors had not.",
-      "order": 5,
+      "order": 6,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Which older invention still beats modern tech at pure optical elegance?",
       "primary_sources": [
@@ -455,7 +532,7 @@
       "india_rooted": false,
       "mechanism_type": "precision_timekeeping",
       "one_question_filter_note": "Yes — portable precision clockwork solved east-west position drift at sea.",
-      "order": 6,
+      "order": 7,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Would you trust a watch more than the stars to find your ship?",
       "primary_sources": [
@@ -525,7 +602,7 @@
       "india_rooted": false,
       "mechanism_type": "anti_forgery_metal_thread",
       "one_question_filter_note": "Yes — WWII mass counterfeiting forced metallic security thread expansion into high-value white notes.",
-      "order": 7,
+      "order": 8,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Was the real breakthrough the forged craft—or the metal thread that followed?",
       "primary_sources": [
@@ -585,7 +662,7 @@
       "india_rooted": false,
       "mechanism_type": "anti_forgery_material",
       "one_question_filter_note": "Yes — nature-printed leaf veins + mica/fiber paper as engineered anti-forgery workaround.",
-      "order": 8,
+      "order": 9,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Would leaf veins or a metal strip stop you from forging a note?",
       "primary_sources": [
@@ -645,7 +722,7 @@
       "india_rooted": false,
       "mechanism_type": "anti_fraud_recordkeeping",
       "one_question_filter_note": "Yes — guild statute as an engineered anti-tampering control over how money was recorded.",
-      "order": 9,
+      "order": 10,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Would forcing spelled-out amounts in ledgers still stop fraud today?",
       "primary_sources": [
@@ -712,7 +789,7 @@
       "india_rooted": false,
       "mechanism_type": "spatial_data_mapping",
       "one_question_filter_note": "Yes — plotting deaths as bars on a street map turned invisible waterborne contagion into visible spatial proof.",
-      "order": 10,
+      "order": 11,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "What accepted belief today might look obvious in hindsight on a simple map?",
       "primary_sources": [
@@ -744,8 +821,179 @@
       "title": "The Map That Stopped a Cholera Outbreak by Breaking the Bad Air Myth",
       "topic_cluster": "public_health_mapping",
       "verdict_note": "Dropped 2026-12-27. Snow first showed the map on 4 Dec 1854, about three months after the pump handle came off, and it did not lead him to the pump, so the title's claim is false. The subject is also saturated on YouTube."
+    },
+    {
+      "archival_proof": [
+        {
+          "label": "The Ranipore superpassage, photo by T. G. Glover, 1860s (Rijksmuseum RP-F-2001-7-1493-7)",
+          "license": "CC0",
+          "source": "Wikimedia Commons / Rijksmuseum",
+          "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_een_brug_over_het_Gangeskanaal_The_Ranipore_superpassage_(titel_op_object),_RP-F-2001-7-1493-7.jpg"
+        },
+        {
+          "label": "The Puttree superpassage, photo by T. G. Glover, 1860s (RP-F-2001-7-1493-8)",
+          "license": "CC0",
+          "source": "Wikimedia Commons / Rijksmuseum",
+          "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_waterwerken_in_de_Ganges_The_Puttree_superpassage_(titel_op_object),_RP-F-2001-7-1493-8.jpg"
+        },
+        {
+          "label": "The Dhunowree works, where a river meets the canal on the level (RP-F-2001-7-1493-9)",
+          "license": "CC0",
+          "source": "Wikimedia Commons / Rijksmuseum",
+          "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_waterwerken_bij_een_kruising_van_de_Ganges_met_een_andere_rivier_The_Dhunowree_works_(looking_down-stream)_(titel_op_object),_RP-F-2001-7-1493-9.jpg"
+        }
+      ],
+      "audience_india": "A canal still running through Haridwar and Roorkee hides crossings most people pass without noticing.",
+      "audience_global": "A river on a bridge, with another waterway underneath, is a puzzle anyone can see at once.",
+      "blocked_keywords": [
+        "ganges canal",
+        "ranipur superpassage",
+        "solani aqueduct",
+        "proby cautley",
+        "river over canal"
+      ],
+      "cons_risks": [
+        "Most competing Shorts show the Solani aqueduct, the canal over a river; open on the river over the canal",
+        "Show the water levels in one simple cutaway, or viewers will mix up which water is which",
+        "The second water story after S04_EP01; the mechanism is crossing, not storage"
+      ],
+      "core_topic": "The Ganges Canal (opened 1854) and its crossings: the Ranipur and Pathri flood torrents carried over the canal on superpassages, the Ratmau let in on the level, and the canal itself carried over the Solani",
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1850s canal-works mood; no modern machinery in historical shots.",
+      "demand_proof": {
+        "url": "https://www.youtube.com/shorts/1jKpH0xPUeE",
+        "beat_usual": "About 7.68 million views against a middle value of about 6,100 for the channel's other recent Shorts (counted 2026-12-28)",
+        "difference": "That Hindi Short explains the canal in general. Ours is in English, opens on the river that runs over the canal, and explains why each river needed a different crossing."
+      },
+      "editorial_lane": "Systems That Changed the World",
+      "ending_mode": "outro_fade",
+      "episode_id": "S04_EP04",
+      "epistemic_note": "Cautley says smaller superpassages were already used in the Dehra Doon and on the Western Jumna canals, so never say first or invented here. They carry water only in floods and serve as bridges in the dry season; do not show a full river all year. Cautley credits Login with suggesting the plan at Ranipur, and Goodwyn and Kay with building it. Check that the crossings still work this way today before saying so.",
+      "folder": "S04_EP04_Ganges_Canal_River_Crossings",
+      "format": "main",
+      "geographic_region": "IN",
+      "hook_0_2s_visual": "Glover's 1860s photo of the Ranipur crossing, then a flood arriving on top of the bridge while the canal runs underneath.",
+      "hook_line_seed": "This is not a bridge for people. It is a bridge for a river.",
+      "india_rooted": true,
+      "mechanism_type": "canal_cross_drainage",
+      "one_question_filter_note": "Yes: mountain floods cut across the canal's path, so builders gave each river its own crossing: over the canal, straight through it, or under it.",
+      "order": 12,
+      "pillar": "History & Hidden Stories",
+      "pinned_comment_seed": "Over, under or straight through: which crossing would you have trusted in a flood?",
+      "primary_sources": [
+        {
+          "citation": "P. T. Cautley, Report on the Ganges Canal Works, vol. II (London: Smith, Elder, 1860), Part III, ch. I, pp. 64-79 (superpassages) and the Dhunowree works section",
+          "level": "A",
+          "url": "https://archive.org/details/dli.ministry.05689"
+        },
+        {
+          "citation": "T. G. Glover, The Ganges Canal; illustrated by photographs (1867), British Library ORB.40/584(7), The Ranipore Superpassage, catalogue note",
+          "level": "A",
+          "url": "https://searcharchives.bl.uk/catalog/040-003232306"
+        }
+      ],
+      "pros": [
+        "Strongest demand proof of the ideas checked, with few English Shorts on the river-over-canal part",
+        "The builder's own report and free 6,818 px photos of the exact structures",
+        "Joins the existing S04 series"
+      ],
+      "queue_id": "TQ-012",
+      "series_ep": 4,
+      "series_group": "S04",
+      "series_theme": "How People Outsmarted Water",
+      "slot_day": "Mon",
+      "stage0_pass": true,
+      "status": "LOCKED",
+      "story_engine": "comparison",
+      "target_week": "Wk 3",
+      "thumb_concept": "River on a bridge above a canal + Wonder looking up + max 3 words ('RIVER ON TOP')",
+      "title": "Why Rivers Flow Over This Indian Canal",
+      "topic_cluster": "water_engineering",
+      "verdict_note": "Locked: 83/100. Chosen by the creator and locked 2026-12-29, after the new YouTube numbers were logged."
+    },
+    {
+      "archival_proof": [
+        {
+          "label": "Celestial sphere from the Mughal period, National Museum, New Delhi (4272 x 2848)",
+          "license": "CC BY-SA 3.0 (credit needed)",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Celestial_sphere_from_the_Mughal_period_in_India.JPG"
+        },
+        {
+          "label": "Celestial sphere by Lalah Bulhomal Lahori, 1840s, National Museum, Delhi (735 x 734, small)",
+          "license": "CC BY-SA 4.0 (credit needed)",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Celestial_Sphere,_made_by_L%C3%A4lah_Bulhomal_L%C3%A3hori,_1840s,_National_Museum_Delhi.jpg"
+        }
+      ],
+      "audience_india": "Workshops in Mughal India specialised in a casting skill that few people here have heard of.",
+      "audience_global": "A hollow metal ball with no join looks impossible, and the clues to how it was made are still in its skin.",
+      "blocked_keywords": [
+        "seamless celestial globe",
+        "mughal globe",
+        "lost wax globe",
+        "lahore astrolabe",
+        "qaim muhammad"
+      ],
+      "cons_risks": [
+        "About a dozen small Shorts already tell the no-seam story; the 74 hidden plugs must lead",
+        "The best-known workshop was in Lahore, now in Pakistan: say Mughal India",
+        "The Delhi photo does not say how that globe was made; do not call it seamless without a source",
+        "No free photo of the X-rayed Smithsonian globe has been found yet"
+      ],
+      "core_topic": "Seamless hollow metal star globes cast in one piece in Mughal India, and the hidden plugs that show how the inner clay was held in place and dug out",
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 17th-century Mughal metal workshop mood; plain clay, wax and alloy props.",
+      "demand_proof": {
+        "url": "https://www.youtube.com/shorts/KpOjEhy3noQ",
+        "beat_usual": "About 79,000 views in 6 days against a middle value of about 11,000 for the channel's other recent Shorts (counted 2026-12-28)",
+        "difference": "That Short is about the missing seam. Ours opens on 74 plugs hidden in one globe and uses them to work out how it was cast."
+      },
+      "editorial_lane": "Forgotten Ingenuity",
+      "ending_mode": "outro_fade",
+      "episode_id": "S06_EP01",
+      "epistemic_note": "The 74 plugs, the 0.47-1.0 mm wall and the X-ray study belong to one unsigned Smithsonian globe that Savage-Smith attributes to Qaim Muhammad of Lahore. She calls the detailed casting steps a conjecture from lab work and modern Indian workshops; script them as 'probably'. Do not say Mughal India invented it: two older globes from outside India exist, though their dates are questioned. Do not say experts called it impossible. The first well-supported seamless globe is dated 1589-90.",
+      "folder": "S06_EP01_Mughal_Seamless_Globe",
+      "format": "main",
+      "geographic_region": "IN",
+      "hook_0_2s_visual": "A smooth metal star globe turns once; an X-ray sweep lights up dozens of hidden plugs.",
+      "hook_line_seed": "This metal globe has no seam. But an X-ray found 74 plugs hidden in it.",
+      "india_rooted": true,
+      "mechanism_type": "hollow_lost_wax_casting",
+      "one_question_filter_note": "Yes: pins held a clay ball in place inside the mould while metal filled a gap about a millimetre wide; the clay was then dug out through one hole, and every hole was plugged.",
+      "order": 13,
+      "pillar": "History & Hidden Stories",
+      "pinned_comment_seed": "If two halves are easier to make, why do you think they cast the whole ball at once?",
+      "primary_sources": [
+        {
+          "citation": "E. Savage-Smith, Islamicate Celestial Globes: Their History, Construction, and Use, Smithsonian Studies in History and Technology 46 (1985), pp. 90-95",
+          "level": "A",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf"
+        },
+        {
+          "citation": "Royal Museums Greenwich, Islamic globe, object 19862: no visible seam, two plugs, linked to the Lahore workshop of Diya al-Din Muhammad",
+          "level": "A",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-19862"
+        }
+      ],
+      "pros": [
+        "The 74-plug X-ray detail gives a fresh hook with a Smithsonian source",
+        "A clear mystery with a physical clue and a full reveal",
+        "Starts a series with two more India stories that already show demand"
+      ],
+      "queue_id": "TQ-013",
+      "series_ep": 1,
+      "series_group": "S06",
+      "series_theme": "Indian Metal That Breaks the Rules",
+      "slot_day": "Fri",
+      "stage0_pass": true,
+      "status": "LOCKED",
+      "story_engine": "object_mystery",
+      "target_week": "Wk 3",
+      "thumb_concept": "Metal star globe with glowing plugs + Wonder leaning in + max 3 words ('74 HIDDEN HOLES')",
+      "title": "The Seamless Metal Globe With 74 Hidden Plugs",
+      "topic_cluster": "metal_craft",
+      "verdict_note": "Locked: 79/100. Chosen by the creator and locked 2026-12-29, after the new YouTube numbers were logged."
     }
   ],
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "week_1_monday": "2026-12-28"
 }
