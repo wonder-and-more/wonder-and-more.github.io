@@ -58,6 +58,69 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "level": "minor",
+      "area": "Docs",
+      "title": "Only missing 48-hour and 7-day numbers of recent Shorts now block a new Short. 28-day and Long-Form numbers no longer do.",
+      "action": "",
+      "versions": {
+        "topic_intelligence_audit_skill": "5.18",
+        "production_assistant_skill": "5.54"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Docs",
+      "title": "Slot times, the weekend long-form gate, the low-views rule and other repeated rules now live in one owner doc each, with links elsewhere.",
+      "action": "",
+      "versions": {
+        "topic_intelligence_audit_skill": "5.17"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Quick Facts, Funnel and Topics prompts show a placeholder when the ID is blank, instead of an older episode or an out-of-date next ID.",
+      "action": "Publish the hub. On the Funnel page, enter the Long-Form ID, folder and link yourself.",
+      "versions": {
+        "shorts-funnel.html": "1.72",
+        "topics.html": "1.13"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Hub",
+      "title": "The Quick Facts and Funnel compile prompts now carry the full first-frame rules, and QF20 and QF22 are in the related video list.",
+      "action": "",
+      "versions": {
+        "quick-facts.html": "6.74"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The folder and naming check no longer fails when Colab drops a notebook's display name on saving.",
+      "action": "",
+      "versions": {
+        "check_tool_path_convention.py": "1.19"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The naming canon, readme, handover, knowledge base list and Audit prompt now name every active folder, guide and script.",
+      "action": "",
+      "versions": {
+        "naming_canon": "1.38",
+        "tools.html": "1.45"
+      }
+    },
+    {
+      "date": "2026-12-29",
       "level": "major",
       "area": "Hub",
       "title": "The agent you message now asks for each video's options first and names the hub phase. A Muse Prompts page has every message to copy.",
