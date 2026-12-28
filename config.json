@@ -193,6 +193,7 @@
     "sample_rate": 48000,
     "bgm_volume": 0.12,
     "sfx_volume": 0.22,
+    "ambience_volume": 0.25,
     "bgm_map": {
       "shift_at_sec": 70.0,
       "shift_min_duration_sec": 75.0,

@@ -1187,7 +1187,7 @@
       "config_key": ""
     },
     "colab_phone_control.ipynb.ACTION": {
-      "short": "What needs me? lists the episodes in progress and the next step for each. Is this week ready? checks each publishing slot of the week, or of next week from Saturday on. The other choices check one episode, play its video or voice, save a note, check that the project files match, or refresh the read-only Google Doc tracker. None of them approves a voice, uploads a video or publishes.",
+      "short": "What needs me? lists the episodes in progress and the next step for each. Is this week ready? checks each publishing slot of the week, or of next week from Saturday on. The other choices check one episode, show its video, voice or pictures, check its saved files and make small copies, show gaps in the work logs, put approved drafts from the online writing agent in place, save a note, check that the project files match, or refresh the read-only Google Doc tracker. None of them approves a voice, uploads a video or publishes.",
       "default": "What needs me?",
       "config_key": ""
     },

@@ -784,6 +784,12 @@
       "short": "audio: sfx volume defaults to 0.22.",
       "detail": "`audio.sfx_volume` is read by Assemblers, BGM planning, and loudness checks. Current value: 0.22. Edit Drive `base/config.json` (or Colab Cell 2 where that notebook exposes it). The published GitHub Pages copy is a read-only snapshot."
     },
+    "audio.ambience_volume": {
+      "group": "audio",
+      "label": "ambience_volume",
+      "short": "audio: volume of background sounds such as rain and wind. Defaults to 0.25.",
+      "detail": "`audio.ambience_volume` is read by both assemblers through `base/scripts/scene_sound.py`. It sets the total level of all scene layers in a shot. Current value: 0.25. Changing it remixes the sound without rendering the pictures again. Edit Drive `base/config.json`. The published GitHub Pages copy is a read-only snapshot."
+    },
     "audio.bgm_map.shift_at_sec": {
       "group": "audio",
       "label": "shift_at_sec",

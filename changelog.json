@@ -57,6 +57,169 @@
   },
   "entries": [
     {
+      "date": "2026-12-28",
+      "level": "patch",
+      "area": "Long-Form",
+      "title": "Rendering a published Long-Form video again no longer stops with an error after the video is saved.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-28",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Quick Facts can be written with the laptop off: your message agent starts the writing agent online and asks for your approval with tap buttons.",
+      "action": "Do the one-time setup in online_link.md, publish the hub, and send the starter text on the hub home page to your message agent again.",
+      "versions": {
+        "handoff.py": "1.0",
+        "phone_control.py": "1.7",
+        "review_files.py": "1.2",
+        "check_tool_path_convention.py": "1.18",
+        "colab_phone_control.ipynb": "1.5",
+        "colab_riko_tts.ipynb": "1.9",
+        "production_assistant_skill": "5.50",
+        "cheat_sheet_version": "9.43",
+        "naming_canon": "1.36",
+        "index.html": "1.71",
+        "tools.html": "1.42"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Each scene can have its own sounds in Shorts and Long-Form: layered rain, wind, sea or fire, footsteps and tools on top, and music that changes with the story.",
+      "action": "Publish the hub once. In the shot list, check the sounds named beside each shot before you approve it. Older videos sound the same.",
+      "versions": {
+        "scene_sound.py": "1.0",
+        "sound_picker.py": "1.0",
+        "shared.py": "1.42",
+        "assemble_short.py": "3.33",
+        "assemble_longform.py": "1.33",
+        "episode_card.py": "1.2",
+        "check_tool_path_convention.py": "1.17",
+        "sop_version": "5.51",
+        "production_assistant_skill": "5.49",
+        "naming_canon": "1.35",
+        "main-series.html": "1.67",
+        "quick-facts.html": "6.72",
+        "longform.html": "1.78",
+        "shorts-funnel.html": "1.70",
+        "tools.html": "1.41"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "78 free sounds and music tracks were added, with a page to hear them all and a command that swaps in better recordings.",
+      "action": "Open listen.html in the shared audio folder, tick the sounds you do not like and send the message to your agent.",
+      "versions": {
+        "prepare_sounds.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "patch",
+      "area": "Funnels",
+      "title": "The Funnel Colab now keeps your sound effects and music choice when it writes the video file again. Before, it dropped them.",
+      "action": "",
+      "versions": {
+        "colab_shorts_funnel.ipynb": "1.22"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Every new episode keeps a signed log of who did what, and a gaps report shows unsigned changes, missing approvals and problems that keep coming back.",
+      "action": "Send the starter text on the hub home page to your message agent again. Then write Gaps to it, or run Show gaps in the Phone Control Colab.",
+      "versions": {
+        "work_log.py": "1.0",
+        "shared.py": "1.41",
+        "assemble_short.py": "3.32",
+        "assemble_longform.py": "1.32",
+        "riko_tts.py": "1.5",
+        "youtube_publish.py": "1.16",
+        "fetch_archival_media.py": "1.4",
+        "log_cli.py": "1.9",
+        "asset_intake.py": "1.5",
+        "phone_control.py": "1.6",
+        "episode_card.py": "1.1",
+        "review_files.py": "1.1",
+        "check_tool_path_convention.py": "1.16",
+        "mechanism_lab": "1.1",
+        "mechanism_runner.py": "1.1",
+        "production_assistant_skill": "5.48",
+        "naming_canon": "1.34",
+        "cheat_sheet_version": "9.42",
+        "index.html": "1.70", "tools.html": "1.40",
+        "colab_phone_control.ipynb": "1.4"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "The voice, intake and render Colabs now check every saved file and make small copies, so you can hear and see everything before you approve it.",
+      "action": "Look in the episode's review folder. After changing a file by hand, run Check files and make small copies in the Phone Control Colab.",
+      "versions": {
+        "review_files.py": "1.0",
+        "video_freshness.py": "1.1",
+        "asset_intake.py": "1.4",
+        "phone_control.py": "1.5",
+        "check_tool_path_convention.py": "1.15",
+        "production_assistant_skill": "5.47",
+        "naming_canon": "1.33",
+        "tools.html": "1.39", "index.html": "1.69",
+        "colab_shorts.ipynb": "3.27",
+        "colab_longform.ipynb": "1.26",
+        "colab_shorts_funnel.ipynb": "1.21",
+        "colab_riko_tts.ipynb": "1.8",
+        "colab_asset_intake.ipynb": "1.6",
+        "colab_phone_control.ipynb": "1.3"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "major",
+      "area": "Tooling",
+      "title": "Each new episode has a choice card. Voice, render and upload stop if your approved script, shot list or publish text is missing approval or has changed.",
+      "action": "For each new video, answer the choice card with your writing agent and let it lock what you approve. Older episodes work as before.",
+      "versions": {
+        "episode_card.py": "1.0",
+        "hub_prompt.js": "1.0",
+        "shared.py": "1.40",
+        "assemble_short.py": "3.31",
+        "assemble_longform.py": "1.31",
+        "scaffold_episode.py": "1.3",
+        "riko_tts.py": "1.4",
+        "preflight_summary.py": "1.4",
+        "youtube_publish.py": "1.15",
+        "phone_control.py": "1.4",
+        "check_tool_path_convention.py": "1.14",
+        "production_assistant_skill": "5.46",
+        "sop_version": "5.50",
+        "naming_canon": "1.32",
+        "index.html": "1.68",
+        "tools.html": "1.38"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "level": "major",
+      "area": "Docs",
+      "title": "The agent you message is now a runner. It saves, checks, shows and reminds, while scripts, titles and picture ideas stay with you and your writing agent.",
+      "action": "Publish the hub once. Copy the new starter text from Continue an Episode on the home page and send it again. Start new videos with your writing agent.",
+      "versions": {
+        "production_assistant_skill": "5.45",
+        "cheat_sheet_version": "9.41",
+        "index.html": "1.67",
+        "tools.html": "1.37",
+        "phone_control.py": "1.3"
+      }
+    },
+    {
       "date": "2026-12-27",
       "level": "patch",
       "area": "Tooling",

@@ -91,78 +91,169 @@
     {
       "archival_proof": [
         {
-          "label": "Royal Museums Greenwich — John Harrison H4 sea watch",
-          "license": "Archival reference (check image license)",
-          "source": "Royal Museums Greenwich",
-          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
+          "label": "Falcon loom, Musée des Arts et Métiers (CnAM 6234; an 1850s model, attribution disputed)",
+          "license": "CC BY-SA 2.0 FR",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:M%C3%A9tier_Falcon_CNAM-IMG_0526.jpg"
         },
         {
-          "label": "Harrison H4 chronometer photograph",
-          "license": "CC BY-SA 3.0",
+          "label": "Jacquard loom punched cards, National Museum of Scotland (large photo)",
+          "license": "CC (verify per file)",
           "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Harrison_H4_chronometer.jpg"
+          "url": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg"
+        },
+        {
+          "label": "Wikimedia Commons — Jacquard loom punched cards close-up",
+          "license": "CC / Public Domain (verify per file)",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Jacquard.loom.cards.jpg"
+        },
+        {
+          "label": "Science Museum Group — Jacquard Punched Cards (Object 2002-432)",
+          "license": "CC BY-NC-SA (check attribution)",
+          "source": "Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
         }
       ],
       "blocked_keywords": [
-        "john harrison",
-        "h4 chronometer",
-        "h4 sea watch",
-        "longitude act 1714",
-        "marine chronometer"
+        "jacquard loom",
+        "punch card weaving",
+        "basile bouchon",
+        "falcon loom",
+        "lyon weavers",
+        "pasteboard cards"
       ],
       "cons_risks": [
-        "Check Longitude Act payout phrasing so script never implies clean prize award"
+        "The 'first computer' angle is crowded; stay on who used punched cards before Jacquard",
+        "S05 has no approved partner episodes yet, and a Story Short needs a 3-episode arc"
       ],
-      "core_topic": "John Harrison's H4 marine watch — keeping home time at sea so sailors could turn a time gap into longitude, under the 1714 Longitude Act",
-      "editorial_lane": "Forgotten Ingenuity",
-      "ending_mode": "seamless_loop",
-      "episode_id": "QF20",
-      "epistemic_note": "Do not blame the 1707 Scilly wreck on longitude or say it led to the 1714 Act: Royal Museums Greenwich says the cause is debated and there is no hard evidence for the link. H4 weighs 1.45 kg, so never call it a pocket watch or pocket clock. Harrison's payout was contested and partial. Corrected script approved by the creator 2026-12-27.",
-      "folder": "QF20_Harrison_Chronometer",
-      "format": "qf",
-      "geographic_region": "GB",
-      "hook_0_2s_visual": "H4 watch face macro over ship deck + longitude meridian arc.",
-      "hook_line_seed": "One clock built for rolling ship decks finally cracked the deadliest blind spot in ocean navigation.",
+      "core_topic": "Punched-card weaving before Jacquard — Basile Bouchon's 1725 perforated paper roll and Jean-Baptiste Falcon's chained cards, which Joseph Marie Jacquard later made fully automatic",
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1804 Lyon workshop mood; no anachronistic computer props in historical shots.",
+      "editorial_lane": "Systems That Changed the World",
+      "ending_mode": "outro_fade",
+      "episode_id": "S05_EP01",
+      "epistemic_note": "The cards were pasteboard, never wooden. Bouchon 1725 used a paper roll; Falcon's cards are usually dated 1728, but some sources say later. Both still needed an extra operator, which is what Jacquard's machine (1801-1805, sources differ) removed. Loom-smashing stories are not confirmed; do not state them as fact. Babbage probably took the card idea from the Jacquard loom.",
+      "folder": "S05_EP01_Jacquard_Loom_Punch_Cards",
+      "format": "main",
+      "geographic_region": "FR",
+      "hook_0_2s_visual": "Falcon's loom with its chain of punched cards, then the date 1728 beside Jacquard's birth year, 1752.",
+      "hook_line_seed": "Jacquard gets the credit for the punched card. Looms in Lyon were reading holes decades before he was born.",
       "india_rooted": false,
-      "mechanism_type": "precision_timekeeping",
-      "one_question_filter_note": "Yes — portable precision clockwork solved east-west position drift at sea.",
+      "mechanism_type": "mechanical_programming",
+      "one_question_filter_note": "Yes — holes in paper, then in linked cards, chose which warp threads to lift, so a complex silk pattern could be stored and repeated.",
       "order": 2,
       "pillar": "History & Hidden Stories",
-      "pinned_comment_seed": "Would you trust a watch more than the stars to find your ship?",
+      "pinned_comment_seed": "What everyday craft today hides a mechanism that could inspire the next breakthrough?",
       "primary_sources": [
         {
-          "citation": "Royal Museums Greenwich — H4 object record (1.45 kg, completed 1759)",
+          "citation": "Science Museum Group — Model of Falcon's loom",
           "level": "A",
-          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co44927/model-of-falcons-loom"
         },
         {
-          "citation": "Royal Museums Greenwich — Harrison's clocks and the longitude problem (Barbados trial, 1765 Board decision)",
+          "citation": "Science Museum Group Collection — Jacquard punched cards & programmable loom records",
           "level": "A",
-          "url": "https://www.rmg.co.uk/stories/topics/harrisons-clocks-longitude-problem"
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
         },
         {
-          "citation": "Royal Museums Greenwich — print of the 1707 wreck (cause debated)",
-          "level": "A",
-          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-140657"
+          "citation": "IEEE Computer Pioneers — Joseph-Marie Jacquard (Falcon 1728, Vaucanson 1745, Jacquard)",
+          "level": "B",
+          "url": "https://history.computer.org/pioneers/jacquard.html"
         }
       ],
       "pros": [
-        "Script already written on Drive",
-        "Clear one-step mechanism: a time gap becomes a distance",
-        "High Tier-1 maritime curiosity"
+        "Corrects a well-known credit with a documented earlier machine",
+        "Museum-held looms and punched cards",
+        "Natural bridge from textile engineering to computing history"
       ],
-      "queue_id": "TQ-006",
-      "series_ep": null,
-      "series_group": null,
-      "slot_day": "Wed",
+      "queue_id": "TQ-007",
+      "series_ep": 1,
+      "series_group": "S05",
+      "slot_day": "Fri",
       "stage0_pass": true,
-      "status": "SCAFFOLDED",
-      "story_engine": "engineering_failure",
+      "status": "LOCKED",
+      "story_engine": "myth_bust",
       "target_week": "Wk 1",
-      "thumb_concept": "Watch face + 'Time = Longitude'",
-      "title": "The Watch That Finally Found Longitude at Sea",
-      "topic_cluster": "navigation_time",
-      "verdict_note": "Week 1 Wednesday slot. Re-audited 2026-12-27: 70/100; title and two script claims corrected."
+      "thumb_concept": "Punched loom card chain + 'Before Jacquard'",
+      "title": "The Punched Cards That Ran Looms Before Jacquard",
+      "topic_cluster": "computing_textiles",
+      "verdict_note": "Locked — Week 2 Friday Story Short. Re-audited 2026-12-27: 73/100; angle moved to the cards before Jacquard. Condition: map two partner episodes for S05 before scripting."
+    },
+    {
+      "archival_proof": [
+        {
+          "label": "Existing S01_EP01-03 episodes & archival survey assets on Drive",
+          "license": "Public Domain",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey"
+        },
+        {
+          "label": "G.T. Survey's N.W. Himalaya Series, index to degree sheets, compiled 1860",
+          "license": "Public Domain",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:G.T._Survey%27s_N.W._Himalaya_Series,_surveyed_between_1848%E2%80%9354_and_compiled_in_1860_(N.W._Himalaya_Series_-_Index_to_degree_sheets)_(F08-26-A).jpg"
+        }
+      ],
+      "blocked_keywords": [
+        "secret mapmakers",
+        "everest measurement",
+        "nain singh prayer beads",
+        "brahmaputra survey"
+      ],
+      "cons_risks": [
+        "Must re-pace transitions for 16:9 cold open instead of stitching raw 9:16 intros back-to-back"
+      ],
+      "core_topic": "Quiet Sunday 16:9 compilation (~7-8 min) packaging proven S01_EP01-03 under search-intent title with archival cold open",
+      "editorial_lane": "Systems That Changed the World",
+      "ending_mode": "outro_fade",
+      "episode_id": "S01_COMP",
+      "epistemic_note": "Weekend 16:9 benchmark test. Target: 4-5%+ CTR and 40%+ APV. Do not burn fresh LF03+ topics until S01_COMP completes.",
+      "folder": "S01_COMP_Secret_Mapmakers",
+      "format": "lf",
+      "geographic_region": "IN",
+      "hook_0_2s_visual": "Archival Himalayan survey map cold open with prayer-bead pace counter overlay.",
+      "hook_line_seed": "Before satellites, measuring the world's tallest peak took trigonometry, disguised spies, and 100 prayer beads.",
+      "india_rooted": true,
+      "linked_related_video": "S01_EP02",
+      "mechanism_type": "geodetic_surveying",
+      "one_question_filter_note": "Yes — repackages already-proven S01_EP01-03 (~74%+ stayed, 23 subs) to test weekend 16:9 CTR & APV without burning a fresh topic.",
+      "order": 3,
+      "pillar": "History & Hidden Stories",
+      "pinned_comment_seed": "Which of the three surveyors pulled off the hardest mission — Everest, Tibet, or the Brahmaputra?",
+      "primary_sources": [
+        {
+          "citation": "'The Survey of India and the Pundits', Himalayan Journal 55 — 100-bead rosary, 100 paces per bead, prayer-wheel notes",
+          "level": "B",
+          "url": "https://himalayanclub.org/hj/55/10/the-survey-of-india-and-the-pundits/"
+        },
+        {
+          "citation": "T. G. Montgomerie, route-survey report, Proceedings of the Royal Geographical Society XII (1867-68), cited in Toyo Bunko scans",
+          "level": "B",
+          "url": "https://dsr.nii.ac.jp/toyobunko/VII-1-62/V-2/page-hr/0154.html.en"
+        },
+        {
+          "citation": "Survey of India / Great Trigonometrical Survey records (existing S01_EP01-03 research)",
+          "level": "B",
+          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey"
+        }
+      ],
+      "pros": [
+        "Zero fresh topic burned — uses proven S01_EP01 (9 subs), S01_EP02 (13 subs), S01_EP03 (1 sub)",
+        "Directly tests LF 16:9 packaging targets (4-5% CTR, 40% APV)"
+      ],
+      "queue_id": "TQ-004",
+      "search_intent_title": "How the Himalayas Were Mapped Without Satellites",
+      "series_ep": null,
+      "series_group": "S01",
+      "slot_day": "Sun",
+      "stage0_pass": true,
+      "status": "LOCKED",
+      "story_engine": "comparison",
+      "target_week": "Wk 1",
+      "thumb_concept": "Clean 16:9 Everest ridge + survey theodolite, max 3 words ('No Satellites')",
+      "title": "How the Himalayas Were Mapped Without Satellites",
+      "topic_cluster": "cartography",
+      "verdict_note": "Locked — Week 1 quiet Sunday 16:9 test. Re-audited 2026-12-27: 85/100 (Long-Form pass mark is 80)."
     },
     {
       "archival_proof": [
@@ -206,7 +297,7 @@
       "india_rooted": true,
       "mechanism_type": "celestial_latitude",
       "one_question_filter_note": "Yes — knots tied at set distances turned a plank and a cord into a reusable latitude memory: match the horizon and the star, and you are level with your port.",
-      "order": 3,
+      "order": 4,
       "pillar": "History & Hidden Stories",
       "pinned_comment_seed": "Could you trust a knotted string to steer back to the exact port across open sea?",
       "primary_sources": [
@@ -230,91 +321,15 @@
       "series_ep": 2,
       "series_group": "S04",
       "series_theme": "How People Outsmarted Water",
-      "slot_day": "Fri",
+      "slot_day": "Mon",
       "stage0_pass": true,
       "status": "LOCKED",
       "story_engine": "object_mystery",
-      "target_week": "Wk 1",
+      "target_week": "Wk 2",
       "thumb_concept": "Kamal card + knotted string over horizon ('Card + String')",
       "title": "The Knotted String That Steered Ships Home",
       "topic_cluster": "navigation_trade",
       "verdict_note": "Locked — Week 1 Friday Story Short. Re-audited 2026-12-27: 71/100, raised by peer-reviewed sources found the same day; swapped IDs with the lighthouse topic."
-    },
-    {
-      "archival_proof": [
-        {
-          "label": "Existing S01_EP01-03 episodes & archival survey assets on Drive",
-          "license": "Public Domain",
-          "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey"
-        },
-        {
-          "label": "G.T. Survey's N.W. Himalaya Series, index to degree sheets, compiled 1860",
-          "license": "Public Domain",
-          "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:G.T._Survey%27s_N.W._Himalaya_Series,_surveyed_between_1848%E2%80%9354_and_compiled_in_1860_(N.W._Himalaya_Series_-_Index_to_degree_sheets)_(F08-26-A).jpg"
-        }
-      ],
-      "blocked_keywords": [
-        "secret mapmakers",
-        "everest measurement",
-        "nain singh prayer beads",
-        "brahmaputra survey"
-      ],
-      "cons_risks": [
-        "Must re-pace transitions for 16:9 cold open instead of stitching raw 9:16 intros back-to-back"
-      ],
-      "core_topic": "Quiet Sunday 16:9 compilation (~7-8 min) packaging proven S01_EP01-03 under search-intent title with archival cold open",
-      "editorial_lane": "Systems That Changed the World",
-      "ending_mode": "outro_fade",
-      "episode_id": "S01_COMP",
-      "epistemic_note": "Weekend 16:9 benchmark test. Target: 4-5%+ CTR and 40%+ APV. Do not burn fresh LF03+ topics until S01_COMP completes.",
-      "folder": "S01_COMP_Secret_Mapmakers",
-      "format": "lf",
-      "geographic_region": "IN",
-      "hook_0_2s_visual": "Archival Himalayan survey map cold open with prayer-bead pace counter overlay.",
-      "hook_line_seed": "Before satellites, measuring the world's tallest peak took trigonometry, disguised spies, and 100 prayer beads.",
-      "india_rooted": true,
-      "linked_related_video": "S01_EP02",
-      "mechanism_type": "geodetic_surveying",
-      "one_question_filter_note": "Yes — repackages already-proven S01_EP01-03 (~74%+ stayed, 23 subs) to test weekend 16:9 CTR & APV without burning a fresh topic.",
-      "order": 4,
-      "pillar": "History & Hidden Stories",
-      "pinned_comment_seed": "Which of the three surveyors pulled off the hardest mission — Everest, Tibet, or the Brahmaputra?",
-      "primary_sources": [
-        {
-          "citation": "'The Survey of India and the Pundits', Himalayan Journal 55 — 100-bead rosary, 100 paces per bead, prayer-wheel notes",
-          "level": "B",
-          "url": "https://himalayanclub.org/hj/55/10/the-survey-of-india-and-the-pundits/"
-        },
-        {
-          "citation": "T. G. Montgomerie, route-survey report, Proceedings of the Royal Geographical Society XII (1867-68), cited in Toyo Bunko scans",
-          "level": "B",
-          "url": "https://dsr.nii.ac.jp/toyobunko/VII-1-62/V-2/page-hr/0154.html.en"
-        },
-        {
-          "citation": "Survey of India / Great Trigonometrical Survey records (existing S01_EP01-03 research)",
-          "level": "B",
-          "url": "https://commons.wikimedia.org/wiki/Category:Great_Trigonometrical_Survey"
-        }
-      ],
-      "pros": [
-        "Zero fresh topic burned — uses proven S01_EP01 (9 subs), S01_EP02 (13 subs), S01_EP03 (1 sub)",
-        "Directly tests LF 16:9 packaging targets (4-5% CTR, 40% APV)"
-      ],
-      "queue_id": "TQ-004",
-      "search_intent_title": "How the Himalayas Were Mapped Without Satellites",
-      "series_ep": null,
-      "series_group": "S01",
-      "slot_day": "Sun",
-      "stage0_pass": true,
-      "status": "LOCKED",
-      "story_engine": "comparison",
-      "target_week": "Wk 1",
-      "thumb_concept": "Clean 16:9 Everest ridge + survey theodolite, max 3 words ('No Satellites')",
-      "title": "How the Himalayas Were Mapped Without Satellites",
-      "topic_cluster": "cartography",
-      "verdict_note": "Locked — Week 1 quiet Sunday 16:9 test. Re-audited 2026-12-27: 85/100 (Long-Form pass mark is 80)."
     },
     {
       "archival_proof": [
@@ -392,7 +407,7 @@
       "series_ep": 3,
       "series_group": "S04",
       "series_theme": "How People Outsmarted Water",
-      "slot_day": "Mon",
+      "slot_day": "Fri",
       "stage0_pass": true,
       "status": "LOCKED",
       "story_engine": "engineering_failure",
@@ -405,93 +420,78 @@
     {
       "archival_proof": [
         {
-          "label": "Falcon loom, Musée des Arts et Métiers (CnAM 6234; an 1850s model, attribution disputed)",
-          "license": "CC BY-SA 2.0 FR",
-          "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:M%C3%A9tier_Falcon_CNAM-IMG_0526.jpg"
+          "label": "Royal Museums Greenwich — John Harrison H4 sea watch",
+          "license": "Archival reference (check image license)",
+          "source": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
         },
         {
-          "label": "Jacquard loom punched cards, National Museum of Scotland (large photo)",
-          "license": "CC (verify per file)",
+          "label": "Harrison H4 chronometer photograph",
+          "license": "CC BY-SA 3.0",
           "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg"
-        },
-        {
-          "label": "Wikimedia Commons — Jacquard loom punched cards close-up",
-          "license": "CC / Public Domain (verify per file)",
-          "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Jacquard.loom.cards.jpg"
-        },
-        {
-          "label": "Science Museum Group — Jacquard Punched Cards (Object 2002-432)",
-          "license": "CC BY-NC-SA (check attribution)",
-          "source": "Science Museum Group",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
+          "url": "https://commons.wikimedia.org/wiki/File:Harrison_H4_chronometer.jpg"
         }
       ],
       "blocked_keywords": [
-        "jacquard loom",
-        "punch card weaving",
-        "basile bouchon",
-        "falcon loom",
-        "lyon weavers",
-        "pasteboard cards"
+        "john harrison",
+        "h4 chronometer",
+        "h4 sea watch",
+        "longitude act 1714",
+        "marine chronometer"
       ],
       "cons_risks": [
-        "The 'first computer' angle is crowded; stay on who used punched cards before Jacquard",
-        "S05 has no approved partner episodes yet, and a Story Short needs a 3-episode arc"
+        "Check Longitude Act payout phrasing so script never implies clean prize award"
       ],
-      "core_topic": "Punched-card weaving before Jacquard — Basile Bouchon's 1725 perforated paper roll and Jean-Baptiste Falcon's chained cards, which Joseph Marie Jacquard later made fully automatic",
-      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1804 Lyon workshop mood; no anachronistic computer props in historical shots.",
-      "editorial_lane": "Systems That Changed the World",
-      "ending_mode": "outro_fade",
-      "episode_id": "S05_EP01",
-      "epistemic_note": "The cards were pasteboard, never wooden. Bouchon 1725 used a paper roll; Falcon's cards are usually dated 1728, but some sources say later. Both still needed an extra operator, which is what Jacquard's machine (1801-1805, sources differ) removed. Loom-smashing stories are not confirmed; do not state them as fact. Babbage probably took the card idea from the Jacquard loom.",
-      "folder": "S05_EP01_Jacquard_Loom_Punch_Cards",
-      "format": "main",
-      "geographic_region": "FR",
-      "hook_0_2s_visual": "Falcon's loom with its chain of punched cards, then the date 1728 beside Jacquard's birth year, 1752.",
-      "hook_line_seed": "Jacquard gets the credit for the punched card. Looms in Lyon were reading holes decades before he was born.",
+      "core_topic": "John Harrison's H4 marine watch — keeping home time at sea so sailors could turn a time gap into longitude, under the 1714 Longitude Act",
+      "editorial_lane": "Forgotten Ingenuity",
+      "ending_mode": "seamless_loop",
+      "episode_id": "QF20",
+      "epistemic_note": "Do not blame the 1707 Scilly wreck on longitude or say it led to the 1714 Act: Royal Museums Greenwich says the cause is debated and there is no hard evidence for the link. H4 weighs 1.45 kg, so never call it a pocket watch or pocket clock. Harrison's payout was contested and partial. Corrected script approved by the creator 2026-12-27.",
+      "folder": "QF20_Harrison_Chronometer",
+      "format": "qf",
+      "geographic_region": "GB",
+      "hook_0_2s_visual": "H4 watch face macro over ship deck + longitude meridian arc.",
+      "hook_line_seed": "One clock built for rolling ship decks finally cracked the deadliest blind spot in ocean navigation.",
       "india_rooted": false,
-      "mechanism_type": "mechanical_programming",
-      "one_question_filter_note": "Yes — holes in paper, then in linked cards, chose which warp threads to lift, so a complex silk pattern could be stored and repeated.",
+      "mechanism_type": "precision_timekeeping",
+      "one_question_filter_note": "Yes — portable precision clockwork solved east-west position drift at sea.",
       "order": 6,
       "pillar": "History & Hidden Stories",
-      "pinned_comment_seed": "What everyday craft today hides a mechanism that could inspire the next breakthrough?",
+      "pinned_comment_seed": "Would you trust a watch more than the stars to find your ship?",
       "primary_sources": [
         {
-          "citation": "Science Museum Group — Model of Falcon's loom",
+          "citation": "Royal Museums Greenwich — H4 object record (1.45 kg, completed 1759)",
           "level": "A",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co44927/model-of-falcons-loom"
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142"
         },
         {
-          "citation": "Science Museum Group Collection — Jacquard punched cards & programmable loom records",
+          "citation": "Royal Museums Greenwich — Harrison's clocks and the longitude problem (Barbados trial, 1765 Board decision)",
           "level": "A",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
+          "url": "https://www.rmg.co.uk/stories/topics/harrisons-clocks-longitude-problem"
         },
         {
-          "citation": "IEEE Computer Pioneers — Joseph-Marie Jacquard (Falcon 1728, Vaucanson 1745, Jacquard)",
-          "level": "B",
-          "url": "https://history.computer.org/pioneers/jacquard.html"
+          "citation": "Royal Museums Greenwich — print of the 1707 wreck (cause debated)",
+          "level": "A",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-140657"
         }
       ],
       "pros": [
-        "Corrects a well-known credit with a documented earlier machine",
-        "Museum-held looms and punched cards",
-        "Natural bridge from textile engineering to computing history"
+        "Script already written on Drive",
+        "Clear one-step mechanism: a time gap becomes a distance",
+        "High Tier-1 maritime curiosity"
       ],
-      "queue_id": "TQ-007",
-      "series_ep": 1,
-      "series_group": "S05",
-      "slot_day": "Fri",
+      "queue_id": "TQ-006",
+      "series_ep": null,
+      "series_group": null,
+      "slot_day": "",
       "stage0_pass": true,
-      "status": "LOCKED",
-      "story_engine": "myth_bust",
-      "target_week": "Wk 2",
-      "thumb_concept": "Punched loom card chain + 'Before Jacquard'",
-      "title": "The Punched Cards That Ran Looms Before Jacquard",
-      "topic_cluster": "computing_textiles",
-      "verdict_note": "Locked — Week 2 Friday Story Short. Re-audited 2026-12-27: 73/100; angle moved to the cards before Jacquard. Condition: map two partner episodes for S05 before scripting."
+      "status": "PUBLISHED",
+      "story_engine": "engineering_failure",
+      "target_week": "Live",
+      "thumb_concept": "Watch face + 'Time = Longitude'",
+      "title": "The Watch That Finally Found Longitude at Sea",
+      "topic_cluster": "navigation_time",
+      "verdict_note": "Week 1 Wednesday slot. Re-audited 2026-12-27: 70/100; title and two script claims corrected."
     },
     {
       "archival_proof": [
@@ -746,6 +746,6 @@
       "verdict_note": "Dropped 2026-12-27. Snow first showed the map on 4 Dec 1854, about three months after the pump handle came off, and it did not lead him to the pump, so the title's claim is false. The subject is also saturated on YouTube."
     }
   ],
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "week_1_monday": "2026-12-28"
 }
