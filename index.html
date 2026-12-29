@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Production Cheat Sheets Hub (Seamless Flow v1)</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=9">
+  <link rel="stylesheet" href="./hub_shell.css?v=10">
   <style>
     :root {
       --navy: #122857;
@@ -662,7 +662,8 @@
         <p>Messages to copy to Muse, or any agent you message, for every phase of a video. Also your usual options for each format.</p>
         <ul class="meta-list">
           <li>Starter text</li>
-          <li>Fills in the episode ID</li>
+          <li>Shows only the step you are on</li>
+          <li>Fills every hub page from a handoff card</li>
           <li>Help when a step goes wrong</li>
         </ul>
         <span class="cta">Open Muse Prompts &rarr;</span>
@@ -756,7 +757,7 @@
     <section class="guide-card" id="pipeline-notes">
       <h3>Beat-First Two-Stage JSON Pipeline, Shared Config &amp; Direct Colab Launchers</h3>
       <ol class="guide-steps">
-        <li><strong>Narration Scene-Change Shot Sizing (Anti-Slideshow Standard):</strong> Make one still only when the locked narration changes scene: a new subject, place, mechanism step, comparison, or retention pivot. Do not add or drop stills to hit a duration quota. After the beats exist, use dwell only as a comfort check against the locked Riko audio (~145 WPM): Main Series 9:16 about 4.5&ndash;5.5s, Quick Facts and Funnel Shorts about 3.5&ndash;4.5s, and 16:9 Long-Form about 6.5&ndash;8.5s. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell comfort checks only. Split a long scene only when the narration itself introduces a new visual idea. New episodes set a varied motion on each beat: <code>punch_in</code> or <code>crash_zoom</code> on the hook, <code>hold</code> or <code>punch_in</code> on the mechanism, <code>drift_left</code> or <code>drift_right</code> on wide comparisons, and <code>hold</code> on the payoff. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold.</li>
+        <li><strong>Narration Scene-Change Shot Sizing (Anti-Slideshow Standard):</strong> Make one still only when the locked narration changes scene: a new subject, place, mechanism step, comparison, or retention pivot. Do not add or drop stills to hit a duration quota. After the beats exist, use dwell only as a comfort check against the locked Riko audio (~145 WPM): Main Series 9:16 about 4.5&ndash;5.5s, Quick Facts and Funnel Shorts about 3.5&ndash;4.5s, and 16:9 Long-Form about 6.5&ndash;8.5s. <code>round(D/5)</code>, <code>round(D/4)</code>, and <code>round(D/7.5)</code> stay dwell comfort checks only. Split a long scene only when the narration itself introduces a new visual idea. New episodes set a varied motion on each beat: <code>punch_in</code> or <code>crash_zoom</code> on the hook, <code>hold</code> or <code>punch_in</code> on the mechanism, <code>drift_left</code> or <code>drift_right</code> on wide comparisons, and <code>hold</code> on the payoff. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop turns its last shot into the first frame; last shot stays hold.</li>
         <li><strong>Two-Stage JSON Handoff (<code>beats_plan.json</code> &rarr; <code>episode.json</code>):</strong> Stage 1 prompts must <strong>overwrite</strong> the scaffold stub <code>beats_plan.json</code> on Drive (FILE WRITE LOCK — non-empty <code>beats</code> with <code>beat_id</code>, <code>spoken</code>, <code>job</code>, <code>visible_proof</code>, <code>motion</code>, <code>scene_change: true</code>; empty <code>[]</code> fails strict Colab preflight; do not only print JSON in chat). The LLM writes creative fields; expand with <code>python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json</code>. Before Stage 2, keep approved stills on the assembler path. If Method 2 beats exist, run <code>python base/blender_lab/blender_runner.py --batch --episode &lt;folder&gt;</code> and wire approved Blender clips as <code>type: video</code>. Do not wire cinema draft clips. Then Stage 2 overwrites <code>episode.json</code> / <code>episode_16x9.json</code> / <code>funnels.json</code> with a non-empty <code>shots</code> list after validating Stage 1.</li>
         <li><strong>Unified 5-Stage Flow, Anti-Slop &amp; Multi-Project Isolation:</strong> Every format runs Stage 0 (<code>log_cli.py check-overlap</code> across <code>production_registry.json</code> + <code>topic_queue.json</code> + Level A/B causal mechanism) &rarr; Stage 1 (0&ndash;3s paradox hook, <code>Cause &rarr; Friction &rarr; Mechanism &rarr; Payoff</code>, Specific Pinned Comment (lab Shorts: no spoken Share/Save/Subscribe bait)) &rarr; Stage 2 (<code>base/scripts/scaffold_episode.py</code> writes empty <code>script.txt</code>, Gate 4 locks it, then <code>base/colab_riko_tts.ipynb</code> generates Riko and Approve writes <code>{ID}_Narration_vN_APPROVED.wav</code> plus <code>meta.json</code> duration) &rarr; Stage 3 (verify <code>script.txt</code>, approved WAV, and <code>meta.json</code>, then Two-Stage Beat-First JSON) &rarr; Stage 4 (mixed-ZIP intake and Blender when a beat uses stickman sprites, assembler render, micro-check, thumbnail and <code>publish_package.json</code>, Publish Colab private upload, then an optional Google Doc refresh). Concurrent workstreams track in <code>active_workstreams</code> with isolated episode folders (<code>ACTIVE PROJECT</code> / <code>SWITCH PROJECT</code> / <code>LIST ACTIVE PROJECTS</code>).</li>
         <li><strong>Unified Source of Truth:</strong> <code>versions.json</code> (single source of truth for all version numbers), <code>production_registry.json</code> (<code>records</code> + <code>active_workstreams</code>), <code>base/scripts/shared.py</code>, <code>config.json</code>, and the static fonts <code>nunito_bold.ttf</code> and <code>fredoka_bold.ttf</code> (<code>700</code>) keep all Colab runners and HTML portals synchronized.</li>
@@ -890,7 +891,7 @@ python base/scripts/log_cli.py status</code></div>
             <tr>
               <td><code>colab_github_pages_publish.ipynb</code></td>
               <td>Stages in OS temp; checks <code>git</code>; uses <code>GITHUB_TOKEN</code> env var, prompt, or Git Credential Manager via <code>http.extraheader</code> (no askpass file on disk).</td>
-              <td>Notebook only (keeps 22-file check)</td>
+              <td>Notebook only (keeps 24-file check)</td>
               <td>Git on PATH; <code>DRY_RUN</code> starts on. Turn it off to publish; <code>CONFIRM_PUSH</code> is already on.</td>
             </tr>
             <tr>
@@ -941,7 +942,7 @@ python base/scripts/log_cli.py status</code></div>
       </p>
       <div class="sm-grid">
         <div class="sm-field">
-          <label for="sm_character_style">Character Style</label>
+          <label for="sm_character_style">Art Style</label>
           <select id="sm_character_style" data-character-style data-help="index.html.sm_character_style"></select>
         </div>
         <div class="sm-field">
@@ -1086,7 +1087,7 @@ python base/scripts/log_cli.py status</code></div>
     <section class="guide-card" id="still-cinema">
       <h3>Still assembly for Quick Facts, Main Series, Long-Form, and Funnels</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with "atmosphere" or use none. Manifests without the field render as before. Method 2 remains the sprite-clip path. Do not wire cinema draft clips. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop still returns by hard cut; last shot stays hold.
+        Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with "atmosphere" or use none. Manifests without the field render as before. Method 2 remains the sprite-clip path. Do not wire cinema draft clips. Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. A Tight Short loop turns its last shot into the first frame; last shot stays hold.
       </p>
       <ol class="guide-steps">
         <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: False</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer.</li>
@@ -1107,7 +1108,7 @@ python base/scripts/log_cli.py status</code></div>
     <section class="guide-card" id="publish-colab">
       <h3 id="publishSectionTitle">YouTube Publish Colab &mdash; Private Upload</h3>
       <ol class="guide-steps">
-        <li><strong>Package:</strong> Confirm thumbnail (Tight Shorts = paradox-first, 1 subject + ≤4 words; Story Shorts and funnels = Full Branded; Long-Form = Full Branded or an uncluttered search thumbnail; Wonder and the logo are on every one), then Finalize <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code> and the approved publishing package.</li>
+        <li><strong>Package:</strong> Confirm thumbnail (Tight Shorts = paradox-first, 1 subject + ≤4 words; Story Shorts and funnels = Full Branded; Long-Form = Full Branded or an uncluttered search thumbnail; Wonder and the logo are on every one), then approve the package in chat. Finalize means the same prompt then writes <code>outputs/publish_package.json</code> schema 1.0 from <code>base/config.json</code>.</li>
         <li><strong>Publish Colab:</strong> Open <code>base/colab_youtube_publish.ipynb</code> from the Publish Colab URL in <code>base/versions.json</code>. It loads upload fields from that JSON and <code>base/config.json</code>. Upload stays private.</li>
         <li><strong>OAuth:</strong> Place Desktop OAuth JSON at <code>Wonder And More/secrets/client_secret.json</code>. Never zip or print that file. In Colab, Cell 3 prints a Google login URL; open it and paste the redirected address-bar URL back into the cell.</li>
         <li><strong>Mark Published:</strong> Publish Colab private upload auto Mark Publishes (<code>meta.json</code> + registry + <code>base/logs/events.jsonl</code> + local tracker exports). Optional: in the Phone Control Colab, choose <strong>Refresh the Google Doc</strong> for the read-only Live Tracker Doc.</li>
@@ -1639,7 +1640,7 @@ python base/scripts/log_cli.py status</code></div>
         btn.textContent = msg;
         setTimeout(() => { btn.textContent = orig; }, 1600);
       };
-      if (data.error) { flash('Blocked: no character style'); return; }
+      if (data.error) { flash('Blocked: no art style'); return; }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => flash('Copied!')).catch(() => flash('Copy failed'));
       } else {
@@ -1717,6 +1718,6 @@ python base/scripts/log_cli.py status</code></div>
       });
     });
   </script>
-  <script src="./hub_shell.js?v=16" defer></script>
+  <script src="./hub_shell.js?v=17" defer></script>
 </body>
 </html>

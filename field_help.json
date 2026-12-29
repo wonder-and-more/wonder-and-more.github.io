@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "fields": {
     "index.html.sm_character_style": {
-      "short": "Look of the supporting characters in this prompt. Match character_style in the episode's meta.json. It also sets the background.",
+      "short": "Art style of this prompt. Match character_style in the episode's meta.json. It also sets the background.",
       "default": "active style",
       "config_key": ""
     },
@@ -22,7 +22,7 @@
       "config_key": ""
     },
     "index.html.sm_bg": {
-      "short": "Flat background for the sprite sheet. Picking a character style sets the right one, so change it only for a special case.",
+      "short": "Flat background for the sprite sheet. Picking an art style sets the right one, so change it only for a special case.",
       "default": "green",
       "config_key": ""
     },
@@ -57,7 +57,7 @@
       "config_key": ""
     },
     "index.html.sm_custom_costume": {
-      "short": "Clothing and props only for a custom role. The head, limbs and hands come from the character style. No text in the sprite sheet.",
+      "short": "Clothing and props only for a custom role. The head, limbs and hands come from the art style. No text in the sprite sheet.",
       "default": "",
       "config_key": ""
     },
@@ -89,667 +89,1098 @@
     "quick-facts.html.global_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.global_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p2a_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p2a_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p2a_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
-    "quick-facts.html.p2a_closer": {
-      "short": "Lab default is Option 5 hard payoff with no spoken CTA. Main Series uses a spoken outro instead.",
-      "default": "",
-      "config_key": ""
+    "quick-facts.html.p2a_ending": {
+      "short": "How the video ends. Loop runs the last line back into the hook. Payoff ends on a finished sentence. Neither has a spoken subscribe line.",
+      "default": "loop",
+      "config_key": "",
+      "option": "ending",
+      "prompts": [
+        "p2a",
+        "p4a"
+      ]
     },
     "quick-facts.html.p2a_notes": {
       "short": "Optional angle, twist, or source note from Phase 1. Leave blank if the locked topic is enough.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "notes",
+      "prompts": [
+        "p2a"
+      ]
     },
     "quick-facts.html.p3a_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p3a_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p3a_hero_count": {
-      "short": "How many hero Img2Vid shots, if any. Default 0 keeps the episode on stills plus optional stickman clips.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a"
+      ]
     },
     "quick-facts.html.p3a_stickmen": {
-      "short": "Which supporting stickmen may appear. Lab Shorts: supporting roles only.",
-      "default": "",
-      "config_key": ""
+      "short": "Whether people besides Wonder may appear in the video. It changes the shot list. Save the same answer on the choice card.",
+      "default": "no",
+      "config_key": "",
+      "option": "supporting_characters",
+      "prompts": [
+        "p3a"
+      ]
     },
     "quick-facts.html.p3a_character_style": {
-      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "short": "Look of the whole video: people, places and objects. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
       "default": "active style",
-      "config_key": ""
+      "config_key": "",
+      "option": "character_style",
+      "prompts": [
+        "p3a",
+        "p5a"
+      ]
     },
     "quick-facts.html.p3a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
-      "config_key": ""
+      "config_key": "",
+      "option": "flow_one_paste",
+      "prompts": [
+        "p3a"
+      ]
     },
     "quick-facts.html.p3a_stickman_sprites": {
       "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
-      "config_key": "blender_lab.enabled"
+      "config_key": "blender_lab.enabled",
+      "option": "sprite_clips",
+      "prompts": [
+        "p3a"
+      ]
     },
     "quick-facts.html.p3a_mechanism_clips": {
       "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Quick Fact takes at most 2. Each clip needs your approval before it goes into the video.",
       "default": "off",
-      "config_key": ""
+      "config_key": "",
+      "option": "mechanism_clips",
+      "prompts": [
+        "p3a"
+      ]
     },
     "quick-facts.html.p3a_script": {
       "short": "Paste the Gate/Phase locked script. Beat prompts must follow this text, not a rewritten draft.",
       "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p3b_motion": {
-      "short": "Optional single motion + camera note for one still. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set \"fire\": \"off\" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with \"atmosphere\" or use none. Manifests without the field render as before.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p3b_file": {
-      "short": "Exact approved still filename to repair or animate, including the _APPROVED suffix.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p4a_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p4a_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a"
+      ]
     },
     "quick-facts.html.p4a_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
-    "quick-facts.html.p4a_outro": {
-      "short": "Choose seamless_loop or outro_fade. Lab default is seamless_loop with end_pad_sec 0 and fade_to_black_sec 0. Fade uses end_pad_sec 0.5 and fade_to_black_sec 0.4.",
-      "default": "seamless_loop",
-      "config_key": "video.shorts_9x16.end_pad_sec"
+    "quick-facts.html.p4a_ending": {
+      "short": "The same choice as in Prompt 2A. Loop pauses 0.25 seconds and turns into the first frame. Payoff holds the last picture for 0.6 seconds while the music fades.",
+      "default": "loop",
+      "config_key": "video.shorts_9x16.end_pad_sec",
+      "option": "ending",
+      "prompts": [
+        "p2a",
+        "p4a"
+      ]
     },
     "quick-facts.html.p4a_assets": {
       "short": "Optional ready-asset summary. Leave blank to sync the Phase 3 still count from beats_plan.json.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "assets_ready",
+      "prompts": [
+        "p4a"
+      ]
     },
     "quick-facts.html.p5a_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p5a_mode": {
-      "short": "Thumbnail mode. Always one subject, a short headline, Wonder and the logo.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p5a_aspect": {
       "short": "Thumbnail aspect. Quick Facts and Main use 9:16; do not switch a Short to 16:9 here.",
-      "default": "",
-      "config_key": ""
+      "default": "9:16",
+      "config_key": "",
+      "option": "thumbnail_shape",
+      "prompts": [
+        "p5a"
+      ]
     },
     "quick-facts.html.p5a_topic_name": {
       "short": "Topic context for the thumbnail prompt. Usually synced from the session title.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p5a_thumb_words": {
       "short": "Punch headline, 4 words or fewer. Keep it distinct from the YouTube title.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_words",
+      "prompts": [
+        "p5a"
+      ]
     },
     "quick-facts.html.p5a_hook": {
-      "short": "One focal object or scene that carries the paradox. Avoid collage thumbnails.",
+      "short": "One focal object or scene that carries the paradox. Pick it from the scenes your assistant offers. Avoid collage thumbnails.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_scene",
+      "prompts": [
+        "p5a"
+      ]
     },
     "quick-facts.html.p5a_wonder": {
       "short": "What Wonder does and how his face looks. Match the story's mood. Leave blank and the prompt fits it to the topic.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_wonder",
+      "prompts": [
+        "p5a"
+      ]
     },
     "quick-facts.html.p5b_qf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p5b_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "quick-facts.html.p5b_related": {
       "short": "Optional related-video URL or id. Blank auto-picks the best registry / tracker match.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "related_video",
+      "prompts": [
+        "p5b"
+      ]
     },
     "quick-facts.html.p5b_script": {
       "short": "Final locked script used by packaging prompts. Keep it identical to the approved narration.",
       "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p5c_qf_id": {
-      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p5c_topic": {
-      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_qf_id": {
-      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_date": {
-      "short": "Publish date to record after Studio QC. This does not schedule the upload.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_mode": {
-      "short": "Visual mode actually used, so Gate 12 analytics can split stills vs stickman vs other.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_title": {
-      "short": "Live YouTube title after publish. Paste the Studio title, do not invent a new one here.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_keywords": {
-      "short": "Core topic and keywords stored with the registry record. Usually synced from the approved topic.",
-      "default": "",
-      "config_key": ""
-    },
-    "quick-facts.html.p6_url": {
-      "short": "Live YouTube URL or video id after the private upload is QC'd and made public/unlisted.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "main-series.html.global_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.global_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g1_brief": {
       "short": "Paste the 13-item Gate 1 handover brief from topic intelligence. Later gates read this as the production lock.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "gate1_brief",
+      "prompts": [
+        "g1"
+      ]
     },
     "main-series.html.g2_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g2_step": {
       "short": "Which Gate 2 command to generate: research lock, title lock, or the next Gate 2 sub-step.",
-      "default": "",
-      "config_key": ""
+      "default": "Run Step 2 (Series Plan & Ep 1 Brief)",
+      "config_key": "",
+      "option": "plan_step",
+      "prompts": [
+        "g2"
+      ]
     },
     "main-series.html.g2_costume": {
       "short": "Episode costume anchor, clothing only. Keep Wonder navy/gold readable; do not restyle the host face.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "wonder_costume",
+      "prompts": [
+        "g2",
+        "g56",
+        "g10",
+        "fix"
+      ]
     },
     "main-series.html.g2_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10b"
+      ]
     },
     "main-series.html.g3_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g3_stage": {
       "short": "Gate 3 sub-step: script, fact-check, or Riko lock.",
-      "default": "",
-      "config_key": ""
+      "default": "Run Step 3A (Write Script)",
+      "config_key": "",
+      "option": "script_step",
+      "prompts": [
+        "g3"
+      ]
     },
     "main-series.html.g3_guardrail": {
       "short": "Optional myth-bust or fact guardrail: dates, numbers, or misconceptions Gate 2 already locked.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "fact_guardrail",
+      "prompts": [
+        "g3"
+      ]
     },
     "main-series.html.g4_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g4_outro_line": {
       "short": "Spoken outro, 10–14 words, no ampersand. Leave it blank and the prompt asks for a subscribe line with a tease for the next episode.",
       "default": "",
-      "config_key": "channel.spoken_name"
+      "config_key": "channel.spoken_name",
+      "option": "spoken_closer",
+      "prompts": [
+        "g4"
+      ]
     },
     "main-series.html.g56_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g56_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g56",
+        "g89"
+      ]
     },
     "main-series.html.g56_stickmen": {
-      "short": "Supporting stickmen allowed in this Main Series episode. Host may appear; lab rules do not apply here.",
-      "default": "",
-      "config_key": ""
+      "short": "Whether people besides Wonder may appear in the video. It changes the shot list. Save the same answer on the choice card.",
+      "default": "yes",
+      "config_key": "",
+      "option": "supporting_characters",
+      "prompts": [
+        "g56"
+      ]
     },
     "main-series.html.g56_character_style": {
-      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "short": "Look of the whole video: people, places and objects. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
       "default": "active style",
-      "config_key": ""
+      "config_key": "",
+      "option": "character_style",
+      "prompts": [
+        "g56",
+        "g10"
+      ]
     },
     "main-series.html.g56_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
-      "config_key": ""
+      "config_key": "",
+      "option": "flow_one_paste",
+      "prompts": [
+        "g56"
+      ]
     },
     "main-series.html.g56_stickman_sprites": {
       "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
-      "config_key": "blender_lab.enabled"
+      "config_key": "blender_lab.enabled",
+      "option": "sprite_clips",
+      "prompts": [
+        "g56"
+      ]
     },
     "main-series.html.g56_mechanism_clips": {
       "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Story Short takes at most 3. Each clip needs your approval before it goes into the video.",
       "default": "off",
-      "config_key": ""
+      "config_key": "",
+      "option": "mechanism_clips",
+      "prompts": [
+        "g56"
+      ]
     },
     "main-series.html.g56_script": {
       "short": "Paste the Gate 4 locked script. Gates 5–6 write beats from this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g56"
+      ]
     },
     "main-series.html.g89_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g89_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g56",
+        "g89"
+      ]
     },
     "main-series.html.g89_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10b"
+      ]
     },
     "main-series.html.fix_file": {
       "short": "Approved still filename to repair. Keep the canonical shot name.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "fix_file",
+      "prompts": [
+        "fix"
+      ]
     },
     "main-series.html.fix_issue": {
       "short": "Describe the visual defect only: extra object, wrong costume, empty-hand violation, and so on.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "fix_issue",
+      "prompts": [
+        "fix"
+      ]
     },
     "main-series.html.g10_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
-    "main-series.html.g10_playlist": {
+    "main-series.html.g10b_playlist": {
       "short": "Series playlist name. Episode 1 creates `{Series Theme} | Wonder & More`; later episodes reuse it. Do not use the empty config playlists.main slot.",
       "default": "",
-      "config_key": "youtube_publish.playlists.main"
+      "config_key": "youtube_publish.playlists.main",
+      "option": "playlist",
+      "prompts": [
+        "g10b"
+      ]
     },
     "main-series.html.g10b_ep_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "main-series.html.g10b_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
-    },
-    "main-series.html.g12_ep_id": {
-      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
-      "default": "",
-      "config_key": ""
-    },
-    "main-series.html.g12_url": {
-      "short": "Live YouTube URL or video id used for Gate 12 analytics.",
-      "default": "",
-      "config_key": ""
-    },
-    "main-series.html.g12_date": {
-      "short": "Publish date used to schedule the 2 / 7 / 28 day Gate 12 checkpoints.",
-      "default": "",
-      "config_key": "logging.gate12_checkpoints_days"
+      "config_key": "",
+      "prompts": [
+        "g2",
+        "g3",
+        "g4",
+        "g56",
+        "g89",
+        "g10",
+        "g10b"
+      ]
     },
     "longform.html.global_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.global_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.global_pillar": {
       "short": "Pillar selects the Long-Form playlist. History, curiosity, or stories map to youtube_publish.playlists.pillars.",
-      "default": "",
-      "config_key": "youtube_publish.playlists.pillars.history"
+      "default": "History & Hidden Stories",
+      "config_key": "youtube_publish.playlists.pillars.history",
+      "option": "pillar",
+      "prompts": [
+        "p2a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.global_dur_preset": {
       "short": "Target length. Keep 6–9 minutes, or pick Custom for a deliberate exception.",
-      "default": "",
-      "config_key": ""
+      "default": "6-9",
+      "config_key": "",
+      "option": "length",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.global_custom_min": {
       "short": "Custom target minutes when the preset is custom. Keep the arc tight; do not pad to fill time.",
-      "default": "",
-      "config_key": ""
+      "default": "7.5",
+      "config_key": "",
+      "option": "custom_minutes",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.global_custom_arc": {
       "short": "Optional chapter/structure note for a custom duration, for example one focused story with two twist beats.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "custom_structure",
+      "prompts": [
+        "p2a"
+      ]
     },
     "longform.html.p2a_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p2a_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.p2a_dur_preset": {
       "short": "Synced target length used by the script prompt: 6–9 minutes or Custom.",
-      "default": "",
-      "config_key": ""
+      "default": "6-9",
+      "config_key": "",
+      "option": "length",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.p2a_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p2a_notes": {
       "short": "Optional outline beats or fact guardrails to emphasize in the Long-Form script.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "notes",
+      "prompts": [
+        "p2a"
+      ]
     },
     "longform.html.p3a_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p3a_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a"
+      ]
     },
     "longform.html.p3a_scope": {
       "short": "Whether to generate beats for the full documentary or a selected chapter.",
-      "default": "",
-      "config_key": ""
+      "default": "Full Episode (All Chapters in 1 Pass)",
+      "config_key": "",
+      "option": "shot_scope",
+      "prompts": [
+        "p3a"
+      ]
     },
     "longform.html.p3a_character_style": {
-      "short": "Look of the supporting characters. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
+      "short": "Look of the whole video: people, places and objects. Match character_style in the episode's meta.json, and attach the Figure 2 sheets from the folder shown below it.",
       "default": "active style",
-      "config_key": ""
+      "config_key": "",
+      "option": "character_style",
+      "prompts": [
+        "p3a",
+        "p5a"
+      ]
     },
     "longform.html.p3a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
-      "config_key": ""
+      "config_key": "",
+      "option": "flow_one_paste",
+      "prompts": [
+        "p3a"
+      ]
     },
     "longform.html.p3a_stickman_sprites": {
       "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills. 16:9 ground_y is 0.78.",
       "default": "off",
-      "config_key": "blender_lab.longform_ground_y_ratio"
+      "config_key": "blender_lab.longform_ground_y_ratio",
+      "option": "sprite_clips",
+      "prompts": [
+        "p3a"
+      ]
     },
     "longform.html.p3a_mechanism_clips": {
       "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A Long-Form takes at most 8. Each clip needs your approval before it goes into the video.",
       "default": "off",
-      "config_key": ""
+      "config_key": "",
+      "option": "mechanism_clips",
+      "prompts": [
+        "p3a"
+      ]
     },
     "longform.html.p3a_script": {
       "short": "Paste the locked Long-Form script or current chapter text.",
       "default": "",
-      "config_key": ""
-    },
-    "longform.html.p3b_motion": {
-      "short": "Subtle documentary motion plus camera move for one 16:9 still. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set \"fire\": \"off\" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with \"atmosphere\" or use none. Manifests without the field render as before.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p3b_file": {
-      "short": "Exact 16:9 approved still filename.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a"
+      ]
     },
     "longform.html.p4a_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p4a_dur": {
       "short": "Locked Riko duration from the approved WAV / meta.json. Later beat prompts treat this as D.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a",
+        "p4a"
+      ]
     },
     "longform.html.p4a_folder": {
       "short": "Drive episode folder. Leave Auto unless you must override the ID + title derivation.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5b"
+      ]
     },
     "longform.html.p4a_chapters": {
       "short": "Optional comma-separated chapter titles. Leave blank for a single-arc 6–9 minute piece.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "chapter_titles",
+      "prompts": [
+        "p4a"
+      ]
     },
     "longform.html.p4a_bgm": {
       "short": "Optional BGM filename. Blank writes rotate, which alternates the two Long-Form tracks by episode number.",
       "default": "",
-      "config_key": "audio.bgm_map.rotation.longform"
+      "config_key": "audio.bgm_map.rotation.longform",
+      "option": "music",
+      "prompts": [
+        "p4a"
+      ]
     },
     "longform.html.p5a_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
-    },
-    "longform.html.p5a_mode": {
-      "short": "16:9 thumbnail branding mode. Long-Form uses Full Branded or an uncluttered search thumbnail. Both carry Wonder and the logo.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p5a_stickmen": {
-      "short": "Whether the thumbnail includes stickmen.",
-      "default": "",
-      "config_key": ""
+      "short": "Whether people besides Wonder may appear in the video. It changes the shot list in Prompt 3A and the thumbnail. Save the same answer on the choice card.",
+      "default": "yes",
+      "config_key": "",
+      "option": "supporting_characters",
+      "prompts": [
+        "p3a",
+        "p5a"
+      ]
     },
     "longform.html.p5a_headline": {
       "short": "2–4 word oversized punch headline, distinct from the YouTube title.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_words",
+      "prompts": [
+        "p5a"
+      ]
     },
     "longform.html.p5b_lf_id": {
       "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "longform.html.p5b_topic": {
       "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
       "default": "",
-      "config_key": ""
-    },
-    "longform.html.p5c_lf_id": {
-      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p5c_topic": {
-      "short": "Paste the approved topic or title. Later prompts and the Drive folder name reuse this text.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p6_lf_id": {
-      "short": "Type the locked episode id (for example QF10, S03_EP01, or LF03). Session-bar values sync into later prompt fields.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p6_date": {
-      "short": "Publish date recorded after Studio QC.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p6_dur": {
-      "short": "Final runtime copied from the rendered documentary.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p6_title": {
-      "short": "Live YouTube title after publish.",
-      "default": "",
-      "config_key": ""
-    },
-    "longform.html.p6_url": {
-      "short": "Live YouTube URL after QC.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p2a",
+        "p3a",
+        "p4a",
+        "p5a",
+        "p5b"
+      ]
     },
     "shorts-funnel.html.global_lf_id": {
       "short": "Parent Long-Form id, for example LF02. Funnel folders nest under that documentary.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p1a",
+        "p2a",
+        "p3b",
+        "p3a"
+      ]
     },
     "shorts-funnel.html.global_folder": {
       "short": "Parent Long-Form Drive folder name.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p1a",
+        "p2a",
+        "p3a"
+      ]
     },
     "shorts-funnel.html.global_lf_url": {
       "short": "Live parent Long-Form YouTube URL. Funnel Shorts point Related Video at this documentary.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a"
+      ]
     },
     "shorts-funnel.html.p2a_lf_id": {
       "short": "Parent Long-Form id, synced from the session bar.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p1a",
+        "p2a",
+        "p3b",
+        "p3a"
+      ]
     },
     "shorts-funnel.html.p2a_folder": {
       "short": "Parent Long-Form folder, synced from the session bar.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p1a",
+        "p2a",
+        "p3a"
+      ]
     },
     "shorts-funnel.html.p2a_angles": {
       "short": "Paste the two funnel angles/scripts. Each funnel gets one still per narration scene change. Optional effect_hints is a shot field of {kind, x, y, radius}. Kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. Use it only when a painted light or fire is still missed after automatic detection. A fire hint forces a missed fire. Set \"fire\": \"off\" to turn automatic fire off on that shot. Ordinary episodes omit effect_hints. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with \"atmosphere\" or use none. Manifests without the field render as before.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "funnel_scripts",
+      "prompts": [
+        "p2a"
+      ]
     },
     "shorts-funnel.html.p2a_character_style": {
       "short": "Look of the supporting characters. A funnel uses the same style as its Long-Form. Attach the Figure 2 sheets from the folder shown below it.",
       "default": "active style",
-      "config_key": ""
+      "config_key": "",
+      "option": "character_style",
+      "prompts": [
+        "p2a",
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p2a_flow_single": {
       "short": "Keep on to paste one Google Flow Agent brief that generates every still in a single multi-image run.",
       "default": "on",
-      "config_key": ""
+      "config_key": "",
+      "option": "flow_one_paste",
+      "prompts": [
+        "p2a"
+      ]
     },
     "shorts-funnel.html.p2a_stickman_sprites": {
       "short": "Default OFF. Tick it to include Method 2 stickman sprites, only on beats that benefit. Supporting roles only. Wonder appears only in stills.",
       "default": "off",
-      "config_key": "blender_lab.enabled"
+      "config_key": "blender_lab.enabled",
+      "option": "sprite_clips",
+      "prompts": [
+        "p2a"
+      ]
     },
     "shorts-funnel.html.p2a_mechanism_clips": {
       "short": "Default OFF. Tick it to animate the shots where moving parts explain the idea better than a still. A funnel Short takes at most 2. Each clip needs your approval before it goes into the video.",
       "default": "off",
-      "config_key": ""
+      "config_key": "",
+      "option": "mechanism_clips",
+      "prompts": [
+        "p2a"
+      ]
     },
     "shorts-funnel.html.p3b_slot": {
-      "short": "Which funnel slot the thumbnail prompt is for: FN01 or FN02.",
-      "default": "",
-      "config_key": ""
+      "short": "Which funnel the thumbnail is for: FN01 or FN02. Each one keeps its own title, headline and scene.",
+      "default": "FN01",
+      "config_key": "",
+      "option": "funnel_slot",
+      "prompts": [
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p3b_stickmen": {
-      "short": "Supporting stickmen allowed on the funnel thumbnail.",
-      "default": "",
-      "config_key": ""
+      "short": "Whether people besides Wonder may appear in the video. It changes the shot list in Prompt 2A and the thumbnail. Save the same answer on the choice card.",
+      "default": "no",
+      "config_key": "",
+      "option": "supporting_characters",
+      "prompts": [
+        "p2a",
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p3b_title": {
       "short": "Funnel Short title / topic hook.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "funnel_title",
+      "prompts": [
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p3b_headline": {
       "short": "3–4 word ALL CAPS thumbnail headline.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_words",
+      "prompts": [
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p3b_scene": {
       "short": "High-CTR visual contrast around the Wonder figure or paradox object.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "option": "thumbnail_scene",
+      "prompts": [
+        "p3b"
+      ]
     },
     "shorts-funnel.html.p3a_lf_id": {
       "short": "Parent Long-Form id used by packaging prompts.",
       "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p1a",
+        "p2a",
+        "p3b",
+        "p3a"
+      ]
     },
     "shorts-funnel.html.p3a_lf_url": {
       "short": "Live parent Long-Form URL used in descriptions and related-video notes.",
       "default": "",
-      "config_key": ""
-    },
-    "shorts-funnel.html.p3c_lf_id": {
-      "short": "Parent Long-Form id used when writing each funnel publish_package.json.",
-      "default": "",
-      "config_key": ""
-    },
-    "shorts-funnel.html.p4_sf1_url": {
-      "short": "Live URL for funnel Short #1 after publish.",
-      "default": "",
-      "config_key": ""
-    },
-    "shorts-funnel.html.p4_sf2_url": {
-      "short": "Live URL for funnel Short #2 after publish.",
-      "default": "",
-      "config_key": ""
+      "config_key": "",
+      "prompts": [
+        "p3a"
+      ]
     },
     "discover.html.s0a_pillar": {
       "short": "Main Series discovery pillar. This seeds Step 0A series-theme search.",
@@ -852,13 +1283,33 @@
       "config_key": ""
     },
     "muse-prompts.html.mp_episode_id": {
-      "short": "The video you are working on. Every message on this page then uses this ID, and the format is picked from it.",
+      "short": "The video you are working on. Every message uses it, and it sets the format. The format pages open the same video.",
       "default": "",
       "config_key": ""
     },
     "muse-prompts.html.mp_format": {
-      "short": "Shows the options and phases of this format. It follows the episode ID when you type one.",
+      "short": "Follows the episode ID. Without an ID you can pick a format to see its steps and options.",
       "default": "Quick Facts",
+      "config_key": ""
+    },
+    "muse-prompts.html.mp_step": {
+      "short": "The step you are on. The page shows its messages first. Status or an imported card tells you which one it is.",
+      "default": "1",
+      "config_key": ""
+    },
+    "muse-prompts.html.mp_shot": {
+      "short": "The shot that messages such as Show, Compare and Change are about. Type 5 or SH05. Add the version letter when there are two, such as SH05 A.",
+      "default": "",
+      "config_key": ""
+    },
+    "muse-prompts.html.mp_code": {
+      "short": "Copy it from the message that asks for your yes. Approve then covers exactly those files. A code of another video is not accepted.",
+      "default": "",
+      "config_key": ""
+    },
+    "muse-prompts.html.mp_card": {
+      "short": "The whole text of the <ID>_NOW.json file in the handoff folder. It is read in this browser only and is not sent anywhere.",
+      "default": "",
       "config_key": ""
     },
     "config.html.configSearch": {
@@ -1272,7 +1723,7 @@
       "config_key": ""
     },
     "colab_asset_intake.ipynb.OVERWRITE_EXISTING": {
-      "short": "Leave off unless you intend to replace files already in assets/ or characters/.",
+      "short": "Replaces clips, plates and character sheets that already exist. Stills and thumbnails never replace each other: a new version goes to the episode's incoming/ folder for you to compare.",
       "default": "false",
       "config_key": ""
     },

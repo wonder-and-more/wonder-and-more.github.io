@@ -950,3 +950,29 @@ select {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* Shared parts of the four format pages: what was picked, what is open, and the ID line */
+.wm-mark {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wm-mark[data-mark="Your pick"] { background: #dcfce7; color: #166534; }
+.wm-mark[data-mark="Not decided"] { background: #fee2e2; color: #991b1b; }
+.copy-bar { flex-wrap: wrap; }
+.wm-open-choices { flex: 1 1 100%; margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: #991b1b; overflow-wrap: anywhere; }
+.wm-open-choices:empty { display: none; }
+.wm-off, .wm-off:hover { opacity: 0.45; }
+.wm-id-status { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: rgba(253, 243, 231, 0.9); }
+.wm-id-status.bad { color: #fecaca; font-weight: 700; }
+.wm-id-status a { color: inherit; }
+.wm-old-values { margin: 12px 0; padding: 12px 14px; border: 1px solid #f59e0b; border-radius: 10px; background: #fffbeb; color: #422006; font-size: 13px; }
+.wm-old-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.wm-old-row span { flex: 1 1 220px; overflow-wrap: anywhere; }
+.prompt-where { overflow-wrap: anywhere; }

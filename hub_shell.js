@@ -833,9 +833,6 @@
       setFieldAndEmit('global_qf_id', t.episode_id);
       setFieldAndEmit('global_topic', t.title);
       setFieldAndEmit('p2a_folder', t.folder);
-      if (Array.isArray(t.blocked_keywords) && t.blocked_keywords.length) {
-        setFieldAndEmit('p6_keywords', t.blocked_keywords.join(', '));
-      }
     } else if (fmt === 'main') {
       setFieldAndEmit('global_ep_id', t.episode_id);
       setFieldAndEmit('global_topic', t.title);
@@ -946,6 +943,12 @@
       def.textContent = 'Default: ' + entry.default;
       details.appendChild(def);
     }
+    if (entry.prompts && entry.prompts.length) {
+      const changes = document.createElement('p');
+      const tag = (id) => document.querySelector(`#box_${id} .prompt-tag`);
+      changes.textContent = 'Changes: ' + entry.prompts.map((id) => (tag(id) ? tag(id).textContent : id)).join(', ');
+      details.appendChild(changes);
+    }
     if (entry.config_key) {
       const link = document.createElement('a');
       link.href = './config.html#' + encodeURIComponent(entry.config_key);
@@ -1021,7 +1024,6 @@
   const LOCAL_CMD_META = {
     'quick-facts.html': {
       fmt: 'qf',
-      idSync: 'qf_id',
       folderPlaceholder: '<FOLDER>',
       idPlaceholder: '<QF_ID>',
       renderCmd: (epDir) => {
@@ -1033,7 +1035,6 @@
     },
     'main-series.html': {
       fmt: 'main',
-      idSync: 'ep_id',
       folderPlaceholder: '<FOLDER>',
       idPlaceholder: '<EP_ID>',
       renderCmd: (epDir) => {
@@ -1045,7 +1046,6 @@
     },
     'longform.html': {
       fmt: 'lf',
-      idSync: 'lf_id',
       folderPlaceholder: '<LF_FOLDER>',
       idPlaceholder: '<LF_ID>',
       renderCmd: (epDir) => {
@@ -1057,7 +1057,6 @@
     },
     'shorts-funnel.html': {
       fmt: 'lf',
-      idSync: 'lf_id',
       folderPlaceholder: '<LF_FOLDER>',
       idPlaceholder: '<LF_ID>',
       isFunnel: true,
@@ -1112,7 +1111,7 @@
   }
 
   function resolveLocalTokens(meta) {
-    const rawId = readSyncedVal(meta.idSync) || meta.idPlaceholder;
+    const rawId = readSyncedVal('id') || meta.idPlaceholder;
     const rawFolder = readSyncedVal('folder');
     const episodesDir = hubEpisodesDir();
     const dirPrefix = `${episodesDir}/${hubCategory(meta.fmt)}/`;
@@ -1223,10 +1222,11 @@
     if (updaters.length) {
       const syncAll = () => updaters.forEach((fn) => fn());
       localCmdRefresh = syncAll;
-      document.querySelectorAll(`[data-sync="folder"], [data-sync="${meta.idSync}"]`).forEach((inp) => {
+      document.querySelectorAll(`[data-sync="folder"], [data-sync="id"]`).forEach((inp) => {
         inp.addEventListener('input', syncAll);
         inp.addEventListener('change', syncAll);
       });
+      document.addEventListener('wm-episode', syncAll);
     }
   }
 
@@ -1272,12 +1272,18 @@
   }
 })();
 
-// Character style picker. The wording comes from character_styles.json, which is generated from each style.json.
-// If it cannot load, prompts that need it stay blocked. Never fall back to another style.
+// The art styles, the shared rules and the options behind every hub prompt.
+// character_styles.json, prompt_blocks.json and episode_options.json own the wording and the usual settings.
+// If one cannot load, prompts that need it stay blocked. Never fall back to another copy.
 (function () {
   let data = null;
+  let blocks = null;
+  let options = null;
+  let ready = false;
   let failed = false;
   let used = new Set();
+  let missing = '';
+  let current = '';
   const SAVED_FIELDS = ['references', 'lock_source'];
 
   const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1285,10 +1291,10 @@
 
   function problem(id) {
     if (get(id)) return '';
-    if (data) return 'The saved character style is no longer approved. Pick a style before copying.';
+    if (data) return 'The saved art style is no longer approved. Pick a style before copying.';
     return failed
-      ? 'The character style wording did not load, so this prompt is blocked. Reload the page.'
-      : 'Loading the character style...';
+      ? 'The art style wording did not load, so this prompt is blocked. Reload the page.'
+      : 'Loading the art style...';
   }
 
   function text(id, key) {
@@ -1298,20 +1304,47 @@
     return SAVED_FIELDS.includes(key) ? style[key] : style.prompts[key];
   }
 
+  // One shared rule from prompt_blocks.json. {{name}} takes a value, {{style.name}} the art style and {{>name}} another rule.
+  function rule(name, values) {
+    if (!blocks || !blocks[name]) { missing = name; return ''; }
+    return blocks[name].replace(/\{\{(>|style\.)?(\w+)\}\}/g, (_all, kind, key) => {
+      if (kind === '>') return rule(key, values);
+      if (kind) return text(current, key);
+      if (!values || values[key] === undefined) { missing = `${name}: ${key}`; return ''; }
+      return values[key];
+    });
+  }
+
   // Runs a page's prompt builder. Prompts for an assistant also say which style they use.
-  // Prompts that go straight into Flow only use the lock, so they get no extra note.
+  // Prompts that go straight into Flow get no extra note.
   function build(id, makePrompt) {
     used = new Set();
-    const out = makePrompt();
+    missing = '';
+    current = id;
+    let out = '';
+    let error = blocks && options ? '' : (ready ? 'The shared rules did not load, so this prompt is blocked. Reload the page.' : 'Loading the shared rules...');
+    if (!error) out = makePrompt();
     const keys = [...used];
     used = new Set();
-    if (!keys.length) return out;
-    const error = problem(id);
-    if (error) return { raw: '', html: `<span class="empty-val">${escapeHtml(error)}</span>`, error };
-    if (keys.every((k) => k === 'lock' || k === 'references')) return out;
+    if (!error && missing) error = `A shared rule is missing (${missing}), so this prompt is blocked.`;
+    if (!error && keys.length) error = problem(id);
+    if (error) return { raw: '', html: `<span class="empty-val">${escapeHtml(error)}</span>`, blanks: [], error };
+    if (keys.every((k) => ['lock', 'references', 'opening', 'wonder'].includes(k))) return show(out);
     const style = get(id);
-    const note = `CHARACTER STYLE: ${style.id} (${style.name}). Compare it with character_style in the episode's meta.json first. If they differ or it is missing, stop and ask the creator. Attach the figure_2 sheets from ${style.references} only.\n\n`;
-    return { raw: note + out.raw, html: escapeHtml(note) + out.html };
+    return show(`ART STYLE: ${style.id} (${style.name}). Compare it with character_style in the episode's meta.json first. If they differ or it is missing, stop and ask the creator. Attach the figure_2 sheets from ${style.references} only.\n\n${out}`);
+  }
+
+  // Each prompt is written once. fill() marks the values in it, and show() turns the marks into the coloured preview.
+  const FILLED = '\uE000', EMPTY = '\uE001', END = '\uE002';
+  function fill(value, fallback, required) {
+    const typed = String(value || '').trim();
+    return (typed || !required ? FILLED : EMPTY) + (typed || fallback) + END;
+  }
+  const plain = (words) => String(words).replace(/[\uE000-\uE002]/g, '');
+  function show(words) {
+    const html = escapeHtml(words).replaceAll(FILLED, '<span class="filled-val">').replaceAll(EMPTY, '<span class="empty-val">').replaceAll(END, '</span>');
+    const blanks = [...new Set([...String(words).matchAll(/\uE001([^\uE002]*)\uE002/g)].map((m) => m[1].replace(/^\[|\]$/g, '')))];
+    return { raw: plain(words), html, blanks, error: '' };
   }
 
   function showNote(id) {
@@ -1319,32 +1352,477 @@
     let note = `<strong>${escapeHtml(problem(id))}</strong>`;
     if (style) {
       note = `Attach the Figure 2 sheets from <code>${escapeHtml(style.references)}</code>. Both styles use the same file names, so check the folder.`;
-      if (data.trial_episode && style.id === data.active) {
-        note += ` On trial in <strong>${escapeHtml(data.trial_episode)}</strong> only. For another new episode, choose its style first.`;
-      }
     }
     document.querySelectorAll('[data-style-note]').forEach((el) => { el.innerHTML = note; });
   }
 
+  async function read(file) {
+    const res = await fetch(`./${file}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`${file} ${res.status}`);
+    return res.json();
+  }
+
   async function load() {
-    try {
-      const res = await fetch('./character_styles.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      const loaded = await res.json();
-      if (!loaded.styles.some((s) => s.id === loaded.active)) throw new Error('no active style');
-      data = loaded;
-    } catch (e) {
-      failed = true;
-      return;
-    }
-    // The active style has an empty value, so a page follows it until someone picks another one.
+    const [styles, rules, choices] = await Promise.all(['character_styles.json', 'prompt_blocks.json', 'episode_options.json'].map((f) => read(f).catch(() => null)));
+    blocks = rules && rules.blocks;
+    options = choices;
+    ready = true;
+    if (!styles || !styles.styles.some((s) => s.id === styles.active)) { failed = true; return; }
+    data = styles;
+    // The usual style has an empty value, so a page follows it until someone picks another one.
     document.querySelectorAll('select[data-character-style]').forEach((select) => {
       select.replaceChildren(...data.styles.map((s) => {
         const active = s.id === data.active;
-        return new Option(active ? `${s.name} (default)` : s.name, active ? '' : s.id);
+        return new Option(active ? `Usual: ${s.name}` : s.name, active ? '' : s.id);
       }));
     });
   }
 
-  window.wmStyles = { load, get, text, build, problem, showNote, saved: (id) => (data && id === data.active ? '' : id || '') };
+  // The usual answer of one option or input, from episode_options.json only.
+  function usual(name, format) {
+    if (!options) return '';
+    const entry = [...options.options, ...(options.inputs || [])].find((o) => o.name === name);
+    return (entry && entry.usual && entry.usual[format]) || '';
+  }
+
+  window.wmStyles = {
+    load, get, text, build, fill, plain, problem, showNote, rule, usual,
+    options: () => options, saved: (id) => (data && id === data.active ? '' : id || ''),
+  };
+})();
+
+// One memory for every hub page, stored by episode ID, so two episodes never mix. It stays in this browser.
+(function () {
+  const KEY = 'wm_episodes_v1';
+  // The ID says which format it is. See NAMING_AND_SETUP_CANON.md.
+  const IDS = [['funnel', /^(LF\d{2,}|S\d{2,}_COMP)_FN\d{2,}$/], ['qf', /^QF\d{2,}$/], ['main', /^S\d{2,}_EP\d{2,}$/], ['lf', /^(LF\d{2,}|S\d{2,}_COMP)$/]];
+  const clean = (id) => String(id || '').trim().toUpperCase();
+  const formatOf = (id) => (IDS.find(([, pattern]) => pattern.test(clean(id))) || [''])[0];
+  const blank = () => ({ last: '', current: {}, kit: {}, old: [], episodes: {} });
+
+  function read() {
+    try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { return blank(); }
+  }
+  // Reads the newest copy first, so a second open tab does not lose its changes.
+  function change(edit) {
+    const all = read();
+    edit(all);
+    try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+    return all;
+  }
+  // An empty ID is the draft: what someone typed before giving the ID.
+  function record(all, id) {
+    const saved = all.episodes[clean(id)] || {};
+    return { sync: {}, picks: {}, checks: {}, ...saved };
+  }
+  function put(id, part, name, value, format) {
+    change((all) => {
+      const rec = record(all, id);
+      const box = part === 'sync' ? rec.sync : (rec[part][format] = rec[part][format] || {});
+      if (value === '' || value === undefined || value === null) delete box[name]; else box[name] = value;
+      all.episodes[clean(id)] = rec;
+    });
+  }
+  // The page now shows this episode. What was typed before the ID fills the boxes that are still empty in it.
+  function use(id, formats) {
+    change((all) => {
+      const now = clean(id);
+      all.last = now;
+      if (!now) { formats.forEach((f) => { delete all.current[f]; }); return; }
+      all.current[formatOf(now)] = now;
+      const draft = all.episodes[''];
+      if (!draft) return;
+      const rec = record(all, now);
+      rec.sync = { ...draft.sync, ...rec.sync };
+      for (const part of ['picks', 'checks']) for (const f of Object.keys(draft[part] || {})) rec[part][f] = { ...draft[part][f], ...(rec[part][f] || {}) };
+      all.episodes[now] = rec;
+      delete all.episodes[''];
+    });
+  }
+  // The episode used last on any page, when this page can show it.
+  function latest(formats) {
+    const all = read();
+    return formats.includes(formatOf(all.last)) ? all.last : (all.current[formats[0]] || '');
+  }
+  const forget = (id) => change((all) => { delete all.episodes[clean(id)]; });
+
+  window.wmEpisode = { read, change, record: (id) => record(read(), id), put, use, latest, forget, formatOf, clean };
+})();
+
+// What the four format pages share: the boxes, the marks beside them, the checklist and the copy buttons.
+// A page gives its own part as PAGE = { format, accepts, prompts, groups, folderTail, buildPrompt, afterRender }.
+(function () {
+  const state = { sync: {}, fields: {}, checks: {} };
+  let active = '';
+  let folderTyped = false;
+  const page = () => PAGE; // The const at the top of the page's own script.
+  const all = (selector) => Array.from(document.querySelectorAll(selector));
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  // Where this browser kept the values before December 2026: one box per page, one episode at a time.
+  const OLD = {
+    qf: { keys: ['wm_quickfacts_v6_6_state', 'wm_quickfacts_v6_5_state', 'wm_quickfacts_v6_4_state'], id: 'qf_id', names: {
+      p2a_closer: 'ending', p2a_notes: 'notes', p3a_stickmen: 'supporting_characters', p4a_assets: 'assets_ready', p5_related: 'related_video', p5b_aspect: 'thumbnail_shape',
+      p5b_hook: 'thumbnail_scene', p5b_thumb_words: 'thumbnail_words', p5b_wonder: 'thumbnail_wonder', stickman_sprites_on: 'sprite_clips', mechanism_clips_on: 'mechanism_clips',
+      flow_single_prompt: 'flow_one_paste', character_style: 'character_style' } },
+    main: { keys: ['wm_main_series_v1_1_state', 'wm_main_series_v1_0_state'], id: 'ep_id', names: {
+      g1_brief: 'gate1_brief', g2_costume: 'wonder_costume', g3_guardrail: 'fact_guardrail', g4_outro_line: 'spoken_closer', g56_stickmen: 'supporting_characters', g10_playlist: 'playlist',
+      stickman_sprites_on: 'sprite_clips', mechanism_clips_on: 'mechanism_clips', flow_single_prompt: 'flow_one_paste', character_style: 'character_style' } },
+    lf: { keys: ['wm_longform_v1_10_state', 'wm_longform_v1_9_state'], id: 'lf_id', names: {
+      pillar: 'pillar', dur_preset: 'length', custom_min: 'custom_minutes', custom_arc: 'custom_structure', p2a_notes: 'notes', p3a_scope: 'shot_scope', p4a_chapters: 'chapter_titles',
+      p4a_bgm: 'music', p5a_stickmen: 'supporting_characters', p5a_headline: 'thumbnail_words', stickman_sprites_on: 'sprite_clips', mechanism_clips_on: 'mechanism_clips',
+      flow_single_prompt: 'flow_one_paste', character_style: 'character_style' } },
+    funnel: { keys: ['wm_shorts_funnel_v1_6_state', 'wm_shorts_funnel_v1_5_state'], id: 'lf_id', names: {
+      p2a_angles: 'funnel_scripts', p3b_slot: 'funnel_slot', p3b_stickmen: 'supporting_characters', p3b_title: 'funnel_title', p3b_headline: 'thumbnail_words', p3b_scene: 'thumbnail_scene',
+      stickman_sprites_on: 'sprite_clips', mechanism_clips_on: 'mechanism_clips', flow_single_prompt: 'flow_one_paste', character_style: 'character_style' } },
+  };
+  const entry = (name) => {
+    const list = wmStyles.options();
+    return list ? [...list.options, ...(list.inputs || [])].find((o) => o.name === name && o.formats.includes(page().format)) : null;
+  };
+  const answersOf = (name) => { const e = entry(name); return (e && e.answers && e.answers[page().format]) || []; };
+  const usual = (name) => (name === 'character_style' ? '' : wmStyles.usual(name, page().format));
+
+  // An old page saved whole sentences. This finds the answer they stood for.
+  function oldAnswer(name, value) {
+    if (typeof value === 'boolean') return value ? 'yes' : 'no';
+    const text = String(value || '').trim();
+    if (!text || text.includes('[') || text.startsWith('Story-adaptive episode attire')) return '';
+    if (name === 'ending') return /^payoff/i.test(text) ? 'payoff' : 'loop';
+    if (name === 'length') return text === 'custom' ? 'custom' : '6-9';
+    const answers = answersOf(name);
+    return answers.length ? answers.find((a) => text.toLowerCase().startsWith(a.toLowerCase())) || '' : text;
+  }
+
+  // Moves an old saved page once. A setting that differs from today's usual one waits for Keep or Use new default.
+  function moveOldValues() {
+    const from = OLD[page().format];
+    const key = from.keys.find((k) => { try { return localStorage.getItem(k); } catch (e) { return null; } });
+    if (!key) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      const typed = { ...(saved.fields || {}), ...(saved.sync || {}) };
+      const id = accepted(typed[from.id]) ? wmEpisode.clean(typed[from.id]) : '';
+      wmEpisode.change((store) => {
+        const rec = { sync: {}, picks: {}, checks: {}, ...(store.episodes[id] || {}) };
+        const picks = rec.picks[page().format] = rec.picks[page().format] || {};
+        for (const name of ['topic', 'script', 'dur']) if (typed[name] && !rec.sync[name]) rec.sync[name] = typed[name];
+        if (saved.folderManual && typed.folder && !rec.sync.folder) rec.sync.folder = typed.folder;
+        if (typed.lf_url && !rec.sync.url) rec.sync.url = typed.lf_url;
+        for (const [old, name] of Object.entries(from.names)) {
+          const value = name === 'character_style' ? wmStyles.saved(typed[old]) : oldAnswer(name, typed[old]);
+          if (!value || picks[name] || value === usual(name) || (name === 'custom_minutes' && value === '7.5')) continue;
+          if (usual(name) || name === 'character_style') store.old.push({ id, format: page().format, name, value }); else picks[name] = value;
+        }
+        rec.checks[page().format] = { ...(saved.checks || {}), ...(rec.checks[page().format] || {}) };
+        store.episodes[id] = rec;
+        if (id && !store.current[wmEpisode.formatOf(id)]) store.current[wmEpisode.formatOf(id)] = id;
+      });
+      from.keys.forEach((k) => localStorage.removeItem(k));
+    } catch (e) { /* An unreadable old copy is left where it is. */ }
+  }
+
+  function askAboutOldValues() {
+    const waiting = wmEpisode.read().old.filter((o) => o.format === page().format);
+    const session = document.querySelector('.session-card');
+    document.getElementById('wmOldValues')?.remove();
+    if (!waiting.length || !session) return;
+    const box = make('div', { id: 'wmOldValues', className: 'wm-old-values' });
+    box.appendChild(make('strong', { textContent: 'These saved settings differ from your usual ones now:' }));
+    waiting.forEach((o) => {
+      const row = make('div', { className: 'wm-old-row' });
+      const now = o.name === 'character_style' ? (wmStyles.get('') || {}).name : usual(o.name);
+      const label = (entry(o.name) || {}).label || o.name;
+      row.appendChild(make('span', { textContent: `${o.id || 'No ID yet'} · ${label}: ${(wmStyles.get(o.value) || {}).name || o.value}. Usual now: ${now}.` }));
+      const answer = (keep) => {
+        wmEpisode.change((store) => { store.old = store.old.filter((x) => !(x.id === o.id && x.format === o.format && x.name === o.name)); });
+        if (keep) wmEpisode.put(o.id, 'picks', o.name, o.value, o.format);
+        open(active);
+      };
+      row.appendChild(make('button', { type: 'button', className: 'mini-btn', textContent: 'Keep', onclick: () => answer(true) }));
+      row.appendChild(make('button', { type: 'button', className: 'mini-btn', textContent: 'Use new default', onclick: () => answer(false) }));
+      box.appendChild(row);
+    });
+    session.insertAdjacentElement('afterend', box);
+  }
+
+  // --- Values ---
+  const accepted = (id) => page().accepts.includes(wmEpisode.formatOf(id));
+  const pick = (name) => state.fields[name] || usual(name);
+  const isOn = (name) => pick(name) === 'yes';
+  // One Long-Form record holds two funnels, so these boxes are kept for each funnel.
+  const savedAs = (name) => ((page().perFunnel || []).includes(name) ? `${pick('funnel_slot')}_${name}` : name);
+  const fmtVal = (value, fallback, required = false) => wmStyles.fill(value, fallback, required);
+  const styleText = (key) => wmStyles.text(state.fields.character_style, key);
+  const rule = (name, values) => wmStyles.rule(name, values);
+  // Use this, not PAGE.buildPrompt, for anything shown or copied. It adds the art style and blocks when that is missing.
+  const promptFor = (id) => wmStyles.build(state.fields.character_style, () => page().buildPrompt(id));
+
+  function folderName(idRaw, topicRaw) {
+    const id = String(idRaw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!id) return '';
+    const small = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'with', 'from', 'by', 'that', 'this', 'how', 'why']);
+    const words = String(topicRaw || '').replace(/['’]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    const strong = words.filter((w) => !small.has(w.toLowerCase()));
+    const slug = (strong.length >= 2 ? strong : words).slice(0, 4).map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase())).join('_');
+    return `${id}_${slug || page().folderTail}`;
+  }
+  const guessFolder = () => { if (!folderTyped) state.sync.folder = state.sync.topic || page().format !== 'funnel' ? folderName(state.sync.id, state.sync.topic) : ''; };
+
+  // Shows the record of one episode. Nothing of the episode before it stays on the page.
+  function open(id) {
+    active = id;
+    const rec = wmEpisode.record(id);
+    state.sync = Object.assign(state.sync, { topic: '', script: '', dur: '', url: '' }, rec.sync, { id, folder: rec.sync.folder || '' });
+    for (const name of Object.keys(state.sync)) if (name !== 'id' && name !== 'folder' && !(name in rec.sync)) state.sync[name] = '';
+    for (const name of Object.keys(state.fields)) delete state.fields[name];
+    Object.assign(state.fields, rec.picks[page().format] || {});
+    for (const name of page().perFunnel || []) {
+      const own = state.fields[savedAs(name)];
+      if (own) state.fields[name] = own;
+    }
+    state.checks = { ...wmEpisode.read().kit, ...(rec.checks[page().format] || {}) };
+    folderTyped = !!rec.sync.folder;
+    guessFolder();
+    showAll();
+    askAboutOldValues();
+  }
+
+  function idTyped(el) {
+    const raw = el.value;
+    all('[data-sync="id"]').forEach((other) => { if (other !== el) other.value = raw; });
+    const id = wmEpisode.clean(raw);
+    if (id && !accepted(id)) {
+      // Half typed or for another page. The prompts stop until the ID is valid, and nothing is saved under it.
+      active = '';
+      state.sync.id = '';
+      renderAll();
+      showIdStatus(id);
+      return;
+    }
+    wmEpisode.use(id, page().accepts);
+    open(id);
+  }
+
+  function showIdStatus(typed) {
+    const first = document.querySelector('[data-sync="id"]');
+    if (!first) return;
+    let note = document.getElementById('wmIdStatus');
+    if (!note) {
+      note = make('p', { id: 'wmIdStatus', className: 'wm-id-status' });
+      note.setAttribute('role', 'status');
+      first.closest('.session-card')?.appendChild(note);
+    }
+    const format = wmEpisode.formatOf(typed);
+    const homes = { qf: ['quick-facts.html', 'Quick Facts'], main: ['main-series.html', 'Main Series'], lf: ['longform.html', 'Long-Form'], funnel: ['shorts-funnel.html', 'Funnels'] };
+    note.replaceChildren();
+    note.classList.toggle('bad', !!typed && !accepted(typed));
+    if (typed && !accepted(typed)) {
+      note.append(format ? `${typed} belongs on the ${homes[format][1]} page. ` : 'Not a valid ID. ');
+      if (format) note.append(make('a', { href: `./${homes[format][0]}`, textContent: 'Open it' }));
+      else note.append(`Example: ${page().example}`);
+    } else if (typed) {
+      note.append(`Saved in this browser for ${typed}. Every hub page uses it. `);
+      note.append(make('button', { type: 'button', className: 'mini-btn', textContent: 'Clear this episode', onclick: () => {
+        if (!confirm(`Clear everything this browser saved for ${typed}? The files on Drive do not change.`)) return;
+        wmEpisode.forget(typed);
+        open(typed);
+      } }));
+    } else note.append('Type the episode ID first. Each episode then keeps its own values.');
+  }
+
+  // --- Boxes ---
+  function mark(el) {
+    const name = el.getAttribute('data-field');
+    const known = entry(name);
+    if (!known) return;
+    const label = el.type === 'checkbox' ? el.closest('label') : (el.id && document.querySelector(`label[for="${el.id}"]`));
+    if (!label) return;
+    let tag = label.querySelector('.wm-mark');
+    if (!tag) label.appendChild(tag = make('span', { className: 'wm-mark' }));
+    const needed = (known.needed_for || known.needed) && !usual(name) && name !== 'character_style';
+    const said = state.fields[name] ? 'Your pick' : (needed ? 'Not decided' : (usual(name) || name === 'character_style' ? 'Usual' : 'Optional'));
+    tag.textContent = said;
+    tag.dataset.mark = said;
+  }
+
+  // The first entry of an option list is the usual answer, taken from episode_options.json.
+  function addUsual() {
+    all('select[data-field]:not([data-character-style])').forEach((select) => {
+      const answer = usual(select.getAttribute('data-field'));
+      if (!answer || select.querySelector('option[value=""]')) return;
+      const same = Array.from(select.options).find((o) => o.value === answer);
+      select.insertBefore(new Option(`Usual: ${same ? same.textContent : answer}`, ''), select.firstChild);
+    });
+  }
+
+  function showAll() {
+    all('[data-sync]').forEach((el) => { const v = state.sync[el.getAttribute('data-sync')] || ''; if (el.value !== v) el.value = v; });
+    all('[data-field]').forEach((el) => {
+      const name = el.getAttribute('data-field');
+      if (el.type === 'checkbox') {
+        el.checked = isOn(name);
+        el.closest('.check-item')?.classList.toggle('checked', el.checked);
+      } else if (el.value !== (state.fields[name] || '')) el.value = state.fields[name] || '';
+      mark(el);
+    });
+    all('[data-check]').forEach((box) => {
+      box.checked = !!state.checks[box.getAttribute('data-check')];
+      box.closest('.check-item').classList.toggle('checked', box.checked);
+    });
+    showIdStatus(active);
+    updateProgress();
+    renderAll();
+    document.dispatchEvent(new Event('wm-episode'));
+  }
+
+  // '[PASTE LOCKED SCRIPT ABOVE]' in a prompt reads as 'locked script' under the button.
+  const blankName = (blank) => blank.replace(/^(PASTE|DESCRIBE|SET) | ABOVE$/g, '').replace(/_/g, ' ').toLowerCase();
+
+  function renderAll() {
+    wmStyles.showNote(state.fields.character_style);
+    if (page().afterRender) page().afterRender();
+    page().prompts.forEach((id) => {
+      const preview = document.getElementById(`preview_${id}`);
+      if (!preview) return;
+      const { html, blanks, error } = promptFor(id);
+      preview.innerHTML = html;
+      const button = preview.closest('.preview-wrap')?.querySelector('.btn-copy');
+      if (!button) return;
+      let note = button.parentElement.querySelector('.wm-open-choices');
+      if (!note) button.insertAdjacentElement('afterend', note = make('p', { className: 'wm-open-choices' }));
+      note.textContent = blanks.length ? `Copy stays off until you fill in: ${blanks.map(blankName).join('; ')}` : '';
+      const off = !!(error || blanks.length);
+      button.classList.toggle('wm-off', off);
+      button.setAttribute('aria-disabled', String(off));
+    });
+  }
+
+  function updateProgress() {
+    const boxes = all('[data-check]:not([data-keep="1"])');
+    const done = boxes.filter((c) => c.checked).length;
+    const share = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    document.getElementById('progressFill').style.width = `${share}%`;
+    document.getElementById('progressText').textContent = `${done}/${boxes.length} (${share}%)`;
+    const total = document.getElementById('hubTotalBadge');
+    if (total) { total.textContent = `${done}/${boxes.length} Done`; total.classList.toggle('done', boxes.length > 0 && done === boxes.length); }
+    page().groups.forEach((group) => {
+      const own = all(`[data-grp="${group}"]`);
+      const ticked = own.filter((c) => c.checked).length;
+      const badge = document.getElementById(`cnt_${group}`);
+      if (badge) { badge.textContent = `${ticked}/${own.length}`; badge.classList.toggle('done', own.length > 0 && ticked === own.length); }
+    });
+  }
+
+  function changed(event) {
+    const el = event.target;
+    if (!el.getAttribute) return;
+    const sync = el.getAttribute('data-sync'), field = el.getAttribute('data-field'), check = el.getAttribute('data-check');
+    if (sync === 'id') { idTyped(el); return; }
+    if (sync) {
+      state.sync[sync] = el.value;
+      if (sync === 'folder') folderTyped = !!el.value.trim();
+      wmEpisode.put(active, 'sync', sync, el.value.trim() ? el.value : '');
+      all(`[data-sync="${sync}"]`).forEach((other) => { if (other !== el) other.value = el.value; });
+      if (sync === 'topic') { guessFolder(); all('[data-sync="folder"]').forEach((box) => { box.value = state.sync.folder; }); }
+      renderAll();
+    } else if (field) {
+      const value = el.type === 'checkbox' ? (el.checked ? 'yes' : 'no') : el.value;
+      if (value) state.fields[field] = value; else delete state.fields[field];
+      wmEpisode.put(active, 'picks', savedAs(field), value, page().format);
+      if (field === 'funnel_slot') { open(active); return; }
+      all(`[data-field="${field}"]`).forEach((other) => { if (other !== el && other.type !== 'checkbox') other.value = value; mark(other); });
+      if (el.type === 'checkbox') el.closest('.check-item')?.classList.toggle('checked', el.checked);
+      renderAll();
+    } else if (check) {
+      state.checks[check] = el.checked;
+      if (el.dataset.keep === '1') wmEpisode.change((store) => { store.kit[check] = el.checked; });
+      else wmEpisode.put(active, 'checks', check, el.checked, page().format);
+      el.closest('.check-item').classList.toggle('checked', el.checked);
+      updateProgress();
+    }
+  }
+
+  // --- Buttons ---
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  async function toClipboard(words) {
+    try { await navigator.clipboard.writeText(words); } catch (err) {
+      const box = make('textarea', { value: words });
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.appendChild(box);
+      box.focus();
+      box.select();
+      document.execCommand('copy');
+      box.remove();
+    }
+  }
+  async function copyPrompt(id, button) {
+    const { raw, blanks, error } = promptFor(id);
+    if (error) { showToast(error); return; }
+    if (blanks.length) { showToast(`Still open: ${blanks.join('; ')}`); return; }
+    await toClipboard(raw);
+    const before = button.innerHTML;
+    button.classList.add('copied');
+    button.innerHTML = '&#9989; Copied Full Prompt!';
+    showToast('Full prompt copied!');
+    setTimeout(() => { button.classList.remove('copied'); button.innerHTML = before; }, 1800);
+  }
+  // A short command for the assistant, such as Update Tracker. {ID} becomes the episode ID.
+  async function copyCommand(button) {
+    if (button.dataset.command.includes('{ID}') && !state.sync.id) { showToast('Type the episode ID first.'); return; }
+    await toClipboard(button.dataset.command.split('{ID}').join(state.sync.id));
+    showToast('Command copied!');
+  }
+  async function pasteInto(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    try {
+      const words = await navigator.clipboard.readText();
+      if (words) { el.value = words; el.dispatchEvent(new Event('input', { bubbles: true })); showToast('Pasted from clipboard!'); return; }
+    } catch (e) { /* The phone asks for a normal paste instead. */ }
+    el.focus();
+    showToast('Tap inside the box and paste');
+  }
+  function clearField(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.value = '';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    if (el.getAttribute('data-sync') === 'folder') { guessFolder(); showAll(); showToast('The folder follows the ID and title again.'); }
+  }
+  // The next free number for QF24 or LF05. A Main Series episode starts with an empty ID.
+  function newEpisode() {
+    const next = /^(QF|LF)(\d+)$/.exec(active);
+    const id = next ? next[1] + String(Number(next[2]) + 1).padStart(2, '0') : '';
+    wmEpisode.use(id, page().accepts);
+    open(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(id ? `Ready for ${id}. The other episode is still saved.` : 'Type the new episode ID.');
+  }
+  function openChecklistHub() {
+    const hub = document.getElementById('checklistHub');
+    if (!hub) return;
+    hub.open = !hub.open;
+    if (hub.open) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function start() {
+    document.addEventListener('input', changed);
+    open(wmEpisode.latest(page().accepts));
+    await wmStyles.load();
+    addUsual();
+    moveOldValues();
+    open(wmEpisode.latest(page().accepts));
+  }
+
+  if (typeof PAGE === 'undefined') return;
+  Object.assign(window, { state, pick, isOn, fmtVal, styleText, rule, promptFor, folderName, copyPrompt, copyCommand, pasteInto, clearField, newEpisode, openChecklistHub, showToast });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

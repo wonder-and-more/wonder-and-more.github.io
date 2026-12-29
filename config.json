@@ -240,7 +240,11 @@
       "width": 1080,
       "height": 1920,
       "end_pad_sec": 0.5,
-      "fade_to_black_sec": 0.4
+      "fade_to_black_sec": 0.4,
+      "loop_pad_sec": 0.25,
+      "loop_blend_sec": 0.5,
+      "loop_dissolve_sec": 0.4,
+      "payoff_hold_sec": 0.6
     },
     "longform_16x9": {
       "width": 1920,

@@ -1,5 +1,5 @@
 {
-  "about": "The options for each video. The runner reads this file to ask them, the choice card uses the same answers, and the Muse Prompts page shows them. Change a usual setting here only. Rules: base/docs/knowledge_base/episode_options.md",
+  "about": "The options for each video, and the other boxes on the four format pages (inputs). The runner reads this file to ask the options, the choice card uses the same answers, and every hub page takes its names and usual settings from here. Change a usual setting here only. Rules: base/docs/knowledge_base/episode_options.md",
   "formats": {"qf": "Quick Facts", "main": "Main Series", "lf": "Long-Form", "funnel": "Funnels"},
   "options": [
     {"name": "angle", "label": "Angle in one sentence", "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script"},
@@ -7,58 +7,70 @@
       "name": "supporting_characters", "label": "Supporting characters", "ask": "Should other people appear besides Wonder?", "runner_asks": true,
       "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
       "answers": {"qf": ["yes", "optional", "no"], "main": ["yes", "optional", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
-      "usual": {"qf": "no", "main": "yes", "lf": "yes", "funnel": "no"},
-      "hub_field": {"qf": "p3a_stickmen", "main": "g56_stickmen", "lf": "p5a_stickmen", "funnel": "p3b_stickmen"}
+      "usual": {"qf": "no", "main": "yes", "lf": "yes", "funnel": "no"}
     },
     {
-      "name": "character_style", "label": "Character style", "ask": "Which look should they have?", "runner_asks": true,
-      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script", "only_with": "supporting_characters",
-      "answers_from": "character_styles.json", "saved_in": "meta.json",
-      "hub_field": {"qf": "character_style", "main": "character_style", "lf": "character_style", "funnel": "character_style"}
-    },
-    {
-      "name": "hero_clips", "label": "Animated hero clips", "ask": "How many AI video clips should it have? Auto means one for each big moment.", "runner_asks": true,
-      "formats": ["qf"], "needed_for": "script",
-      "answers": {"qf": ["0", "auto", "1", "2", "3", "4+"]}, "usual": {"qf": "0"}, "hub_field": {"qf": "hero_count"}
+      "name": "character_style", "label": "Art style", "ask": "Which art style should the whole video have?", "runner_asks": true,
+      "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
+      "answers_from": "character_styles.json", "saved_in": "meta.json"
     },
     {
       "name": "sprite_clips", "label": "Animated character clips", "ask": "Should the supporting characters move in short clips?", "runner_asks": true,
       "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
       "answers": {"qf": ["yes", "no"], "main": ["yes", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
-      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"},
-      "hub_field": {"qf": "stickman_sprites_on", "main": "stickman_sprites_on", "lf": "stickman_sprites_on", "funnel": "stickman_sprites_on"}
+      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"}
     },
     {
       "name": "mechanism_clips", "label": "Animated machine clips", "ask": "Should a machine be shown moving in short clips?", "runner_asks": true,
       "formats": ["qf", "main", "lf", "funnel"], "needed_for": "script",
       "answers": {"qf": ["yes", "no"], "main": ["yes", "no"], "lf": ["yes", "no"], "funnel": ["yes", "no"]},
-      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"},
-      "hub_field": {"qf": "mechanism_clips_on", "main": "mechanism_clips_on", "lf": "mechanism_clips_on", "funnel": "mechanism_clips_on"}
+      "usual": {"qf": "no", "main": "no", "lf": "no", "funnel": "no"}
     },
     {
       "name": "ending", "label": "Ending", "ask": "Should it loop back to the start, or end on the payoff?", "runner_asks": true,
       "formats": ["qf"], "needed_for": "script",
-      "answers": {"qf": ["loop", "payoff"]}, "usual": {"qf": "loop"}, "hub_field": {"qf": "p2a_closer"}
+      "answers": {"qf": ["loop", "payoff"]}, "usual": {"qf": "loop"}
     },
     {
       "name": "pillar", "label": "Pillar", "ask": "Which pillar does it belong to?", "runner_asks": true,
       "formats": ["lf"], "needed_for": "script",
-      "answers": {"lf": ["History & Hidden Stories", "Curiosity, Facts & Mysteries"]}, "usual": {"lf": "History & Hidden Stories"}, "hub_field": {"lf": "pillar"}
+      "answers": {"lf": ["History & Hidden Stories", "Curiosity, Facts & Mysteries"]}, "usual": {"lf": "History & Hidden Stories"}
     },
     {
       "name": "length", "label": "Length in minutes", "ask": "How long should it be? Tap 6-9, or type a number of minutes from 2 to 30.", "runner_asks": true,
-      "formats": ["lf"], "needed_for": "script", "usual": {"lf": "6-9"}, "hub_field": {"lf": "dur_preset"}
+      "formats": ["lf"], "needed_for": "script", "usual": {"lf": "6-9"}
     },
-    {"name": "wonder_costume", "label": "Wonder's costume", "formats": ["main"], "needed_for": "script", "hub_field": {"main": "g2_costume"}},
-    {"name": "playlist", "label": "Series playlist", "formats": ["main"], "needed_for": "script", "hub_field": {"main": "g10_playlist"}},
+    {"name": "wonder_costume", "label": "Wonder's costume", "formats": ["main"], "needed_for": "script"},
+    {"name": "playlist", "label": "Series playlist", "formats": ["main"], "needed_for": "script"},
     {
       "name": "must_show", "label": "Must be shown", "ask": "Is there anything the video must show? Type it, or tap Nothing extra.", "runner_asks": true,
       "formats": ["qf", "main", "lf", "funnel"], "usual": {"qf": "", "main": "", "lf": "", "funnel": ""}
     },
     {"name": "notes", "label": "Notes", "formats": ["qf", "main", "lf", "funnel"]},
-    {"name": "thumbnail_words", "label": "Thumbnail words", "formats": ["qf", "lf", "funnel"], "needed_for": "shots", "hub_field": {"qf": "p5b_thumb_words", "lf": "p5a_headline", "funnel": "p3b_headline"}},
-    {"name": "thumbnail_scene", "label": "Thumbnail scene", "formats": ["qf", "funnel"], "needed_for": "shots", "hub_field": {"qf": "p5b_hook", "funnel": "p3b_scene"}},
-    {"name": "thumbnail_wonder", "label": "Wonder in the thumbnail", "formats": ["qf"], "hub_field": {"qf": "p5b_wonder"}}
+    {"name": "thumbnail_words", "label": "Thumbnail words", "formats": ["qf", "lf", "funnel"], "needed_for": "shots"},
+    {"name": "thumbnail_scene", "label": "Thumbnail scene", "formats": ["qf", "funnel"], "needed_for": "shots"},
+    {"name": "thumbnail_wonder", "label": "Wonder in the thumbnail", "formats": ["qf"]}
+  ],
+  "inputs": [
+    {"name": "flow_one_paste", "label": "All pictures in one Flow paste", "formats": ["qf", "main", "lf", "funnel"], "usual": {"qf": "yes", "main": "yes", "lf": "yes", "funnel": "yes"}},
+    {"name": "assets_ready", "label": "Pictures and clips ready", "formats": ["qf"]},
+    {"name": "related_video", "label": "Related video", "formats": ["qf"]},
+    {"name": "thumbnail_shape", "label": "Thumbnail shape", "formats": ["qf"], "usual": {"qf": "9:16"}},
+    {"name": "gate1_brief", "label": "Topic brief", "formats": ["main"], "needed": true},
+    {"name": "plan_step", "label": "Series plan step", "formats": ["main"], "usual": {"main": "Run Step 2 (Series Plan & Ep 1 Brief)"}},
+    {"name": "script_step", "label": "Script step", "formats": ["main"], "usual": {"main": "Run Step 3A (Write Script)"}},
+    {"name": "fact_guardrail", "label": "Fact to watch", "formats": ["main"]},
+    {"name": "spoken_closer", "label": "Last spoken line", "formats": ["main"]},
+    {"name": "fix_file", "label": "Picture to fix", "formats": ["main"], "needed": true},
+    {"name": "fix_issue", "label": "What to fix", "formats": ["main"], "needed": true},
+    {"name": "custom_minutes", "label": "Minutes, for another length", "formats": ["lf"], "usual": {"lf": "7.5"}},
+    {"name": "custom_structure", "label": "Chapters, for another length", "formats": ["lf"]},
+    {"name": "shot_scope", "label": "Part of the script", "formats": ["lf"], "usual": {"lf": "Full Episode (All Chapters in 1 Pass)"}},
+    {"name": "chapter_titles", "label": "Chapter titles", "formats": ["lf"]},
+    {"name": "music", "label": "Music", "formats": ["lf"]},
+    {"name": "funnel_scripts", "label": "Both funnel scripts", "formats": ["funnel"], "needed": true},
+    {"name": "funnel_slot", "label": "Which funnel", "formats": ["funnel"], "usual": {"funnel": "FN01"}},
+    {"name": "funnel_title", "label": "Title of this funnel", "formats": ["funnel"], "needed": true}
   ],
   "later_questions": [
     {"step": 8, "ask": "Who makes the pictures?", "buttons": ["I make them", "You make them in Flow"]},

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (Seamless Flow v1)</title>
-<link rel="stylesheet" href="./hub_shell.css?v=9">
+<link rel="stylesheet" href="./hub_shell.css?v=10">
 <style>
   :root {
     --navy: #122857;
@@ -264,7 +264,7 @@
       <div class="header-actions">
         <a class="btn-hdr" href="./index.html">&larr; Hub</a>
         <button class="btn-hdr gold-btn" onclick="openChecklistHub()">&#9745; Gates 1&ndash;12</button>
-        <button class="btn-hdr" onclick="resetForNewEpisode()">&#8635; New Episode</button>
+        <button class="btn-hdr" onclick="newEpisode()">&#8635; New Episode</button>
       </div>
     </div>
     <button type="button" class="progress-wrap" onclick="openChecklistHub()" title="Tap to open/close Gates 1–12 checklist" aria-label="Tap to open/close Gates 1–12 checklist">
@@ -294,7 +294,7 @@
     <div class="session-grid">
       <div>
         <label for="global_ep_id">Episode ID</label>
-        <input type="text" id="global_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.global_ep_id">
+        <input type="text" id="global_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.global_ep_id">
       </div>
       <div>
         <label for="global_topic">Episode Title / Topic</label>
@@ -345,7 +345,7 @@
       <details class="chk-group" data-group="ge">
         <summary><span>Gate 10, Publish, then Gates 11&ndash;12 &mdash; Package, Publish Colab, Tracker</span><span class="grp-count" id="cnt_ge">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; Policy v2 SEO Publishing Package (Step 8), then Prompt 8B wrote <code>outputs/publish_package.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; Policy v2 SEO Publishing Package (Prompt 8B), then the assistant saved <code>outputs/publish_package.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Ran <strong>Publish Colab</strong> private upload, then finished Studio QC (Playlist, Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment).</span></label>
           <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Confirmed registry / <code>meta.json</code> / <code>events.jsonl</code> after Mark Published (optional: refresh the Google Doc); 48h/7d/28d analytics and Step 10 16:9 Compilation after Ep 3.</span></label>
         </div>
@@ -369,7 +369,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Runtime &amp; Pacing</strong></td><td><code>2:00&ndash;2:50</code> | <code>300&ndash;400 spoken words</code> | 0:00&ndash;0:08 Cold Hook + 3 Re-Hooks</td><td>Zero recap of Ep 1/2 in Ep 2/3; end with 10&ndash;14w spoken outro naming <code>Wonder and More</code>.</td></tr>
-            <tr><td><strong>Beat-First Shot Sizing</strong></td><td>one still per narration scene change (dwell comfort ~4.5&ndash;5.5s). Do not add or drop stills to match round(D/5). That formula is a dwell check only</td><td>Img2Vid OFF by default (Option C Pure 2D Stills + Colab Sub-Pixel Zoom).</td></tr>
+            <tr><td><strong>Beat-First Shot Sizing</strong></td><td>one still per narration scene change (dwell comfort ~4.5&ndash;5.5s). Do not add or drop stills to match round(D/5). That formula is a dwell check only</td><td>Stills with a slow zoom from the Colab. No AI video clips.</td></tr>
             <tr><td><strong>cast: wonder / wonder+stickman</strong></td><td>Attach <code>figure_1a</code> + <code>figure_1b</code>; + Figure 2 pack when stickmen appear</td><td>Enforce Facial Hair Lock, Costume Override (clothing only in header), and Prop Lock (no default magnifying glass).</td></tr>
             <tr><td><strong>cast: stickman / env / proof</strong></td><td>stickman: <code>figure_2</code> + default <code>figure_2b</code> + <code>figure_2c</code> (+ <code>figure_2d</code> on action); env/proof: zero figure refs unless named prop</td><td>Never turn stickmen into full-face humans; prior still from <code>continuity_from</code> attaches in Flow only; keep focal art clear of top 15%, right 18%, bottom 25%.</td></tr>
           </tbody>
@@ -413,7 +413,7 @@
               <label for="g1_brief">13-Item Handover Brief (from Step 0C on Discover)</label>
               <div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g1_brief')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g1_brief')">Clear</button></div>
             </div>
-            <textarea id="g1_brief" data-field="g1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..." data-help="main-series.html.g1_brief"></textarea>
+            <textarea id="g1_brief" data-field="gate1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..." data-help="main-series.html.g1_brief"></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -431,16 +431,16 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g2_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g2_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g2_step">Gate 2 Command</label></div>
-              <select id="g2_step" data-field="g2_step" data-help="main-series.html.g2_step">
+              <select id="g2_step" data-field="plan_step" data-help="main-series.html.g2_step">
                 <option value="Run Step 2 (Series Plan &amp; Ep 1 Brief)">Run Step 2 (3-Episode Series Plan &amp; Ep 1 Brief — New Series)</option>
                 <option value="Run Step 2B (Expand Episode Brief)">Run Step 2B (Expand Episode Brief — Ep 2 or Ep 3)</option>
               </select>
             </div>
           </div>
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="g2_costume" placeholder="e.g., Story-adaptive period/field attire in Deep Navy (#122857) &amp; Golden Yellow (#FFBC3D)" data-help="main-series.html.g2_costume"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="wonder_costume" placeholder="e.g., Story-adaptive period/field attire in Deep Navy (#122857) &amp; Golden Yellow (#FFBC3D)" data-help="main-series.html.g2_costume"></div>
             <div class="field-group"><div class="field-label-row"><label for="g2_folder">Drive Folder <span class="sync-badge">Auto</span></label><button type="button" class="mini-btn" onclick="clearField('g2_folder')">Auto</button></div><input type="text" id="g2_folder" data-sync="folder" placeholder="Auto-derived from ID + Title" data-help="main-series.html.g2_folder"></div>
           </div>
         </div>
@@ -466,15 +466,15 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g3_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g3_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g3_stage">Gate 3 Step</label></div>
-              <select id="g3_stage" data-field="g3_stage" data-help="main-series.html.g3_stage">
+              <select id="g3_stage" data-field="script_step" data-help="main-series.html.g3_stage">
                 <option value="Run Step 3A (Write Script)">Run Step 3A (Write Script — 300–400w, Zero-Recap, 3 Re-Hooks)</option>
                 <option value="Run Step 3B (Fact-Check)">Run Step 3B (Fact-Check — Claim-by-Claim Level A/B Verification)</option>
               </select>
             </div>
           </div>
-          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="g3_guardrail" placeholder="Optional: specific dates, numbers, or misconception guardrails from Gate 2" data-help="main-series.html.g3_guardrail"></div>
+          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="fact_guardrail" placeholder="Optional: specific dates, numbers, or misconception guardrails from Gate 2" data-help="main-series.html.g3_guardrail"></div>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g3"></pre>
@@ -489,8 +489,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g4_ep_id"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g4_outro_line">Spoken Outro Line (10&ndash;14w, no &amp;)</label></div><input type="text" id="g4_outro_line" data-field="g4_outro_line" placeholder="Subscribe to Wonder and More &mdash; {next-episode tease}." data-help="main-series.html.g4_outro_line"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g4_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g4_outro_line">Spoken Outro Line (10&ndash;14w, no &amp;)</label></div><input type="text" id="g4_outro_line" data-field="spoken_closer" placeholder="Subscribe to Wonder and More &mdash; {next-episode tease}." data-help="main-series.html.g4_outro_line"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -508,19 +508,9 @@
     </div>
     <div class="phase-body">
       <div class="hook-check-line">
-        <strong>&#9889; Main Series Beat-First Rule:</strong> Generate and Approve the Riko WAV in <code>base/colab_riko_tts.ipynb</code> first (Temp 0.2&ndash;0.4), lock <code>D</code> in <code>meta.json</code>, then run <strong>Step 5+6 Combined</strong> with that exact duration <code>D</code> so each still matches a narration scene change (dwell comfort ~4.5&ndash;5.5s; <code>round(D/5)</code> is a dwell check only) with <strong>Img2Vid OFF</strong> by default.
+        <strong>&#9889; Main Series Beat-First Rule:</strong> Generate and Approve the Riko WAV in <code>base/colab_riko_tts.ipynb</code> first (Temp 0.2&ndash;0.4), lock <code>D</code> in <code>meta.json</code>, then run <strong>Step 5+6 Combined</strong> with that exact duration <code>D</code> so each still matches a narration scene change (dwell comfort ~4.5&ndash;5.5s; <code>round(D/5)</code> is a dwell check only).
       </div>
 
-      <div class="prompt-box" id="box_riko">
-        <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">GATE 5</span> Locked Riko Acoustic Style Prompt</div>
-          <span class="prompt-where"><code>base/colab_riko_tts.ipynb</code> / <code>config.json</code> <code>riko_tts.style_prompt</code> (Temp 0.2&ndash;0.4)</span>
-        </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_riko"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('riko', this)">&#128203; Copy Locked Riko Style Prompt</button></div>
-        </div>
-      </div>
 
       <div class="colab-banner">
         <div class="colab-banner-text">
@@ -540,24 +530,24 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g56_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g56_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g56_dur">Locked Riko Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_dur" data-sync="dur" placeholder="e.g., 2:24 (or auto-read from .wav)" data-help="main-series.html.g56_dur"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g56_stickmen">Supporting Stickmen (Fig 2)</label></div>
-              <select id="g56_stickmen" data-field="g56_stickmen" data-help="main-series.html.g56_stickmen">
-                <option value="YES — include Supporting Stickmen (Figure 2 pack: figure_2 + 2b + 2c)">YES &mdash; Include Stickmen (Fig 2 pack)</option>
-                <option value="Optional — include Supporting Stickmen (Figure 2) where helpful">Optional &mdash; Where Helpful (Attach Fig 2)</option>
-                <option value="NO Stickmen — Wonder + Environments/Diagrams ONLY">NO Stickmen (Wonder + Diagrams ONLY)</option>
+            <div class="field-group"><div class="field-label-row"><label for="g56_stickmen">Supporting characters</label></div>
+              <select id="g56_stickmen" data-field="supporting_characters" data-help="main-series.html.g56_stickmen">
+                <option value="yes">Yes, include supporting characters (Figure 2 pack)</option>
+                <option value="optional">Optional, only where a person makes it clearer</option>
+                <option value="no">No supporting characters</option>
               </select>
             </div>
           </div>
           <div class="field-group">
-            <div class="field-label-row"><label for="g56_character_style">Character style</label></div>
+            <div class="field-label-row"><label for="g56_character_style">Art style</label></div>
             <select id="g56_character_style" data-field="character_style" data-character-style data-help="main-series.html.g56_character_style"></select>
             <p style="margin:4px 0 0; font-size:12px; color:var(--muted); overflow-wrap:anywhere;" data-style-note></p>
           </div>
-          <label class="check-item"><input type="checkbox" id="g56_flow_single" data-field="flow_single_prompt" checked data-help="main-series.html.g56_flow_single"><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
-          <label class="check-item"><input type="checkbox" id="g56_stickman_sprites" data-field="stickman_sprites_on" data-help="main-series.html.g56_stickman_sprites"><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default OFF &mdash; reuse ready sheets or emit Flow Agent sprite prompt)</span></label>
-          <label class="check-item"><input type="checkbox" id="g56_mechanism_clips" data-field="mechanism_clips_on" data-help="main-series.html.g56_mechanism_clips"><span class="check-text">Include Mechanism Clips (animated machines &bull; default OFF &mdash; at most 3 shots)</span></label>
+          <label class="check-item"><input type="checkbox" id="g56_flow_single" data-field="flow_one_paste" data-help="main-series.html.g56_flow_single"><span class="check-text">Single Google Flow Agent paste (all stills as one multi-image run)</span></label>
+          <label class="check-item"><input type="checkbox" id="g56_stickman_sprites" data-field="sprite_clips" data-help="main-series.html.g56_stickman_sprites"><span class="check-text">Include Stickman Sprite Animations (Method 2 &bull; default OFF &mdash; reuse ready sheets or emit Flow Agent sprite prompt)</span></label>
+          <label class="check-item"><input type="checkbox" id="g56_mechanism_clips" data-field="mechanism_clips" data-help="main-series.html.g56_mechanism_clips"><span class="check-text">Include Mechanism Clips (animated machines &bull; default OFF &mdash; at most 3 shots)</span></label>
           <div class="field-group">
             <div class="field-label-row"><label for="g56_script">Gate 4 Locked Script <span class="sync-badge">Synced</span></label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g56_script')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g56_script')">Clear</button></div></div>
             <textarea id="g56_script" data-sync="script" placeholder="Paste the Gate 4 locked narration script here..." data-help="main-series.html.g56_script"></textarea>
@@ -601,7 +591,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g89_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g89_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g89_dur">Locked Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_dur" data-sync="dur" placeholder="e.g., 2:24" data-help="main-series.html.g89_dur"></div>
             <div class="field-group"><div class="field-label-row"><label for="g89_folder">Drive Folder <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_folder" data-sync="folder" placeholder="Auto-derived" data-help="main-series.html.g89_folder"></div>
           </div>
@@ -650,40 +640,40 @@
   <section class="phase-card" id="gates1012">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">GATE 10</span><h2>Branded Thumbnail &amp; Publishing Package</h2></div>
-      <span class="phase-meta">Step 8 thumbnail &bull; Prompt 8B package</span>
+      <span class="phase-meta">Step 8A thumbnail &bull; Prompt 8B package</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_g10">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">GATE 10</span> Run Step 8 (Full Branded CTR Thumbnail + Policy v2 SEO Package)</div>
+          <div class="prompt-label"><span class="prompt-tag">GATE 10</span> Run Step 8A (Full Branded CTR Thumbnail)</div>
           <span class="prompt-where">After Step 7 Video Audit PASS</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10_ep_id"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g10_playlist">Series Playlist Name</label></div><input type="text" id="g10_playlist" data-field="g10_playlist" placeholder="e.g., [Series Title] | Wonder &amp; More" data-help="main-series.html.g10_playlist"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10_ep_id"></div>
           </div>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g10"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g10', this)">&#128203; Copy Step 8 Publishing &amp; Thumbnail Prompt</button></div>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g10', this)">&#128203; Copy Step 8A Thumbnail Prompt</button></div>
         </div>
       </div>
 
       <div class="prompt-box highlight-new" id="box_g10b">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 8B</span> Finalize outputs/publish_package.json</div>
-          <span class="prompt-where">Paste in your AI assistant after Step 8</span>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 8B</span> Publish Package: show it, then save it</div>
+          <span class="prompt-where">Paste in your AI assistant after Step 8A</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g10b_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10b_ep_id"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10b_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_ep_id" data-sync="id" placeholder="e.g., S03_EP01" data-help="main-series.html.g10b_ep_id"></div>
             <div class="field-group"><div class="field-label-row"><label for="g10b_topic">Episode Title <span class="sync-badge">Synced</span></label></div><input type="text" id="g10b_topic" data-sync="topic" placeholder="Auto-filled" data-help="main-series.html.g10b_topic"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10b_playlist">Series Playlist Name</label></div><input type="text" id="g10b_playlist" data-field="playlist" placeholder="e.g., [Series Title] | Wonder &amp; More" data-help="main-series.html.g10b_playlist"></div>
           </div>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g10b"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g10b', this)">&#128203; Copy Finalize Prompt 8B</button></div>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g10b', this)">&#128203; Copy Full Publishing Prompt 8B</button></div>
         </div>
       </div>
 
@@ -728,22 +718,22 @@
         </div>
         <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
       </div>
-      <div class="prompt-box" id="box_g12">
+      <div class="prompt-box" id="box_tracker">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">GATES 11&ndash;12</span> Confirm Tracker After Publish Colab &amp; Optional Step 10</div>
-          <span class="prompt-where">After Publish Colab + Studio QC</span>
+          <div class="prompt-label"><span class="prompt-tag">IF THE TRACKER IS BEHIND</span> Update Tracker</div>
+          <span class="prompt-where">Paste in your AI assistant</span>
         </div>
-        <div class="inputs-panel">
-          <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01" data-help="main-series.html.g12_ep_id"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..." data-help="main-series.html.g12_url"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date" data-help="main-series.html.g12_date"></div>
-          </div>
+        <p class="hook-check-line">The Publish Colab logs each upload by itself. Use this only when a published video is missing from the tracker. Your assistant asks for the live link if it needs one.</p>
+        <div class="copy-bar"><button type="button" class="btn-copy" data-command="Update Tracker {ID}" onclick="copyCommand(this)">&#128203; Copy Update Tracker</button></div>
+      </div>
+
+      <div class="prompt-box" id="box_compilation">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">STEP 10</span> Long Compilation (after Episode 3)</div>
+          <span class="prompt-where">Paste in your AI assistant</span>
         </div>
-        <div class="preview-wrap">
-          <pre class="prompt-preview" id="preview_g12"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('g12', this)">&#128203; Copy log_cli.py Publish Command</button></div>
-        </div>
+        <p class="hook-check-line">Joins the three episodes into one 16:9 video. Optional.</p>
+        <div class="copy-bar"><button type="button" class="btn-copy" data-command="Run Step 10 (Long Compilation) — Mode: Long Compilation 16:9" onclick="copyCommand(this)">&#128203; Copy Step 10 Command</button></div>
       </div>
     </div>
   </section>
@@ -753,8 +743,6 @@
 <div id="toast" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_main_series_v1_1_state';
-const LEGACY_KEYS = ['wm_main_series_v1_0_state'];
 const VERSIONS_PATHS = ['./versions.json'];
 let loadedVersions = null;
 
@@ -822,601 +810,182 @@ async function loadVersionsFromJson() {
   return null;
 }
 
-const RIKO_STYLE_PROMPT = `Curious, warm storyteller sharing a surprising discovery with a friend.`;
-
-const WONDER_ACTING_RULE = `WONDER'S ACTING: Give Wonder one clear action and one clear facial expression that fit this story and what this thumbnail shows. He looks at, points to or handles the focal object, and his face shows how it feels to discover this exact fact. Match the mood: serious, tense or shocked for war, crime, danger or loss; amazed or delighted only when the story is. No stock smile, no generic wave, and no pose that ignores the object.`;
-const NICHE_RULE = 'NICHE LOCK (base/docs/knowledge_base/channel_spine_90d.md): Historical Ingenuity + Hidden Engineering only. Story, images, thumbnail, title, description, and tags must all point to the same clever real-world design, hidden mechanism, or engineered workaround. Story: make that design or mechanism the spine, with people and events serving it. Images: show the real object, its parts, or people using it; no generic history, nature, or space filler. If the locked topic does not fit, stop and ask me.';
-const DRIVE_ARTIFACT_RULE_RAW = `DRIVE ARTIFACT RULE (hard stop):
-- Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
-- Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact base/scripts/scaffold_episode.py command in this prompt before any other write. Do not invent a parallel path.
-- If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
-const DRIVE_ARTIFACT_RULE_HTML = `DRIVE ARTIFACT RULE (hard stop):
-- Chat-only JSON, markdown fences, or pasted "file contents" are NOT deliverables.
-- Create or overwrite the named path under Wonder And More/ on Google Drive, then re-read that same path and confirm it exists and is non-empty.
-- If the episode folder is missing, run the exact <code>base/scripts/scaffold_episode.py</code> command in this prompt before any other write. Do not invent a parallel path.
-- If you cannot write or re-read the file, STOP and name the missing path. Do not continue to later gates.`;
-
 // Used when the outro field is blank. Rule: the spoken closer section of base/docs/knowledge_base/script_craft.md.
 const SPOKEN_CLOSER = 'Write "Subscribe to Wonder and More — {next-episode tease}." with one short tease from the series plan, no spoiler. For a finale, or when no tease is locked, use "Thank you for watching. Subscribe to Wonder and More for more like this."';
 
-let state = {
-  sync: { ep_id: '', topic: '', folder: '', dur: '', script: '' },
-  fields: {
-    g1_brief: '',
-    g2_step: 'Run Step 2 (Series Plan & Ep 1 Brief)',
-    g2_costume: 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)',
-    g3_stage: 'Run Step 3A (Write Script)',
-    g3_guardrail: '',
-    g4_outro_line: '',
-    g56_stickmen: 'YES — include Supporting Stickmen (Figure 2 pack: figure_2 + 2b + 2c)',
-    g10_playlist: '[Series Title] | Wonder & More',
-    g12_url: '',
-    g12_date: new Date().toISOString().slice(0, 10),
-    fix_file: '',
-    fix_issue: ''
-  },
-  folderManual: false,
-  checks: {}
-};
-
-function deriveFolderFallback(epRaw, topicRaw) {
-  const ep = (epRaw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-  if (!ep) return '';
-  const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'with', 'from', 'by', 'that', 'this', 'how', 'why']);
-  const rawWords = (topicRaw || '').replace(/['’]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
-  const significant = rawWords.filter(w => !stopWords.has(w.toLowerCase()));
-  const chosen = (significant.length >= 2 ? significant : rawWords).slice(0, 4);
-  const slug = chosen.map(w => w.length <= 2 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('_');
-  return slug ? `${ep}_${slug}` : `${ep}_Main_Short`;
-}
-
-function autoSyncDerivedFolder() {
-  if (state.folderManual) return;
-  const hasInputs = (state.sync.ep_id || '').trim() || (state.sync.topic || '').trim();
-  const derived = hasInputs ? deriveFolderFallback(state.sync.ep_id, state.sync.topic) : '';
-  state.sync.folder = derived;
-  document.querySelectorAll('[data-sync="folder"]').forEach(el => { if (el.value !== derived) el.value = derived; });
-}
-
-function loadState() {
-  try {
-    let raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      for (const k of LEGACY_KEYS) {
-        const v = localStorage.getItem(k);
-        if (v) { raw = v; break; }
-      }
-    }
-    if (raw) {
-      const saved = JSON.parse(raw);
-      state.sync = { ...state.sync, ...(saved.sync || {}) };
-      state.folderManual = !!saved.folderManual;
-      if (!state.folderManual && ((state.sync.ep_id || '').trim() || (state.sync.topic || '').trim())) {
-        state.sync.folder = deriveFolderFallback(state.sync.ep_id, state.sync.topic);
-      }
-      state.fields = { ...state.fields, ...(saved.fields || {}) };
-      state.checks = { ...(saved.checks || {}) };
-      state.sprites_off_default = !!saved.sprites_off_default;
-    }
-  } catch (e) {}
-  // The old default closer had no tease. A page that saved it goes back to blank, so the prompt asks for one.
-  if (state.fields.g4_outro_line === 'Thank you for watching. Like and subscribe to Wonder and More.') state.fields.g4_outro_line = '';
-  if (!state.fields.g12_date) state.fields.g12_date = new Date().toISOString().slice(0, 10);
-  if (state.fields.flow_single_prompt === undefined || state.fields.flow_single_prompt === null || state.fields.flow_single_prompt === '') {
-    state.fields.flow_single_prompt = true;
-  }
-  // Off by default since Dec 2026. A page saved before that had it on, so switch it off once; later choices are kept.
-  if (!state.sprites_off_default || state.fields.stickman_sprites_on === undefined) {
-    state.fields.stickman_sprites_on = false;
-    state.sprites_off_default = true;
-  }
-  if (state.fields.mechanism_clips_on === undefined) state.fields.mechanism_clips_on = false;
-}
-
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-function escHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function fmtVal(val, fallback, isRequired = false) {
-  const trimmed = (val || '').trim();
-  if (trimmed) return { raw: trimmed, html: `<span class="filled-val">${escHtml(trimmed)}</span>` };
-  return { raw: fallback, html: isRequired ? `<span class="empty-val">${escHtml(fallback)}</span>` : `<span class="filled-val">${escHtml(fallback)}</span>` };
-}
-function isFieldOn(key) {
-  const v = state.fields[key];
-  return !(v === undefined || v === null || v === '' || v === false || v === '0' || v === 0 || v === 'false');
-}
-function isFlowSinglePrompt() { return isFieldOn('flow_single_prompt'); }
-function isStickmanSpritesOn() { return isFieldOn('stickman_sprites_on'); }
-function isMechanismClipsOn() { return isFieldOn('mechanism_clips_on'); }
-function mechanismDeliverableMain() {
-  if (!isMechanismClipsOn()) return '';
-  return `\n${isStickmanSpritesOn() ? 5 : 4}. Mechanism Clips (switched ON for this episode): Follow base/mechanism_lab/README.md. Choose at most 3 beats in a Story Short where moving parts explain the idea better than a still, never archival proof. Mark each one "render_mode": "mechanism_clip" and "cast": "env", and write visual_prompt_spec as the parts, what drives what, and the order they move in. These beats get no Flow prompt and no Flow footer. Write mechanism_scenes/<SH##>.tsx for each, check the movement against a source, then run python base/mechanism_lab/mechanism_runner.py --episode episodes/main_series/<FOLDER> --preview and fix what looks wrong. Render the drafts with the same command without --preview, or in base/colab_mechanism.ipynb. Show me the drafts and wait for my yes before you run --approve.`;
-}
-function stickmanSpriteDeliverableMain() {
-  if (!isStickmanSpritesOn()) return '';
-  return `\n4. Stickman Sprite Animations (Method 2 — switched ON for this episode): Never make a sprite of Wonder, who appears only in stills. Where a beat benefits from hand-drawn character motion, mark that beat with "render_mode": "stickman_sprite" and a "stickman_spec" ({role, action, expression, custom_action_desc, frames: 8 default or an integer 4-12 chosen from beat duration_sec and the action, bg: "${styleText('background')}", facing, motion, motion_profile: "recoil_jump"|"press_lean"|"carve_struggle"|"idle_breath", mood_preset, output_mode: "mp4", sheet_status: "ready"|"generate_in_flow"}; optional sprite-cycle anim_fps in [2,3,4,6,8,12]). Reuse a ready sheet in base/blender_lab/characters/ only when it already shows ${styleText('sheet_ready')} and its sliced pose count matches stickman_spec.frames. Otherwise emit a new Flow sprite-sheet prompt and set sheet_status generate_in_flow. For any missing role, expression, or new custom action needed by the script, emit a Google Flow Agent sprite-sheet prompt (${styleText('sheet_look')}, zero text/numbers/ground line/shadows, wide even gaps, feet on one baseline) ending with the AGENT ORGANIZE ONLY footer naming <role>__<action>[_<expression>].png (keep filenames out of the visual brief; colab_asset_intake.ipynb reads <role>__ from the name and routes to base/blender_lab/characters/<role>/<action>[_<expression>].png). Also output starter episodes/main_series/<FOLDER>/blender_scenes/<SH##>.json (format "9x16", fps 30, duration, layers.background assets/<SH##>_bg.png, actor.sprite_sheet, ${styleText('sheet_scene')}actor.frames, actor.playback: narration, actor.motion_profile, crossfade_sec: 0.0, ground_y_ratio: 0.64, show_hud: false) and the matching episode.json entry with "type": "video", "remove_watermark": false, "crop_watermark": false, "motion": "static" (keep watermark removal ON for normal Flow stills).  Choose stickman_spec.frames from the beat duration and action: default 8, short idle may use 6, beats 4.2s or longer use 10, beats 5.5s or longer use 12. Sprite-sheet prompts must request that exact pose count; use two rows when the count is 8 or more. Scene JSON duration must equal the beat duration_sec, actor.frames must match the sliced sheet, and actor.playback is narration. Render clips in base/colab_blender.ipynb before assemble_short.py.`;
-}
-function fieldValue(el) {
-  return el.type === 'checkbox' ? el.checked : el.value;
-}
-function syncFieldEl(el) {
-  const k = el.getAttribute('data-field');
-  if (el.type === 'checkbox') {
-    el.checked = isFieldOn(k);
-    el.closest('.check-item')?.classList.toggle('checked', el.checked);
-  } else if (el.value !== (state.fields[k] || '')) {
-    el.value = state.fields[k] || '';
-  }
+// The clip rules this episode needs, numbered after the steps before them.
+function clipRules(first) {
+  const folder = `episodes/main_series/<FOLDER>`;
+  const parts = [];
+  if (isOn('sprite_clips')) parts.push(rule('sprite_clips', { folder, shape: '9x16', ground: '0.64', manifest: 'episode.json', assembler: 'assemble_short.py' }));
+  if (isOn('mechanism_clips')) parts.push(rule('mechanism_clips', { folder, most: '3 beats in a Story Short' }));
+  return parts.map((text, i) => `\n${first + i}. ${text}`).join('');
 }
 function flowStillsDeliverableMain() {
-  const agentNote = 'Optional Google Flow project Agent Instruction (set once): Never paint ASSET NAME, Target Filename, or any *_APPROVED.png string into images; rename is organize-only after generate.';
-  if (!isFlowSinglePrompt()) {
-    return `Operators paste each still in Google Flow Agent mode. Output copy-pasteable Google Flow 9:16 prompts in strict narration story order (one per shot; attach refs per beat.attachments; take the figure_2 sheets from the folder named there (each character style has its own sheets with the same file names); Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action; prior still in Flow when continuity_from is set). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock (${styleText('lock_source')}); env/proof/maps: no figure attachments. ${styleText('settings')} Include Full Branded Outro. End EVERY Flow Agent prompt, including the Full Branded Outro, with the AGENT ORGANIZE ONLY footer using that shot's exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
-  }
-  return `Output ONE copy-pasteable Google Flow Agent block headed "GOOGLE FLOW AGENT — MULTI-IMAGE RUN (NOT a contact sheet)". Operators paste once in Google Flow Agent mode. Generate exactly N SEPARATE full-bleed 9:16 images (1080x1920), one after another — do NOT make a storyboard, grid, collage, comic page, or multi-panel sheet. Keep each shot's visual brief verbatim in strict narration story order. List the union of figure attachments once at the top of the paste (attach those refs once for the whole run; give the folder of each figure_2 sheet as beat.attachments does; Figure 2 pack rules: always figure_2, default 2b+2c, 2d on action). When continuity_from is set, include a SOFT CONTINUITY REF line naming that prior shot's target_filename (also attach that prior still in Flow when available — never list it in beats_plan attachments). Wonder/wonder+stickman: Facial Hair Lock + Costume Override + Prop Lock; stickman/wonder+stickman: Stickman Lock (${styleText('lock_source')}); env/proof/maps: no figure attachments. ${styleText('settings')} Include the Full Branded Outro as one additional image in the same multi-image paste. End EACH image section, including the Full Branded Outro, with that shot's AGENT ORGANIZE ONLY footer using its exact target_filename; keep the visual brief free of the filename. When a shot names a candle, lamp, lantern, or sun ray, paint a local light core or shaft that is distinct from paper, gold trim, and empty glass. Do not add a generic dust, ray, or overlay plate. ${agentNote}`;
+  return rule(isOn('flow_one_paste') ? 'flow_paste' : 'flow_each', { scope: '', size: '9:16 images (1080x1920)', order: 'strict narration story order' }) + ' Include the Full Branded Outro as one more image, with its own AGENT ORGANIZE ONLY footer.';
 }
 
-function openChecklistHub() {
-  const hub = document.getElementById('checklistHub');
-  if (!hub) return;
-  hub.open = !hub.open;
-  if (hub.open) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+const PAGE = {
+  format: 'main', accepts: ['main'], example: 'S04_EP01', folderTail: 'Main_Short',
+  prompts: ['g1', 'g2', 'g3', 'g4', 'g56', 'g89', 'g10', 'g10b', 'fix'], groups: ['ga', 'gb', 'gc', 'gd', 'ge'],
+  buildPrompt,
+};
 
-// Same function on every format page. The uploader ignores any field that is not listed here.
-function packageJson(id, format, folder, playlist, source) {
-  return `{
-  "schema_version": "1.0",
-  "id": "${id}",
-  "format": "${format}",
-  "folder": "${folder}",
-  "title": "<meta.json title unless creator re-approved an alternate>",
-  "description": "<${source} description>",
-  "tags": ["<${source} hidden tags>"],
-  "playlist": "${playlist}",
-  "related_video": "<${source} related video>",
-  "pinned_comment": "<${source} pinned comment>",
-  "category_id": "<config.youtube_publish.category_id>",
-  "made_for_kids": false,
-  "privacy_status": "private",
-  "default_language": "<config.youtube_publish.default_language>",
-  "captions_language": "<config.youtube_publish.captions_language>",
-  "files": {
-    "video": "<newest outputs/*_FINAL.mp4>",
-    "captions_srt": "<outputs/*_SUBTITLES.srt or null>",
-    "thumbnail": "<outputs/ or assets/ *Thumbnail*_APPROVED.png or null>"
-  },
-  "youtube": {"video_id": null, "url": null, "uploaded_at": null}
-}`;
-}
-
-function styleText(key) { return window.wmStyles ? wmStyles.text(state.fields.character_style, key) : ''; }
-// Use this, not buildPrompt, for anything shown or copied. It adds the character style and blocks when that is missing.
-function promptFor(id) {
-  if (!window.wmStyles) return { raw: '', html: '', error: 'hub_shell.js did not load. Reload the page.' };
-  return wmStyles.build(state.fields.character_style, () => buildPrompt(id));
-}
 function buildPrompt(id) {
   const s = state.sync, f = state.fields;
-  const ep = fmtVal(s.ep_id, '[EPISODE_ID]', true);
+  const ep = fmtVal(s.id, '[EPISODE_ID]', true);
   const topic = fmtVal(s.topic, '[EPISODE TITLE]', true);
-  const folder = fmtVal(s.folder, deriveFolderFallback(s.ep_id, s.topic) || '[FOLDER — set Episode ID + Title]', true);
+  const folder = fmtVal(s.folder, folderName(s.id, s.topic) || '[FOLDER — set Episode ID + Title]', true);
   const dur = fmtVal(s.dur, '2:24');
   const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
 
   if (id === 'g1') {
-    const brief = fmtVal(f.g1_brief, '[PASTE 13-ITEM GATE 1 HANDOVER BRIEF ABOVE]', true);
-    return {
-      raw: `Validate Gate 1 Handover:
+    const brief = fmtVal(f.gate1_brief, '[PASTE 13-ITEM GATE 1 HANDOVER BRIEF ABOVE]', true);
+    return `Validate Gate 1 Handover:
 
-${NICHE_RULE}
+${rule('niche')}
 
-${brief.raw}`,
-      html: `Validate Gate 1 Handover:
-
-${escHtml(NICHE_RULE)}
-
-${brief.html}`
-    };
+${brief}`;
   }
   if (id === 'g2') {
-    const step = fmtVal(f.g2_step, 'Run Step 2 (Series Plan & Ep 1 Brief)');
-    const costume = fmtVal(f.g2_costume, 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)');
-    const scaffoldCmd = `python base/scripts/scaffold_episode.py --format main --id ${ep.raw} --folder ${folder.raw} --title "${topic.raw}"`;
-    const scaffoldCmdHtml = escHtml(scaffoldCmd);
-    return {
-      raw: `${step.raw} for ${ep.raw} — "${topic.raw}"
+    const step = fmtVal(pick('plan_step'), '');
+    const costume = fmtVal(f.wonder_costume, 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)');
+    const scaffoldCmd = `python base/scripts/scaffold_episode.py --format main --id ${ep} --folder ${folder} --title "${topic}"`;
+    return `${step} for ${ep} — "${topic}"
 
-${NICHE_RULE}
+${rule('niche')}
 
-${DRIVE_ARTIFACT_RULE_RAW}
+${rule('drive_files')}
 
-Drive Folder: episodes/main_series/${folder.raw}/{assets,outputs}/
+Drive Folder: episodes/main_series/${folder}/{assets,outputs}/
 FOLDER WRITE LOCK (required — before Gate 3 / Riko):
 1. Run exactly from the Wonder And More project root:
    ${scaffoldCmd}
-2. Re-read episodes/main_series/${folder.raw}/meta.json on Drive and confirm it exists (folder + empty script.txt + beats_plan.json stub + episode.json stub).
-3. Register this episode with python base/scripts/log_cli.py workstream set --id ${ep.raw} --format main --folder episodes/main_series/${folder.raw} --title "${topic.raw}" --gate "Script" --next-action "Run Riko TTS". If the command fails, STOP. Never edit base/production_registry.json by hand.
+2. Re-read episodes/main_series/${folder}/meta.json on Drive and confirm it exists (folder + empty script.txt + beats_plan.json stub + episode.json stub).
+3. Register this episode with python base/scripts/log_cli.py workstream set --id ${ep} --format main --folder episodes/main_series/${folder} --title "${topic}" --gate "Script" --next-action "Run Riko TTS". If the command fails, STOP. Never edit base/production_registry.json by hand.
 4. If the folder is missing after scaffold, STOP. Do not continue to script, Riko, beats_plan.json, or episode.json.
-Episode Costume Anchor (Wonder — clothing only): ${costume.raw}
+Episode Costume Anchor (Wonder — clothing only): ${costume}
 Prop Lock: No default brass magnifying glass; hands empty or shot-specific prop only.
-Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration scene change | Img2Vid OFF | AutoAssembler).`,
-      html: `${step.html} for ${ep.html} — "${topic.html}"
-
-${escHtml(NICHE_RULE)}
-
-${DRIVE_ARTIFACT_RULE_HTML}
-
-Drive Folder: episodes/main_series/${folder.html}/{assets,outputs}/
-FOLDER WRITE LOCK (required — before Gate 3 / Riko):
-1. Run exactly from the Wonder And More project root:
-   ${scaffoldCmdHtml}
-2. Re-read episodes/main_series/${folder.html}/meta.json on Drive and confirm it exists (folder + empty script.txt + beats_plan.json stub + episode.json stub).
-3. Register this episode with python base/scripts/log_cli.py workstream set --id ${ep.html} --format main --folder episodes/main_series/${folder.html} --title "${topic.html}" --gate "Script" --next-action "Run Riko TTS". If the command fails, STOP. Never edit base/production_registry.json by hand.
-4. If the folder is missing after scaffold, STOP. Do not continue to script, Riko, beats_plan.json, or episode.json.
-Episode Costume Anchor (Wonder — clothing only): ${costume.html}
-Prop Lock: No default brass magnifying glass; hands empty or shot-specific prop only.
-Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration scene change | Img2Vid OFF | AutoAssembler).`
-    };
+Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | one still per narration scene change | AutoAssembler).`;
   }
   if (id === 'g3') {
-    const stage = fmtVal(f.g3_stage, 'Run Step 3A (Write Script)');
-    const guard = (f.g3_guardrail || '').trim();
-    return {
-      raw: `ACTIVE PROJECT: ${ep.raw} | ${stage.raw} — "${topic.raw}"
+    const stage = fmtVal(pick('script_step'), '');
+    const guard = (f.fact_guardrail || '').trim();
+    return `ACTIVE PROJECT: ${ep} | ${stage} — "${topic}"
 
-${NICHE_RULE}
+${rule('niche')}
 
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.raw}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (base/scripts/scaffold_episode.py) first — do not draft against a chat-only episode ID.
+FOLDER PRECHECK: Confirm episodes/main_series/${folder}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (base/scripts/scaffold_episode.py) first — do not draft against a chat-only episode ID.
 
-Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -> Friction -> Mechanism -> Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&").${guard ? `
-Fact-Check Guardrail: ${guard}` : ''}`,
-      html: `ACTIVE PROJECT: ${ep.html} | ${stage.html} — "${topic.html}"
-
-${escHtml(NICHE_RULE)}
-
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.html}/meta.json exists on Drive. If missing, STOP and complete Gate 2 FOLDER WRITE LOCK (<code>base/scripts/scaffold_episode.py</code>) first — do not draft against a chat-only episode ID.
-
-Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&amp;").${guard ? `
-Fact-Check Guardrail: <span class="filled-val">${escHtml(guard)}</span>` : ''}`
-    };
+Requirements: 300–400 spoken words | 0:00–0:08 Cold Paradox/Mechanism Hook (ZERO recap of earlier episodes; BAN "Did you know...", "In a world where...", "Have you ever wondered...") | Cause -> Friction -> Mechanism -> Payoff | 3 substantive Re-Hooks (fresh escalation/twist/myth-bust) | Epistemic honesty (state uncertainties plainly; label Pillar 3 fiction) | Specific Pinned Comment Question for Studio only (BAN "What do you think?") — NO spoken Share/Save bait | Series Bridge | hybrid 10–14w curiosity closer naming "Wonder and More" (no "&").
+${rule('choices')}${guard ? `
+Fact-Check Guardrail: ${guard}` : ''}`;
   }
   if (id === 'g4') {
-    const outro = fmtVal(f.g4_outro_line, SPOKEN_CLOSER);
-    const scaffoldCmd = `python base/scripts/scaffold_episode.py --format main --id ${ep.raw} --folder ${folder.raw} --title "${topic.raw}"`;
-    return {
-      raw: `Run Step 4 (Finalise Script for gemini-3.8-flash-tts) for ${ep.raw}
+    const outro = fmtVal(f.spoken_closer, SPOKEN_CLOSER);
+    const scaffoldCmd = `python base/scripts/scaffold_episode.py --format main --id ${ep} --folder ${folder} --title "${topic}"`;
+    return `Run Step 4 (Finalise Script for gemini-3.8-flash-tts) for ${ep}
 
-${DRIVE_ARTIFACT_RULE_RAW}
+${rule('drive_files')}
 
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.raw}/meta.json exists. If missing, STOP and run Gate 2 scaffold first:
+FOLDER PRECHECK: Confirm episodes/main_series/${folder}/meta.json exists. If missing, STOP and run Gate 2 scaffold first:
 ${scaffoldCmd}
 
-Target script: episodes/main_series/${folder.raw}/script.txt
-Target WAV after Gate 5: episodes/main_series/${folder.raw}/assets/${ep.raw}_Narration_vN_APPROVED.wav
-Locked Spoken Outro (10–14w, no "&"): ${outro.raw}
-SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/main_series/${folder.raw}/script.txt on Drive (create or overwrite). Deliver locked single-pass script (no stage directions), phonetic guide, and 7-Point Spoken Outro QC. Spell "Wonder and More" without "&". Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. Do not write a DRAFT.txt yourself. The Riko Colab saves it with each take, as the record of the words it read.
-Then run base/colab_riko_tts.ipynb, listen, and Approve the WAV. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`,
-      html: `Run Step 4 (Finalise Script for gemini-3.8-flash-tts) for ${ep.html}
-
-${DRIVE_ARTIFACT_RULE_HTML}
-
-FOLDER PRECHECK: Confirm episodes/main_series/${folder.html}/meta.json exists. If missing, STOP and run Gate 2 scaffold first:
-${escHtml(scaffoldCmd)}
-
-Target script: episodes/main_series/${folder.html}/script.txt
-Target WAV after Gate 5: episodes/main_series/${folder.html}/assets/${ep.html}_Narration_vN_APPROVED.wav
-Locked Spoken Outro (10–14w, no "&amp;"): ${outro.html}
-SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/main_series/${folder.html}/script.txt on Drive (create or overwrite). Deliver locked single-pass script (no stage directions), phonetic guide, and 7-Point Spoken Outro QC. Spell "Wonder and More" without "&amp;". Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. Do not write a DRAFT.txt yourself. The Riko Colab saves it with each take, as the record of the words it read.
-Then run base/colab_riko_tts.ipynb, listen, and Approve the WAV. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`
-    };
+Target script: episodes/main_series/${folder}/script.txt
+Target WAV after Gate 5: episodes/main_series/${folder}/assets/${ep}_Narration_vN_APPROVED.wav
+Locked Spoken Outro (10–14w, no "&"): ${outro}
+SCRIPT LOCK (required): Write the final locked spoken TTS script into episodes/main_series/${folder}/script.txt on Drive (create or overwrite). Deliver locked single-pass script (no stage directions), phonetic guide, and 7-Point Spoken Outro QC. Spell "Wonder and More" without "&". Do not only print the script in chat — re-read script.txt and confirm it is non-empty before Riko. Do not write a DRAFT.txt yourself. The Riko Colab saves it with each take, as the record of the words it read.
+Then run base/colab_riko_tts.ipynb, listen, and Approve the WAV. If Generate hits an API limit, upload a Riko WAV and run Import in that Colab, then listen and Approve.`;
   }
-  if (id === 'riko') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
   if (id === 'g56') {
-    const stick = fmtVal(f.g56_stickmen, 'YES — include Supporting Stickmen (Figure 2 pack: figure_2 + 2b + 2c)');
-    const costume = fmtVal(f.g2_costume, 'Episode Costume Anchor from Gate 2');
+    const stick = fmtVal(rule(`people_${pick('supporting_characters')}`), '');
+    const costume = fmtVal(f.wonder_costume, 'Episode Costume Anchor from Gate 2');
     const flowStills = flowStillsDeliverableMain();
-    return {
-      raw: `Run Step 5+6 Combined — Audio duration: ${dur.raw}
+    return `Run Step 5+6 Combined — Audio duration: ${dur}
 
-${NICHE_RULE}
+${rule('niche')}
 
-Episode ID: ${ep.raw}
-Topic: ${topic.raw}
-Drive Episode Folder: episodes/main_series/${folder.raw}
-Shot Sizing Rule: one still per narration scene change. Do not force a fixed shot count from duration. Dwell comfort is ~4.5–5.5s. Do not add or drop stills to match round(D/5). That formula is a dwell check only. Zero slideshow padding. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom.
+Episode ID: ${ep}
+Topic: ${topic}
+Drive Episode Folder: episodes/main_series/${folder}
+Shot Sizing Rule: one still per narration scene change. Do not force a fixed shot count from duration. Dwell comfort is ~4.5–5.5s. Do not add or drop stills to match round(D/5). That formula is a dwell check only. Zero slideshow padding. Vary motion by beat: ${rule('motion')}.
 Wonder Usage Rule: Keep Wonder out of SH01, which opens on the paradox, the object or archival proof. Use him on about 20–30% of shots (guide beats, re-hooks, payoff and outro). Let archival scans, cast: proof diagrams and supporting characters carry the rest. Wonder's pose never repeats on consecutive shots.
-Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)
-Supporting Stickmen Setting: ${stick.raw}
-Episode Costume Anchor (Wonder): ${costume.raw}
+Supporting Stickmen Setting: ${stick}
+Episode Costume Anchor (Wonder): ${costume}
 
 Locked Script / Verbatim Transcript:
-${script.raw}
+${script}
 
 DELIVERABLES:
-0. ${DRIVE_ARTIFACT_RULE_RAW}
-1. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.raw}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/main_series/${folder.raw}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. It also stops when supporting characters have no approved character_style in meta.json: ask the creator which style to use, never pick one. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Shorts UI safe zones (top 15%, right 18%, bottom 25% clear) and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates and approve with --approve. If Wikimedia has nothing suitable, use --source wellcome or --source met the same way. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
-3. ${flowStills}${stickmanSpriteDeliverableMain()}${mechanismDeliverableMain()}`,
-      html: `Run Step 5+6 Combined — Audio duration: ${dur.html}
-
-${escHtml(NICHE_RULE)}
-
-Episode ID: ${ep.html}
-Topic: ${topic.html}
-Drive Episode Folder: episodes/main_series/${folder.html}
-Shot Sizing Rule: one still per narration scene change. Do not force a fixed shot count from duration. Dwell comfort is ~4.5–5.5s. Do not add or drop stills to match round(D/5). That formula is a dwell check only. Zero slideshow padding. Vary motion by beat: punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom.
-Wonder Usage Rule: Keep Wonder out of SH01, which opens on the paradox, the object or archival proof. Use him on about 20–30% of shots (guide beats, re-hooks, payoff and outro). Let archival scans, cast: proof diagrams and supporting characters carry the rest. Wonder's pose never repeats on consecutive shots.
-Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)
-Supporting Stickmen Setting: ${stick.html}
-Episode Costume Anchor (Wonder): ${costume.html}
-
-Locked Script / Verbatim Transcript:
-${script.html}
-
-DELIVERABLES:
-0. ${DRIVE_ARTIFACT_RULE_HTML}
-1. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.html}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/main_series/${folder.html}/beats_plan.json on Drive. Do not only print JSON in chat — the file must exist with a non-empty beats list (empty beats: [] fails strict Colab preflight). The LLM writes creative fields (spoken, job, cast, motion, timings, visible_proof, visual_prompt_spec); expand boilerplate with python base/scripts/image_shot_contract.py --expand EPISODE_DIR/beats_plan.json --out EPISODE_DIR/beats_plan.json and fail closed if a visual brief is missing. It also stops when supporting characters have no approved character_style in meta.json: ask the creator which style to use, never pick one. Set plan root image_contract: cast_continuity_v1. Each beat MUST include validator fields beat_id, spoken, job (hook|cause|friction|mechanism|payoff|loop|rehook), visible_proof, motion (hold|punch_in|drift_left|drift_right|push_up|push_down|zoom_in|zoom_out|crash_zoom|pan_left|pan_right|static), scene_change: true, start_sec, end_sec, plus cast (wonder|stickman|wonder+stickman|env|proof), continuity_from (prior shot_id or null), shot_id, target_filename (exact _APPROVED.png lock), attachments (derived from cast — figure/prop refs only; do NOT list the continuity prior PNG), visual_need (name weather, fire, smoke, night sky or shine only when the still really shows it; automatic atmosphere reads this), visual_prompt_spec (pure visual image brief — no filename or Target Filename line in the visual paragraph; fill-frame composition — subject and environment fill the frame edge-to-edge while respecting Shorts UI safe zones; minimal empty margin; FULL-BLEED LOCK: ban floating/cropped isometric dollhouse rooms and empty cream/white void around cutaways — if using 3/4 Isometric Diorama Cutaway, extend continuous environment to all four frame edges; then append exactly the AGENT ORGANIZE ONLY footer with that beat's target_filename character-for-character in the footer only), and motion on the beat. Shorts UI safe zones (top 15%, right 18%, bottom 25% clear) and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length &gt;= 1. Archival proof: name each real proof object in visible_proof. If candidates are not approved yet, fetch them with python base/scripts/fetch_archival_media.py --source wikimedia --query &quot;...&quot; --episode EPISODE_DIR --candidates and approve with --approve. If Wikimedia has nothing suitable, use --source wellcome or --source met the same way. After this beats_plan.json exists, propose proof beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. Flow art of the same object does not count.
-3. ${escHtml(flowStills)}${escHtml(stickmanSpriteDeliverableMain())}${escHtml(mechanismDeliverableMain())}`
-    };
+0. ${rule('drive_files')}
+1. VERIFY AUDIO LOCK: ${rule('audio_lock', { audio: `assets/${ep}_Narration_vN_APPROVED.wav` })}
+2. FILE WRITE LOCK — beats_plan.json (required): Overwrite the scaffold stub at episodes/main_series/${folder}/beats_plan.json on Drive. ${rule('beats_file')} ${rule('shot_fields', { role: '', frame: 'frame edge-to-edge while respecting Shorts UI safe zones' })} Shorts UI safe zones (top 15%, right 18%, bottom 25% clear) and no_text_or_watermarks: true. Consecutive beats must not reuse the same visible_proof. After writing, re-read the Drive file and confirm beats.length >= 1. ${rule('shot_proof')}
+3. ${flowStills}${clipRules(4)}`;
   }
   if (id === 'g89') {
-    return {
-      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
+    return `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
 
-Episode ID: ${ep.raw}
-Topic: ${topic.raw}
-Drive Episode Folder: episodes/main_series/${folder.raw}
-Locked Riko Audio Duration: ${dur.raw}
+Episode ID: ${ep}
+Topic: ${topic}
+Drive Episode Folder: episodes/main_series/${folder}
+Locked Riko Audio Duration: ${dur}
 
-${DRIVE_ARTIFACT_RULE_RAW}
+${rule('drive_files')}
 
-0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.raw}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.raw}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.raw}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length >= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json). Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. Use it only when a painted light or fire is still missed after automatic detection. A fire hint forces a missed fire. Set "fire": "off" to turn automatic fire off on that shot. Ordinary episodes omit effect_hints. Set top-level "atmosphere": "auto" beside "shots" in every new manifest. The assembler then adds one generated effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. To force an effect on a shot, set its "atmosphere", such as "embers", or "none" to switch it off. Do not add the field to old manifests. Method 2 remains the sprite-clip path: render blender_scenes and wire approved Blender MP4s as type video with watermark removal off. Wire approved SH##_mechanism_APPROVED.mp4 clips the same way. Do not wire cinema draft clips. Archival proof: fetch candidates with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates, approve with --approve, then wire each approved ARCHIVE_ file onto the matching proof beat with fit_mode contain_blur and remove_watermark false. Propose beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. In-scope render stops if approved proof is missing. Published videos stay on the current path. After writing the manifest, run python base/scripts/preflight_summary.py EPISODE_DIR and fix every FAIL line before render. Optional, on one mechanism diagram only: set "reveal": {"box": [left, top, right, bottom]} as fractions of the approved still, so the rest dims while the narration explains that part. Check the box first with python base/scripts/still_reveal.py STILL_PATH --box 0.44,0,0.56,1. Never use reveal on ARCHIVE_ frames.
-2. Enforce verbatim captions ("Wonder & More" proofread). Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom. Keep crop_watermark: false (OpenCV Telea multi-mask removal ON). Set audio.bgm to "rotate" so assemble_short.py picks a track for the pillar by episode number, at volume 0.12. Name an exact file only when the creator asks for one. Episodes longer than 75s still change track at 70s. Use about 5 sound moments in a Short, counting scene actions. Up to 3 of them may be audio.sfx cues, volume around 0.22, from base/shared_audio/sfx/, and diagram_shimmer.mp3 plays once at most. Objects and places: clock_tick, metal_lock, coin_clink, small_bell, glass_clink, anvil_hammer, match_strike, printing_press, pen_scratch, paper_rustle, page_turn, stone_footsteps, market_crowd, sea_waves, ship_horn, water_pour, stream_soft. Actions: type_key (a label or date appears), typewriter (a document is written), keyboard_typing (modern computer topic only), switch_click (something switches on), label_pop (a small item pops in), whoosh_fast (crash zoom), whoosh_quick (punch-in), reveal_riser then deep_hit (the biggest reveal only), chalk_draw (a diagram is drawn), ratchet_turn (a mechanism turns), paper_tear (a document is torn or rejected), camera_shutter (an archive photo appears). Add .mp3 to each name in audio.sfx. Scene sound: give each shot of a real place its own sound, for example "sound": {"scene": ["rain_storm", "wind_strong"], "actions": [{"file": "thunder_clap", "at": 1.2}]}, where at counts seconds from the start of the shot. Up to 3 scene layers may play together, main one first. Add "music" to a shot to change the track from there, or "none" for silence: about 2 tracks in a Short and one per chapter in Long-Form. Maps, diagrams, charts and end cards get no scene sound. If you can run commands, start with python base/scripts/sound_picker.py --write --episode and the episode folder, then correct what does not fit. Name every sound in the shot list, so the creator approves it. Scene layers: rain_steady, rain_storm, blizzard, sandstorm, desert_wind, ship_wind, wind_strong, wind_howl, wind_open, river_fast, waterfall, stream, sea_calm, sea_rough, cave_drips, harbour_gulls, ship_creak, fire_hearth, fire_large, forest_birds, night_crickets, jungle, market, watermill, windmill. Scene actions: steps_snow, steps_gravel, steps_leaves, steps_wood, steps_water, steps_stone_slow, army_march, horse_walk, horse_gallop, horse_whinny, camel, elephant, sheep_herd, owl, wagon, rowing, thunder_clap, thunder_roll, rocks_fall, avalanche, earthquake, volcano, stone_chisel, wood_chisel, blacksmith, dig, dig_tunnel, nail_hammer, saw_wood, chain_drag, drawbridge, castle_door, door_unlock, water_pump, steam_hiss, bubbling, sword_fight, sword_draw, arrow_shot, arrow_hit, catapult, battering_ram, cannon_shot, blast, gong, church_bell, crowd_cheer. Shot music: cold_morning, deep_sea, rising_tension, asia_bells, african_moon, warm_payoff, history_empire_short, mystery_ancient_short, curiosity_space_short, curiosity_nature. Do not rewrite old manifests. No ducking. Use explicit "ending_mode": "outro_fade", "end_pad_sec": 0.5, "fade_to_black_sec": 0.4 after Riko's final word.
-3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.raw}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`,
-      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
-
-Episode ID: ${ep.html}
-Topic: ${topic.html}
-Drive Episode Folder: episodes/main_series/${folder.html}
-Locked Riko Audio Duration: ${dur.html}
-
-${DRIVE_ARTIFACT_RULE_HTML}
-
-0. VERIFY AUDIO LOCK: If script.txt is missing or empty, stop and name the missing file. Confirm meta.json audio_file points at assets/${ep.html}_Narration_vN_APPROVED.wav and that file exists. Confirm meta.json audio_duration_sec matches that WAV and use it as D. For a new Gate 5 take, confirm the matching DRAFT.txt sidecar matches script.txt. Older published episodes may continue with an approved WAV and matching meta.json even without the draft sidecar. If the approved WAV is missing because Generate hit an API limit, stop and tell the operator to upload a Riko WAV, run Import in base/colab_riko_tts.ipynb, listen, and Approve. Do not rename a random download straight to the approved filename. If any check fails, stop and name the missing file.
-1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder.html}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder.html}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length &gt;= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json). Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Optional effect_hints is a shot field of {kind, x, y, radius}. Kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. Use it only when a painted light or fire is still missed after automatic detection. A fire hint forces a missed fire. Set "fire": "off" to turn automatic fire off on that shot. Ordinary episodes omit effect_hints. Set top-level "atmosphere": "auto" beside "shots" in every new manifest. The assembler then adds one generated effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. To force an effect on a shot, set its "atmosphere", such as "embers", or "none" to switch it off. Do not add the field to old manifests. Method 2 remains the sprite-clip path: render blender_scenes and wire approved Blender MP4s as type video with watermark removal off. Wire approved SH##_mechanism_APPROVED.mp4 clips the same way. Do not wire cinema draft clips. Archival proof: fetch candidates with python base/scripts/fetch_archival_media.py --source wikimedia --query "..." --episode EPISODE_DIR --candidates, approve with --approve, then wire each approved ARCHIVE_ file onto the matching proof beat with fit_mode contain_blur and remove_watermark false. Propose beats with python base/scripts/archival_proof.py --episode EPISODE_DIR --propose. In-scope render stops if approved proof is missing. Published videos stay on the current path. After writing the manifest, run python base/scripts/preflight_summary.py EPISODE_DIR and fix every FAIL line before render. Optional, on one mechanism diagram only: set "reveal": {"box": [left, top, right, bottom]} as fractions of the approved still, so the rest dims while the narration explains that part. Check the box first with python base/scripts/still_reveal.py STILL_PATH --box 0.44,0,0.56,1. Never use reveal on ARCHIVE_ frames.
-2. Enforce verbatim captions ("Wonder &amp; More" proofread). Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. New episodes set varied motion — punch_in or crash_zoom on the hook, hold or punch_in on the mechanism, drift_left/drift_right on wide comparisons, hold on the payoff. Do not repeat one motion for more than two consecutive shots. If a beat omits motion, the assembler keeps the alternating zoom. Keep crop_watermark: false (OpenCV Telea multi-mask removal ON). Set audio.bgm to "rotate" so assemble_short.py picks a track for the pillar by episode number, at volume 0.12. Name an exact file only when the creator asks for one. Episodes longer than 75s still change track at 70s. Use about 5 sound moments in a Short, counting scene actions. Up to 3 of them may be audio.sfx cues, volume around 0.22, from base/shared_audio/sfx/, and diagram_shimmer.mp3 plays once at most. Objects and places: clock_tick, metal_lock, coin_clink, small_bell, glass_clink, anvil_hammer, match_strike, printing_press, pen_scratch, paper_rustle, page_turn, stone_footsteps, market_crowd, sea_waves, ship_horn, water_pour, stream_soft. Actions: type_key (a label or date appears), typewriter (a document is written), keyboard_typing (modern computer topic only), switch_click (something switches on), label_pop (a small item pops in), whoosh_fast (crash zoom), whoosh_quick (punch-in), reveal_riser then deep_hit (the biggest reveal only), chalk_draw (a diagram is drawn), ratchet_turn (a mechanism turns), paper_tear (a document is torn or rejected), camera_shutter (an archive photo appears). Add .mp3 to each name in audio.sfx. Scene sound: give each shot of a real place its own sound, for example "sound": {"scene": ["rain_storm", "wind_strong"], "actions": [{"file": "thunder_clap", "at": 1.2}]}, where at counts seconds from the start of the shot. Up to 3 scene layers may play together, main one first. Add "music" to a shot to change the track from there, or "none" for silence: about 2 tracks in a Short and one per chapter in Long-Form. Maps, diagrams, charts and end cards get no scene sound. If you can run commands, start with python base/scripts/sound_picker.py --write --episode and the episode folder, then correct what does not fit. Name every sound in the shot list, so the creator approves it. Scene layers: rain_steady, rain_storm, blizzard, sandstorm, desert_wind, ship_wind, wind_strong, wind_howl, wind_open, river_fast, waterfall, stream, sea_calm, sea_rough, cave_drips, harbour_gulls, ship_creak, fire_hearth, fire_large, forest_birds, night_crickets, jungle, market, watermill, windmill. Scene actions: steps_snow, steps_gravel, steps_leaves, steps_wood, steps_water, steps_stone_slow, army_march, horse_walk, horse_gallop, horse_whinny, camel, elephant, sheep_herd, owl, wagon, rowing, thunder_clap, thunder_roll, rocks_fall, avalanche, earthquake, volcano, stone_chisel, wood_chisel, blacksmith, dig, dig_tunnel, nail_hammer, saw_wood, chain_drag, drawbridge, castle_door, door_unlock, water_pump, steam_hiss, bubbling, sword_fight, sword_draw, arrow_shot, arrow_hit, catapult, battering_ram, cannon_shot, blast, gong, church_bell, crowd_cheer. Shot music: cold_morning, deep_sea, rising_tension, asia_bells, african_moon, warm_payoff, history_empire_short, mystery_ancient_short, curiosity_space_short, curiosity_nature. Do not rewrite old manifests. No ducking. Use explicit "ending_mode": "outro_fade", "end_pad_sec": 0.5, "fade_to_black_sec": 0.4 after Riko's final word.
-3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.html}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`
-    };
+0. VERIFY AUDIO LOCK: ${rule('audio_lock', { audio: `assets/${ep}_Narration_vN_APPROVED.wav` })}
+1. FILE WRITE LOCK — episode.json (required): Read episodes/main_series/${folder}/beats_plan.json first. If it is missing, still a scaffold stub, or beats is empty, stop and fix Stage 1 before compiling. Then overwrite the scaffold stub at episodes/main_series/${folder}/episode.json on Drive. Do not only print JSON in chat — shots must be a non-empty list. After writing, re-read the Drive file and confirm shots.length >= 1. Compile Stage 2 compatible with base/colab_shorts.ipynb (assemble_short.py + base/scripts/shared.py + config.json). ${rule('still_effects_render')} ${rule('clips_and_proof')} In-scope render stops if approved proof is missing. Published videos stay on the current path. ${rule('preflight')} ${rule('reveal')}
+2. Enforce verbatim captions ("Wonder & More" proofread). Phrase-visible karaoke keeps the 2–4 word phrase on screen and turns only the spoken word gold. First frame shows the paradox object large and readable. SH01 stays on punch_in or crash_zoom. No caption scale-pop and no startle SFX at 0.02s. New episodes set varied motion — ${rule('motion')}. Keep crop_watermark: false (OpenCV Telea multi-mask removal ON). ${rule('shorts_music')} Episodes longer than 75s still change track at 70s. ${rule('shorts_sounds')} ${rule('scene_sounds')} Do not rewrite old manifests. No ducking. Use explicit "ending_mode": "outro_fade", "end_pad_sec": 0.5, "fade_to_black_sec": 0.4 after Riko's final word.
+3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`;
   }
   if (id === 'g10') {
-    const pl = fmtVal(f.g10_playlist, '[Series Title] | Wonder & More');
-    return {
-      raw: `Run Step 8 (YouTube Publishing Package + Full Branded CTR Thumbnail) for ${ep.raw} — "${topic.raw}"
+    const costume = fmtVal(f.wonder_costume, 'Episode Costume Anchor from Gate 2');
+    return `Run Step 8A (Full Branded CTR Thumbnail) for ${ep} — "${topic}"
 
-${NICHE_RULE}
+${rule('niche')}
 
-Series Playlist: ${pl.raw}
-Deliver:
-1. Full Branded 9:16 CTR Thumbnail Prompt (paste in Google Flow Agent mode; Attach figure_1a + figure_1b + figure_3; + Figure 2 pack from ${styleText('references')} if Stickmen; Episode Costume Anchor + Prop Lock). Include this rule in the prompt and name the exact action and expression you chose: ${WONDER_ACTING_RULE} End that Flow Agent prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep.raw}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.
-2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates (up to 60 characters, key words in the first 40) only with explicit creator re-approval. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description: sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line that matches a logged archival_sources.json title, credit, or URL; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. #wonderandmore may appear only in Slot 5. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules. Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against base/production_registry.json & Live Tracker Doc.`,
-      html: `Run Step 8 (YouTube Publishing Package + Full Branded CTR Thumbnail) for ${ep.html} — "${topic.html}"
-
-${escHtml(NICHE_RULE)}
-
-Series Playlist: ${pl.html}
-Deliver:
-1. Full Branded 9:16 CTR Thumbnail Prompt (paste in Google Flow Agent mode; Attach figure_1a + figure_1b + figure_3; + Figure 2 pack from ${styleText('references')} if Stickmen; Episode Costume Anchor + Prop Lock). Include this rule in the prompt and name the exact action and expression you chose: ${escHtml(WONDER_ACTING_RULE)} End that Flow Agent prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep.html}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.
-2. Default title = early-locked meta.json title (NO hashtags / NO Ep./Part); optional 5–10 alternates (up to 60 characters, key words in the first 40) only with explicit creator re-approval. Deep-research the description, hashtags, and supporting keywords before writing them. Read the locked title, script.txt, and cited sources. Then check free tools only: YouTube search autocomplete in a private window, live YouTube search results and hashtag pages, Google Trends with the YouTube Search filter, Google Search autocomplete, YouTube Studio Analytics Trends if Studio is open, and Wikipedia or the primary-source page for exact entity spelling. Optional free extras: Keyword Tool YouTube suggestions with no volume, or open-source pytrends if a local/Colab check is already available. Do not use VidIQ, TubeBuddy, or any paid keyword tool. Do not invent search volumes. Write a short research note: seed queries checked, competing title/description phrases, chosen slot tags, supporting keywords, rejected tags, and why. Then write a search-ready description: sentence 1 names the entity and how/why mechanism using the researched public phrasing; sentence 2 gives the payoff; weave 2–4 supporting keywords into those sentences only when they fit the facts; Sources line that matches a logged archival_sources.json title, credit, or URL; last line is 3–5 lowercase hashtags, default 4, in Slot 1 broad | Slot 2 lane | Slot 3 topic | Slot 4 entity | optional Slot 5. Titles stay hashtag-free. No #shorts, #india, #british, #usa, #uk, #viral, #fyp. #wonderandmore may appear only in Slot 5. Separately list 6–10 hidden Studio tags as comma-separated supporting keywords, including researched misspellings, not #hashtags. Do not pad with YouTube Shorts / channel-name filler, and do not dump a keyword list into the description. Follow base/docs/knowledge_base/channel_spine_90d.md and config.json youtube_publish.hashtag_rules. Specific Pinned Comment Question only (NO generic "What do you think?"); no spoken Share/Save bait; best Related Video checked live against base/production_registry.json &amp; Live Tracker Doc.`
-    };
+Episode Costume Anchor (Wonder): ${costume}
+Show me three sets of thumbnail words (up to 4 words each) and two thumbnail scenes, numbered, and say which you suggest. Wait for my pick of each.
+Then write one Full Branded 9:16 CTR Thumbnail Prompt to paste in Google Flow Agent mode:
+- Attach figure_1a + figure_1b + figure_3. With supporting characters, add the Figure 2 pack from ${styleText('references')}. Keep the Episode Costume Anchor and Prop Lock.
+- Open the prompt with the art style of the scene: ${styleText('opening')} ${styleText('wonder')}
+- Include this rule in the prompt and name the exact action and expression you chose: ${rule('wonder_acting')}
+- End the prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.`;
   }
   if (id === 'g10b') {
-    const pl = fmtVal(f.g10_playlist, '[Series Title] | Wonder & More');
-    return {
-      raw: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+    const playlist = fmtVal(f.playlist, '[SERIES PLAYLIST — e.g. Hidden Engineering | Wonder & More]', true);
+    return `Run Step 8B (YouTube Publishing Package) for ${ep} — "${topic}"
 
-${NICHE_RULE}
+${rule('niche')}
 
-Episode ID: ${ep.raw}
-Topic: ${topic.raw}
-Drive folder: episodes/main_series/${folder.raw}/
-Read first: base/config.json and base/versions.json.
-Read episodes/main_series/${folder.raw}/meta.json and default "title" to the early-locked meta.json title (Step 8 alternates only after explicit creator re-approval).
-Use Step 8 description, researched supporting-keyword Studio tags, pinned comment, related video, series playlist, and the Step 8 research note. Confirm the saved description follows Policy v2 and config.json youtube_publish.hashtag_rules.
+Drive folder: episodes/main_series/${folder}/
+Read first: that folder's meta.json and script.txt, base/config.json and base/versions.json.
+Series Playlist: ${playlist}
 
-${DRIVE_ARTIFACT_RULE_RAW}
+${rule('drive_files')}
 
-FILE WRITE LOCK — publish_package.json (required): Write episodes/main_series/${folder.raw}/outputs/publish_package.json with schema 1.0:
-${packageJson(ep.raw, 'main', folder.raw, pl.raw, 'Step 8')}
+DELIVERABLES REQUIRED:
+1. ${rule('title_rule')}
+2. ${rule('research')} ${rule('description', { about: '', brand: '#wonderandmore may appear only in Slot 5.' })} ${rule('studio_tags')} ${rule('hashtag_owner')}
+3. ${rule('pinned_questions')}
+4. Best Related Video, checked live against base/production_registry.json & Live Tracker Doc.
+5. Upload Settings: Category = Education (sub-fields: None) | Made for Kids = No.
 
-Rules:
-- Use only these field names. The uploader ignores any other name.
-- Load defaults from base/config.json youtube_publish. Do not invent category, privacy, or Made for Kids.
-- Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Do not invent media filenames.
-- Keep privacy private.
-- Series playlist: ${pl.raw}. From Episode 2 on, reuse the Episode 1 playlist from base/production_registry.json. Do not use config.youtube_publish.playlists.main, which is empty.
-Save to Drive and print the saved path plus title, tags, privacy, and filenames.`,
-      html: `FINALIZE YOUTUBE PUBLISH PACKAGE JSON
+${rule('package_show')}
 
-${escHtml(NICHE_RULE)}
-
-Episode ID: ${ep.html}
-Topic: ${topic.html}
-Drive folder: episodes/main_series/${folder.html}/
-Read first: base/config.json and base/versions.json.
-Read episodes/main_series/${folder.html}/meta.json and default "title" to the early-locked meta.json title (Step 8 alternates only after explicit creator re-approval).
-Use Step 8 description, researched supporting-keyword Studio tags, pinned comment, related video, series playlist, and the Step 8 research note. Confirm the saved description follows Policy v2 and config.json youtube_publish.hashtag_rules.
-
-${DRIVE_ARTIFACT_RULE_HTML}
-
-FILE WRITE LOCK — publish_package.json (required): Write episodes/main_series/${folder.html}/outputs/publish_package.json with schema 1.0:
-${escHtml(packageJson(ep.raw, 'main', folder.raw, pl.raw, 'Step 8'))}
-
-Rules:
-- Use only these field names. The uploader ignores any other name.
-- Load defaults from base/config.json youtube_publish. Do not invent category, privacy, or Made for Kids.
-- Detect video and captions from outputs/. Detect the thumbnail from outputs/, then assets/. Do not invent media filenames.
-- Keep privacy private.
-- Series playlist: ${pl.html}. From Episode 2 on, reuse the Episode 1 playlist from base/production_registry.json. Do not use config.youtube_publish.playlists.main, which is empty.
-Save to Drive and print the saved path plus title, tags, privacy, and filenames.`
-    };
-  }
-  if (id === 'g12') {
-    const url = fmtVal(f.g12_url, '[PASTE LIVE YOUTUBE URL / VIDEO ID]', true);
-    const dt = fmtVal(f.g12_date, new Date().toISOString().slice(0, 10));
-    return {
-      raw: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
-
-Run:
-python base/scripts/log_cli.py publish --id ${ep.raw} --folder "${folder.raw}" --title "${topic.raw}" --url "${url.raw}" --date ${dt.raw} --format main
-
-Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`,
-      html: `LOG PUBLISHED MAIN SERIES EPISODE VIA LOG_CLI.PY
-
-Run:
-python base/scripts/log_cli.py publish --id ${ep.html} --folder "${folder.html}" --title "${topic.html}" --url "${url.html}" --date ${dt.html} --format main
-
-Check overdue Gate 12 checkpoints (48h / 7d / 28d) in base/logs/dashboard.html.`
-    };
+${rule('package_write', { path: `episodes/main_series/${folder}/outputs/publish_package.json`, id: ep, format: 'main', folder, playlist, related: '<approved related video>', playlist_rule: 'Keep the series playlist above. From Episode 2 on, reuse the Episode 1 playlist from base/production_registry.json. Do not use config.youtube_publish.playlists.main, which is empty.' })}`;
   }
   if (id === 'fix') {
     const fn = fmtVal(f.fix_file, '[TARGET_FILENAME.png]', true);
     const iss = fmtVal(f.fix_issue, '[DESCRIBE VISUAL FIX]', true);
-    const costume = fmtVal(f.g2_costume, 'Episode Costume Anchor');
-    return {
-      raw: `Fix Character Visual: Reference attached image ${fn.raw} alongside figure_1a_wonder_master_sheet.png + figure_1b_wonder_face_closeup.png. Fix: ${iss.raw}. Enforce Facial Hair Lock (thin neat light moustache + small neat chin goatee ONLY; smooth clean-shaven cheeks/jawline), enforce Costume Override (${costume.raw}), enforce Prop Lock (no unrequested magnifying glass/props), and preserve the exact background, framing, and lighting.`,
-      html: `Fix Character Visual: Reference attached image ${fn.html} alongside figure_1a_wonder_master_sheet.png + figure_1b_wonder_face_closeup.png. Fix: ${iss.html}. Enforce Facial Hair Lock (thin neat light moustache + small neat chin goatee ONLY; smooth clean-shaven cheeks/jawline), enforce Costume Override (${costume.html}), enforce Prop Lock (no unrequested magnifying glass/props), and preserve the exact background, framing, and lighting.`
-    };
+    const costume = fmtVal(f.wonder_costume, 'Episode Costume Anchor');
+    return `Fix Character Visual: Reference attached image ${fn} alongside figure_1a_wonder_master_sheet.png + figure_1b_wonder_face_closeup.png. Fix: ${iss}. Enforce Facial Hair Lock (thin neat light moustache + small neat chin goatee ONLY; smooth clean-shaven cheeks/jawline), enforce Costume Override (${costume}), enforce Prop Lock (no unrequested magnifying glass/props), and preserve the exact background, framing, and lighting.`;
   }
-  return { raw: '', html: '' };
+  return '';
 }
 
-function renderAllPrompts() {
-  if (window.wmStyles) wmStyles.showNote(state.fields.character_style);
-  ['g1', 'g2', 'g3', 'g4', 'riko', 'g56', 'g89', 'g10', 'g10b', 'g12', 'fix'].forEach(id => {
-    const el = document.getElementById('preview_' + id);
-    if (el) el.innerHTML = promptFor(id).html;
-  });
-}
-
-function syncUI() {
-  document.querySelectorAll('[data-sync]').forEach(el => { const k = el.getAttribute('data-sync'); if (el.value !== (state.sync[k] || '')) el.value = state.sync[k] || ''; });
-  document.querySelectorAll('[data-field]').forEach(syncFieldEl);
-  document.querySelectorAll('[data-check]').forEach(cb => { const k = cb.getAttribute('data-check'); cb.checked = !!state.checks[k]; cb.closest('.check-item').classList.toggle('checked', cb.checked); });
-  updateProgress();
-  renderAllPrompts();
-}
-
-function updateProgress() {
-  const cbs = Array.from(document.querySelectorAll('[data-check]'));
-  const total = cbs.length, done = cbs.filter(c => c.checked).length;
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressText').textContent = `${done}/${total} (${pct}%)`;
-  const hubBadge = document.getElementById('hubTotalBadge');
-  if (hubBadge) { hubBadge.textContent = `${done}/${total} Done`; hubBadge.classList.toggle('done', total > 0 && done === total); }
-  ['ga', 'gb', 'gc', 'gd', 'ge'].forEach(grp => {
-    const gcbs = Array.from(document.querySelectorAll(`[data-grp="${grp}"]`));
-    const gdone = gcbs.filter(c => c.checked).length;
-    const badge = document.getElementById('cnt_' + grp);
-    if (badge) { badge.textContent = `${gdone}/${gcbs.length}`; badge.classList.toggle('done', gcbs.length > 0 && gdone === gcbs.length); }
-  });
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-async function copyPrompt(id, btn) {
-  const { raw: text, error } = promptFor(id);
-  if (error) { showToast(error); return; }
-  try { await navigator.clipboard.writeText(text); } catch (err) {
-    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-  }
-  const orig = btn.innerHTML; btn.classList.add('copied'); btn.innerHTML = '&#9989; Copied Prompt!';
-  showToast('Prompt copied!');
-  setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1800);
-}
-
-async function pasteInto(elId) {
-  const el = document.getElementById(elId); if (!el) return;
-  try {
-    const clip = await navigator.clipboard.readText();
-    if (clip) { el.value = clip; el.dispatchEvent(new Event('input', { bubbles: true })); showToast('Pasted from clipboard!'); }
-    else { el.focus(); showToast('Tap inside box & paste'); }
-  } catch (e) { el.focus(); showToast('Tap inside box to paste'); }
-}
-
-function clearField(elId) {
-  const el = document.getElementById(elId); if (!el) return;
-  if (el.getAttribute('data-sync') === 'folder') {
-    state.folderManual = false; autoSyncDerivedFolder(); saveState(); renderAllPrompts();
-    showToast('Folder reset to auto-derived name!'); return;
-  }
-  el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true }));
-}
-
-function resetForNewEpisode() {
-  if (!confirm('Start a new Main Series episode? This clears session fields and Gates 1–12 checkboxes.')) return;
-  state.folderManual = false;
-  state.sync = { ep_id: '', topic: '', folder: '', dur: '', script: '' };
-  state.fields.g1_brief = '';
-  state.fields.g3_guardrail = '';
-  state.fields.g12_url = '';
-  state.fields.fix_file = '';
-  state.fields.fix_issue = '';
-  state.fields.flow_single_prompt = true;
-  state.fields.stickman_sprites_on = false;
-  state.fields.mechanism_clips_on = false;
-  state.fields.character_style = '';
-  state.checks = {};
-  saveState(); syncUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast('Cleared for new Main Series episode!');
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadVersionsFromJson();
-  loadState();
-  document.querySelectorAll('[data-sync]').forEach(el => {
-    const handler = () => {
-      const key = el.getAttribute('data-sync'); state.sync[key] = el.value;
-      if (key === 'folder') state.folderManual = el.value.trim().length > 0;
-      document.querySelectorAll(`[data-sync="${key}"]`).forEach(other => { if (other !== el) other.value = el.value; });
-      if (key === 'ep_id' || key === 'topic') autoSyncDerivedFolder();
-      saveState(); renderAllPrompts();
-    };
-    el.addEventListener('input', handler); el.addEventListener('change', handler);
-  });
-  document.querySelectorAll('[data-field]').forEach(el => {
-    const handler = () => {
-      const k = el.getAttribute('data-field');
-      state.fields[k] = fieldValue(el);
-      if (el.type === 'checkbox') el.closest('.check-item')?.classList.toggle('checked', el.checked);
-      saveState(); renderAllPrompts();
-    };
-    el.addEventListener('input', handler); el.addEventListener('change', handler);
-  });
-  document.querySelectorAll('[data-check]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      state.checks[cb.getAttribute('data-check')] = cb.checked;
-      cb.closest('.check-item').classList.toggle('checked', cb.checked);
-      saveState(); updateProgress();
-    });
-  });
-  syncUI();
-  if (window.wmStyles) wmStyles.load().then(() => {
-    state.fields.character_style = wmStyles.saved(state.fields.character_style);
-    syncUI();
-  });
-});
+document.addEventListener('DOMContentLoaded', loadVersionsFromJson);
 </script>
-<script src="./hub_shell.js?v=16" defer></script>
+<script src="./hub_shell.js?v=17" defer></script>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "active": "paper_puppets_v1",
-  "trial_episode": "S04_EP01",
+  "trial_episode": "",
   "styles": [
     {
       "id": "paper_puppets_v1",
@@ -9,8 +9,9 @@
       "references": "base/character_styles/paper_puppets_v1/references/",
       "lock_source": "base/docs/skills_and_sop/unified_prompts_cheat_sheet.md section 6",
       "prompts": {
+        "opening": "A handmade layered paper cut-out scene. Everything is cut paper: ground, buildings, sky, objects and people. Flat muted paper shapes with fine grain, visible layers and soft short shadows between them. Stone is stacked cut card, the sky is large overlapping paper sheets, and shadow is a darker paper layer. Colours: Deep Navy (#122857), Golden Yellow (#FFBC3D) and Warm Cream (#FDF3E7). The layers run past all four edges, with no border, margin or frame. No paint, brushwork, watercolour, photo texture or realistic stone.",
         "lock": "Use the attached Wonder & More Figure 2 character pack (figure_2_stickmen_reference.png main cast; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached) for the art style, proportions, expressions and pose energy. Every supporting character is a handmade paper cut-out puppet: uneven round cream head, small oval navy eyes, bold navy brush-stroke eyebrows, a simple navy mouth, hair or a hat, a tall slim body about four heads high, long thin navy limbs that are each one bent paper piece, and cream mitten hands with one thumb that visibly grip objects. Give each figure a thin cream paper edge, fine paper grain and a soft short shadow. Everyone has the same cream paper skin; clothing, hair and props show the period, place and role. Show one strong emotion with the eyebrows, eyes and mouth. Show the action at its peak: a clear body lean, firm contact and a visible result. The setting is layered, textured, muted paper with real depth and directional light, filling the frame. Gold marks only the key story item. No nose, ears, wrinkles, separate fingers, pins, joints, black outlines, pure white skin or maroon clothing. Do not copy the people in the pack unless the story needs them, and do not draw ordinary cartoon people or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look.",
-        "settings": "Env settings use the same layered paper look.",
+        "settings": "Shots without people are made of the same cut paper as shots with people.",
         "sheet_ready": "the paper-puppet look (never an older white-headed sheet)",
         "sheet_look": "paper-puppet look from the Stickman Lock, flat #00FF00 green background",
         "sheet_scene": "actor.bg_mode: chroma, actor.tolerance: 100, ",
@@ -23,7 +24,10 @@
         "legs": "long thin navy legs",
         "hands": "cream mitten hands",
         "gloves": "mitten gloves",
-        "surprise": "wide oval navy eyes, high raised eyebrows, and tall open O-mouth"
+        "surprise": "wide oval navy eyes, high raised eyebrows, and tall open O-mouth",
+        "wonder": "Only Wonder keeps his own drawn Figure 1 look. The scene behind him is cut paper.",
+        "photo": "Copy only the shape and proportions from the attached photo, then rebuild every surface in cut paper.",
+        "scene": "Match the cut paper, layers and shadows of the attached scene reference. Do not copy its place or objects."
       }
     },
     {
@@ -33,6 +37,7 @@
       "references": "base/character_styles/classic_ink_v1/references/",
       "lock_source": "field prompts.lock in base/character_styles/classic_ink_v1/style.json",
       "prompts": {
+        "opening": "A hand-drawn 2D ink and watercolour illustration with painterly depth, crisp ink outlines, subtle canvas grain and directional light. Colours: Deep Navy (#122857), Golden Yellow (#FFBC3D) and Warm Cream (#FDF3E7). The painting fills the picture to all four edges, with no border, margin or frame.",
         "lock": "Use the attached Wonder & More Figure 2 stickman pack (figure_2_stickmen_reference.png identity master; figure_2b_stickmen_turnaround.png; figure_2c_stickmen_expressions.png; figure_2d_stickmen_poses.png when attached). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match turnaround proportions and expression/pose vocabulary from the attached pack. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans. If Wonder is in the shot, he keeps his own Figure 1 look.",
         "settings": "Env settings use the same painterly ink and watercolour look.",
         "sheet_ready": "the classic ink look (white head and black ink outline)",
@@ -47,7 +52,10 @@
         "legs": "thin black stick legs",
         "hands": "cartoon white hands",
         "gloves": "cartoon gloves",
-        "surprise": "wide round white eyes with tiny pupils, raised eyebrows, and tall open O-mouth"
+        "surprise": "wide round white eyes with tiny pupils, raised eyebrows, and tall open O-mouth",
+        "wonder": "Wonder keeps his own Figure 1 look.",
+        "photo": "Copy only the shape and proportions from the attached photo, then paint every surface in ink and watercolour.",
+        "scene": "Match the ink and watercolour finish of the attached scene reference. Do not copy its place or objects."
       }
     }
   ]

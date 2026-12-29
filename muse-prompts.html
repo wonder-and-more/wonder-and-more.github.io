@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Muse Prompts</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=9">
+  <link rel="stylesheet" href="./hub_shell.css?v=10">
   <style>
     :root {
       --navy: #122857;
@@ -85,8 +85,8 @@
     .copy-btn { flex-shrink: 0; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
     .copy-btn:hover { background: var(--navy-light); }
     .copy-btn:focus-visible { outline: 3px solid rgba(255, 188, 61, 0.7); outline-offset: 2px; }
-    .step { padding: 12px 0 4px; border-top: 1px solid var(--border); }
-    .step-head { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+    .step { border-top: 1px solid var(--border); }
+    .step-head { font-size: 14px; }
     .stop { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid #f0c96a; font-size: 11.5px; font-weight: 800; color: var(--navy-dark); }
     .taps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .taps span { padding: 3px 10px; border: 1px solid var(--navy); border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
@@ -95,10 +95,24 @@
     th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border); }
     th { font-size: 12px; color: var(--muted); }
     td:nth-child(2) { font-weight: 700; color: var(--navy); }
+    [hidden] { display: none !important; }
+    .fold > summary, .step > summary { cursor: pointer; font-weight: 800; color: var(--navy); padding: 10px 0; }
+    .fold { margin-top: 10px; border-top: 1px solid var(--border); }
+    .fold label { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .fold textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+    .pick-row .wide { grid-column: 1 / -1; }
+    .status { margin: 10px 0 0 !important; color: var(--muted); }
+    .status.bad { color: #991b1b; font-weight: 700; }
+    .msg-body { flex: 1; min-width: 0; }
+    .msg-body label { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--navy); }
+    .msg-body input { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .msg-note { margin: 6px 0 0 !important; font-size: 12.5px !important; color: #991b1b; }
+    .msg-note:empty { display: none; }
+    .copy-btn[aria-disabled="true"] { opacity: 0.45; }
     footer { text-align: center; padding: 18px 16px 28px; font-size: 12px; color: var(--muted); }
     @media (max-width: 640px) {
       h1 { font-size: 22px; }
-      .pick-row { grid-template-columns: 1fr; }
+      .pick-row { grid-template-columns: 1fr 1fr; }
     }
     input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="file"]),
     textarea,
@@ -121,22 +135,203 @@
   <main id="main">
     <section class="panel" aria-labelledby="pickTitle">
       <h2 id="pickTitle">Which video?</h2>
-      <p>Type the episode ID once. Every message below then uses it.</p>
+      <p>Every message below uses these boxes. First time with Muse? <a href="#setup">Set it up once</a>.</p>
       <div class="pick-row">
-        <div><label for="mp_episode_id">Episode ID</label><input type="text" id="mp_episode_id" data-help="muse-prompts.html.mp_episode_id" placeholder="e.g. QF23" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+        <div><label for="mp_episode_id">Episode ID</label><input type="text" id="mp_episode_id" data-help="muse-prompts.html.mp_episode_id" placeholder="e.g. QF23" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="idStatus"></div>
         <div><label for="mp_format">Format</label><select id="mp_format" data-help="muse-prompts.html.mp_format">
+          <option value="">Not known yet</option>
           <option value="qf" selected>Quick Facts</option>
           <option value="main">Main Series</option>
           <option value="lf">Long-Form</option>
           <option value="funnel">Funnels</option>
         </select></div>
+        <div><label for="mp_step">Step</label><select id="mp_step" data-help="muse-prompts.html.mp_step">
+          <option value="1">1. Topic and options</option>
+          <option value="2">2. Script</option>
+          <option value="3">3. Script locked</option>
+          <option value="4">4. Make the voice</option>
+          <option value="5">5. Listen to the voice</option>
+          <option value="6">6. Voice saved</option>
+          <option value="7">7. Shot list</option>
+          <option value="8">8. Make the pictures</option>
+          <option value="9">9. Check the pictures</option>
+          <option value="10">10. Render</option>
+          <option value="11">11. Watch the video</option>
+          <option value="12">12. Private upload</option>
+          <option value="13">13. Going public</option>
+          <option value="14">14. Viewer numbers</option>
+        </select></div>
+        <div><label for="mp_shot">Shot</label><input type="text" id="mp_shot" data-help="muse-prompts.html.mp_shot" placeholder="e.g. SH05" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+        <div class="wide"><label for="mp_code">Code of the draft or picture set</label><input type="text" id="mp_code" data-help="muse-prompts.html.mp_code" placeholder="e.g. QF23-9-v1-7ab1c2d4" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
       </div>
+      <p class="status" id="idStatus" role="status"></p>
+      <details class="fold" id="cardImport"><summary>Import handoff card</summary>
+        <p>This website cannot read your Drive. Open the card of the video in the <code>handoff</code> folder, such as <code>QF23_NOW.json</code>, copy all of its text and paste it here. It fills the ID, step, code, title and choices on every hub page.</p>
+        <label for="mp_card">Text of the card</label>
+        <textarea id="mp_card" rows="4" data-help="muse-prompts.html.mp_card" autocomplete="off" spellcheck="false"></textarea>
+        <button class="copy-btn" type="button" id="cardUse">Use this card</button>
+        <p class="status" id="cardStatus" role="status"></p>
+      </details>
+    </section>
+
+    <section class="panel" id="phases" aria-labelledby="phasesTitle">
+      <h2 id="phasesTitle">The step you are on</h2>
+      <p id="phaseNow" class="muted"></p>
+      <div id="nowStep"></div>
+      <details class="fold" id="allSteps"><summary>All other steps</summary><div id="phaseList">
+      <details class="step" data-step="1">
+        <summary class="step-head">Step 1: Topic and options<span class="stop">Stop: Topic</span></summary>
+        <p data-for="qf">Muse starts your writing agent online and sends three topics. After your tap it asks for your angle, then for the options of the video.</p>
+        <p data-for="main">Your writing agent suggests three topics in a normal session. Then Muse asks for the options of the video.</p>
+        <p data-for="lf">Your writing agent suggests three topics in a normal session. Then Muse asks for the options, with the length and the pillar.</p>
+        <p data-for="funnel">The topic comes from the funnel ideas of the Long-Form. Muse asks for the options of this funnel.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Topic 1</span><span>Topic 2</span><span>Topic 3</span><span>Use this angle</span><span>Use my usual</span><span>Change some</span></div>
+        <div class="msg" data-msg="New Quick Fact" data-for="qf"></div>
+        <div class="msg" data-msg="Options {ID}"></div>
+        <div class="msg" data-msg="My angle: [your angle in one sentence]" data-note="Your answer when Muse asks for the angle" data-for="qf"></div>
+      </details>
+      <details class="step" data-step="2">
+        <summary class="step-head">Step 2: Script<span class="stop">Stop: Script</span></summary>
+        <p data-for="qf">Muse sends the script, your options and the facts with their sources. Then it asks for a title and an opening hook, one at a time. Approve comes after both picks.</p>
+        <p data-for="main">Your writing agent plans the series and Wonder&rsquo;s costume, then shows the script, three titles and three hooks in its own session. Pick and approve there.</p>
+        <p data-for="lf">Your writing agent shows the script, the sources, three titles and three hooks in its own session. Pick and approve there.</p>
+        <p data-for="funnel">Your writing agent shows the script of each funnel, with three titles and three hooks, in its own session. Pick and approve there.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>1</span><span>2</span><span>3</span><span>Write my own</span><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Show choices {ID} title" data-for="qf"></div>
+        <div class="msg" data-msg="Pick {ID} title [number of the title]" data-for="qf"></div>
+        <div class="msg" data-msg="Show choices {ID} hook" data-for="qf"></div>
+        <div class="msg" data-msg="Pick {ID} hook [number of the hook]" data-for="qf"></div>
+        <div class="msg" data-msg="Change {ID} script: [what is wrong]" data-for="qf"></div>
+        <div class="msg" data-msg="Approve {ID} {CODE}" data-for="qf"></div>
+        <div class="msg" data-msg="Status {ID}" data-for="main lf funnel"></div>
+      </details>
+      <details class="step" data-step="3">
+        <summary class="step-head">Step 3: Script locked</summary>
+        <p>A Colab or your writing agent saves the script you approved. Nothing to tap.</p>
+        <div class="msg" data-msg="Status {ID}"></div>
+      </details>
+      <details class="step" data-step="4">
+        <summary class="step-head">Step 4: Make the voice</summary>
+        <p>Muse checks that the script is locked, then sends the link to the Riko Colab.</p>
+        <div class="msg" data-msg="Continue {ID}"></div>
+      </details>
+      <details class="step" data-step="5">
+        <summary class="step-head">Step 5: Listen to the voice<span class="stop">Stop: Voice</span></summary>
+        <p>Muse sends the newest take as audio. Listen to all of it, then approve it in the Colab.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Continue {ID}"></div>
+        <div class="msg" data-msg="Change {ID} voice: [what is wrong]"></div>
+      </details>
+      <details class="step" data-step="6">
+        <summary class="step-head">Step 6: Voice saved</summary>
+        <p>Muse checks the name and length of the approved voice.</p>
+        <div class="msg" data-msg="Files {ID}"></div>
+      </details>
+      <details class="step" data-step="7">
+        <summary class="step-head">Step 7: Shot list<span class="stop">Stop: Shot list</span></summary>
+        <p data-for="qf">Muse sends each shot in one line, with sounds, real pictures and the publish text. Then it asks for the thumbnail words, the thumbnail scene and the pinned question, one at a time.</p>
+        <p data-for="main lf funnel">Your writing agent shows the shots, sounds, real pictures and publish text in its own session. Pick the thumbnail words, the thumbnail scene and the pinned question there.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>1</span><span>2</span><span>3</span><span>Write my own</span><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Show choices {ID} thumbnail words" data-for="qf"></div>
+        <div class="msg" data-msg="Pick {ID} thumbnail words [number of the words]" data-for="qf"></div>
+        <div class="msg" data-msg="Show choices {ID} thumbnail scene" data-for="qf"></div>
+        <div class="msg" data-msg="Pick {ID} thumbnail scene [number of the scene]" data-for="qf"></div>
+        <div class="msg" data-msg="Show choices {ID} pinned question" data-for="qf"></div>
+        <div class="msg" data-msg="Pick {ID} pinned question [number of the question]" data-for="qf"></div>
+        <div class="msg" data-msg="Change {ID} {SHOT}: [what is wrong]; keep: [what must stay the same]" data-for="qf"></div>
+        <div class="msg" data-msg="Approve {ID} {CODE}" data-for="qf"></div>
+        <div class="msg" data-msg="Status {ID}" data-for="main lf funnel"></div>
+      </details>
+      <details class="step" data-step="8">
+        <summary class="step-head">Step 8: Make the pictures</summary>
+        <p>Muse asks who makes the pictures. It sends the two style-test shots first, then the other prompts one at a time, then the thumbnail prompt.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>I make them</span><span>You make them in Flow</span></div>
+        <div class="msg" data-msg="Continue {ID}"></div>
+        <div class="msg" data-msg="Prompt {ID} {SHOT}"></div>
+      </details>
+      <details class="step" data-step="9">
+        <summary class="step-head">Step 9: Check the pictures<span class="stop">Stop: Pictures</span></summary>
+        <p>Muse sends numbered sheets with every picture. Where a shot has two versions, it asks for A or B.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Show {ID} {SHOT}"></div>
+        <div class="msg" data-msg="Compare {ID} {SHOT}"></div>
+        <div class="msg" data-msg="Pick {ID} {SHOT} [version, A or B]"></div>
+        <div class="msg" data-msg="Change {ID} {SHOT}: [what is wrong]; keep: [what must stay the same]"></div>
+        <div class="msg" data-msg="Undo {ID}"></div>
+        <div class="msg" data-msg="Approve {ID} {CODE}"></div>
+      </details>
+      <details class="step" data-step="10">
+        <summary class="step-head">Step 10: Render</summary>
+        <p>Muse runs the checks and sends the render Colab link.</p>
+        <div class="msg" data-msg="Continue {ID}"></div>
+      </details>
+      <details class="step" data-step="11">
+        <summary class="step-head">Step 11: Watch the video<span class="stop">Stop: Final video</span></summary>
+        <p>Muse asks whether you want the full audit, then sends a small copy and the full-quality link. For a loop it also sends the replay played twice.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Run the full audit</span><span>Skip it</span><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Continue {ID}"></div>
+        <div class="msg" data-msg="Change {ID} video: at [minute and second], [what is wrong]"></div>
+      </details>
+      <details class="step" data-step="12">
+        <summary class="step-head">Step 12: Private upload<span class="stop">Stop: Private upload</span></summary>
+        <p data-for="qf main lf">Muse shows the thumbnail, title and description. The upload itself needs your click in the Publish Colab.</p>
+        <p data-for="funnel">Muse shows the thumbnail, title and description of this funnel. Each funnel is uploaded on its own, with your click in the Publish Colab.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
+        <div class="msg" data-msg="Continue {ID}"></div>
+        <div class="msg" data-msg="Change {ID} [title, description or thumbnail]: [what is wrong]"></div>
+      </details>
+      <details class="step" data-step="13">
+        <summary class="step-head">Step 13: Going public<span class="stop">Stop: Public or scheduled</span></summary>
+        <p>Muse offers the next free date. Your tap picks the date, then it asks for the final yes.</p>
+        <div class="taps" aria-label="Buttons you can tap"><span>Next free slot</span><span>Another date</span><span>Public now</span></div>
+        <div class="msg" data-msg="Continue {ID}"></div>
+      </details>
+      <details class="step" data-step="14">
+        <summary class="step-head">Step 14: Viewer numbers</summary>
+        <p>Muse reminds you after 48 hours, 7 days and 28 days. Your writing agent reviews the numbers.</p>
+        <div class="msg" data-msg="Status {ID}"></div>
+      </details>
+      </div></details>
+    </section>
+
+    <section class="panel" id="start" aria-labelledby="startTitle">
+      <h2 id="startTitle">Every command</h2>
+      <p>Muse reads this same list. Tap a command to see what it does and what it sends back.</p>
+      <p class="muted" id="commandsStatus" role="status">Loading the commands&hellip;</p>
+      <div id="commandList"></div>
+    </section>
+
+    <section class="panel" id="options" aria-labelledby="optionsTitle">
+      <h2 id="optionsTitle">Options Muse asks you</h2>
+      <p>Tap <strong>Use my usual</strong> to accept the middle column, or <strong>Change some</strong>.</p>
+      <p class="muted" id="optionsStatus" role="status">Loading the options&hellip;</p>
+      <div class="table-wrap"><table aria-labelledby="optionsTitle"><thead><tr><th scope="col">Option</th><th scope="col">Your usual</th><th scope="col">You can also pick</th></tr></thead><tbody id="optionsBody"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="wrong" aria-labelledby="wrongTitle">
+      <h2 id="wrongTitle">When something goes wrong</h2>
+      <p><strong>It skipped a step</strong></p>
+        <div class="msg" data-msg="Status {ID}"></div>
+      <p><strong>It picked something for you</strong></p>
+        <div class="msg" data-msg="Options {ID}"></div>
+      <p><strong>It asked for a yes without showing the picture</strong></p>
+        <div class="msg" data-msg="Show {ID} {SHOT}"></div>
+      <p><strong>Nothing came back from the online writing agent</strong></p>
+        <div class="msg" data-msg="Status {ID}"></div>
+      <p><strong>A file looks wrong</strong></p>
+        <div class="msg" data-msg="Files {ID}"></div>
+      <p><strong>The last picture was better</strong></p>
+        <div class="msg" data-msg="Undo {ID}"></div>
+      <p><strong>You want the problem remembered</strong></p>
+        <div class="msg" data-msg="Log {ID}: [what happened]"></div>
+      <p><strong>You changed your mind</strong></p>
+        <div class="msg" data-msg="Stop {ID}"></div>
     </section>
 
     <section class="panel" id="setup" aria-labelledby="setupTitle">
-      <h2 id="setupTitle">1. Set up once</h2>
+      <h2 id="setupTitle">Set up once</h2>
       <p>Send this text once. Send it again when the agent forgets its rules, or when What&rsquo;s New on the home page says that it changed.</p>
-      <div class="msg long"><button class="copy-btn" type="button">Copy starter text</button><code id="agentStarterText">Keep this as a standing instruction for my Wonder &amp; More videos. It replaces any earlier one.
+      <details class="fold" id="setupText"><summary>Starter text</summary><div class="msg long"><button class="copy-btn" type="button" data-copy-next>Copy starter text</button><code id="agentStarterText">Keep this as a standing instruction for my Wonder &amp; More videos. It replaces any earlier one.
 
 1. Work only inside the "Wonder And More" folder in my Google Drive. Do not open, search, list or change anything else in my Drive or my other accounts.
 2. Never open the "secrets" folder inside it. Never show passwords, keys or tokens.
@@ -150,226 +345,221 @@
 10. Save each file with the exact name and folder the project gives, then open it again to check. Never delete or overwrite an approved file. Do not use pictures from this chat in a video, because chat apps can shrink them.
 11. If a step fails or you cannot do it, give me the exact reason. Do not work around it. Never say something is done when it is not.
 12. After each step, add your lines to runner_log.txt in the episode folder, in the format that base/docs/knowledge_base/work_log.md gives. Also log every problem, and everything I ask to have redone.
-13. Start every message with your name, the episode, the step and the hub phase, such as [Runner · QF22 · Step 9 · Phase 3]. At each stop, tell me in five short lines or fewer what is ready and what I must do.
+13. Start every message with your name, the episode, the step and the hub phase, such as [Runner · QF22 · Step 9 · Phase 3]. Then use the same five parts every time, one short line each: Where we are, What I did, What needs you, Files, Next.
 14. Ask me with real buttons that I can tap: Approve, Change, Stop. Say in the same message what the yes covers. Ask about one stop at a time, and never offer to approve several at once. After Change, ask what to change. I may also type or send a voice note. If I do not answer, that is not a yes.
 15. Keep the start key for my writing agent in your secure storage. Never show it, never save it in Drive, and never ask me for it in this chat.
 16. Ask me for the options of each video before anything is written. Open base/docs/knowledge_base/episode_options.md and follow it every time. Show me my usual settings and two buttons: Use my usual, Change some. Save only what I tapped or typed. Never pick an option for me, and never start a script while one is open.
 17. When a hub phase is finished, report its checklist in one line, as the same file says: how many items are done, which are open, and which you could not check.
 
-"Status" tells me what is done, what is next and whose step it is, and changes nothing. "Gaps" shows me base/logs/gaps.txt and how old it is, and changes nothing. "New Quick Fact" means: start my writing agent online for step 1. "Options" with an episode ID means: ask me for that video's options now and save them. For any other new episode or idea, tell me it needs a creative session, and offer to take its options first.
+18. My commands, such as Status, Continue, Show, Pick, Change, Approve and Help, are explained in base/github_pages/muse_commands.json. Open it for every message, because commands can change. Do exactly what it says for that command, and nothing more. If my words fit no command, ask me which one I mean.
+19. Read whose turn it is from the turn card in the handoff folder, which online_link.md explains. If it is not yours, change nothing and tell me who acts next.
 
-To show that you can read the project, open the files in rules 5 and 16 now. List the stops, the step numbers that are yours, and the options you will ask me for a Quick Fact. Do nothing else yet.</code></div>
-      <p>It should list eight stops: topic, script, voice, shot list, pictures, final video, private upload, public. It should also list the options for a Quick Fact. If it cannot, it is not reading the project.</p>
-    </section>
+For a new episode that is not a Quick Fact, or any other idea, tell me it needs a creative session, and offer to take its options first.
 
-    <section class="panel" id="start" aria-labelledby="startTitle">
-      <h2 id="startTitle">2. Start and steer</h2>
-      <p><strong>Begin a new Quick Fact</strong></p>
-        <div class="msg"><code data-msg="New Quick Fact">New Quick Fact</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>Pick the options of any video</strong></p>
-        <div class="msg"><code data-msg="Options {ID}">Options [episode ID]</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>Go on with a video</strong></p>
-        <div class="msg"><code data-msg="Continue {ID}">Continue [episode ID]</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>See where a video is</strong></p>
-        <div class="msg"><code data-msg="Status {ID}">Status [episode ID]</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>See open problems</strong></p>
-        <div class="msg"><code data-msg="Gaps">Gaps</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>Hear how the last phase went</strong></p>
-        <div class="msg"><code data-msg="Report the checklist of the phase we just finished for {ID}.">Report the checklist of the phase we just finished for [episode ID].</code><button class="copy-btn" type="button">Copy</button></div>
-      <p class="muted">Main Series, Long-Form and Funnels: Muse saves your options, then your writing agent writes the script in a normal session.</p>
-    </section>
-
-    <section class="panel" id="options" aria-labelledby="optionsTitle">
-      <h2 id="optionsTitle">3. Options Muse asks you</h2>
-      <p>Tap <strong>Use my usual</strong> to accept the middle column, or <strong>Change some</strong>.</p>
-      <p class="muted" id="optionsStatus" role="status">Loading the options&hellip;</p>
-      <div class="table-wrap"><table aria-labelledby="optionsTitle"><thead><tr><th scope="col">Option</th><th scope="col">Your usual</th><th scope="col">You can also pick</th></tr></thead><tbody id="optionsBody"></tbody></table></div>
-    </section>
-
-    <section class="panel" id="phases" aria-labelledby="phasesTitle">
-      <h2 id="phasesTitle">4. Phase by phase</h2>
-      <p>What Muse sends at each step, the buttons you can tap, and messages for anything the buttons do not cover. Replace the words in [brackets].</p>
-      <div id="phaseList">
-      <div class="step" data-step="1">
-        <p class="step-head">Step 1: Topic and options<span class="stop">Stop: Topic</span></p>
-        <p>Muse sends up to three topics. After your tap it asks for your angle, then for the options of the video.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Topic 1</span><span>Topic 2</span><span>Topic 3</span><span>Use this angle</span><span>Use my usual</span><span>Change some</span></div>
-        <div class="msg"><code data-msg="My angle: [one sentence]">My angle: [one sentence]</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Options {ID}">Options [episode ID]</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="2">
-        <p class="step-head">Step 2: Script<span class="stop">Stop: Script</span></p>
-        <p>Muse sends the title, the script, your options and the facts with their sources.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Change: use title 2">Change: use title 2</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Change: the start is too slow. Open with [what]">Change: the start is too slow. Open with [what]</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Show me the facts of {ID} and their sources again.">Show me the facts of [episode ID] and their sources again.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="3">
-        <p class="step-head">Step 3: Script locked</p>
-        <p>A Colab or your writing agent saves the script you approved. Nothing to tap.</p>
-        <div class="msg"><code data-msg="Is my approved script for {ID} saved and locked? Show me its title and first two lines.">Is my approved script for [episode ID] saved and locked? Show me its title and first two lines.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="4">
-        <p class="step-head">Step 4: Make the voice</p>
-        <p>Muse sends the link to the Riko Colab.</p>
-        <div class="msg"><code data-msg="Send me the Riko Colab link for {ID}.">Send me the Riko Colab link for [episode ID].</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="5">
-        <p class="step-head">Step 5: Listen to the voice<span class="stop">Stop: Voice</span></p>
-        <p>Muse sends the newest take as audio. Listen to all of it, then approve it in the Colab.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Send me the newest voice take of {ID} as audio, with its length.">Send me the newest voice take of [episode ID] as audio, with its length.</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="I want a new voice take for {ID}: [what is wrong]. Log it and send me the Colab link.">I want a new voice take for [episode ID]: [what is wrong]. Log it and send me the Colab link.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="6">
-        <p class="step-head">Step 6: Voice saved</p>
-        <p>Muse checks the name and length of the approved voice.</p>
-        <div class="msg"><code data-msg="Check the approved voice of {ID}: its name, folder and length.">Check the approved voice of [episode ID]: its name, folder and length.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="7">
-        <p class="step-head">Step 7: Shot list<span class="stop">Stop: Shot list</span></p>
-        <p>Muse sends each shot in one line, with sounds, real pictures, the thumbnail idea and the publish text.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Change SH05: show [what]">Change SH05: show [what]</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Change the thumbnail words to: [words]">Change the thumbnail words to: [words]</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Show me the real pictures for {ID} with their sources.">Show me the real pictures for [episode ID] with their sources.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="8">
-        <p class="step-head">Step 8: Make the pictures</p>
-        <p>Muse asks who makes the pictures, then sends the prompts one at a time.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>I make them</span><span>You make them in Flow</span></div>
-        <div class="msg"><code data-msg="Send me the picture prompts for {ID} one shot at a time. Wait for my OK after each.">Send me the picture prompts for [episode ID] one shot at a time. Wait for my OK after each.</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Send me only the prompt for SH05 of {ID}.">Send me only the prompt for SH05 of [episode ID].</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="9">
-        <p class="step-head">Step 9: Check the pictures<span class="stop">Stop: Pictures</span></p>
-        <p>Muse sends numbered sheets with every picture.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Redo SH05: [what is wrong]. Use the same prompt once more.">Redo SH05: [what is wrong]. Use the same prompt once more.</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Show me SH05 of {ID} in full size.">Show me SH05 of [episode ID] in full size.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="10">
-        <p class="step-head">Step 10: Render</p>
-        <p>Muse runs the checks and sends the render Colab link.</p>
-        <div class="msg"><code data-msg="Run the checks before the render of {ID}. Tell me only the problems.">Run the checks before the render of [episode ID]. Tell me only the problems.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="11">
-        <p class="step-head">Step 11: Watch the video<span class="stop">Stop: Final video</span></p>
-        <p>Muse asks whether you want the full audit, then sends a small copy and the full-quality link.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Run the full audit</span><span>Skip it</span><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Send me the small copy of the {ID} video and the Drive link.">Send me the small copy of the [episode ID] video and the Drive link.</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Fix {ID} before I approve it: at 0:12 [what is wrong]">Fix [episode ID] before I approve it: at 0:12 [what is wrong]</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="12">
-        <p class="step-head">Step 12: Private upload<span class="stop">Stop: Private upload</span></p>
-        <p>Muse shows the thumbnail, title and description. The upload itself needs your click in the Publish Colab.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Approve</span><span>Change</span><span>Stop</span></div>
-        <div class="msg"><code data-msg="Show me the thumbnail, title and description of {ID} together.">Show me the thumbnail, title and description of [episode ID] together.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="13">
-        <p class="step-head">Step 13: Going public<span class="stop">Stop: Public or scheduled</span></p>
-        <p>Muse offers the next free date. Your tap picks the date, then it asks for the final yes.</p>
-        <div class="taps" aria-label="Buttons you can tap"><span>Next free slot</span><span>Another date</span><span>Public now</span></div>
-        <div class="msg"><code data-msg="What are the next three free slots for {ID}?">What are the next three free slots for [episode ID]?</code><button class="copy-btn" type="button">Copy</button></div>
-        <div class="msg"><code data-msg="Is {ID} marked as published in the tracker? Show me the line.">Is [episode ID] marked as published in the tracker? Show me the line.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      <div class="step" data-step="14">
-        <p class="step-head">Step 14: Viewer numbers</p>
-        <p>Muse reminds you when the numbers are due. Your writing agent reviews them.</p>
-        <div class="msg"><code data-msg="Remind me about the viewer numbers of {ID} after 48 hours, 7 days and 28 days.">Remind me about the viewer numbers of [episode ID] after 48 hours, 7 days and 28 days.</code><button class="copy-btn" type="button">Copy</button></div>
-      </div>
-      </div>
-    </section>
-
-    <section class="panel" id="wrong" aria-labelledby="wrongTitle">
-      <h2 id="wrongTitle">5. When something goes wrong</h2>
-      <p><strong>It skipped a step</strong></p>
-        <div class="msg"><code data-msg="You skipped a step for {ID}. Read &quot;Continue an episode&quot; again, tell me the last step that is really finished, and go on from there.">You skipped a step for [episode ID]. Read "Continue an episode" again, tell me the last step that is really finished, and go on from there.</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>It picked something for you</strong></p>
-        <div class="msg"><code data-msg="You picked an option for me. Show me the options for {ID} again and wait for my tap.">You picked an option for me. Show me the options for [episode ID] again and wait for my tap.</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>It asked for a yes without showing the file</strong></p>
-        <div class="msg"><code data-msg="Show me the file here in the chat first. Then ask again.">Show me the file here in the chat first. Then ask again.</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>Nothing came back from the online writing agent</strong></p>
-        <div class="msg"><code data-msg="Look in the handoff folder for {ID}. Is there a READ.txt or a PROBLEM.txt? Tell me what it says. Do not start it a second time.">Look in the handoff folder for [episode ID]. Is there a READ.txt or a PROBLEM.txt? Tell me what it says. Do not start it a second time.</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>A file looks wrong</strong></p>
-        <div class="msg"><code data-msg="Check the files of {ID}: names, sizes and duplicates. Tell me what is wrong and change nothing.">Check the files of [episode ID]: names, sizes and duplicates. Tell me what is wrong and change nothing.</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>You want the problem remembered</strong></p>
-        <div class="msg"><code data-msg="Log this problem for {ID}: [what happened]">Log this problem for [episode ID]: [what happened]</code><button class="copy-btn" type="button">Copy</button></div>
-      <p><strong>You changed your mind</strong></p>
-        <div class="msg"><code data-msg="Stop. Do nothing more for {ID} until I write Continue.">Stop. Do nothing more for [episode ID] until I write Continue.</code><button class="copy-btn" type="button">Copy</button></div>
+To show that you can read the project, open the files in rules 5, 16 and 18 now. List the stops, the step numbers that are yours, the commands I can use, and the options you will ask me for a Quick Fact. Do nothing else yet.</code></div></details>
+      <p>It should list eight stops: topic, script, voice, shot list, pictures, final video, private upload, public. It should also list your commands and the options for a Quick Fact. If it cannot, it is not reading the project.</p>
     </section>
   </main>
   <footer id="pageFooter">Wonder &amp; More • Muse Prompts</footer>
   <script>
     const VERSIONS_PATHS = ['./versions.json'];
-    const STORAGE_KEY = 'wm_muse_prompts_v1';
-    const idBox = document.getElementById('mp_episode_id');
-    const formatBox = document.getElementById('mp_format');
-    const phaseList = document.getElementById('phaseList');
-    const steps = Array.from(phaseList.querySelectorAll('.step'));
-    let data = null;
-    let styles = null;
+    const $ = (id) => document.getElementById(id);
+    const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+    const idBox = $('mp_episode_id'), formatBox = $('mp_format'), stepBox = $('mp_step'), shotBox = $('mp_shot'), codeBox = $('mp_code');
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const FORMATS = ['qf', 'main', 'lf', 'funnel'];
+    let data = null, styles = null;
 
-    // The ID says which format it is. See NAMING_AND_SETUP_CANON.md.
-    function formatOf(id) {
-      if (/_FN\d+$/.test(id)) return 'funnel';
-      if (/^QF\d+$/.test(id)) return 'qf';
-      if (/^S\d+_EP\d+$/.test(id)) return 'main';
-      if (/^LF\d+$/.test(id) || /_COMP$/.test(id)) return 'lf';
-      return '';
+    // --- The boxes at the top. A box that is empty or wrong counts as missing in every message. ---
+    const goodId = () => { const id = wmEpisode.clean(idBox.value); return wmEpisode.formatOf(id) ? id : ''; };
+    function goodShot() {
+      const raw = shotBox.value.trim();
+      if (/^\d+$/.test(raw)) return 'SH' + raw.padStart(2, '0');
+      if (/^thumbnail$/i.test(raw)) return 'Thumbnail';
+      const m = raw.toUpperCase().match(/^SH(\d{1,3})\s*([A-Z]?)$/);
+      return m ? `SH${m[1].padStart(2, '0')}${m[2] ? ' ' + m[2] : ''}` : '';
     }
+    function goodCode() {
+      const m = codeBox.value.trim().match(/^(.+)-(\d+)-v(\d+)-([0-9a-f]{8})$/i);
+      return m && m[1].toUpperCase() === goodId() ? `${m[1].toUpperCase()}-${m[2]}-v${m[3]}-${m[4].toLowerCase()}` : '';
+    }
+    const SHARED = {
+      ID: [goodId, 'Episode ID', () => !idBox.value.trim()],
+      SHOT: [goodShot, 'Shot, such as SH05', () => !shotBox.value.trim()],
+      CODE: [goodCode, 'Code of this video', () => !codeBox.value.trim()],
+    };
 
-    function fillMessages() {
-      const id = idBox.value.trim().toUpperCase();
-      document.querySelectorAll('[data-msg]').forEach((node) => {
-        node.textContent = node.dataset.msg.split('{ID}').join(id || '[episode ID]');
+    // --- One message: its text, a labelled box for each [part] in it, and a copy button. ---
+    let boxes = 0;
+    function buildMessage(node) {
+      const code = make('code', {}), note = make('p', { className: 'msg-note' }), body = make('div', { className: 'msg-body' }, code);
+      const own = {};
+      if (node.dataset.note) body.prepend(make('p', { className: 'muted', textContent: node.dataset.note }));
+      for (const [, name] of node.dataset.msg.matchAll(/\[(.+?)\]/g)) {
+        if (own[name]) continue;
+        const box = own[name] = make('input', { type: 'text', id: `mp_part_${++boxes}`, autocomplete: 'off' });
+        box.addEventListener('input', () => fillMessage(node));
+        body.appendChild(make('label', { textContent: name[0].toUpperCase() + name.slice(1), htmlFor: box.id }));
+        body.appendChild(box);
+      }
+      body.appendChild(note);
+      const button = make('button', { type: 'button', className: 'copy-btn', textContent: 'Copy' });
+      node.replaceChildren(body, button);
+      Object.assign(node, { parts: { code, note, own, button } });
+      fillMessage(node);
+    }
+    function fillMessage(node) {
+      const { code, note, own, button } = node.parts, missing = [];
+      const text = node.dataset.msg.replace(/\{(\w+)\}|\[(.+?)\]/g, (_, shared, name) => {
+        const value = shared ? SHARED[shared][0]() : own[name].value.trim();
+        const label = shared ? SHARED[shared][1] : name[0].toUpperCase() + name.slice(1);
+        if (!value) missing.push(label);
+        return value || '…';
       });
+      code.textContent = text;
+      note.textContent = missing.length ? `Copy stays off until you fill in: ${[...new Set(missing)].join('; ')}` : '';
+      button.setAttribute('aria-disabled', String(missing.length > 0));
+    }
+    const fillMessages = () => document.querySelectorAll('[data-msg]').forEach((node) => (node.parts ? fillMessage(node) : buildMessage(node)));
+
+    // --- The command list comes from the file that Muse reads. ---
+    function showCommands(list) {
+      const groups = { start: 'Start and steer', decide: 'Decide', pictures: 'Pictures', check: 'Check' };
+      const say = (c) => c.say.replace('[shot]', '{SHOT}').replace('[code]', '{CODE}');
+      $('commandList').replaceChildren(...Object.entries(groups).flatMap(([group, title]) => [
+        make('h3', { textContent: title }),
+        ...list.filter((c) => c.group === group).map((c) => {
+          const message = make('div', { className: 'msg' });
+          message.dataset.msg = say(c);
+          return make('details', { className: 'fold' }, make('summary', { textContent: c.name }), message,
+            make('p', { textContent: `Example: ${c.example}` }), make('p', { textContent: `It does: ${c.does}.` }), make('p', { textContent: `You get: ${c.sends}.` }), make('p', { textContent: `${c.never}.` }));
+        }),
+      ]));
     }
 
-    function cell(row, text) {
-      row.appendChild(document.createElement('td')).textContent = text;
-    }
-
+    // --- Options and steps of the chosen format. ---
+    const cell = (row, text) => { row.appendChild(document.createElement('td')).textContent = text; };
     function showOptions() {
       const fmt = formatBox.value;
-      const body = document.getElementById('optionsBody');
+      const body = $('optionsBody');
       body.textContent = '';
       data.options.filter((o) => o.runner_asks && o.formats.includes(fmt)).forEach((o) => {
         const fromStyles = o.answers_from && styles;
         const usual = fromStyles ? styles.styles.find((s) => s.id === styles.active).name : (o.usual || {})[fmt];
         const answers = fromStyles ? styles.styles.map((s) => s.name) : ((o.answers || {})[fmt] || []);
         const row = body.appendChild(document.createElement('tr'));
-        cell(row, o.only_with ? o.label + ' (only when they appear)' : o.label);
+        cell(row, o.label);
         cell(row, usual || 'nothing extra');
         cell(row, answers.filter((a) => a !== usual).join(', ') || 'your own answer');
       });
     }
-
-    function showPhases() {
-      phaseList.textContent = '';
-      data.phases[formatBox.value].forEach((phase) => {
-        phaseList.appendChild(document.createElement('h3')).textContent = phase.label;
-        steps.filter((s) => phase.steps.includes(Number(s.dataset.step))).forEach((s) => phaseList.appendChild(s));
-      });
+    function showSteps() {
+      const fmt = formatBox.value, now = stepBox.value;
+      const phases = (data && data.phases[fmt]) || [];
+      steps.flatMap((s) => Array.from(s.querySelectorAll('[data-for]'))).forEach((el) => { el.hidden = !el.dataset.for.split(' ').includes(fmt); });
+      const phase = phases.find((p) => p.steps.includes(Number(now)));
+      $('phaseNow').textContent = fmt ? (phase ? phase.label : '') : 'Type a valid episode ID, or pick a format.';
+      $('phaseList').replaceChildren(...phases.flatMap((p) => {
+        const rest = steps.filter((s) => p.steps.includes(Number(s.dataset.step)) && s.dataset.step !== now);
+        return rest.length ? [make('h3', { textContent: p.label }), ...rest] : [];
+      }));
+      const current = steps.find((s) => s.dataset.step === now);
+      steps.forEach((s) => { s.open = s === current; });
+      $('nowStep').replaceChildren(...(fmt ? [current] : []));
+      $('allSteps').hidden = !fmt;
     }
-
+    function showStatus() {
+      const raw = wmEpisode.clean(idBox.value), id = goodId(), note = $('idStatus');
+      const wrong = [];
+      if (raw && !id) wrong.push('Not a valid ID. Examples: QF23, S04_EP01, LF05, LF05_FN01.');
+      if (shotBox.value.trim() && !goodShot()) wrong.push('Not a valid shot. Example: SH05.');
+      if (id && codeBox.value.trim() && !goodCode()) wrong.push(`This code is not one of ${id}.`);
+      note.classList.toggle('bad', wrong.length > 0);
+      note.textContent = wrong.join(' ') || (id ? `Messages are for ${id}.` : 'Type the episode ID first.');
+    }
     function render() {
+      showSteps(); // First, because it puts the messages of this format on the page.
       fillMessages();
-      if (data) { showOptions(); showPhases(); }
+      showStatus();
+      if (data) showOptions();
     }
 
-    function save() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: idBox.value, format: formatBox.value })); } catch (e) {}
+    // --- What this browser remembers, in the same place as the format pages. ---
+    const NOTES = { muse_step: stepBox, muse_shot: shotBox, muse_code: codeBox };
+    function openEpisode(id) {
+      const saved = wmEpisode.record(id).sync;
+      idBox.value = id;
+      formatBox.value = wmEpisode.formatOf(id);
+      stepBox.value = saved.muse_step || '1';
+      shotBox.value = saved.muse_shot || '';
+      codeBox.value = saved.muse_code || '';
+      wmEpisode.use(id, FORMATS);
+      const parent = id.replace(/_FN\d+$/, '');
+      if (parent !== id) wmEpisode.change((all) => { all.current.lf = parent; }); // The Funnels page works on the Long-Form.
     }
+    idBox.addEventListener('input', () => {
+      const id = goodId();
+      if (id) openEpisode(id);
+      else { formatBox.value = idBox.value.trim() ? '' : 'qf'; stepBox.value = '1'; shotBox.value = ''; codeBox.value = ''; }
+      formatBox.disabled = !!id;
+      render();
+    });
+    formatBox.addEventListener('change', render);
+    Object.entries(NOTES).forEach(([name, box]) => box.addEventListener(box === stepBox ? 'change' : 'input', () => {
+      if (goodId()) wmEpisode.put(goodId(), 'sync', name, box.value.trim());
+      if (box === stepBox) render(); else { fillMessages(); showStatus(); }
+    }));
+
+    // --- A pasted handoff card fills this page and the format pages. ---
+    function useCard(text) {
+      let card;
+      try { card = JSON.parse(text); } catch (e) { throw new Error('This is not a whole card. Copy the file from the first { to the last }.'); }
+      const id = wmEpisode.clean(card && card.id), fmt = wmEpisode.formatOf(id), step = Number(card && card.step);
+      if (!card || !/-NOW-/.test(card.code || '') || !(step >= 1 && step <= 14) || (!fmt && id !== 'NEW')) throw new Error('This is not a handoff card. Its name ends in _NOW.json.');
+      const code = (card.draft && card.draft.code) || (card.pictures && card.pictures.code) || '';
+      if (id === 'NEW') {
+        idBox.value = '';
+        idBox.dispatchEvent(new Event('input'));
+        return 'Three topics are waiting. The video gets its ID when you pick one.';
+      }
+      const slot = (id.match(/_(FN\d+)$/) || [])[1], home = id.replace(/_FN\d+$/, ''), folder = String(card.folder || '').split('/').filter(Boolean);
+      const own = ['funnel_title', 'thumbnail_words', 'thumbnail_scene'];
+      wmEpisode.put(id, 'sync', 'muse_step', String(step));
+      wmEpisode.put(id, 'sync', 'muse_code', code);
+      wmEpisode.put(home, 'sync', 'folder', slot ? folder[2] || '' : folder[folder.length - 1] || '');
+      const picks = { ...(card.choices || {}) };
+      const label = (name) => ((data && data.options.find((o) => o.name === name)) || { label: name }).label;
+      picks.notes = ['angle', 'must_show', 'notes'].filter((n) => picks[n]).map((n) => `${label(n)}: ${picks[n]}`).join('\n'); // One box on the format pages.
+      if (slot) Object.assign(picks, { funnel_slot: slot, funnel_title: card.title || '' });
+      else if (card.title) wmEpisode.put(home, 'sync', 'topic', card.title);
+      Object.entries(picks).forEach(([name, value]) => {
+        if (typeof value !== 'string' || !/^\w+$/.test(name)) return;
+        const text = name === 'character_style' ? wmStyles.saved(value) : value;
+        wmEpisode.put(home, 'picks', slot && own.includes(name) ? `${slot}_${name}` : name, text, fmt);
+      });
+      openEpisode(id);
+      formatBox.disabled = true;
+      return `${id}: step ${step}. Turn: ${card.turn || 'not said'}. ${card.next || ''} Card made ${new Date(card.made_at).toLocaleString()}.`;
+    }
+    $('cardUse').addEventListener('click', () => {
+      const note = $('cardStatus');
+      try {
+        note.textContent = useCard($('mp_card').value);
+        note.classList.remove('bad');
+        $('mp_card').value = '';
+        render();
+      } catch (error) {
+        note.textContent = error.message;
+        note.classList.add('bad');
+      }
+    });
 
     async function copyText(text) {
       try {
         await navigator.clipboard.writeText(text);
         return true;
       } catch (e) {
-        const box = document.createElement('textarea');
-        box.value = text;
+        const box = make('textarea', { value: text });
         box.setAttribute('readonly', '');
         box.style.position = 'fixed';
         box.style.opacity = '0';
@@ -380,52 +570,56 @@ To show that you can read the project, open the files in rules 5 and 16 now. Lis
         return ok;
       }
     }
-
     document.addEventListener('click', async (event) => {
-      const button = event.target.closest('.copy-btn');
+      const button = event.target.closest('.msg .copy-btn');
       if (!button) return;
+      if (button.getAttribute('aria-disabled') === 'true') {
+        const empty = Object.values(button.parentElement.parts.own).find((box) => !box.value.trim());
+        (empty || (goodId() ? (button.parentElement.dataset.msg.includes('{SHOT}') && !goodShot() ? shotBox : codeBox) : idBox)).focus();
+        return;
+      }
       const label = button.dataset.label || (button.dataset.label = button.textContent);
       button.textContent = (await copyText(button.parentElement.querySelector('code').textContent)) ? 'Copied' : 'Select and copy';
       setTimeout(() => { button.textContent = label; }, 1600);
     });
-
-    idBox.addEventListener('input', () => {
-      const fmt = formatOf(idBox.value.trim().toUpperCase());
-      if (fmt) formatBox.value = fmt;
-      render();
-      save();
-    });
-    formatBox.addEventListener('change', () => { render(); save(); });
 
     async function loadJson(path) {
       const res = await fetch(path, { cache: 'no-store' });
       if (!res.ok) throw new Error(path + ' ' + res.status);
       return res.json();
     }
+    const openSetup = () => { if (location.hash === '#setup') $('setupText').open = true; };
+    window.addEventListener('hashchange', openSetup);
 
     document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const old = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        idBox.value = old.id || '';
-        if (old.format) formatBox.value = old.format;
-      } catch (e) {}
+      try { localStorage.removeItem('wm_muse_prompts_v1'); } catch (e) {}
+      const last = wmEpisode.latest(FORMATS);
+      if (last) openEpisode(last);
+      formatBox.disabled = !!last;
       render();
+      openSetup();
+      wmStyles.load();
+      loadJson('./muse_commands.json').then((file) => {
+        showCommands(file.commands);
+        $('commandsStatus').hidden = true;
+        fillMessages();
+      }).catch(() => { $('commandsStatus').textContent = 'The commands could not be loaded. Reload the page, or publish the hub again.'; });
       try {
         [data, styles] = await Promise.all([loadJson('./episode_options.json'), loadJson('./character_styles.json').catch(() => null)]);
-        document.getElementById('optionsStatus').hidden = true;
+        $('optionsStatus').hidden = true;
         render();
       } catch (e) {
-        document.getElementById('optionsStatus').textContent = 'The options could not be loaded. Reload the page, or publish the hub again.';
+        $('optionsStatus').textContent = 'The options could not be loaded. Reload the page, or publish the hub again.';
       }
       try {
         const ver = ((await loadJson(VERSIONS_PATHS[0])).github_pages_hub || {})['muse-prompts.html'];
         if (ver) {
-          document.getElementById('hdrBadge').textContent = 'Wonder & More • Muse Prompts v' + ver;
-          document.getElementById('pageFooter').textContent = 'Wonder & More • Muse Prompts (v' + ver + ')';
+          $('hdrBadge').textContent = 'Wonder & More • Muse Prompts v' + ver;
+          $('pageFooter').textContent = 'Wonder & More • Muse Prompts (v' + ver + ')';
         }
       } catch (e) {}
     });
   </script>
-  <script src="./hub_shell.js?v=16" defer></script>
+  <script src="./hub_shell.js?v=17" defer></script>
 </body>
 </html>

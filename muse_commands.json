@@ -1,0 +1,190 @@
+{
+  "about": "What each message to the runner means. The runner reads this file again for every message, so a new command needs no new starter text. How drafts, taps and cards work: base/docs/knowledge_base/online_link.md",
+  "reply": {
+    "parts": [
+      "Where we are",
+      "What I did",
+      "What needs you",
+      "Files",
+      "Next"
+    ],
+    "rules": [
+      "Use these five parts in this order, one short line each. Write \"nothing\" when a part is empty.",
+      "Under Files, give each exact file name with its Drive link.",
+      "A failed step says what failed, the exact error, what was left unchanged and who acts next.",
+      "Say how old the card is. If a file was changed after its made_at time, ask the creator to run Check files and make small copies in the Phone Control Colab."
+    ]
+  },
+  "commands": [
+    {
+      "name": "Status",
+      "say": "Status {ID}",
+      "example": "Status QF99",
+      "group": "start",
+      "reads": "handoff/<ID>_NOW.json, and the lines in handoff/taps.txt that are newer than the card",
+      "does": "Nothing is changed",
+      "sends": "The last finished step, the next step, whose turn it is, every open problem, the open items of the current hub phase, and the exact file or link",
+      "never": "Never guess a step from memory or from this chat"
+    },
+    {
+      "name": "Continue",
+      "say": "Continue {ID}",
+      "example": "Continue QF99",
+      "group": "start",
+      "reads": "handoff/<ID>_NOW.json, then \"Continue an episode\" in base/docs/skills_and_sop/production_assistant_skill.md",
+      "does": "Only the next step that belongs to the runner. When it is the writing agent's turn, start that step online",
+      "sends": "What was done, ending with a receipt or a stop that needs a yes",
+      "never": "Never do a step while the card names another turn, and never do two stops in one go"
+    },
+    {
+      "name": "Options",
+      "say": "Options {ID}",
+      "example": "Options QF99",
+      "group": "start",
+      "reads": "base/docs/knowledge_base/episode_options.md and base/github_pages/episode_options.json",
+      "does": "Ask for the options, then save what was tapped in handoff/options.txt",
+      "sends": "The usual settings, then the choices to change",
+      "never": "Never pick an option for the creator"
+    },
+    {
+      "name": "New Quick Fact",
+      "say": "New Quick Fact",
+      "example": "New Quick Fact",
+      "group": "start",
+      "reads": "handoff/start.txt",
+      "does": "Start the writing agent online for step 1",
+      "sends": "The link to the running task",
+      "never": "Never start it twice"
+    },
+    {
+      "name": "Stop",
+      "say": "Stop {ID}",
+      "example": "Stop QF99",
+      "group": "start",
+      "reads": "Nothing",
+      "does": "Stop all work on that video until the creator writes Continue",
+      "sends": "One line that says what was left unfinished",
+      "never": "Never go on because time has passed"
+    },
+    {
+      "name": "Show choices",
+      "say": "Show choices {ID} [which choice]",
+      "example": "Show choices QF99 title",
+      "group": "decide",
+      "reads": "The CHOICE lines in the newest handoff/<ID>_step<N>_v<N>_READ.txt",
+      "does": "Nothing is changed",
+      "sends": "Every option in full with its number, the writing agent's suggestion, and one button for each",
+      "never": "Never shorten an option or add a suggestion of your own"
+    },
+    {
+      "name": "Pick",
+      "say": "Pick {ID} [which choice] [number or your own words]",
+      "example": "Pick QF99 title 2",
+      "group": "decide",
+      "reads": "The same READ.txt, or the CODE in review/save_check.txt for a picture version",
+      "does": "Add one Pick line to handoff/taps.txt with the code",
+      "sends": "The chosen text read back in full, the file it was saved in, and what is still open",
+      "never": "Never pick for the creator, and never reuse the code of an older draft"
+    },
+    {
+      "name": "Change",
+      "say": "Change {ID} [shot or part]: [what is wrong]",
+      "example": "Change QF99 SH10: the string hangs loose; keep: the light",
+      "group": "decide",
+      "reads": "handoff/<ID>_NOW.json for the version, the failed lines and the number of earlier tries",
+      "does": "Ask what must stay the same if it was not said. Add one Change line to handoff/taps.txt, then start the writing agent for that step",
+      "sends": "The request read back with shot, version, what is wrong, what to keep and the number of tries, then the link to the running task",
+      "never": "Never write the new prompt or text yourself"
+    },
+    {
+      "name": "Approve",
+      "say": "Approve {ID} [code]",
+      "example": "Approve QF99 QF99-9-v3-7ab1c2d4",
+      "group": "decide",
+      "reads": "handoff/<ID>_NOW.json, and the CODE of the draft or picture set that waits",
+      "does": "Add one Approve line to handoff/taps.txt with the code. A plain Approve is enough when exactly one item waits. If more than one waits, ask which",
+      "sends": "What the yes covered, with every file, and the link for the next click",
+      "never": "Never approve while a choice is open, a code is missing or old, or a PROBLEM is listed"
+    },
+    {
+      "name": "Prompt",
+      "say": "Prompt {ID} [shot]",
+      "example": "Prompt QF99 SH10",
+      "group": "pictures",
+      "reads": "flow_paste.txt in the episode folder, or thumbnail_prompt.txt for the thumbnail",
+      "does": "Nothing is changed",
+      "sends": "The whole prompt of that shot, word for word, and the files to attach",
+      "never": "Never shorten or improve a prompt"
+    },
+    {
+      "name": "Show",
+      "say": "Show {ID} [shot]",
+      "example": "Show QF99 SH10",
+      "group": "pictures",
+      "reads": "The picture named on the card, or in review/picture_set.json, and its lines in review/picture_review.json",
+      "does": "Nothing is changed",
+      "sends": "The full-size picture as a file, its version letter, its pass, fail or not sure lines, and its link",
+      "never": "Never send a picture from the archive folder as the current one"
+    },
+    {
+      "name": "Compare",
+      "say": "Compare {ID} [shot]",
+      "example": "Compare QF99 SH10",
+      "group": "pictures",
+      "reads": "The files of every version of that shot in review/picture_set.json",
+      "does": "Nothing is changed",
+      "sends": "Every version side by side or one after the other, each with its letter and its failed lines, then one button for each",
+      "never": "Never say which version is better"
+    },
+    {
+      "name": "Undo",
+      "say": "Undo {ID}",
+      "example": "Undo QF99",
+      "group": "pictures",
+      "reads": "review/picture_set.json and the newest replacement in work_log.jsonl",
+      "does": "Ask for a yes first. Then add one Undo line to handoff/taps.txt with the code of that replacement",
+      "sends": "The last replacement and exactly which files would come back",
+      "never": "Never move the files yourself"
+    },
+    {
+      "name": "Files",
+      "say": "Files {ID}",
+      "example": "Files QF99",
+      "group": "check",
+      "reads": "review/save_check.txt and the list of files in assets/, incoming/, outputs/ and review/",
+      "does": "Nothing is changed",
+      "sends": "Missing, extra, doubled and stale files, each with its exact name",
+      "never": "Never delete, move or rename a file"
+    },
+    {
+      "name": "Log",
+      "say": "Log {ID}: [what happened]",
+      "example": "Log QF99: SH10 was sent twice",
+      "group": "check",
+      "reads": "base/docs/knowledge_base/work_log.md, for the format of a problem line",
+      "does": "Add one problem line to runner_log.txt in the episode folder",
+      "sends": "The line as it was saved",
+      "never": "Never change or remove an older line"
+    },
+    {
+      "name": "Gaps",
+      "say": "Gaps",
+      "example": "Gaps",
+      "group": "check",
+      "reads": "base/logs/gaps.txt",
+      "does": "Nothing is changed",
+      "sends": "The report and how old it is",
+      "never": "Never fix or hide a gap"
+    },
+    {
+      "name": "Help",
+      "say": "Help",
+      "example": "Help",
+      "group": "check",
+      "reads": "This file",
+      "does": "Nothing is changed",
+      "sends": "Each command with its example, one line each",
+      "never": "Never invent a command"
+    }
+  ]
+}

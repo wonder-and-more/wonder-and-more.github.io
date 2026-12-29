@@ -58,6 +58,232 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "level": "patch",
+      "area": "Shorts",
+      "title": "Changing the list of scene sounds now updates the shared hub rules file, so all four format pages follow at once",
+      "action": "",
+      "versions": {
+        "prepare_sounds.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Your supporting characters answer now reaches the shot list prompts on the Long-Form and Funnel pages, not only the thumbnail",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The Muse page shows only your current step, turns every blank into a box and fills the hub from a pasted handoff card",
+      "action": "Muse also knows three new commands: Prompt, Log and Stop. No new starter text is needed for them.",
+      "versions": {
+        "muse-prompts.html": "1.4",
+        "turn_card.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Fewer hub prompts: 23 instead of 34, with one memory for each episode, and Copy stays off while anything is blank",
+      "action": "Publish the hub. The first time you open each format page, answer Keep or Use new default for old saved settings, if it asks.",
+      "versions": {
+        "quick-facts.html": "6.80",
+        "main-series.html": "1.73",
+        "longform.html": "1.84",
+        "shorts-funnel.html": "1.77",
+        "episode_card.py": "1.8",
+        "hub_prompt.js": "1.1",
+        "colab_github_pages_publish.ipynb": "1.17",
+        "naming_canon": "1.44",
+        "production_assistant_skill": "5.61",
+        "index.html": "1.77",
+        "tools.html": "1.50",
+        "schedule.html": "1.16",
+        "topics.html": "1.15",
+        "discover.html": "1.13",
+        "config.html": "1.4",
+        "changelog.html": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "major",
+      "area": "Tooling",
+      "title": "One card shows whose turn it is on each video, pictures can be reviewed online, and Muse has fixed commands with fixed replies.",
+      "action": "Send your agent the new starter text from the Muse Prompts page. An online start now also carries the code of the turn card.",
+      "versions": {
+        "handoff.py": "1.5",
+        "picture_check.py": "1.1",
+        "picture_set.py": "1.1",
+        "review_files.py": "1.6",
+        "turn_card.py": "1.0",
+        "online_review.py": "1.0",
+        "muse-prompts.html": "1.3",
+        "cheat_sheet_version": "9.48",
+        "production_assistant_skill": "5.60",
+        "naming_canon": "1.43",
+        "tools.html": "1.49",
+        "colab_github_pages_publish.ipynb": "1.16",
+        "index.html": "1.76",
+        "check_tool_path_convention.py": "1.20"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Docs",
+      "title": "You now pick topics, titles, hooks, thumbnails and pinned questions from full numbered options, and vidIQ numbers appear only where they can decide a title.",
+      "action": "Pick one option for each choice before you tap Approve.",
+      "versions": {
+        "handoff.py": "1.4",
+        "draft_choices.py": "1.0",
+        "keywords.py": "1.0",
+        "quick-facts.html": "6.79",
+        "main-series.html": "1.72",
+        "longform.html": "1.83",
+        "shorts-funnel.html": "1.76",
+        "muse-prompts.html": "1.2",
+        "tools.html": "1.48",
+        "sop_version": "5.54",
+        "production_assistant_skill": "5.59",
+        "naming_canon": "1.42"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Looping Shorts replay with no jump in voice, sound or picture, and a payoff has its own ending.",
+      "action": "Listen to the short loop check clip that comes with the final video. Pick loop or payoff for each Quick Fact.",
+      "versions": {
+        "assemble_short.py": "3.36",
+        "shared.py": "1.46",
+        "scene_sound.py": "1.1",
+        "validate_topic_queue.py": "1.7",
+        "review_files.py": "1.5",
+        "episode_card.py": "1.7",
+        "preflight_summary.py": "1.7",
+        "loop_check.py": "1.0",
+        "quick-facts.html": "6.78",
+        "shorts-funnel.html": "1.75",
+        "topics.html": "1.14",
+        "index.html": "1.75",
+        "tools.html": "1.47",
+        "sop_version": "5.53",
+        "cheat_sheet_version": "9.47",
+        "production_assistant_skill": "5.58",
+        "naming_canon": "1.41"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Machine clips follow the art style of the episode: flat cut paper with pale edges, or the drawn ink look.",
+      "action": "",
+      "versions": {
+        "mechanism_lab": "1.2",
+        "mechanism_runner.py": "1.2"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "One art style now covers the whole picture, and each picture is checked against facts it must show.",
+      "action": "Pick the art style for every video. Give each shot 2 to 4 must_be_true facts. Approve the first two pictures before the rest are made. Approve three scene references once.",
+      "versions": {
+        "character_style.py": "1.4",
+        "image_shot_contract.py": "1.10",
+        "episode_card.py": "1.6",
+        "review_files.py": "1.4",
+        "preflight_summary.py": "1.6",
+        "picture_check.py": "1.0",
+        "sop_version": "5.52",
+        "cheat_sheet_version": "9.46",
+        "naming_canon": "1.40",
+        "production_assistant_skill": "5.57",
+        "index.html": "1.74",
+        "main-series.html": "1.71",
+        "quick-facts.html": "6.77",
+        "longform.html": "1.82",
+        "shorts-funnel.html": "1.74",
+        "tools.html": "1.46",
+        "muse-prompts.html": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "major",
+      "area": "Visuals",
+      "title": "New episodes no longer use AI video clips from Google Flow in any format. Flow makes still pictures only.",
+      "action": "Do not make Flow video clips. Movement comes from zooms, light, atmosphere, reveals, machine clips and Blender character clips.",
+      "versions": {
+        "image_shot_contract.py": "1.9",
+        "episode_card.py": "1.5",
+        "work_log.py": "1.1",
+        "assemble_short.py": "3.35",
+        "assemble_longform.py": "1.35",
+        "shared.py": "1.45",
+        "asset_intake.py": "1.7",
+        "quick-facts.html": "6.76",
+        "longform.html": "1.81",
+        "main-series.html": "1.70",
+        "production_assistant_skill": "5.56"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Each hub prompt is stored once, and its preview is built from the copied text, so the two can never differ.",
+      "action": "",
+      "versions": {
+        "quick-facts.html": "6.75",
+        "main-series.html": "1.69",
+        "longform.html": "1.80",
+        "shorts-funnel.html": "1.73"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "major",
+      "area": "Visuals",
+      "title": "Picture approval now covers one exact set by code, and a script swaps in the version you pick and keeps the old one.",
+      "action": "New versions of a picture go in the episode's incoming folder. Tap A or B for each shot, then approve the set. Nothing is replaced before that.",
+      "versions": {
+        "picture_set.py": "1.0",
+        "shared.py": "1.44",
+        "episode_card.py": "1.4",
+        "review_files.py": "1.3",
+        "asset_intake.py": "1.6",
+        "handoff.py": "1.3",
+        "phone_control.py": "1.8",
+        "youtube_publish.py": "1.17",
+        "assemble_short.py": "3.34",
+        "assemble_longform.py": "1.34",
+        "colab_asset_intake.ipynb": "1.7",
+        "naming_canon": "1.39",
+        "production_assistant_skill": "5.55"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "A published video that skipped the topic queue still gets its pillar and keywords in the tracker.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.43"
+      }
+    },
+    {
+      "date": "2026-12-29",
       "level": "minor",
       "area": "Docs",
       "title": "Only missing 48-hour and 7-day numbers of recent Shorts now block a new Short. 28-day and Long-Form numbers no longer do.",
@@ -301,7 +527,8 @@
         "production_assistant_skill": "5.48",
         "naming_canon": "1.34",
         "cheat_sheet_version": "9.42",
-        "index.html": "1.70", "tools.html": "1.40",
+        "index.html": "1.70",
+        "tools.html": "1.40",
         "colab_phone_control.ipynb": "1.4"
       }
     },
@@ -319,7 +546,8 @@
         "check_tool_path_convention.py": "1.15",
         "production_assistant_skill": "5.47",
         "naming_canon": "1.33",
-        "tools.html": "1.39", "index.html": "1.69",
+        "tools.html": "1.39",
+        "index.html": "1.69",
         "colab_shorts.ipynb": "3.27",
         "colab_longform.ipynb": "1.26",
         "colab_shorts_funnel.ipynb": "1.21",

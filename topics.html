@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wonder &amp; More — Topic Queue Board</title>
-  <link rel="stylesheet" href="./hub_shell.css?v=9">
+  <link rel="stylesheet" href="./hub_shell.css?v=10">
   <style>
     :root {
       --navy: #122857;
@@ -722,7 +722,7 @@ ${VIDEO_RESEARCH_RULE}
 OUTPUT FORMAT (TWO PARTS):
 Part 1 — Concise ranked pros/cons table + recommended publish order (Mon/Fri Main, Wed QF, optional Sun 16:9).
 Part 2 — Strict JSON objects matching base/topic_queue.json schema_version "1.0" (metadata only — NO full scripts, NO secrets, NO raw analytics) with fields:
-  queue_id, episode_id, folder, format, slot_day ("Mon" to "Sun"), target_week ("Wk 1", "Wk 2", …), order, status ("DRAFT" until I approve, or "LOCKED" once confirmed), title, core_topic, blocked_keywords[], pillar ("History & Hidden Stories" | "Curiosity, Facts & Mysteries"), editorial_lane ("Hidden Engineering" | "Forgotten Ingenuity" | "Systems That Changed the World"), story_engine, mechanism_type, topic_cluster, geographic_region, india_rooted (bool), audience_india, audience_global, demand_proof{url,beat_usual,difference} (Story Shorts), series_group, series_ep, stage0_pass (bool), one_question_filter_note, hook_0_2s_visual, hook_line_seed, thumb_concept, pinned_comment_seed, ending_mode ("outro_fade" | "seamless_loop"), epistemic_note, archival_proof[{label,url,source,license}], primary_sources[{citation,url,level}], pros[], cons_risks[], verdict_note.
+  queue_id, episode_id, folder, format, slot_day ("Mon" to "Sun"), target_week ("Wk 1", "Wk 2", …), order, status ("DRAFT" until I approve, or "LOCKED" once confirmed), title, core_topic, blocked_keywords[], pillar ("History & Hidden Stories" | "Curiosity, Facts & Mysteries"), editorial_lane ("Hidden Engineering" | "Forgotten Ingenuity" | "Systems That Changed the World"), story_engine, mechanism_type, topic_cluster, geographic_region, india_rooted (bool), audience_india, audience_global, demand_proof{url,beat_usual,difference} (Story Shorts), series_group, series_ep, stage0_pass (bool), one_question_filter_note, hook_0_2s_visual, hook_line_seed, thumb_concept, pinned_comment_seed, ending_mode ("outro_fade" | "seamless_loop" | "payoff_end"), epistemic_note, archival_proof[{label,url,source,license}], primary_sources[{citation,url,level}], pros[], cons_risks[], verdict_note.
 
 After I approve, update base/topic_queue.json and run:
 python base/scripts/validate_topic_queue.py --export-md`;
@@ -839,6 +839,6 @@ CHECKS REQUIRED:
     loadVersionsFromJson();
     loadTopicQueue();
   </script>
-  <script src="./hub_shell.js?v=16"></script>
+  <script src="./hub_shell.js?v=17"></script>
 </body>
 </html>

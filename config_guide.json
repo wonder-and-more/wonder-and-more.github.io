@@ -128,7 +128,7 @@
       "group": "youtube_publish",
       "label": "schema_version",
       "short": "Publish package schema version expected by the Publish Colab.",
-      "detail": "Finalize prompts write `outputs/publish_package.json` as schema `1.0`. The Colab refuses a mismatched package. Bump this only with a matching package writer and notebook change."
+      "detail": "The package prompts write `outputs/publish_package.json` as schema `1.0`. The Colab refuses a mismatched package. Bump this only with a matching package writer and notebook change."
     },
     "youtube_publish.privacy_status": {
       "group": "youtube_publish",
@@ -290,7 +290,7 @@
       "group": "youtube_publish",
       "label": "qf",
       "short": "Quick Facts playlist title.",
-      "detail": "Quick Facts and lab Shorts use `Interesting Facts | Wonder & More`. Finalize prompts must copy this exact title."
+      "detail": "Quick Facts and lab Shorts use `Interesting Facts | Wonder & More`. The package prompts must copy this exact title."
     },
     "youtube_publish.playlists.main": {
       "group": "youtube_publish",
@@ -914,13 +914,37 @@
       "group": "video",
       "label": "end_pad_sec",
       "short": "Hold after the last Shorts word when ending_mode is outro_fade.",
-      "detail": "Default `0.5`. `seamless_loop` requires `end_pad_sec` 0. Lab Shorts may use either ending; Main Series uses outro fade."
+      "detail": "Default `0.5`. A loop uses `loop_pad_sec` and a payoff uses `payoff_hold_sec` instead. Main Series uses outro fade."
     },
     "video.shorts_9x16.fade_to_black_sec": {
       "group": "video",
       "label": "fade_to_black_sec",
       "short": "Shorts fade-to-black length for outro_fade.",
-      "detail": "Default `0.4`. `seamless_loop` requires `0`. Do not fade a loop ending."
+      "detail": "Default `0.4`. `seamless_loop` and `payoff_end` require `0`."
+    },
+    "video.shorts_9x16.loop_pad_sec": {
+      "group": "video",
+      "label": "loop_pad_sec",
+      "short": "Pause between the last word and the replay in a looping Short.",
+      "detail": "Default `0.25`. Used when `episode.json` has `seamless_loop` and no `end_pad_sec`. A manifest with `end_pad_sec` 0 keeps the old hard cut."
+    },
+    "video.shorts_9x16.loop_blend_sec": {
+      "group": "video",
+      "label": "loop_blend_sec",
+      "short": "How long music and background sound blend across the replay of a looping Short.",
+      "detail": "Default `0.5`. The sound runs on this long past the end, and that part fades out under the start. The voice is never blended."
+    },
+    "video.shorts_9x16.loop_dissolve_sec": {
+      "group": "video",
+      "label": "loop_dissolve_sec",
+      "short": "How long the last shot takes to turn into the first frame of a looping Short.",
+      "detail": "Default `0.4`. The last caption is gone before this starts."
+    },
+    "video.shorts_9x16.payoff_hold_sec": {
+      "group": "video",
+      "label": "payoff_hold_sec",
+      "short": "How long the last picture stays after the last word in payoff_end.",
+      "detail": "Default `0.6`. The music fades during this time. There is no black screen."
     },
     "video.longform_16x9.width": {
       "group": "video",
