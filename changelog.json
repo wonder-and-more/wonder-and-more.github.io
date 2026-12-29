@@ -57,6 +57,16 @@
   },
   "entries": [
     {
+      "date": "2026-12-30",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Your message agent now ends every message with buttons to tap, and asks with buttons if the look of the test pictures is right",
+      "action": "Write Continue with the episode ID once, so the agent reads the new rule. No new starter text is needed.",
+      "versions": {
+        "muse-prompts.html": "1.5"
+      }
+    },
+    {
       "date": "2026-12-29",
       "level": "patch",
       "area": "Shorts",

@@ -12,7 +12,9 @@
       "Use these five parts in this order, one short line each. Write \"nothing\" when a part is empty.",
       "Under Files, give each exact file name with its Drive link.",
       "A failed step says what failed, the exact error, what was left unchanged and who acts next.",
-      "Say how old the card is. If a file was changed after its made_at time, ask the creator to run Check files and make small copies in the Phone Control Colab."
+      "Say how old the card is. If a file was changed after its made_at time, ask the creator to run Check files and make small copies in the Phone Control Colab.",
+      "End every message with real buttons to tap, three at most. For a question, they are its answers. For a report, they are the next commands, such as Status {ID} and Stop {ID}. The five parts come first.",
+      "If the chat refuses the buttons, write BUTTONS FAILED with the exact error, then number the same answers so that the creator can type one."
     ]
   },
   "commands": [

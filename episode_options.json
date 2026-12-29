@@ -74,6 +74,7 @@
   ],
   "later_questions": [
     {"step": 8, "ask": "Who makes the pictures?", "buttons": ["I make them", "You make them in Flow"]},
+    {"step": 8, "ask": "Is this the right look?", "buttons": ["Yes, go on", "Change one", "Stop"]},
     {"step": 11, "ask": "Do you want the full video audit first?", "buttons": ["Run the full audit", "Skip it"]},
     {"step": 13, "ask": "When should it go public?", "buttons": ["Next free slot", "Another date", "Public now"]}
   ],

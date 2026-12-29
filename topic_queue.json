@@ -16,6 +16,12 @@
           "license": "CC / Public Domain (verify per file)",
           "source": "Wikimedia Commons",
           "url": "https://commons.wikimedia.org/wiki/Category:Dholavira_site"
+        },
+        {
+          "label": "Storm water drains with steps, Dholavira citadel (first frame), photo by Prof Ranga Sai",
+          "license": "CC BY-SA 4.0",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Storm_water_drains_with_steps.jpg"
         }
       ],
       "blocked_keywords": [
@@ -35,12 +41,12 @@
       "editorial_lane": "Hidden Engineering",
       "ending_mode": "outro_fade",
       "episode_id": "S04_EP01",
-      "epistemic_note": "Never say the city had no river or stream: the Manhar and Mansar monsoon channels fed the reservoirs. Never state the reservoir area as a fixed share of the city: the lead archaeologist's estimates disagree (R. S. Bisht: about 17 ha in 1994, about 10 ha in a later paper) and both are rough. Lead with the smaller figure, about 10 ha. Avoid claims like '700 years without rain'. Dates: about 2650-1450 BCE for the main phases.",
+      "epistemic_note": "Never say the city had no river or stream: the Manhar and Mansar monsoon channels fed the reservoirs. Never state the reservoir area as a fixed share of the city: the lead archaeologist's estimates disagree (R. S. Bisht: about 17 ha in 1994, about 10 ha in a later paper) and both are rough. Lead with the smaller figure, about 10 ha. Avoid claims like '700 years without rain'. Dates: about 2650-1450 BCE for the main phases. The tunnels are the citadel's storm-water drains (Bisht 1994 and 2015): call them drains for rain, never secret passages.",
       "folder": "S04_EP01_Dholavira_Desert_Reservoirs",
       "format": "main",
       "geographic_region": "IN",
-      "hook_0_2s_visual": "High-angle archival photo of Dholavira's giant stepped stone reservoir sitting dry inside a cracked white desert.",
-      "hook_line_seed": "Inside the walls of this desert city, an area as big as fourteen football pitches was given over to storing water.",
+      "hook_0_2s_visual": "Real photo of a stone-lined storm drain at Dholavira, its steps dropping into darkness under bare desert ground.",
+      "hook_line_seed": "These desert tunnels are tall enough to walk through. They were built for rain.",
       "india_rooted": true,
       "mechanism_type": "hydraulic_storage",
       "one_question_filter_note": "Yes — check dams on two streams that ran only in the monsoon fed at least 16 reservoirs inside the walls, turning a short wet season into stored city water.",
@@ -86,7 +92,7 @@
       "thumb_concept": "Stepped rock-cut reservoir wall + Wonder looking in + max 3 words ('WHY SO MUCH?')",
       "title": "The Desert City That Walled In Its Water",
       "topic_cluster": "water_engineering",
-      "verdict_note": "Locked — Week 1 Monday Story Short opener. Re-audited 2026-12-27: 74/100; angle moved from 'no river' to the land given up for water. Title, hook and thumbnail words updated 2026-12-28 to match the approved script."
+      "verdict_note": "Locked — Week 1 Monday Story Short opener. Re-audited 2026-12-27: 74/100; angle moved from 'no river' to the land given up for water. Title and thumbnail words set 2026-12-28. Hook changed 2026-12-30 to match the new approved script."
     },
     {
       "archival_proof": [
