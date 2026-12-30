@@ -345,7 +345,7 @@
       <details class="chk-group" data-group="ge">
         <summary><span>Gate 10, Publish, then Gates 11&ndash;12 &mdash; Package, Publish Colab, Tracker</span><span class="grp-count" id="cnt_ge">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (<code>figure_1a</code> + <code>figure_1b</code> + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; Policy v2 SEO Publishing Package (Prompt 8B), then the assistant saved <code>outputs/publish_package.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g10" data-grp="ge"><span class="check-text"><strong>Gate 10:</strong> Generated Full Branded 9:16 CTR Thumbnail (the Wonder reference named in the prompt + <code>figure_3</code>; + Figure 2 pack if Stickmen) &amp; Policy v2 SEO Publishing Package (Prompt 8B), then the assistant saved <code>outputs/publish_package.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="g11" data-grp="ge"><span class="check-text"><strong>Gate 11:</strong> Ran <strong>Publish Colab</strong> private upload, then finished Studio QC (Playlist, Education / None, Made for Kids = No, Synthetic Disclosure ON, Related Video + Pinned Comment).</span></label>
           <label class="check-item"><input type="checkbox" data-check="g12" data-grp="ge"><span class="check-text"><strong>Gate 12:</strong> Confirmed registry / <code>meta.json</code> / <code>events.jsonl</code> after Mark Published (optional: refresh the Google Doc); 48h/7d/28d analytics and Step 10 16:9 Compilation after Ep 3.</span></label>
         </div>
@@ -370,7 +370,7 @@
           <tbody>
             <tr><td><strong>Runtime &amp; Pacing</strong></td><td><code>2:00&ndash;2:50</code> | <code>300&ndash;400 spoken words</code> | 0:00&ndash;0:08 Cold Hook + 3 Re-Hooks</td><td>Zero recap of Ep 1/2 in Ep 2/3; end with 10&ndash;14w spoken outro naming <code>Wonder and More</code>.</td></tr>
             <tr><td><strong>Beat-First Shot Sizing</strong></td><td>one still per narration scene change (dwell comfort ~4.5&ndash;5.5s). Do not add or drop stills to match round(D/5). That formula is a dwell check only</td><td>Stills with a slow zoom from the Colab. No AI video clips.</td></tr>
-            <tr><td><strong>cast: wonder / wonder+stickman</strong></td><td>Attach <code>figure_1a</code> + <code>figure_1b</code>; + Figure 2 pack when stickmen appear</td><td>Enforce Facial Hair Lock, Costume Override (clothing only in header), and Prop Lock (no default magnifying glass).</td></tr>
+            <tr><td><strong>cast: wonder / wonder+stickman</strong></td><td>Paper puppets: attach <code>wonder_paper.png</code> only. Classic ink: <code>figure_1a</code> + <code>figure_1b</code>. + Figure 2 pack when stickmen appear</td><td>Enforce Facial Hair Lock, Costume Override (clothing only in header), and Prop Lock (no default magnifying glass).</td></tr>
             <tr><td><strong>cast: stickman / env / proof</strong></td><td>stickman: <code>figure_2</code> + default <code>figure_2b</code> + <code>figure_2c</code> (+ <code>figure_2d</code> on action); env/proof: zero figure refs unless named prop</td><td>Never turn stickmen into full-face humans; prior still from <code>continuity_from</code> attaches in Flow only; keep focal art clear of top 15%, right 18%, bottom 25%.</td></tr>
           </tbody>
         </table>
@@ -621,7 +621,7 @@
       <div class="prompt-box" id="box_fix">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">REPAIR</span> Fix Character Visual (Facial Hair, Costume &amp; Prop Lock)</div>
-          <span class="prompt-where">Attach generated frame + figure_1a + figure_1b in Flow</span>
+          <span class="prompt-where">Attach the generated frame and the Wonder reference named in the prompt</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
@@ -946,7 +946,7 @@ ${rule('niche')}
 Episode Costume Anchor (Wonder): ${costume}
 Show me three sets of thumbnail words (up to 4 words each) and two thumbnail scenes, numbered, and say which you suggest. Wait for my pick of each.
 Then write one Full Branded 9:16 CTR Thumbnail Prompt to paste in Google Flow Agent mode:
-- Attach figure_1a + figure_1b + figure_3. With supporting characters, add the Figure 2 pack from ${styleText('references')}. Keep the Episode Costume Anchor and Prop Lock.
+- Attach ${styleText('wonder_refs')} + figure_3. With supporting characters, add the Figure 2 pack from ${styleText('references')}. Keep the Episode Costume Anchor and Prop Lock. ${styleText('wonder')}
 - Open the prompt with the art style of the scene: ${styleText('opening')} ${styleText('wonder')}
 - Include this rule in the prompt and name the exact action and expression you chose: ${rule('wonder_acting')}
 - End the prompt with the AGENT ORGANIZE ONLY footer using exactly: ${ep}_Thumbnail_9x16_CTR_APPROVED.png; keep the visual brief free of the filename.`;
@@ -978,14 +978,14 @@ ${rule('package_write', { path: `episodes/main_series/${folder}/outputs/publish_
     const fn = fmtVal(f.fix_file, '[TARGET_FILENAME.png]', true);
     const iss = fmtVal(f.fix_issue, '[DESCRIBE VISUAL FIX]', true);
     const costume = fmtVal(f.wonder_costume, 'Episode Costume Anchor');
-    return `Fix Character Visual: Reference attached image ${fn} alongside figure_1a_wonder_master_sheet.png + figure_1b_wonder_face_closeup.png. Fix: ${iss}. Enforce Facial Hair Lock (thin neat light moustache + small neat chin goatee ONLY; smooth clean-shaven cheeks/jawline), enforce Costume Override (${costume}), enforce Prop Lock (no unrequested magnifying glass/props), and preserve the exact background, framing, and lighting.`;
+    return `Fix Character Visual: Reference attached image ${fn} alongside ${styleText('wonder_refs')}. Fix: ${iss}. ${styleText('wonder')} Enforce Facial Hair Lock (thin neat light moustache + small neat chin goatee ONLY; smooth clean-shaven cheeks/jawline), enforce Costume Override (${costume}), enforce Prop Lock (no unrequested magnifying glass/props), and preserve the exact background, framing, and lighting.`;
   }
   return '';
 }
 
 document.addEventListener('DOMContentLoaded', loadVersionsFromJson);
 </script>
-<script src="./hub_shell.js?v=17" defer></script>
+<script src="./hub_shell.js?v=19" defer></script>
 
 </body>
 </html>

@@ -13,7 +13,8 @@
       "Under Files, give each exact file name with its Drive link.",
       "A failed step says what failed, the exact error, what was left unchanged and who acts next.",
       "Say how old the card is. If a file was changed after its made_at time, ask the creator to run Check files and make small copies in the Phone Control Colab.",
-      "End every message with real buttons to tap, three at most. For a question, they are its answers. For a report, they are the next commands, such as Status {ID} and Stop {ID}. The five parts come first.",
+      "Add buttons only when the creator must answer or do something before work can go on. The five parts come first, then real buttons to tap, three at most, which are the answers to that one question.",
+      "When \"What needs you\" is \"nothing\", send no buttons. Never add Status, Files or Stop to a progress report. The creator can still type any command.",
       "If the chat refuses the buttons, write BUTTONS FAILED with the exact error, then number the same answers so that the creator can type one."
     ]
   },

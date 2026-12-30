@@ -1351,7 +1351,7 @@
     const style = get(id);
     let note = `<strong>${escapeHtml(problem(id))}</strong>`;
     if (style) {
-      note = `Attach the Figure 2 sheets from <code>${escapeHtml(style.references)}</code>. Both styles use the same file names, so check the folder.`;
+      note = `Attach the Figure 2 sheets from <code>${escapeHtml(style.references)}</code>. Both styles use the same file names, so check the folder. When Wonder is in the picture, attach <code>${escapeHtml(style.prompts.wonder_refs)}</code> and no other picture of him.`;
     }
     document.querySelectorAll('[data-style-note]').forEach((el) => { el.innerHTML = note; });
   }

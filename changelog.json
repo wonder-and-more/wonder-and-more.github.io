@@ -57,6 +57,93 @@
   },
   "entries": [
     {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "The Colab notebooks no longer carry saved output from old runs. Their steps and switches work the same as before.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-30",
+      "level": "minor",
+      "area": "Visuals",
+      "title": "Paper puppets now has its own official Wonder. Its prompts copy his face and hair from one paper picture instead of the drawn sheets.",
+      "action": "Save wonder_paper.png in the paper puppets references folder and publish the hub once. Classic ink does not change.",
+      "versions": {
+        "cheat_sheet_version": "9.50",
+        "image_shot_contract.py": "1.12",
+        "character_style.py": "1.6",
+        "main-series.html": "1.75",
+        "quick-facts.html": "6.81",
+        "longform.html": "1.85",
+        "shorts-funnel.html": "1.78"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": "patch",
+      "area": "Visuals",
+      "title": "The paper puppets prompts now keep Wonder's wavy hair and small goatee, and give the turnaround one braid and one belt colour.",
+      "action": "Use the new prompts if you make either reference picture again.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-30",
+      "level": "patch",
+      "area": "Visuals",
+      "title": "Each Flow prompt for the paper puppets reference pictures is now one complete block, with the exact pictures to attach.",
+      "action": "Use the new prompt file in a new Flow project. Do not attach the old preview pictures.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-30",
+      "level": "major",
+      "area": "Visuals",
+      "title": "Paper puppets now means natural-looking cut-paper people of any skin tone, with Wonder made of the same paper, in every picture.",
+      "action": "Make and approve the new Figure 2 sheets and Wonder's paper picture before new pictures with people or Wonder. Then publish the hub once.",
+      "versions": {
+        "cheat_sheet_version": "9.49",
+        "image_shot_contract.py": "1.11",
+        "character_style.py": "1.5",
+        "picture_check.py": "1.2",
+        "main-series.html": "1.74"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": "minor",
+      "area": "Publishing",
+      "title": "Videos about India can now use the #india and #indianhistory hashtags. They stay off every other video.",
+      "action": "Publish the hub, so its prompts use the new hashtag rule.",
+      "versions": {
+        "shared.py": "1.48",
+        "youtube_publish.py": "1.18",
+        "topics.html": "1.16"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Captions no longer cover the line printed on a branded outro, and every new sentence starts its own caption.",
+      "action": "Render again any unpublished Story Short whose outro captions overlap.",
+      "versions": {
+        "shared.py": "1.47",
+        "assemble_short.py": "3.37",
+        "assemble_longform.py": "1.36",
+        "sop_version": "5.55"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": "minor",
+      "area": "Hub",
+      "title": "Your message agent now shows buttons only when it needs an answer or an action from you. Progress reports come without buttons",
+      "action": "Write Continue with the episode ID once, so the agent reads the new rule. You can still type Status, Files or Stop at any time.",
+      "versions": {}
+    },
+    {
       "date": "2026-12-30",
       "level": "minor",
       "area": "Hub",

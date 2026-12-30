@@ -32,7 +32,7 @@
         "ancient desert rainwater"
       ],
       "cons_risks": [
-        "Keep zero #india hashtags and global engineering framing to protect Tier-1 retention",
+        "Keep the story clear for a worldwide audience",
         "Many existing Shorts cover 'how Dholavira stored water'; lead with why a walled city gave up protected land for water, not a general tour",
         "Reservoir sizes and counts differ between sources; use the ASI report's figures"
       ],
@@ -86,11 +86,11 @@
       "series_theme": "How People Outsmarted Water",
       "slot_day": "Mon",
       "stage0_pass": true,
-      "status": "LOCKED",
+      "status": "PUBLISHED",
       "story_engine": "object_mystery",
       "target_week": "Wk 1",
       "thumb_concept": "Stepped rock-cut reservoir wall + Wonder looking in + max 3 words ('WHY SO MUCH?')",
-      "title": "The Desert City That Walled In Its Water",
+      "title": "The Ancient Indian City That Walled In Its Water",
       "topic_cluster": "water_engineering",
       "verdict_note": "Locked — Week 1 Monday Story Short opener. Re-audited 2026-12-27: 74/100; angle moved from 'no river' to the land given up for water. Title and thumbnail words set 2026-12-28. Hook changed 2026-12-30 to match the new approved script."
     },
@@ -1000,6 +1000,6 @@
       "verdict_note": "Locked: 79/100. Chosen by the creator and locked 2026-12-29, after the new YouTube numbers were logged."
     }
   ],
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-31",
   "week_1_monday": "2026-12-28"
 }

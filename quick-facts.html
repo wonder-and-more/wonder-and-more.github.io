@@ -320,7 +320,7 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>nunito_bold.ttf</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: the Wonder reference of the chosen art style, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>nunito_bold.ttf</code> + <code>fredoka_bold.ttf</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, <code>base/scripts/scaffold_episode.py</code>, &amp; <code>assemble_short.py</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Optional BGM/SFX uploaded to <code>base/shared_audio/bgm/</code> &amp; <code>base/shared_audio/sfx/</code> (safely skipped if empty).</span></label>
@@ -397,7 +397,7 @@
           <tbody>
             <tr><td><strong>Beat-First Shot Sizing</strong></td><td>One still per narration scene change. QF dwell comfort ~3.5&ndash;4.5s. Main dwell comfort ~4.5&ndash;5.5s. Duration is not a shot quota. round(D/4) and round(D/5) are dwell checks only.</td><td>Create shots on narrative/visual beats (new idea, subject shift, or retention pivot) calibrated to locked Riko audio duration <code>D</code>&mdash;never filler.</td></tr>
             <tr><td><strong>Two-Stage JSON</strong></td><td><code>beats_plan.json</code> &rarr; <code>episode.json</code></td><td><code>beats_plan.json</code> uses <code>image_contract: cast_continuity_v1</code> with per-beat <code>cast</code>, <code>continuity_from</code>, and derived <code>attachments</code>; <code>episode.json</code> feeds Colab AutoAssembler with varied per-beat motion, BGM shift, SFX &amp; <code>outro_fade</code>.</td></tr>
-            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow</td><td><strong>Mandatory</strong> only when <strong>Wonder</strong> appears in a story cast (wonder / wonder+stickman). Lab Shorts: prefer <code>env</code>/<code>proof</code>/<code>stickman</code> — no Wonder in SH01/story; paradox-first CTR thumbs always attach Fig 1A/1B. Enforces Facial Hair Lock, Costume Override, and Prop Lock when Wonder is used.</td></tr>
+            <tr><td>Paper puppets: <code>wonder_paper.png</code><br>Classic ink: <code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow</td><td><strong>Mandatory</strong> only when <strong>Wonder</strong> appears in a story cast (wonder / wonder+stickman). Lab Shorts: prefer <code>env</code>/<code>proof</code>/<code>stickman</code> — no Wonder in SH01/story; paradox-first CTR thumbs always attach the Wonder reference. Enforces Facial Hair Lock, Costume Override, and Prop Lock when Wonder is used.</td></tr>
             <tr><td>Figure 2 stickman pack</td><td>Google Flow</td><td><code>figure_2</code> always for stickman casts; default <code>figure_2b</code> + <code>figure_2c</code>; <code>figure_2d</code> on action beats. <code>figure_3</code> for Full Branded Outro (and Main/LF thumbs when active; lab Shorts CTR for the logo). Prior still from <code>continuity_from</code> attaches in Flow only (not in JSON <code>attachments</code>).</td></tr>
           </tbody>
         </table>
@@ -870,7 +870,7 @@ function flowStillsDeliverable916() {
 function updateAttachmentStrip5A() {
   const strip = document.getElementById('att_strip_5a');
   if (!strip) return;
-  strip.innerHTML = `<strong>Attach in Google Flow:</strong> <code>figure_1a_wonder_master_sheet.png</code> + <code>figure_1b_wonder_face_closeup.png</code> + <code>figure_3_typography_reference.png</code> &mdash; <em>Paradox-first CTR (1 subject + ≤4 words + Wonder + the logo). Full Branded backup: <code>archive/prompt_backups_2026-12-18/QF_Prompt_5A_Full_Branded_CTR_thumbnail_PRE_PARADOX_FIRST.md</code>.</em>`;
+  strip.innerHTML = `<strong>Attach in Google Flow:</strong> <code>${styleText('wonder_refs')}</code> + <code>figure_3_typography_reference.png</code> &mdash; <em>Paradox-first CTR (1 subject + ≤4 words + Wonder + the logo). Full Branded backup: <code>archive/prompt_backups_2026-12-18/QF_Prompt_5A_Full_Branded_CTR_thumbnail_PRE_PARADOX_FIRST.md</code>.</em>`;
 }
 
 const PAGE = {
@@ -1014,7 +1014,7 @@ Wonder's action and expression: ${wonderAct}
 
 RULES (lab Shorts — paradox-first):
 - ONE focal subject only: paradox object, archival detail, mechanism, or diagram.
-- Include Wonder once, with his face clearly readable at 160px wide. The paradox object stays larger than he is. Dress him for the topic's place and period. Attach figure_1a + figure_1b.
+- Include Wonder once, with his face clearly readable at 160px wide. The paradox object stays larger than he is. Dress him for the topic's place and period. Attach ${styleText('wonder_refs')}.
 - ${rule('wonder_acting')}
 - ${rule('wonder_identity')}
 - Place the exact stacked "Wonder & More" logo from figure_3 (attach it), with its swoosh and tagline, in Deep Navy (#122857) on a soft Warm Cream (#FDF3E7) mist in the top-left corner. Never retype or redesign it. Take nothing else from figure_3.
@@ -1071,7 +1071,7 @@ ${rule('package_write', { path: `episodes/${catDir}/${folder}/outputs/publish_pa
 
 document.addEventListener('DOMContentLoaded', loadVersionsFromJson);
 </script>
-<script src="./hub_shell.js?v=17" defer></script>
+<script src="./hub_shell.js?v=19" defer></script>
 
 </body>
 </html>

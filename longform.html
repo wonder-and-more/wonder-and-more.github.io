@@ -310,7 +310,7 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>figure_1b</code>, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>nunito_bold.ttf</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: the Wonder reference of the chosen art style, Figure 2 pack (<code>figure_2</code>, <code>figure_2b</code>, <code>figure_2c</code>, <code>figure_2d</code>), <code>figure_3</code> + <code>nunito_bold.ttf</code> + <code>fredoka_bold.ttf</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>base/scripts/shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/shared_audio/bgm/</code>.</span></label>
@@ -794,7 +794,7 @@ function updateAttachmentStrip5A() {
   const strip = document.getElementById('att_strip_5a');
   if (!strip) return;
   const hasS = isOn('supporting_characters');
-  let files = ['<code>figure_1a_wonder_master_sheet.png</code>', '<code>figure_1b_wonder_face_closeup.png</code>'];
+  let files = [`<code>${styleText('wonder_refs')}</code>`];
   if (hasS) files.push('<code>figure_2_stickmen_reference.png</code>', '<code>figure_2b_stickmen_turnaround.png</code>', '<code>figure_2c_stickmen_expressions.png</code>');
   files.push('<code>figure_3_typography_reference.png</code>');
   strip.innerHTML = `<strong>Attach in Google Flow (16:9):</strong> ${files.join(' + ')} &mdash; <em>Full Branded 16:9 CTR workflow.</em>`;
@@ -912,10 +912,10 @@ ${rule('niche_visual')}
 
 Long-Form ID: ${lf}
 Video Topic: ${topic}
-Branding Mode: Full Branded 16:9 High-CTR (Attach figure_1a + figure_1b + figure_3; + Figure 2 pack if Stickmen)
+Branding Mode: Full Branded 16:9 High-CTR (Attach ${styleText('wonder_refs')} + figure_3; + Figure 2 pack if Stickmen)
 2–4 Word Oversized Thumbnail Headline: ${head}
 
-WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE & PROP LOCK (Attach figure_1a + figure_1b):
+WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE & PROP LOCK (Attach ${styleText('wonder_refs')}):
 ${rule('wonder_identity')}${stickRaw}
 
 COMPOSITION & BRANDING:
@@ -961,7 +961,7 @@ ${rule('package_write', { path: `episodes/long_form/${folder}/outputs/publish_pa
 
 document.addEventListener('DOMContentLoaded', loadVersionsFromJson);
 </script>
-<script src="./hub_shell.js?v=17" defer></script>
+<script src="./hub_shell.js?v=19" defer></script>
 
 </body>
 </html>

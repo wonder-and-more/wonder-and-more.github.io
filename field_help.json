@@ -574,7 +574,8 @@
       "option": "character_style",
       "prompts": [
         "g56",
-        "g10"
+        "g10",
+        "fix"
       ]
     },
     "main-series.html.g56_flow_single": {
