@@ -59,6 +59,86 @@
     {
       "date": "2026-12-31",
       "level": "patch",
+      "area": "Docs",
+      "title": "The Claude setup record now shows the tested undo steps and which plugins were switched off.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "Six ready-made skills cover everyday work: check changes, save to GitHub, clean notebooks, sync trackers, continue an episode and change the hub.",
+      "action": "Ask in plain words, such as \"check the local changes\" or \"commit and push\".",
+      "versions": {
+        "tools.html": "1.51",
+        "naming_canon": "1.45",
+        "check_tool_path_convention.py": "1.21"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Scripts and shot plans get a second look, and the two style-test pictures are checked, before you are asked for a yes.",
+      "action": "",
+      "versions": {
+        "production_assistant_skill": "5.62",
+        "image_shot_contract.py": "1.13",
+        "muse-prompts.html": "1.6"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "A script shows which of the channel's own videos held viewers best and worst, with how each one opens.",
+      "action": "",
+      "versions": {
+        "own_examples.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "One report shows what really changed, and a check stops a commit that holds private files, keys or saved notebook output.",
+      "action": "",
+      "versions": {
+        "change_report.py": "1.0"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Publishing",
+      "title": "Marking a video as published now also updates the topic queue.",
+      "action": "",
+      "versions": {
+        "shared.py": "1.49"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Tooling",
+      "title": "One command puts Colab switches back and clears saved output from the notebooks.",
+      "action": "",
+      "versions": {
+        "notebook_defaults.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The rules file that agents load first is shorter. The places to check after a change and the changelog format have their own page.",
+      "action": "",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
       "area": "Tooling",
       "title": "The Colab notebooks no longer carry saved output from old runs. Their steps and switches work the same as before.",
       "action": "",
