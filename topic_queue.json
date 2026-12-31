@@ -174,93 +174,101 @@
     {
       "archival_proof": [
         {
-          "label": "Falcon loom, Musée des Arts et Métiers (CnAM 6234; an 1850s model, attribution disputed)",
-          "license": "CC BY-SA 2.0 FR",
+          "label": "Carpet talim, printed by G. W. Leitner, 1882 (2032 x 387)",
+          "license": "Public Domain",
           "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:M%C3%A9tier_Falcon_CNAM-IMG_0526.jpg"
+          "url": "https://commons.wikimedia.org/wiki/File:Talim_Leitner_1882_carpet.png"
         },
         {
-          "label": "Jacquard loom punched cards, National Museum of Scotland (large photo)",
-          "license": "CC (verify per file)",
+          "label": "Shawl talim, printed by G. W. Leitner, 1882 (3452 x 1632)",
+          "license": "Public Domain",
           "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg"
+          "url": "https://commons.wikimedia.org/wiki/File:Talim_Leitner_1882_shawl.png"
         },
         {
-          "label": "Wikimedia Commons — Jacquard loom punched cards close-up",
-          "license": "CC / Public Domain (verify per file)",
+          "label": "Shawl weavers' workshop, gouache by Bishan Singh, about 1874, Guimet Museum (5807 x 4116)",
+          "license": "Public Domain",
           "source": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Jacquard.loom.cards.jpg"
+          "url": "https://commons.wikimedia.org/wiki/File:A_shawl_weaver%27s_shop,_by_Bishan_Singh,_likely_Amritsar,_ca.1874%E2%80%9375.jpg"
         },
         {
-          "label": "Science Museum Group — Jacquard Punched Cards (Object 2002-432)",
-          "license": "CC BY-NC-SA (check attribution)",
-          "source": "Science Museum Group",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
+          "label": "Shawl weavers in Kashmir, Underwood & Underwood, about 1903 (3003 x 3129)",
+          "license": "Public Domain",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Humble_shawl-weavers_in_Kashmir.jpg"
         }
       ],
+      "audience_global": "Weavers use the same trick that computers use to shrink simple images, but with a pen and a voice.",
+      "audience_india": "A working Kashmiri craft runs on a written code that most Indians have never seen.",
       "blocked_keywords": [
-        "jacquard loom",
-        "punch card weaving",
-        "basile bouchon",
-        "falcon loom",
-        "lyon weavers",
-        "pasteboard cards"
+        "talim",
+        "kashmiri carpet",
+        "kashmir shawl",
+        "carpet code",
+        "run-length encoding"
       ],
       "cons_risks": [
-        "The 'first computer' angle is crowded; stay on who used punched cards before Jacquard",
-        "S05 has no approved partner episodes yet, and a Story Short needs a 3-episode arc"
+        "Several talim Shorts exist; stay on the number-and-colour trick and the voice",
+        "Several details rest on one study (Kaur 2018): check pages 6, 7, 9 and 14 in the original before the voice",
+        "Signs for colours can vary by designer"
       ],
-      "core_topic": "Punched-card weaving before Jacquard — Basile Bouchon's 1725 perforated paper roll and Jean-Baptiste Falcon's chained cards, which Joseph Marie Jacquard later made fully automatic",
-      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1804 Lyon workshop mood; no anachronistic computer props in historical shots.",
-      "editorial_lane": "Systems That Changed the World",
+      "core_topic": "Talim, the written code of Kashmir's carpet and shawl weavers: a specialist turns each run of same-coloured squares into a number and a colour, and one weaver reads it aloud while the others tie the knots",
+      "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). Plain Kashmiri pheran, clothing only. Srinagar workshop; no computer props in historical shots.",
+      "demand_proof": {
+        "beat_usual": "63,806 views against a middle value of about 6,750 for 20 recent Shorts of the channel (counted 2026-12-31). It is 11 months old, so it had longer to collect views.",
+        "difference": "That Short calls talim an ancient binary code. Ours opens on the 1882 document and follows one row from squares to number and colour to spoken call to knots.",
+        "url": "https://www.youtube.com/shorts/Hl2Nz1bREss"
+      },
+      "editorial_lane": "Forgotten Ingenuity",
       "ending_mode": "outro_fade",
       "episode_id": "S05_EP01",
-      "epistemic_note": "The cards were pasteboard, never wooden. Bouchon 1725 used a paper roll; Falcon's cards are usually dated 1728, but some sources say later. Both still needed an extra operator, which is what Jacquard's machine (1801-1805, sources differ) removed. Loom-smashing stories are not confirmed; do not state them as fact. Babbage probably took the card idea from the Jacquard loom.",
-      "folder": "S05_EP01_Jacquard_Loom_Punch_Cards",
+      "epistemic_note": "Do not say weavers never see the drawing; say they do not work from it. Run-length encoding is our comparison, not a claim that talim inspired computers. Where talim began is not settled. Kaur (2023) says finished carpets still often contain errors. The 1882 line rests on the book's title and scans.",
+      "folder": "S05_EP01_Kashmir_Talim_Carpet_Code",
       "format": "main",
-      "geographic_region": "FR",
-      "hook_0_2s_visual": "Falcon's loom with its chain of punched cards, then the date 1728 beside Jacquard's birth year, 1752.",
-      "hook_line_seed": "Jacquard gets the credit for the punched card. Looms in Lyon were reading holes decades before he was born.",
-      "india_rooted": false,
-      "mechanism_type": "mechanical_programming",
-      "one_question_filter_note": "Yes — holes in paper, then in linked cards, chose which warp threads to lift, so a complex silk pattern could be stored and repeated.",
-      "order": 3,
+      "geographic_region": "IN",
+      "hook_0_2s_visual": "The real 1882 carpet talim fills the frame like lines of verse, then the marks turn into coloured knots.",
+      "hook_line_seed": "This looks like a poem. It's a carpet.",
+      "india_rooted": true,
+      "mechanism_type": "run_length_weaving_code",
+      "one_question_filter_note": "Yes: a picture is reduced to runs of number plus colour, so several weavers can knot one design from a script read aloud.",
+      "order": 14,
       "pillar": "History & Hidden Stories",
-      "pinned_comment_seed": "What everyday craft today hides a mechanism that could inspire the next breakthrough?",
+      "pinned_comment_seed": "Which would you trust more to rebuild a carpet in 100 years: a drawing or the written code?",
       "primary_sources": [
         {
-          "citation": "Science Museum Group — Model of Falcon's loom",
+          "citation": "G. D. Kaur, Situated and distributed cognition in artifact negotiation and trade-specific skills, Theory & Psychology 28 (2018), pp. 451-475",
           "level": "A",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co44927/model-of-falcons-loom"
+          "url": "https://philarchive.org/archive/KAUSAD-2"
         },
         {
-          "citation": "Science Museum Group Collection — Jacquard punched cards & programmable loom records",
-          "level": "A",
-          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co503962/jacquard-punched-cards-1890-1910"
-        },
-        {
-          "citation": "IEEE Computer Pioneers — Joseph-Marie Jacquard (Falcon 1728, Vaucanson 1745, Jacquard)",
+          "citation": "Janet Rizvi, Kashmir Shawls, Encyclopedia of India",
           "level": "B",
-          "url": "https://history.computer.org/pioneers/jacquard.html"
+          "url": "https://www.encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/kashmir-shawls"
+        },
+        {
+          "citation": "G. W. Leitner, Linguistic Fragments (1882), scan of a shawl talim",
+          "level": "A",
+          "url": "https://commons.wikimedia.org/wiki/File:Talim_Leitner_1882_shawl.png"
         }
       ],
       "pros": [
-        "Corrects a well-known credit with a documented earlier machine",
-        "Museum-held looms and punched cards",
-        "Natural bridge from textile engineering to computing history"
+        "The real 1882 code is a striking first frame",
+        "A clear, visual mechanism with peer-reviewed fieldwork behind it",
+        "India-rooted, with a computing link for viewers abroad"
       ],
       "queue_id": "TQ-007",
       "series_ep": 1,
       "series_group": "S05",
-      "slot_day": "Fri",
+      "series_theme": "Patterns Written Like Code",
+      "slot_day": "Mon",
       "stage0_pass": true,
       "status": "LOCKED",
-      "story_engine": "myth_bust",
-      "target_week": "Wk 1",
-      "thumb_concept": "Punched loom card chain + 'Before Jacquard'",
-      "title": "The Punched Cards That Ran Looms Before Jacquard",
+      "story_engine": "comparison",
+      "target_week": "Wk 4",
+      "thumb_concept": "Strip of talim code turning into carpet knots + Wonder listening + max 4 words",
+      "title": "Why Kashmir's Weavers Read Their Carpets Aloud",
       "topic_cluster": "computing_textiles",
-      "verdict_note": "Locked — Week 2 Friday Story Short. Re-audited 2026-12-27: 73/100; angle moved to the cards before Jacquard. Condition: map two partner episodes for S05 before scripting."
+      "verdict_note": "Chosen by the creator 2026-12-31 in place of the punched-card story, which had become crowded on YouTube and now belongs in the S05 finale. Provisional score 81/100. Partners planned: Patan patola, then the Banaras jala loom."
     },
     {
       "archival_proof": [
@@ -412,7 +420,7 @@
       "thumb_concept": "Kamal card + knotted string over horizon ('Card + String')",
       "title": "The Knotted String That Steered Ships Home",
       "topic_cluster": "navigation_trade",
-      "verdict_note": "Locked — Week 1 Friday Story Short. Re-audited 2026-12-27: 71/100, raised by peer-reviewed sources found the same day; swapped IDs with the lighthouse topic."
+      "verdict_note": "Locked — Week 2 Monday Story Short. Re-audited 2026-12-27: 71/100, raised by peer-reviewed sources found the same day; swapped IDs with the lighthouse topic."
     },
     {
       "archival_proof": [
@@ -498,7 +506,7 @@
       "thumb_concept": "Fresnel ring lens beside a dim mirror lamp + 'Dimmer Than Fire'",
       "title": "The Lighthouse Mirrors That Failed Sailors Until Fresnel",
       "topic_cluster": "optics_maritime",
-      "verdict_note": "Locked — Week 2 Monday Story Short. Re-audited 2026-12-27: 75/100; angle moved to the failed 1782 upgrade because the 'glass rings' angle is crowded; swapped IDs with the kamal topic."
+      "verdict_note": "Locked — Week 2 Friday Story Short. Re-audited 2026-12-27: 75/100; angle moved to the failed 1782 upgrade because the 'glass rings' angle is crowded; swapped IDs with the kamal topic."
     },
     {
       "archival_proof": [
@@ -849,8 +857,8 @@
           "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_waterwerken_bij_een_kruising_van_de_Ganges_met_een_andere_rivier_The_Dhunowree_works_(looking_down-stream)_(titel_op_object),_RP-F-2001-7-1493-9.jpg"
         }
       ],
-      "audience_india": "A canal still running through Haridwar and Roorkee hides crossings most people pass without noticing.",
       "audience_global": "A river on a bridge, with another waterway underneath, is a puzzle anyone can see at once.",
+      "audience_india": "A canal still running through Haridwar and Roorkee hides crossings most people pass without noticing.",
       "blocked_keywords": [
         "ganges canal",
         "ranipur superpassage",
@@ -866,9 +874,9 @@
       "core_topic": "The Ganges Canal (opened 1854) and its crossings: the Ranipur and Pathri flood torrents carried over the canal on superpassages, the Ratmau let in on the level, and the canal itself carried over the Solani",
       "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 1850s canal-works mood; no modern machinery in historical shots.",
       "demand_proof": {
-        "url": "https://www.youtube.com/shorts/1jKpH0xPUeE",
         "beat_usual": "About 7.68 million views against a middle value of about 6,100 for the channel's other recent Shorts (counted 2026-12-28)",
-        "difference": "That Hindi Short explains the canal in general. Ours is in English, opens on the river that runs over the canal, and explains why each river needed a different crossing."
+        "difference": "That Hindi Short explains the canal in general. Ours is in English, opens on the river that runs over the canal, and explains why each river needed a different crossing.",
+        "url": "https://www.youtube.com/shorts/1jKpH0xPUeE"
       },
       "editorial_lane": "Systems That Changed the World",
       "ending_mode": "outro_fade",
@@ -931,8 +939,8 @@
           "url": "https://commons.wikimedia.org/wiki/File:Celestial_Sphere,_made_by_L%C3%A4lah_Bulhomal_L%C3%A3hori,_1840s,_National_Museum_Delhi.jpg"
         }
       ],
-      "audience_india": "Workshops in Mughal India specialised in a casting skill that few people here have heard of.",
       "audience_global": "A hollow metal ball with no join looks impossible, and the clues to how it was made are still in its skin.",
+      "audience_india": "Workshops in Mughal India specialised in a casting skill that few people here have heard of.",
       "blocked_keywords": [
         "seamless celestial globe",
         "mughal globe",
@@ -949,9 +957,9 @@
       "core_topic": "Seamless hollow metal star globes cast in one piece in Mughal India, and the hidden plugs that show how the inner clay was held in place and dug out",
       "costume_prop_hint": "Wonder selective (~20-30% shots, NOT in SH01). 17th-century Mughal metal workshop mood; plain clay, wax and alloy props.",
       "demand_proof": {
-        "url": "https://www.youtube.com/shorts/KpOjEhy3noQ",
         "beat_usual": "About 79,000 views in 6 days against a middle value of about 11,000 for the channel's other recent Shorts (counted 2026-12-28)",
-        "difference": "That Short is about the missing seam. Ours opens on 74 plugs hidden in one globe and uses them to work out how it was cast."
+        "difference": "That Short is about the missing seam. Ours opens on 74 plugs hidden in one globe and uses them to work out how it was cast.",
+        "url": "https://www.youtube.com/shorts/KpOjEhy3noQ"
       },
       "editorial_lane": "Forgotten Ingenuity",
       "ending_mode": "outro_fade",

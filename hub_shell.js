@@ -159,8 +159,50 @@
     }
   }
 
+  // Colab opens a plain link with the browser's first Google account, but the notebooks are private to one account.
+  // So this browser remembers that account's place in Google's list. Only a number: this page is public.
+  const COLAB_ACCOUNT_KEY = 'wmColabAccount';
+  const COLAB_ACCOUNTS = [['0', 'First account'], ['1', 'Second account'], ['2', 'Third account'], ['3', 'Fourth account']];
+  const wmColab = {
+    account() {
+      let saved = '';
+      try { saved = localStorage.getItem(COLAB_ACCOUNT_KEY) || ''; } catch (e) { /* Private window: use the first account. */ }
+      return COLAB_ACCOUNTS.some(([number]) => number === saved) ? saved : '0';
+    },
+    choose(number) {
+      try { localStorage.setItem(COLAB_ACCOUNT_KEY, number); } catch (e) { /* It then works like the first account. */ }
+    },
+    link(href) {
+      if (!/^https:\/\/colab\.research\.google\.com\//.test(href || '')) return href;
+      const url = new URL(href);
+      url.searchParams.delete('authuser');
+      if (wmColab.account() !== '0') url.searchParams.set('authuser', wmColab.account());
+      return url.toString();
+    },
+  };
+  window.wmColab = wmColab;
+  // Set just before the link is used, so it also covers links that a page builds later, a middle click and a long press.
+  ['pointerdown', 'click'].forEach((type) => document.addEventListener(type, (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="https://colab.research.google.com/"]') : null;
+    if (a) a.href = wmColab.link(a.href);
+  }, true));
+
+  function colabAccountBox() {
+    const select = el('select', { class: 'wm-account-select', id: 'wmColabAccount' });
+    COLAB_ACCOUNTS.forEach(([number, label]) => {
+      select.appendChild(el('option', { value: number, text: label, selected: number === wmColab.account() ? '' : null }));
+    });
+    select.addEventListener('change', () => wmColab.choose(select.value));
+    return el('div', { class: 'wm-account' }, [
+      el('label', { for: 'wmColabAccount', text: 'Open Colabs with' }),
+      select,
+      el('p', { text: 'If Colab says you have no access, pick another one. Saved in this browser only.' }),
+    ]);
+  }
+
   function buildColabMenuItems(menuEl, colabsData) {
     menuEl.innerHTML = '';
+    menuEl.appendChild(colabAccountBox());
     const merged = {};
     Object.keys(FALLBACK_COLABS).forEach((k) => {
       const live = colabsData && colabsData[k];

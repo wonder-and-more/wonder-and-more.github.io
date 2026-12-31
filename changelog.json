@@ -58,6 +58,14 @@
   "entries": [
     {
       "date": "2026-12-31",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The Colabs menu can open notebooks with another Google account, for when Colab says you have no access.",
+      "action": "Publish the hub. Then open the Colabs menu and set Open Colabs with to the account that owns the notebooks.",
+      "versions": {}
+    },
+    {
+      "date": "2026-12-31",
       "level": "patch",
       "area": "Docs",
       "title": "Muse no longer waits at the two style-test pictures for a check that it cannot start online.",
