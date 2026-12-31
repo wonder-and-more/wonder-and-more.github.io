@@ -131,9 +131,6 @@
     .pill-longform { background: #e9effb; color: var(--navy); border: 1px solid #c6d6f5; }
     .pill-funnel { background: #e7f7ed; color: #166534; border: 1px solid #a7e3bc; }
     .pill-backup { background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; }
-    .pill-audit { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .pill-cleanup { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .pill-dedupe { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .version { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.3; }
     .card p { margin: 0 0 16px; font-size: 14px; color: var(--muted); flex: 1; }
@@ -173,9 +170,6 @@
       box-shadow: var(--shadow);
     }
     .guide-card.navy-accent { border-left-color: var(--navy); }
-    .guide-card.audit-accent { border-left-color: #d97706; }
-    .guide-card.cleanup-accent { border-left-color: var(--green); }
-    .guide-card.dedupe-accent { border-left-color: #dc2626; }
     .guide-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .guide-card h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; color: var(--navy); }
     .guide-header h3 { margin: 0; }
@@ -268,7 +262,6 @@
     }
     .copy-btn:hover { filter: brightness(1.06); }
     .copy-btn:focus-visible { outline: 3px solid rgba(255, 188, 61, 0.55); outline-offset: 2px; }
-    .audit-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-top: 8px; }
     table.audit-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     table.audit-table th {
       background: var(--navy);
@@ -281,35 +274,6 @@
     }
     table.audit-table td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
     table.audit-table tr:nth-child(even) td { background: #fcfaf7; }
-    .audit-task-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .audit-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 11px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .audit-item.checked { background: var(--green-bg); border-color: #b7e4c7; }
-    .audit-item.checked span { text-decoration: line-through; color: #2f5e41; }
-    .audit-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
-    .audit-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .audit-status-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #e9effb; color: var(--navy); }
-    .audit-status-badge.synced { background: var(--green-bg); color: var(--green); border: 1px solid #a7e3bc; }
-    .audit-report-box {
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
     .quick-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .ql-btn {
       display: inline-flex;
@@ -559,22 +523,22 @@
       <div class="quick-links">
         <div class="ql-group" aria-label="Create and render Colabs">
           <div class="ql-group-label">Create &amp; Render</div>
-          <a class="ql-btn gold" id="lnk_colab_riko" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Riko TTS Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-          <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
-          <a class="ql-btn" id="lnk_colab_mechanism" href="https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo?ouid=107554365776648332414" target="_blank" rel="noopener">&#9881; Mechanism Clips Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
-          <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
-          <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_riko" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG" target="_blank" rel="noopener">&#9654; Riko TTS Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_intake" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
+          <a class="ql-btn" id="lnk_colab_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt" target="_blank" rel="noopener">&#9654; Blender 2.5D Animation Colab</a>
+          <a class="ql-btn" id="lnk_colab_mechanism" href="https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo" target="_blank" rel="noopener">&#9881; Mechanism Clips Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_shorts" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv" target="_blank" rel="noopener">&#9654; Main &amp; QF Colab</a>
+          <a class="ql-btn" id="lnk_colab_lf" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS" target="_blank" rel="noopener">&#9654; Long-Form Colab</a>
+          <a class="ql-btn" id="lnk_colab_funnel" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK" target="_blank" rel="noopener">&#9654; Shorts-Funnel Colab</a>
         </div>
         <div class="ql-group" aria-label="Ship and maintain Colabs">
           <div class="ql-group-label">Ship &amp; Maintain</div>
-          <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Publish Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_phone" data-colab="phone_control" href="https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv?ouid=107554365776648332414" target="_blank" rel="noopener">&#128241; Phone Control Colab</a>
-          <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
-          <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
-          <a class="ql-btn outline is-disabled" id="lnk_colab_playground" aria-disabled="true" tabindex="-1">&#9654; Playground (No URL yet)</a>
+          <a class="ql-btn gold" id="lnk_colab_publish" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx" target="_blank" rel="noopener">&#9654; Publish Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_analytics" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-" target="_blank" rel="noopener">&#9654; Analytics Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_phone" data-colab="phone_control" href="https://colab.research.google.com/drive/144PerhhmkrDnlHkKAYDU_sk79wWrkUvv" target="_blank" rel="noopener">&#128241; Phone Control Colab</a>
+          <a class="ql-btn gold" id="lnk_colab_pages" href="https://colab.research.google.com/drive/1eNZpAVsk7s1p2fw0IrYS6NUahxHN8YpL" target="_blank" rel="noopener">&#9654; Deploy Hub Colab</a>
+          <a class="ql-btn" id="lnk_colab_backup" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
+          <a class="ql-btn outline" id="lnk_colab_playground" href="https://colab.research.google.com/drive/1hbCEv914Bi2qtC5BW1yY0jbDSDs9ONoe" target="_blank" rel="noopener">&#9654; Playground</a>
         </div>
         <div class="ql-group" aria-label="Docs and repo">
           <div class="ql-group-label">Hub &amp; Docs</div>
@@ -594,11 +558,23 @@
       <ol class="guide-steps">
         <li>Copy the starter text from <a href="./muse-prompts.html#setup">Muse Prompts</a> and send it once to the agent you message, such as Muse. It becomes the <strong>runner</strong>: it saves, checks, shows and reminds, but never writes or chooses anything creative.</li>
         <li>It should list eight stops: topic, script, voice, shot list, pictures, final video, private upload, public. If it cannot, it is not reading the project.</li>
-        <li>Start each video with your <strong>writing agent</strong>, the assistant you open to work on the project, such as Claude. Write <strong>New episode</strong> and the topic. Together you fill in a short choice card, then settle the script and title, and later the shot list. What you approve is locked: voice, render and upload stop if it changes.</li>
+        <li>Start each video with your <strong>writing agent</strong>, the assistant you open to work on the project, such as Claude. Open a new chat, copy the message below and put the episode ID in its first line. It works for a new topic from the queue and for an episode in progress. Together you fill in a short choice card, then settle the script and title, and later the shot list. What you approve is locked: voice, render and upload stop if it changes.</li>
         <li>For everything else, write <strong>Continue</strong> and the episode ID to the runner. It asks with buttons you can tap. When it says &ldquo;Needs a creative session&rdquo;, write the same to your writing agent.</li>
         <li><strong>Options first:</strong> the runner shows your usual settings for the format, with <strong>Use my usual</strong> and <strong>Change some</strong>. For a video that is not a Quick Fact, write <strong>Options</strong> and its ID.</li>
         <li><strong>Laptop off?</strong> Write <strong>New Quick Fact</strong> to the runner. It starts your writing agent online, asks for your options, shows you the draft, and a Colab puts it in place after your tap.</li>
       </ol>
+      <div class="cmd-box"><div class="prompt-toolbar"><span class="prompt-kicker">First message to your writing agent</span><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button></div><code id="writerStartText">Continue [ID].
+Work in the Wonder And More project. Start from base/docs/CONTEXT_INDEX.md, then follow "Continue an episode" in base/docs/skills_and_sop/production_assistant_skill.md. If you have the wm-continue-episode skill, use it.
+Find the step with python base/scripts/turn_card.py show and that ID. A topic that still waits in the queue has no folder yet, so it starts at step 1. Slice this episode only.
+Do only the writing agent's steps. Wait for my yes at every stop in the table. One yes covers one stop.
+Quality comes first. Before you show me a script or a shot plan, do what the Quality pass and the Script test in base/docs/quality_gate_checklist.md say. Do not shorten creative work to save usage.
+Niche Lock: Historical Ingenuity + Hidden Engineering (channel_spine_90d.md). Story, images, thumbnail, title, and tags all point to the same design or mechanism.
+Stage 0-1: 1-question filter + YouTube saturation + two audience lines + demand proof for a Story Short + title and 0-2s visual. Run python base/scripts/log_cli.py check-overlap "&lt;topic&gt;" and require zero keyword or mechanism overlap.
+Optional: if you have the wonder-more-video-researcher skill, use it for the saturation check on the chosen topic. If not, search YouTube yourself. These project rules win.
+Open on a 0-3s paradox or mechanism hook. Never "Did you know...", "In a world where..." or "Have you ever wondered...". The first frame shows the paradox object large and readable. SH01 uses punch_in or crash_zoom. No caption scale-pop, no startle sound at 0.02s.
+Advance via Cause -&gt; Friction -&gt; Mechanism -&gt; Payoff with Level A/B sources. Say uncertainty plainly.
+Tight Shorts: pinned question only, no spoken Share/Save/Subscribe, smooth loop. Never ask "What do you think?".
+If a file or command fails, stop and tell me the exact error. Do not guess.</code></div>
       <p style="margin:12px 0 0;"><a class="ql-btn gold" href="./muse-prompts.html">Open Muse Prompts</a></p>
     </section>
 
@@ -938,7 +914,7 @@ python base/scripts/log_cli.py status</code></div>
     <section class="guide-card" id="stickman-studio">
       <h3>Interactive Google Flow Sprite-Sheet Prompt Builder</h3>
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
-        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/blender_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Blender Colab</a> or local CLI.
+        Create reusable or brand-new stickman animations on demand for any episode. Paste the prompt into <strong>Google Flow Agent</strong> mode (keeps filenames out of the visual brief and adds the <code>AGENT ORGANIZE ONLY</code> rename footer), save to <code>base/blender_lab/characters/&lt;role&gt;/</code>, and render in <a href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt" id="lnk_stickman_studio_colab" target="_blank" rel="noopener">Blender Colab</a> or local CLI.
       </p>
       <div class="sm-grid">
         <div class="sm-field">
@@ -1093,7 +1069,7 @@ python base/scripts/log_cli.py status</code></div>
         <li><strong>Check:</strong> From the project root run <code>python base/blender_lab/blender_runner.py --check</code>. Expect <code>Still cinema: False</code>. With the Method 2 switch on, this check also needs Blender 5.2.6 LTS and a hardware renderer.</li>
         <li><strong>Intake:</strong> Finish Flow intake so approved stills are in <code>assets/</code> and each beat in <code>beats_plan.json</code> has <code>cast</code>.</li>
         <li><strong>Method 2 batch:</strong> Only when sprite beats exist. Quick Facts <code>episodes/quick_facts/&lt;FOLDER&gt;</code>, Main Series <code>episodes/main_series/&lt;FOLDER&gt;</code>, Long-Form <code>episodes/long_form/&lt;FOLDER&gt;</code>, Funnel <code>episodes/long_form/&lt;LF&gt;/funnel_shorts/&lt;FN&gt;</code>. Write <code>blender_scenes/&lt;SH##&gt;.json</code>, then run <code>python base/blender_lab/blender_runner.py --batch --episode &lt;episode folder&gt;</code>. Missing scenes fail the batch.</li>
-        <li><strong>Colab batch:</strong> Open <a id="lnk_still_cinema_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
+        <li><strong>Colab batch:</strong> Open <a id="lnk_still_cinema_blender" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt" target="_blank" rel="noopener">Blender Colab</a>, leave <code>BATCH</code> on, pick the episode, and run cells 1 to 3.</li>
         <li><strong>Review:</strong> Watch Method 2 drafts in <code>assets/</code>. Keep a Blender clip only when the character motion reads cleanly. Approved stills stay stills.</li>
         <li><strong>Assemble stills:</strong> Approved cover stills stay <code>type: still</code>. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with "atmosphere" or use none. Manifests without the field render as before. Method 2 remains the sprite-clip path: render <code>blender_scenes</code> and wire approved Blender MP4s as <code>type: video</code> with watermark removal off. Do not wire cinema draft clips.</li>
         <li><strong>Fallback:</strong> <code>--blender off</code>, episode <code>"use_blender": false</code>, or <code>blender_lab.enabled: false</code> leaves the existing still-effect assembly and living camera motion in place.</li>
@@ -1115,8 +1091,8 @@ python base/scripts/log_cli.py status</code></div>
         <li><strong>Gate 12 metrics:</strong> At 48h, 7d and 28d, open <code>base/colab_youtube_analytics.ipynb</code> and choose Run all. It fetches most metrics and lists due checks. Export a Studio Content CSV only when you need Stayed to watch.</li>
       </ol>
       <div class="quick-links">
-        <a class="ql-btn gold" id="lnk_colab_publish_notes" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
-        <a class="ql-btn" id="lnk_colab_analytics_notes" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+        <a class="ql-btn gold" id="lnk_colab_publish_notes" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+        <a class="ql-btn" id="lnk_colab_analytics_notes" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
       </div>
     </section>
     </details>

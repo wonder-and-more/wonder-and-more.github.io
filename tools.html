@@ -57,14 +57,6 @@
     .hub-toc a:hover, .hub-toc a:focus-visible {
       border-color: var(--gold); background: var(--gold-soft); outline: none;
     }
-    .hub-orient {
-      margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45;
-    }
-    .ql-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .ql-group-label {
-      width: 100%; margin: 4px 0 0; font-size: 11px; font-weight: 800;
-      letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
-    }
     header {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
       color: var(--cream);
@@ -96,8 +88,6 @@
       flex-direction: column;
       gap: 18px;
     }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
     .card {
       display: flex;
       flex-direction: column;
@@ -116,7 +106,6 @@
       box-shadow: 0 8px 24px rgba(18, 40, 87, 0.14);
       outline: none;
     }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .pill {
       display: inline-block;
       font-size: 11px;
@@ -126,10 +115,6 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
-    .pill-main { background: var(--navy); color: var(--gold); border: 1px solid var(--navy-dark); }
-    .pill-shorts { background: var(--gold-soft); color: var(--navy-dark); border: 1px solid #f0c96a; }
-    .pill-longform { background: #e9effb; color: var(--navy); border: 1px solid #c6d6f5; }
-    .pill-funnel { background: #e7f7ed; color: #166534; border: 1px solid #a7e3bc; }
     .pill-backup { background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; }
     .pill-audit { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .pill-cleanup { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -137,30 +122,6 @@
     .version { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.3; }
     .card p { margin: 0 0 16px; font-size: 14px; color: var(--muted); flex: 1; }
-    .meta-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .meta-list li {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--bg);
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .card:hover .cta { background: var(--gold); color: var(--navy-dark); }
     .guide-card, #formats {
       scroll-margin-top: 20px;
     }
@@ -335,7 +296,6 @@
     .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
     .card h2, .card p, .guide-card, .sub-panel, .tagline { overflow-wrap: anywhere; }
     .version { text-align: right; line-height: 1.35; }
-    .meta-list li { max-width: 100%; overflow-wrap: anywhere; }
     .prompt-toolbar { flex-wrap: wrap; }
     table.audit-table { table-layout: fixed; width: 100%; }
     table.audit-table th, table.audit-table td { overflow-wrap: anywhere; }
@@ -356,54 +316,6 @@
     }
 
     /* Quick-Launch Colab Strip & Collapsible Maintenance Accordions */
-    .launch-strip {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-    .launch-strip-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .launch-strip-head h2 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.01em;
-    }
-    .launch-strip-head span {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .launch-strip .quick-links { margin-top: 4px; gap: 10px 16px; }
-    .launch-strip .ql-group { margin-top: 0; gap: 7px; }
-    .hub-section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 8px 0 -6px;
-      padding-top: 8px;
-      border-top: 1.5px dashed var(--border);
-    }
-    .hub-section-heading h2 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
     details.hub-accordion {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -460,82 +372,6 @@
       min-width: 0;
     }
     .hub-toc { scroll-margin-top: 72px; }
-    .sm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .sm-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .sm-field label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .sm-field input,
-    .sm-field select,
-    .sm-field textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      font-size: 16px !important;
-      font-family: inherit;
-    }
-    .sm-field textarea {
-      min-height: 64px;
-      resize: vertical;
-    }
-    .sm-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin: 8px 0 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .sm-checks label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .sm-refs {
-      background: var(--gold-soft);
-      border: 1px solid rgba(255, 188, 61, 0.55);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      color: var(--navy-dark);
-      margin-bottom: 10px;
-      overflow-wrap: anywhere;
-    }
-    .sm-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .sm-rules {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text);
-    }
-    .sm-hidden { display: none; }
     .hub-note { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
   </style>
 </head>
@@ -1012,7 +848,7 @@ Output format:
       </div>
 
       <div class="quick-links">
-        <a class="ql-btn" id="lnk_colab_backup_tools" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
+        <a class="ql-btn" id="lnk_colab_backup_tools" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
         <a class="ql-btn outline" href="./index.html">Hub home</a>
         <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk" target="_blank" rel="noopener">base/docs/skills_and_sop/</a>
       </div>
@@ -1194,7 +1030,7 @@ Output format:
     async function runHubSelfAudit() {
       if (!loadedVersions) await loadVersionsFromJson();
       const expectedUrls = [
-        { label: '1-Click Backup Colab', url: (loadedVersions?.colabs?.full_backup_tool?.url) || 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
+        { label: '1-Click Backup Colab', url: (loadedVersions?.colabs?.full_backup_tool?.url) || 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6' },
         { label: 'base/docs/skills_and_sop/', url: 'https://drive.google.com/drive/folders/1FwsyxJ1dqA_ooToS5VwxhIvfSb8FFGJk' },
         { label: 'Hub home', url: './index.html' },
         { label: 'Local-run guide', url: './index.html#run-locally' }

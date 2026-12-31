@@ -60,7 +60,92 @@
       "date": "2026-12-31",
       "level": "patch",
       "area": "Docs",
-      "title": "The Claude setup record now shows the tested undo steps and which plugins were switched off.",
+      "title": "Muse no longer waits at the two style-test pictures for a check that it cannot start online.",
+      "action": "You do not need to send the starter text again.",
+      "versions": {
+        "production_assistant_skill": "5.65",
+        "image_shot_contract.py": "1.14",
+        "muse-prompts.html": "1.7"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Hub",
+      "title": "The Colab links on the hub are shorter, and the commit check keeps account details out of links.",
+      "action": "Publish the hub.",
+      "versions": {
+        "index.html": "1.79",
+        "main-series.html": "1.77",
+        "quick-facts.html": "6.83",
+        "longform.html": "1.87",
+        "shorts-funnel.html": "1.80",
+        "schedule.html": "1.17",
+        "tools.html": "1.53",
+        "change_report.py": "1.1"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Hub",
+      "title": "The home page has one start message for your writing agent, for new topics and for episodes in progress.",
+      "action": "Publish the hub. Then copy the message from Continue an Episode and put the episode ID in its first line.",
+      "versions": {
+        "index.html": "1.78",
+        "cheat_sheet_version": "9.51"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "The script and shot list prompts in all four formats now ask for the quality check before you see the draft.",
+      "action": "",
+      "versions": {
+        "main-series.html": "1.76",
+        "quick-facts.html": "6.82",
+        "longform.html": "1.86",
+        "shorts-funnel.html": "1.79"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Tooling",
+      "title": "Continue now works for a queued topic without a folder, and a published episode no longer shows old log problems.",
+      "action": "",
+      "versions": {
+        "turn_card.py": "1.2",
+        "phone_control.py": "1.9",
+        "production_assistant_skill": "5.64"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Hub",
+      "title": "Unused styles and an outdated Playground label were removed from the hub pages. Nothing looks different.",
+      "action": "",
+      "versions": {
+        "tools.html": "1.52"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "minor",
+      "area": "Shorts",
+      "title": "Scripts now take turns between the quality pass and the old way, so real viewers show which works better.",
+      "action": "At the 7-day numbers, also note how many viewers are left at second 6.",
+      "versions": {
+        "production_assistant_skill": "5.63"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": "patch",
+      "area": "Docs",
+      "title": "The Claude setup record now shows the tested undo steps, the plugins switched off and two script tests.",
       "action": "",
       "versions": {}
     },

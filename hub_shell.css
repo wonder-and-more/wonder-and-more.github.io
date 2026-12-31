@@ -785,26 +785,6 @@ a[aria-disabled="true"] {
 }
 
 /* ── Collapsed per-field help ──────────────────────────────────────────── */
-.field-help-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 28px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--wm-border);
-  background: var(--wm-bg);
-  color: var(--wm-navy);
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.field-help-btn:hover,
-.field-help-btn:focus-visible {
-  border-color: var(--wm-gold);
-  background: var(--wm-gold-soft);
-  outline: none;
-}
 .field-help {
   display: block;
   width: 100%;
@@ -839,7 +819,6 @@ a[aria-disabled="true"] {
   font-weight: 700;
 }
 @media (max-width: 640px) {
-  .field-help-btn { min-height: 36px; }
   .field-group,
   .sm-field {
     display: flex;

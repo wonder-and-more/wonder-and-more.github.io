@@ -484,7 +484,7 @@
           <strong id="rikoColabTitle">&#127908; Riko TTS Colab</strong>
           Generate from locked <code>script.txt</code>, or Import an uploaded WAV if the Gemini API limit is hit. Listen, then Approve. <a href="./index.html#run-locally">Run locally &rarr;</a>
         </div>
-        <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
+        <a class="btn-colab" id="rikoColabBtn" href="https://colab.research.google.com/drive/19qXbjj_rUpAXO9DYX63fGow4QoFpNaTG" target="_blank" rel="noopener">&#9654; Open Riko TTS Colab</a>
       </div>
     </div>
   </section>
@@ -557,9 +557,9 @@
           Mechanism shots: render in <strong>Mechanism Clips Colab</strong>, watch each <code>SH##_mechanism_DRAFT.mp4</code>, then approve the good ones.<br>
           4) Approved cover stills stay type still. Telea watermark removal stays on. Matching effects already painted in the still animate with that still. Detection runs automatically on the frame the assembler uses: the cleaned source still for 9:16, and the 16:9 cover pad for Long-Form. Painted lights and painted fires animate; generic dust, ray, or overlay plates stay off. A painted fire moves when the beat text mentions fire and the picture shows one. A fire hint forces it. Set "fire": "off" on a shot to turn automatic fire off. Optional effect_hints may force a missed painted light or fire and are never required. Hint kinds are fire, candle, lantern, bloom, sparkle, glow, smoke, haze, dust and shaft. A confirmed candle flame found automatically sways with a soft glow. A candle hint does the same for a flame the finder missed. A lantern hint, or a flame judged to be inside a lantern, glows and does not sway. There is no lamp hint. Assembler feathering softens both sides of each painted rim. Every cover still keeps living camera motion for the beat, including hold and static. Generated atmosphere is separate: new manifests set top-level atmosphere to auto, and the assembler adds one fitting effect (smoke, haze, dust, rain, sparkle and others) only where the beat text and the still both call for it. Automatic snow needs visible snow on the ground. Petals need flower words. Stars avoid indoor words. A shot can name its own effect with "atmosphere" or use none. Manifests without the field render as before. Method 2 remains the sprite-clip path. If Method 2 beats exist, run <code>python base/blender_lab/blender_runner.py --batch --episode episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;</code>, then wire approved Blender clips before Prompt 4A. Do not wire cinema draft clips.
         </div>
-        <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
-        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Blender Colab</a>
-        <a class="btn-colab" id="mechanismColabBtn" href="https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo?ouid=107554365776648332414" target="_blank" rel="noopener">&#9881; Mechanism Clips Colab</a>
+        <a class="btn-colab" id="assetIntakeColabBtn" href="https://colab.research.google.com/drive/1gd6CB9KSbGkmcfQG6BGpq9AcfIrUIrAF" target="_blank" rel="noopener">&#128230; Asset ZIP Intake Colab</a>
+        <a class="btn-colab" id="stickmanColabBtn" href="https://colab.research.google.com/drive/1sNucyp62iVB45HZ6rPxGf-Y49-E1agMt" target="_blank" rel="noopener">&#9654; Blender Colab</a>
+        <a class="btn-colab" id="mechanismColabBtn" href="https://colab.research.google.com/drive/1vNGpDSW_la1CWVz_cI3g4Qml0z9IA0oo" target="_blank" rel="noopener">&#9881; Mechanism Clips Colab</a>
       </div>
 
       <div class="steps-card">
@@ -612,7 +612,7 @@
           <strong id="colabBannerTitle">&#128640; After Prompt 4A &mdash; Quick Facts &amp; Main 9:16 Colab (Shared Config + Static Nunito Bold 700 captions)</strong>
           After Prompt 4A writes a non-empty <code>shots</code> list: reads <code>versions.json</code>, <code>config.json</code> &amp; <code>base/scripts/shared.py</code> &bull; <code>assemble_short.py</code> with 2x supersampled phrase-visible karaoke captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert. Finished clips stay in the episode _resume folder after the final video. If Colab is killed, run it again with the same episode and settings: finished clips are reused. After one normal render, type a shot in UPDATE_SHOTS to change only that shot. Turn on PREVIEW_ONLY to see it first.
         </div>
-        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
       </div>
     </div>
   </section>
@@ -738,7 +738,7 @@
           <strong id="publishColabTitle">YouTube Publish Colab</strong>
           Private upload from <code>outputs/publish_package.json</code>. Default privacy stays private until Studio QC.
         </div>
-        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
+        <a class="btn-colab" id="publishColabBtn" href="https://colab.research.google.com/drive/1eXP38Pi7KR_Ym3VT9vAh7nezEdBgieSx" target="_blank" rel="noopener">&#9654; Open Publish Colab</a>
       </div>
       <ol>
         <li>Confirm the thumbnail is <strong>paradox-first</strong> (1 focal subject + ≤4 words + Wonder + the logo; no Ep badge).</li>
@@ -763,7 +763,7 @@
           <strong>YouTube Analytics Colab &mdash; Gate 12</strong>
           Run at 48h, 7d and 28d. It fetches most metrics and lists the checks that are due. Stayed to watch still comes from a Studio export.
         </div>
-        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
+        <a class="btn-colab" id="analyticsColabBtn" data-colab="youtube_analytics" href="https://colab.research.google.com/drive/1Zi8OiakTSwlySthth7ymCkfYHCZIvJI-" target="_blank" rel="noopener">&#9654; Open Analytics Colab</a>
       </div>
       <div class="prompt-box" id="box_tracker">
         <div class="prompt-header">
